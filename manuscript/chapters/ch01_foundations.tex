@@ -1,0 +1,912 @@
+\section{预备方法与全书分布关系导览}\label{ch:ch01_foundations}
+
+从标准均匀分布到指数分布，为什么有两条箭头？设 $X_1,\ldots,X_n$ 独立且都在 $(0,1)$ 上均匀.
+只取一次观测，$-\log X_1$ 就服从单位指数分布.
+若改取样本最大值 $X_{(n)}=\max_i X_i$，则 $n(1-X_{(n)})$ 在 $n\to\infty$ 时才依分布收敛到同一指数律.
+读图时先看箭头旁的运算，再核对它所需的条件，分清精确关系与极限关系.
+本书据此考察 Leemis 与 McQueston 关系图中的 76 个节点（19 个离散，57 个连续）和 124 条有向关系\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}.
+
+\begin{figure}[htbp]
+  \centering
+  \renewcommand{\thefigure}{\thesection.\arabic{figure}}
+  \newcommand*{\mapheading}[2]{{\setlength{\unitlength}{1ex}\begin{picture}(2.4,1.8)\put(1.2,0.75){\circle{2.1}}\put(1.2,0.75){\makebox(0,0){\scriptsize\sffamily #1}}\end{picture}}\enspace\textbf{#2}}
+  \begin{adjustbox}{max width=\linewidth}
+    \begin{tikzpicture}[
+      note/.style={fill=blue!4,draw=blue!55!black,rounded corners=2pt,
+        line width=.4pt,font=\footnotesize,align=left,text width=.42\linewidth,
+        inner xsep=5pt,inner ysep=3pt},
+      tip/.style={draw=blue!55!black,line width=.45pt,
+        preaction={draw=white,line width=1.7pt,-},-{Stealth[length=2.8pt,width=2pt]}}]
+      \node[anchor=south west,inner sep=0pt,outer sep=0pt] (map) at (0,0)
+        {\includegraphics[width=.94\linewidth]{graphics/vectors/fig_01_01_excerpt.pdf}};
+      % 以图幅左下角为原点，框外的说明与图内的引线端点共用归一化坐标.
+      \begin{scope}[x={(map.south east)},y={(map.north west)}]
+        \node[note,anchor=south] (nodeNote) at (.25,1)
+          {\mapheading{1}{分布节点框}\\圆角框表示连续族，直角框表示离散族.\\括号内沿用原图的参数记法.};
+        \node[note,anchor=north] (badgeNote) at (.75,0)
+          {\mapheading{2}{性质徽章}\\$F$ 表无记忆，$M$ 表极小封闭，\\$S$ 表正缩放封闭，$V$ 表随机变量生成.};
+        \node[note,anchor=north] (exactNote) at (.25,0)
+          {\mapheading{3}{实线箭头（精确变换）}\\若 $X$ 在 $(0,1)$ 上均匀，则 $-\alpha\log X$\\服从尺度为 $\alpha>0$ 的指数分布.};
+        \node[note,anchor=south] (limitNote) at (.75,1)
+          {\mapheading{4}{虚线箭头（极限关系）}\\当 $n\to\infty$ 时，$n(1-X_{(n)})$ 依分布\\收敛到单位指数分布.};
+        \coordinate (expBox) at (.211,.820);
+        \coordinate (uniformV) at (.772,.180);
+        % 两根引线在同一竖线上分指两条箭头，避开虚线的空隙.
+        \coordinate (solidEdge) at (.398,.576);
+        \coordinate (dashedEdge) at (.398,.641);
+        \draw[tip] (nodeNote.south -| expBox) -- (expBox);
+        \draw[tip] (badgeNote.north -| uniformV) -- (uniformV);
+        \draw[tip] (exactNote.north -| solidEdge) -- (solidEdge);
+        \draw[tip,rounded corners=2pt] ([xshift=1em]limitNote.south west)
+          |- (.398,.94) -- (dashedEdge);
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{从标准均匀分布到指数分布的精确变换与极值极限.}
+  \label{fig:ch01-unif-exp-excerpt}
+\end{figure}
+
+记 $\mathcal L(X)$ 为 $X$ 的概率律，$F_X(x)=\mathbb P(X\le x)$，$F_X(x-)=\mathbb P(X<x)$.
+密度一律在支撑外延拓为零，密度等式按几乎处处相等理解.
+除非另有说明，$\log$ 为自然对数，样本指独立同分布的观测.
+
+图~\ref{fig:ch01-unif-exp-excerpt} 中的实线可以直接验证. 对 $\alpha>0$ 和 $y\ge0$，
+\begin{align*}
+ \mathbb P(-\alpha\log X_1>y)=\mathbb P(X_1<e^{-y/\alpha})=e^{-y/\alpha}.
+\end{align*}
+取 $\alpha=1$ 就得到单位指数律. 再看虚线，对每个有限的 $n$，$n(1-X_{(n)})$ 几乎必然小于 $n$，而单位指数变量超过 $n$ 的概率为 $e^{-n}>0$.
+第~\ref{sec:ch01-order-extreme} 节将说明，固定 $y\ge0$ 时，虚线对应的尾概率怎样随 $n$ 增大趋于 $e^{-y}$.
+
+\clearpage
+\subsection{全书分布关系总图与分章导览}
+
+\noindent\textbf{全书中心极限定理（CLT）主线与三篇结构总览}\par\nobreak\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xc@{}}
+\toprule
+篇章 & 主线问题 & 收录分布数 \\
+\midrule
+第一篇（第 2--6 章） & 二项与伽马分布的正态近似从何而来？ & 38 种 \\
+第二篇（第 7--9 章） & 取极值或方差无穷时，能否用 CLT？ & 19 种 \\
+第三篇（第 10--13 章） & 如何由抽样、混合或首达条件求分布？ & 19 种 \\
+\midrule
+全书合计 & 覆盖 124 条有向关系与 77 项性质徽章 & 76 种 \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+\smallskip
+
+伯努利样本与指数样本的和分别服从二项律与伽马律.
+固定成功概率 $0<p<1$ 和指数尺度，随样本量增大，两种和经标准化后都有标准正态极限（推论~\ref{cor:ch01-clt}）.
+改取样本极值，或对没有有限方差的柯西变量求和，就超出了该推论的适用范围.
+
+初读可先由本章掌握图谱导览、变量变换、特征函数、参数估计、贝叶斯混合与次序统计量等通法，再按第 2--13 章依次贯通全部 76 种分布；作为工具手册使用时，亦可直接由目录、全书总图或附录 A--C 按需检索.
+参数估计、贝叶斯混合、样本极值分别见第~\ref{sec:ch01-estimation}、\ref{sec:ch01-bayes}、\ref{sec:ch01-order-extreme} 节，徽章与边号的查法见第~\ref{sec:ch01-udr-guide} 节.
+
+\paragraph{按色区找章节}
+图~\ref{fig:udr-master-zoned} 底部的 12 个色块按章序排列，同色各章可按分布名区分.
+
+\textbf{第一篇}\quad 上方橙色区是第 2 章的基础离散计数族，右下青绿色区是第 3 章的标准均匀与有界支撑族.
+红色区含第 4 章的指数、相型与拉普拉斯族和第 5 章的伽马族. 第 6 章的正态与经典抽样族标为蓝色，二项与伽马的虚线都指向正态节点.
+
+\textbf{第二篇}\quad 在紫色区，第 7 章从威布尔分布讲到可靠性与极值，第 8 章讨论帕累托重尾与对数逻辑斯蒂族. 第 9 章的绿色节点包括左侧的柯西、双曲正割和右下方的冯·米塞斯圆周分布.
+
+\textbf{第三篇}\quad 回到橙色区，第 10 章讲有限抽样、贝叶斯离散混合与幂级数族，第 11 章讲离散重尾、离散威布尔与首位数字律，含图下部的本福德节点.
+蓝色的非中心抽样族属第 12 章，绿色的逆高斯与标准沃尔德对应第 13 章的首达时问题.
+
+\paragraph{沿箭头查证明}
+左下角图例中，点线表示特例，实线表示变换（第~\ref{sec:ch01-transform} 节），虚线表示极限（第~\ref{sec:ch01-mgf-cf} 节），点划线表示贝叶斯复合（第~\ref{sec:ch01-bayes} 节）.
+框内字母表示族的性质，例如指数节点的 $M$ 表示样本最小值仍服从指数律，尺度可以改变.
+
+箭尖指向目标分布. 从入边表查来源，从出边表查条件，点击章首图的边号可直达证明. 最短有向路径及沿途边号见附录~\ref{app:appB_paths_index}.
+
+\begin{figure}[p]
+  \centering
+  \renewcommand{\thefigure}{\thesection.\arabic{figure}}
+  \includegraphics[width=\linewidth,height=.90\textheight,keepaspectratio]{graphics/vectors/fig_01_02_master_zoned.pdf}
+  \caption{全书一元分布关系总图（纯矢量）. 据 Leemis--McQueston 原图重绘，按第 2--13 章的 12 个分区着色，含 76 个分布节点和 124 条有向关系.}
+  \label{fig:udr-master-zoned}
+\end{figure}
+\clearpage
+
+\subsection{分布函数法与雅可比变换}\label{sec:ch01-transform}
+
+\begin{theorem}[分布函数法]\label{thm:ch01-cdf}
+设 $X$ 的律为 $\mu$，$g$ 为取实值的可测函数，$Y=g(X)$. 则
+\begin{align*}
+ F_Y(y)&=\int \mathbf 1_{\{g(x)\le y\}}\,\mu(dx),&
+ \mathbb P(Y=y)&=\mu\{x:g(x)=y\}.
+\end{align*}
+若 $F_Y$ 绝对连续，则 $F_Y'$ 是 $Y$ 的一个密度.
+\end{theorem}
+\begin{proof}
+事件 $\{Y\in B\}$ 等于 $\{X\in g^{-1}(B)\}$. 分别令 $B=(-\infty,y]$ 与 $B=\{y\}$ 即得两式.
+绝对连续性给出 $F_Y(b)-F_Y(a)=\int_a^b F_Y'(v)\,dv$，半开区间 $(a,b]$ 决定实线上的有限 Borel 测度，故得密度结论.
+\end{proof}
+
+上述由事件原像求概率的办法称为\newterm{mthcdf}{分布函数法}{distribution function method}.
+例如 $Y=\max(0,X)$ 在零点集中了 $F_X(0)$ 的质量，即使 $X$ 有密度也如此.
+
+\begin{theorem}[严格单调变换]\label{thm:ch01-monotone}
+设 $X$ 以概率一落在开区间 $I$，$g:I\to J=g(I)$ 连续且严格单调，$q=g^{-1}$.
+对 $y\in J$，递增时 $F_Y(y)=F_X(q(y))$，递减时 $F_Y(y)=1-F_X(q(y)-)$.
+若 $X$ 有密度 $f$，$g\in C^1(I)$ 且 $g'$ 处处非零，则 $Y$ 有密度
+\begin{align*}
+ f_Y(y)=f(q(y))|q'(y)|=\frac{f(q(y))}{|g'(q(y))|},\qquad y\in J.
+\end{align*}
+\end{theorem}
+\begin{proof}
+单调性使 $g(X)\le y$ 分别等价于 $X\le q(y)$ 或 $X\ge q(y)$，即得两种分布函数.
+在加强的假设下，逆函数定理给出 $q'=1/(g'\circ q)$. 对任意 Borel 集 $B\subset J$，
+一维换元给出 $\int_{g^{-1}(B)}f(x)\,dx=\int_B f(q(y))|q'(y)|\,dy$. 又 $\mathbb P(Y\in J)=1$，故结论成立.
+\end{proof}
+
+\begin{theorem}[分段单调变换]\label{thm:ch01-piecewise}
+设 $X$ 有密度 $f$，至多可数个两两不交的开区间 $I_j$ 的并具有 $X$ 概率一.
+设 $g:\mathbb R\to\mathbb R$ 为 Borel 可测函数，在每个 $I_j$ 上连续可微且导数非零. 记 $J_j=g(I_j)$，$q_j=(g|_{I_j})^{-1}$.
+则 $Y=g(X)$ 有密度
+\begin{align*}
+ f_Y(y)=\sum_{j:\,y\in J_j}\frac{f(q_j(y))}{|g'(q_j(y))|}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+对任意 Borel 集 $B$，将 $\mathbb P(g(X)\in B)$ 按 $I_j$ 分割. 在第 $j$ 个区间上换元，得
+\begin{align*}
+ \mathbb P(X\in I_j,\,g(X)\in B)
+ &=\int_{B\cap J_j} f(q_j(y))\,|q_j'(y)|\,dy.
+\end{align*}
+对各项求和，由单调收敛定理交换求和与积分，所得被积函数即为所求.
+\end{proof}
+
+在两个半轴上分别取逆，便得 $y>0$ 时
+\begin{align*}
+ f_{X^2}(y)&=\frac{f(\sqrt y)+f(-\sqrt y)}{2\sqrt y},&
+ f_{|X|}(y)&=f(y)+f(-y).
+\end{align*}
+两个式子在 $y<0$ 时都取零. 若 $X$ 在零点有原子，则两种变换都保留该原子，须另用定理~\ref{thm:ch01-cdf} 计入.
+
+\begin{theorem}[多维换元与边缘化]\label{thm:ch01-jacobian}
+设 $X$ 为 $\mathbb R^d$ 中有密度 $f$ 的随机向量，$\mathbb P(X\in D)=1$，$D$ 为开集.
+若 $g:D\to E$ 是开集间的 $C^1$ 微分同胚，$q=g^{-1}$，则 $Y=g(X)$ 在 $E$ 上的密度为
+$f_Y(y)=f(q(y))|\det Dq(y)|$. 若 $Y=(U,V)$，$U\in\mathbb R^k$，$1\le k<d$，则
+$f_U(u)=\int_{\mathbb R^{d-k}} f_Y(u,v)\,dv$.
+\end{theorem}
+\begin{proof}
+对任意 Borel 集 $B\subseteq E$，多重积分换元公式给出
+\begin{align*}
+ \mathbb P(Y\in B)
+ &=\int_D \mathbf 1_B(g(x))f(x)\,dx
+ =\int_B f(q(y))|\det Dq(y)|\,dy.
+\end{align*}
+再对柱集 $A\times\mathbb R^{d-k}$ 积分，用 Tonelli 定理先积去 $v$，所得结果对每个 Borel 集 $A$ 均等于 $\mathbb P(U\in A)$.
+\end{proof}
+
+这里的 $\det Dq$ 称为逆变换的\newterm{mthjacobian}{雅可比行列式}{Jacobian determinant}.
+设 $(X,Y)$ 有联合密度，欲求 $U=g(X,Y)$ 的分布. 选取辅助坐标 $h$ 后，须先验证存在开集 $D$，使 $\mathbb P((X,Y)\in D)=1$，且增广映射 $(g,h):D\to E$ 是从 $D$ 到开集 $E$ 的 $C^1$ 微分同胚，方可用定理~\ref{thm:ch01-jacobian} 换元并积去辅助坐标.
+若 $\nabla g$ 在具有正概率的连通开集 $A$ 上处处为零，则 $g$ 在 $A$ 上恒等于某个 $a$，且 $D(g,h)$ 在 $A$ 上奇异. 此时 $U$ 在 $a$ 处有原子，其质量须按整个水平集 $g^{-1}(\{a\})$ 的概率另算.
+
+\begin{corollary}[和、积与商]\label{cor:ch01-sum-prod-ratio}
+设 $X,Y$ 独立，有密度 $f,g$. 则
+\begin{align*}
+ f_{X+Y}(z)&=\int_{\mathbb R}f(z-v)g(v)\,dv,\\
+ f_{XY}(z)&=\int_{\mathbb R\setminus\{0\}}f(z/v)g(v)\,\frac{dv}{|v|},\\
+ f_{X/Y}(z)&=\int_{\mathbb R\setminus\{0\}}f(zv)g(v)|v|\,dv.
+\end{align*}
+第一式称为 $f$ 与 $g$ 的\newterm{mthconvolution}{卷积}{convolution}.
+\end{corollary}
+\begin{proof}
+取辅助坐标 $v=Y$. 三个逆变换依次为 $(z,v)\mapsto(z-v,v),(z/v,v),(zv,v)$，
+行列式的绝对值依次为 $1,1/|v|,|v|$. 后两式删去的直线 $v=0$ 为零概率集.
+独立性给出原联合密度 $f(x)g(y)$，由定理~\ref{thm:ch01-jacobian} 积去 $v$ 即得.
+\end{proof}
+
+\begin{theorem}[离散变换与卷积]\label{thm:ch01-discrete-transform}
+设 $g:\mathbb R\to\mathbb R$ 为 Borel 可测函数. 若 $\mathbb P(X\in D)=1$，$D$ 至多可数，$X$ 的质量函数为 $p$，则
+$\mathbb P(g(X)=y)=\sum_{x\in D:\,g(x)=y}p(x)$.
+若 $X,Y$ 为独立的整数值变量，质量函数分别为 $p,q$，则
+$\mathbb P(X+Y=k)=\sum_{j\in\mathbb Z}p(j)q(k-j)$.
+\end{theorem}
+\begin{proof}
+第一个事件在 $D$ 上为所有相应单点事件的不交并，概率的可列可加性给出第一式.
+按 $X=j$ 分割第二个事件，每项等于 $\mathbb P(X=j,Y=k-j)=p(j)q(k-j)$，求和即得.
+\end{proof}
+
+\begin{example}[两个伽马变量的总量与份额]
+取独立正随机变量 $X,Y$，形状分别为 $a,b>0$，共同速率为 $r>0$.
+例如 $f_X(x)=r^a x^{a-1}e^{-rx}/\Gamma(a)$，速率是 UDR 卡上尺度参数的倒数.
+令 $S=X+Y$，$U=X/S$. 逆变换 $(u,s)\mapsto(us,(1-u)s)$ 的行列式为 $s$.
+在 $0<u<1,\ s>0$ 上，联合密度分离为
+\begin{align*}
+ f_{U,S}(u,s)
+ &=\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}
+      u^{a-1}(1-u)^{b-1}\,
+   \frac{r^{a+b}}{\Gamma(a+b)}s^{a+b-1}e^{-rs}.
+\end{align*}
+第二因子的积分为一，故第一因子就是 $U$ 的密度，其积分也为一.
+因此份额服从\distref{beta}{贝塔分布}，总量服从形状为 $a+b$ 的\distref{gamma}{伽马分布}，两者独立.
+图上的\edgeref{GammaBeta}{伽马到贝塔的箭头}只留下份额的边缘律，共同速率正是使联合密度分离的条件.
+\end{example}
+
+\subsection{矩母函数、特征函数与极限分布定理}\label{sec:ch01-mgf-cf}
+
+独立变量求和时，卷积在变换域中成为乘法. 两种常用变换分别考察实指数与纯虚指数，其定义域有实质差别.
+
+\begin{theorem}[矩母函数的存在域、矩与唯一性]\label{thm:ch01-mgf}
+设 $X$ 为实随机变量，记 $M(z)=\mathbb E e^{zX}$，$D=\{t\in\mathbb R:\mathbb E e^{tX}<\infty\}$.
+则 $D$ 是含零的区间，可能退化为单点，复积分绝对存在当且仅当 $\Re z\in D$.
+在开带 $\Re z\in D^\circ$ 上，$M$ 全纯且 $M^{(j)}(z)=\mathbb E[X^j e^{zX}]$.
+特别地，若 $0\in D^\circ$，则 $M^{(j)}(0)=\mathbb E X^j$，且零点任一开邻域上的 $M$ 唯一决定分布.
+\end{theorem}
+\begin{proof}
+$M(0)=1$. 对 $a,b\in D$ 和 $0<s<1$，Hölder 不等式给出
+$M((1-s)a+sb)\le M(a)^{1-s}M(b)^s$，故 $D$ 为区间. 复积分的断言来自 $|e^{zX}|=e^{(\Re z)X}$.
+在开带内固定 $z$，取 $\delta>0$ 使 $\Re z\pm 2\delta\in D$. 当 $|w|<\delta$ 时，
+$e^{(\Re z)X}\sum_{j\ge0}|wX|^j/j!$ 在 $X\ge0$ 与 $X<0$ 上分别由 $e^{(\Re z+2\delta)X}$ 与 $e^{(\Re z-2\delta)X}$ 控制.
+逐项积分 $e^{(z+w)X}$ 的幂级数即得全纯性和各阶导数.
+若两矩母函数在零点邻域相同，解析函数恒等定理使其在公共开带上相同，特别是在整个虚轴上相同.
+定理~\ref{thm:ch01-cf} 的反演公式遂给出相同的分布.
+\end{proof}
+
+实轴上的 $M_X(t)$ 称为\newterm{mthmgf}{矩母函数}{moment generating function}（MGF）.
+独立时 $M_{X+Y}(t)=M_X(t)M_Y(t)$ 在共同有限域成立. 在零点邻域取对数得到
+\newterm{mthcgf}{累积量母函数}{cumulant generating function} $K_X(t)=\log M_X(t)$，
+其零点处的导数 $\kappa_j=K_X^{(j)}(0)$ 称为第 $j$ 阶\newterm{mthcumulant}{累积量}{cumulant}. 独立和的同阶累积量相加.
+
+\begin{proposition}[累积量与四项数字特征]\label{thm:ch01-cumulants}
+设 $M_X$ 在零点邻域有限，$\mu=\mathbb E X$，$m_j=\mathbb E[(X-\mu)^j]$.
+则 $\kappa_1=\mu$，$\kappa_2=m_2=\sigma^2$，$\kappa_3=m_3$，$\kappa_4=m_4-3m_2^2$.
+若 $\sigma>0$，则偏度、超额峰度与峰度分别为
+\begin{align*}
+ \gamma_1&=\kappa_3/\kappa_2^{3/2},&
+ \gamma_2&=\kappa_4/\kappa_2^2,&
+ \beta_2&=m_4/\sigma^4=\gamma_2+3.
+\end{align*}
+\end{proposition}
+\begin{proof}
+令 $Z=X-\mu$，则 $K_X(t)=\mu t+\log M_Z(t)$.
+由定理~\ref{thm:ch01-mgf}，$u=M_Z(t)-1=m_2t^2/2+m_3t^3/6+m_4t^4/24+O(t^5)$.
+将其代入 $\log(1+u)=u-u^2/2+O(u^3)$，四次项的系数为 $(m_4-3m_2^2)/24$.
+逐阶乘以阶乘即得四个累积量. 偏度是三阶标准化中心矩，峰度是四阶标准化中心矩，除以相应标准差的幂即得所列等式.
+\end{proof}
+
+UDR 分布讲义的 kurtosis 采用 $\beta_2$，例如正态分布讲义第 2 页列 $3$. 本书沿用这一列义，比较软件给出的超额峰度时须加 $3$.
+确实，正态变量的 $K_X(t)=\mu t+\sigma^2t^2/2$ 给出 $\gamma_2=0$. 对只有有限四阶矩的分布，中心矩定义仍可直接使用.
+
+\begin{theorem}[特征函数与反演]\label{thm:ch01-cf}
+任意实随机变量的\newterm{mthcf}{特征函数}{characteristic function}
+$\varphi_X(t)=\mathbb E e^{\mathrm i tX}$ 处处存在且一致连续，满足 $\varphi_X(0)=1$，$|\varphi_X|\le1$，
+$\varphi_X(-t)=\overline{\varphi_X(t)}$. 对实数 $a,b$，$\varphi_{aX+b}(t)=e^{\mathrm i tb}\varphi_X(at)$，
+独立时 $\varphi_{X+Y}=\varphi_X\varphi_Y$.
+令
+\begin{align*}
+ p_\varepsilon(x)&=\frac1{2\pi}\int_{\mathbb R}e^{-\mathrm itx}
+        \varphi_X(t)e^{-\varepsilon^2t^2/2}\,dt,\qquad \varepsilon>0.
+\end{align*}
+若 $a<b$ 为分布函数的连续点，则 $\mathbb P(a<X\le b)=\lim_{\varepsilon\downarrow0}\int_a^b p_\varepsilon(x)\,dx$.
+故特征函数唯一决定分布. 若另有 $\int|\varphi_X(t)|\,dt<\infty$，则上述逆变换中取 $\varepsilon=0$ 即得连续密度.
+\end{theorem}
+\begin{proof}
+指数的模为一，故绝对可积. 取共轭、代入仿射函数及对独立因子取期望即得各恒等式.
+又 $|\varphi_X(t+h)-\varphi_X(t)|\le\mathbb E|e^{\mathrm i hX}-1|\to0$，控制收敛给出的界与 $t$ 无关.
+为计算逆变换，令 $J(s)=\int e^{-v^2/2}e^{-\mathrm i sv}\,dv$. 积分下求导及分部积分给出
+$J'(s)=-sJ(s)$，高斯积分给出 $J(0)=\sqrt{2\pi}$. 故 $J(s)=\sqrt{2\pi}e^{-s^2/2}$.
+作尺度代换，再由 Fubini 定理交换期望和绝对可积的高斯积分，得到
+\begin{align*}
+ p_\varepsilon(x)=\mathbb E\!\left[\frac1{\sqrt{2\pi}\varepsilon}
+                       e^{-(x-X)^2/(2\varepsilon^2)}\right].
+\end{align*}
+这正是 $X+\varepsilon Z$ 的密度，其中 $Z$ 是独立的标准正态变量. 当 $\varepsilon\downarrow0$ 时，
+除 $X=a,b$ 外，相应区间的示性函数几乎处处趋于 $\mathbf1_{\{a<X\le b\}}$，从而得反演式.
+比较两分布时可在共同连续点稠密集上取区间，这些区间决定概率律.
+最后若 $\varphi_X$ 可积，积分下控制收敛给出连续的逆变换 $p_0$，且
+$\sup_x|p_\varepsilon-p_0|\le(2\pi)^{-1}\int|\varphi_X||1-e^{-\varepsilon^2t^2/2}|\,dt\to0$.
+所以各有界连续端点区间的概率等于 $\int_a^b p_0$，故 $p_0$ 为密度.
+\end{proof}
+
+称 $X_n$ \newterm{mthweak}{依分布收敛}{convergence in distribution}于 $X$，记 $X_n\Rightarrow X$，
+若 $F_{X_n}(x)\to F_X(x)$ 在 $F_X$ 的每个连续点成立.
+下文用到两个实线上的事实，先给出理由\cite{billingsley-1995}.
+
+\begin{lemma}[弱收敛与紧性]\label{lem:ch01-tight}
+弱收敛蕴含对每个有界连续函数 $g$ 有 $\mathbb E g(X_n)\to\mathbb E g(X)$，也蕴含紧性，即
+$\lim_{R\to\infty}\sup_n\mathbb P(|X_n|>R)=0$. 反之，紧的实概率律序列的每个子列都含有弱收敛子列.
+\end{lemma}
+\begin{proof}
+给定 $\delta>0$，取极限分布的两个连续点 $a<b$ 使 $(a,b]$ 外概率小于 $\delta$.
+区间概率收敛，故充分大 $n$ 的区间外概率小于 $2\delta$，再扩张区间罩住有限个初项的尾部即得紧性.
+在 $[a,b]$ 用连续点细分，使 $g$ 在每个小区间的振幅小于 $\delta$，这是紧区间上一致连续性的推论.
+用阶梯函数逼近，区间内的积分误差各至多 $\delta$，区间外各至多 $2\delta\|g\|_\infty$，而阶梯函数的积分收敛.
+令 $\delta\downarrow0$ 得第一断言（复值时分实部、虚部）.
+反之，沿给定子列对可数个有理点作对角抽取，使分布函数在每个有理数 $q$ 处收敛至 $l(q)$.
+令 $F(x)=\inf_{q>x,\,q\in\mathbb Q}l(q)$. 单调性使 $F$ 单调且右连续，紧性使其两端极限为 $0,1$.
+在 $F$ 的连续点 $x$，由 $x$ 两侧的有理点夹逼（左侧上确界为 $F(x-)$）即得抽出子列在 $x$ 处收敛至 $F(x)$.
+\end{proof}
+
+\begin{theorem}[Lévy 连续性定理]\label{thm:ch01-levy}
+若 $X_n\Rightarrow X$，则 $\varphi_n(t)\to\varphi_X(t)$ 对每个实数 $t$ 成立.
+反之，若 $\varphi_n(t)$ 处处收敛至 $\varphi(t)$ 且 $\varphi$ 在零点连续，则 $\varphi$ 是某一概率律的特征函数，$X_n$ 依分布收敛至该律.
+\end{theorem}
+\begin{proof}
+正向在引理~\ref{lem:ch01-tight} 中取 $g(x)=e^{\mathrm i tx}$. 反向对 $h>0$ 使用恒等式
+\begin{align*}
+ \frac1{2h}\int_{-h}^h(1-\Re\varphi_n(t))\,dt
+ &=\mathbb E\!\left[1-\frac{\sin(hX_n)}{hX_n}\right]
+ \ge \tfrac12\mathbb P(|X_n|>2/h),
+\end{align*}
+其中商在零点取 $1$. 等号由 Fubini 定理得到，不等号用到括号非负且在 $|hX_n|>2$ 时大于 $1/2$.
+左端先令 $n\to\infty$，控制收敛使 $\varphi_n$ 可换成 $\varphi$. 再令 $h\downarrow0$，因 $\varphi(0)=1$ 及零点连续性，极限为零.
+有限个初项的尾部可单独控制，故序列紧.
+任一子列的弱收敛子子列按正向结论必有特征函数 $\varphi$，由定理~\ref{thm:ch01-cf} 这些极限同律.
+若原序列在该律的某一连续点不收敛，可抽出始终偏离固定正数的子列，与上述子子列结论矛盾.
+\end{proof}
+
+\begin{theorem}[Curtiss 矩母函数收敛定理]\label{thm:ch01-curtiss}
+若存在 $a>0$，使所有 $M_n(t)=\mathbb E e^{tX_n}$ 在 $(-a,a)$ 有限，且逐点收敛至有限函数 $M(t)$，
+则存在唯一的概率律以 $M$ 为该区间上的矩母函数，且 $X_n$ 依分布收敛至此律\cite{curtiss-1942}.
+\end{theorem}
+\begin{proof}
+对 $0<s<a$，$C_s=\sup_n[M_n(s)+M_n(-s)]<\infty$，从而
+$\mathbb P(|X_n|>R)\le C_s e^{-sR}$. 序列紧. 任取弱收敛子子列，记其极限为 $Y$.
+将 $e^{s|x|}$ 截于常数 $L$ 得有界连续函数，利用引理~\ref{lem:ch01-tight} 后令 $L\uparrow\infty$，
+得 $\mathbb E e^{s|Y|}\le C_s$. 对固定 $|t|<a$ 取 $|t|<s<a$，
+则 $|x|>R$ 部分的 $e^{tx}$ 期望对 $X_n$ 和 $Y$ 均至多 $C_s e^{-(s-|t|)R}$.
+将 $e^{tx}$ 乘以连续截断函数（在 $[-R,R]$ 上为一，在 $[-R-1,R+1]$ 外为零，值域在 $[0,1]$），
+先取子子列极限再令 $R\to\infty$ 即有 $\mathbb E e^{tY}=M(t)$.
+由定理~\ref{thm:ch01-mgf} 各弱极限相同，按上一证明的子列论证得全序列收敛.
+\end{proof}
+
+\begin{lemma}[Scheffé 引理]\label{thm:ch01-scheffe}
+设 $f_n,f$ 为对同一测度 $\nu$ 的概率密度，且 $f_n\to f$ 在 $\nu$ 几乎处处成立.
+则 $\int|f_n-f|\,d\nu\to0$，相应概率律按全变差收敛\cite{scheffe-1947}.
+\end{lemma}
+\begin{proof}
+置 $m_n=\min(f_n,f)$. Fatou 引理给出
+$1=\int\liminf m_n\,d\nu\le\liminf\int m_n\,d\nu$.
+又 $m_n\le f$，故 $\int m_n\,d\nu\to1$.
+由 $|f_n-f|=f_n+f-2m_n$ 即得第一结论.
+因 $\int(f_n-f)\,d\nu=0$，正负部分积分相等，故对事件 $B$ 取上确界有
+$\sup_B|\int_B(f_n-f)\,d\nu|=\tfrac12\int|f_n-f|\,d\nu$，等号由 $B=\{f_n\ge f\}$ 取得.
+\end{proof}
+
+\begin{theorem}[Slutsky 定理]\label{thm:ch01-slutsky}
+设 $X_n\Rightarrow X$ 且 $Y_n$ 依概率收敛于常数 $c$，即对每个 $\delta>0$ 有 $\mathbb P(|Y_n-c|>\delta)\to0$.
+则 $X_n+Y_n\Rightarrow X+c$，$X_nY_n\Rightarrow cX$. 若 $c\ne0$，则 $X_n/Y_n\Rightarrow X/c$，分母为零时可任意赋值.
+同一对变量之间无需独立性.
+\end{theorem}
+\begin{proof}
+设 $g$ 有界连续，$h(x,y)$ 分别取 $x+y$、$xy$ 或 $x/y$. 我们比较 $g(h(X_n,Y_n))$ 与 $g(h(X_n,c))$ 的期望.
+紧性允许将 $|X_n|>R$ 的概率一致压到 $\epsilon$ 以下. 在 $[-R,R]\times[c-d,c+d]$ 上复合函数一致连续，
+商的情形取 $0<d<|c|$. 因此存在 $0<\delta<d$，使 $|Y_n-c|\le\delta$ 且 $|X_n|\le R$ 时两函数值之差小于 $\epsilon$.
+期望之差的绝对值至多 $\epsilon+2\|g\|_\infty(\epsilon+\mathbb P(|Y_n-c|>\delta))$.
+对 $x\mapsto g(h(x,c))$ 应用引理~\ref{lem:ch01-tight}，再令 $\epsilon\downarrow0$，得目标期望收敛.
+取 $g(u)=e^{\mathrm i tu}$ 并应用定理~\ref{thm:ch01-levy} 即得三式.
+\end{proof}
+
+\begin{lemma}[Stirling 公式]\label{lem:ch01-stirling}
+当实数 $r\to\infty$ 时，$\Gamma(r+1)\sim\sqrt{2\pi r}\,(r/e)^r$.
+特别地 $n!\sim\sqrt{2\pi n}(n/e)^n$，对固定实数 $a,b$ 有 $\Gamma(r+a)/\Gamma(r+b)\sim r^{a-b}$.
+\end{lemma}
+\begin{proof}
+在 $\Gamma(r+1)=\int_0^\infty x^r e^{-x}\,dx$ 中置 $x=r+\sqrt r\,z$.
+除去因子 $\sqrt r\,(r/e)^r$ 后，被积函数在定义域外取零，且有逐点极限
+\begin{align*}
+ \mathbf1_{\{z>-\sqrt r\}}\exp\{r[\log(1+z/\sqrt r)-z/\sqrt r]\}
+ \longrightarrow e^{-z^2/2}.
+\end{align*}
+对 $-1<u\le0$ 有 $u-\log(1+u)\ge u^2/2$，对 $u\ge0$ 则至少为 $u^2/[2(1+u)]$，两式均由积分 $u-\log(1+u)=\int_0^u v/(1+v)\,dv$ 得到.
+故 $r\ge1$ 时，左半轴可用 $e^{-z^2/2}$ 控制，右半轴可用 $e^{-z^2/(2(1+z))}$ 控制.
+两者均可积，控制收敛给出积分极限 $\sqrt{2\pi}$.
+分部积分得 $\Gamma(n+1)=n!$. 对固定 $d$ 将首式用于 $r+d-1$，再用
+$(1+(d-1)/r)^{r+d-1/2}\to e^{d-1}$，得 $\Gamma(r+d)\sim\sqrt{2\pi}e^{-r}r^{r+d-1/2}$，相除即得末式.
+\end{proof}
+
+\begin{example}[伽马形状增大时的正态极限]
+设 $X_k$ 为形状 $k>0$、速率 $r>0$ 的伽马变量. 由伽马积分得 $M_{X_k}(t)=(1-t/r)^{-k}$，$t<r$.
+令 $Z_k=(rX_k-k)/\sqrt k$. 对每个固定 $t$，当 $k\to\infty$ 时有
+\begin{align*}
+ \log M_{Z_k}(t)=-t\sqrt k-k\log(1-t/\sqrt k)=t^2/2+O(k^{-1/2}).
+\end{align*}
+零点的一个固定邻域位于所有充分大 $k$ 的存在域中，故定理~\ref{thm:ch01-curtiss} 给出 $Z_k\Rightarrow N(0,1)$.
+\edgeref{GammaNormal1}{伽马到正态的极限边}在这里具体落实为先减去均值、再除以标准差.
+\end{example}
+
+\begin{corollary}[有限方差的中心极限定理]\label{cor:ch01-clt}
+设 $X_1,X_2,\ldots$ 独立同分布，有有限均值 $\mu$ 及方差 $0<\sigma^2<\infty$.
+则 $\sum_{j=1}^n(X_j-\mu)/(\sigma\sqrt n)\Rightarrow N(0,1)$.
+\end{corollary}
+\begin{proof}
+令 $W=(X_1-\mu)/\sigma$. 对实数 $v$ 两次积分可得
+$e^{\mathrm i v}=1+\mathrm i v-v^2\int_0^1(1-s)e^{\mathrm i sv}\,ds$.
+置 $v=tW$ 后取期望，由 $\mathbb E W=0$ 及 $\mathbb E W^2=1$，
+控制收敛给出 $\varphi_W(t)=1-t^2/2+o(t^2)$，因为被积余项除以 $t^2$ 的模至多为 $W^2/2$.
+独立性使标准化和的特征函数为 $\varphi_W(t/\sqrt n)^n$.
+固定 $t$，在 $1$ 的邻域取对数主支并用 $\log(1+z)=z+O(|z|^2)$，得
+$n\log\varphi_W(t/\sqrt n)\to-t^2/2$. 极限特征函数 $e^{-t^2/2}$ 属于标准正态律，定理~\ref{thm:ch01-levy} 即给出收敛.
+\end{proof}
+
+取 $X_j$ 为成功概率固定在 $0<p<1$ 的伯努利变量，$\sum_j X_j$ 就是 $n$ 次试验的成功数.
+上式给出\edgeref{BinomialNormal}{二项到正态的极限边}，中心为 $np$，尺度为 $\sqrt{np(1-p)}$.
+
+\clearpage
+\subsection{指数族、充分统计量与参数估计通法}\label{sec:ch01-estimation}
+
+给定同一族分布，研究随机变量之间的箭头时参数视为已知，观测样本后则要由数据估计参数.
+以下质量函数与密度统一写作相对于支配测度 $\nu$ 的密度，因而同一计算可用于泊松样本和正态样本\cite{casella-berger-2002}.
+
+\begin{theorem}[指数族的对数配分函数]\label{thm:ch01-expfamily}
+设 $\nu$ 为 $\sigma$ 有限测度，$h\ge0$ 可测且在正测度集上为正，$T$ 为取值于 $\mathbb R^k$ 的可测映射.
+记 $Z(\eta)=\int h(x)e^{\eta^\top T(x)}\,\nu(dx)$，自然参数域为 $D=\{\eta:Z(\eta)<\infty\}$，$A=\log Z$.
+\newterm{mthexpfamily}{指数族}{exponential family}的密度为
+\begin{align*}
+ f(x;\theta)=h(x)\exp\{\eta(\theta)^\top T(x)-A(\eta(\theta))\}.
+\end{align*}
+使用自然参数 $\eta$ 时，任一 $\eta\in D^\circ$ 均满足
+$\mathbb E_\eta T(X)=\nabla A(\eta)$，$\operatorname{Cov}_\eta(T(X))=\nabla^2 A(\eta)$.
+\end{theorem}
+\begin{proof}
+取 $\delta>0$ 使 $\eta+[-2\delta,2\delta]^k\subset D$.
+对 $\|\zeta-\eta\|_\infty\le\delta$，积分核及其一、二阶偏导数的绝对值均由
+\begin{align*}
+ C h(x)\sum_{s\in\{-1,1\}^k}\exp\{(\eta+2\delta s)^\top T(x)\}
+\end{align*}
+控制. 这是因为 $1+\|T\|_1^2\le C e^{\delta\|T\|_1}$，和式含有 $s_i$ 与 $T_i$ 同号的一项.
+每一项可积，故可在积分下求导. $\partial_i Z/Z=\mathbb E_\eta T_i$，
+$\partial_{ij} Z/Z=\mathbb E_\eta(T_iT_j)$. 对 $\log Z$ 再求一次导数，即从后一式减去 $\mathbb E_\eta T_i\,\mathbb E_\eta T_j$.
+\end{proof}
+
+在样本空间及统计量值域均为标准 Borel 空间时，称 $T$ 为参数 $\theta$ 的\newterm{mthsufficiency}{充分统计量}{sufficient statistic}，
+若给定 $T$ 后样本的条件律可选为一个与 $\theta$ 无关的概率核. 以下定理中的 $x$ 可以是整个样本向量.
+
+\begin{theorem}[Fisher--Neyman 因子分解]\label{thm:ch01-sufficiency}
+设非空模型 $\{P_\theta\}$ 对共同的 $\sigma$ 有限测度 $\nu$ 有密度 $f_\theta$，$T$ 可测，两空间如上.
+则 $T$ 充分当且仅当存在非负可测函数 $h(x),g_\theta(t)$，使对每个 $\theta$ 有
+$f_\theta(x)=h(x)g_\theta(T(x))$ 对 $\nu$ 几乎处处成立.
+\end{theorem}
+\begin{proof}
+先构造支配全族的可数混合 $Q$. 将 $\nu$ 换成等价的概率测度 $\rho$ 来比较零集
+（把空间分割为可数个有限测度集，在各个正测度块上赋予总和为一的正权重）.
+对 $A_\theta=\{f_\theta>0\}$ 的所有可数并取 $\rho$ 测度的上确界.
+选一列可数并逼近上确界，再作并得到一个达到上确界的可数并 $A=\bigcup_j A_{\theta_j}$.
+由极大性，每个 $A_\theta\setminus A$ 为零集. 取 $w_j>0,\ \sum_jw_j=1$，
+则 $Q=\sum_jw_jP_{\theta_j}$ 的密度 $q=\sum_j w_j f_{\theta_j}$ 在 $A$ 上为正，故 $P_\theta\ll Q$.
+
+若 $T$ 充分，设 $K(t,B)$ 为共同条件核. 将各分量的条件概率等式加权相加，$K$ 也是 $Q$ 的条件核.
+记 $P_\theta^T,Q^T$ 为 $T$ 的像测度，由绝对连续性可取 $g_\theta=dP_\theta^T/dQ^T$.
+对每个事件 $B$ 有
+\begin{align*}
+ P_\theta(B)
+ &=\int K(t,B)g_\theta(t)\,Q^T(dt)
+ =\int_B g_\theta(T(x))\,Q(dx).
+\end{align*}
+于是可取 $h=q$. 反之，设已有分解，令 $G(t)=\sum_j w_jg_{\theta_j}(t)$.
+由 $q=h\,G(T)$，在 $Q$ 几乎处处有 $dP_\theta/dQ=r_\theta(T)$，其中 $r_\theta=g_\theta/G$ 于 $0<G<\infty$ 上定义，其余处任取零（取有限的密度版本）.
+取 $Q$ 下给定 $T$ 的正则条件核 $K$. 对每个 $B$ 和统计量值域的可测集 $C$，
+\begin{align*}
+ P_\theta(B\cap\{T\in C\})
+ &=\int_C K(t,B)r_\theta(t)\,Q^T(dt)
+ =\int_C K(t,B)\,P_\theta^T(dt).
+\end{align*}
+这正是 $K$ 同时作为各参数条件核的定义.
+\end{proof}
+
+独立同分布的指数族样本给出似然核
+$\exp\{\eta^\top\sum_{i=1}^n T(x_i)-nA(\eta)\}$，故 $\sum_i T(X_i)$ 充分.
+例如独立泊松计数只须保留总数，即可保留有关共同强度的全部似然信息.
+
+\newterm{mthmom}{矩估计法}{method of moments}用样本矩代替总体矩.
+若参数维数为 $d$，可取 $d$ 个可积函数 $v_j$，联立求解
+\begin{align*}
+ m_j(\theta)=\frac1n\sum_{i=1}^n v_j(X_i),\qquad
+ m_j(\theta)=\mathbb E_\theta v_j(X),\qquad 1\le j\le d.
+\end{align*}
+常用 $v_j(x)=x^j$.
+记 $m=(m_1,\ldots,m_d)$，$\theta_0$ 为参数真值. 若 $m$ 在参数域上可逆，$m^{-1}$ 在总体矩向量 $m(\theta_0)$ 处连续，且样本矩方程最终可解，则由大数定律和连续性，所得估计依概率趋于 $\theta_0$.
+例如形状 $a$、速率 $r$ 的伽马分布有均值 $a/r$、方差 $a/r^2$，
+故令 $v_n=n^{-1}\sum_i(X_i-\bar X)^2$，当 $\bar X,v_n>0$ 时得 $\hat a=\bar X^2/v_n,\ \hat r=\bar X/v_n$.
+
+\begin{theorem}[极大似然估计及其不变性]\label{thm:ch01-mle}
+给定观测 $x$，其\newterm{mthlikelihood}{似然函数}{likelihood function}是 $L(\theta)=f_\theta(x)$.
+设 $L$ 有限并取得正的全局最大值，记任一最大点为 $\hat\theta$，称为\newterm{mthmle}{极大似然估计}{maximum likelihood estimate}.
+若 $\hat\theta$ 是欧氏参数域的内点且 $\ell=\log L$ 在该点可微，则 $\nabla\ell(\hat\theta)=0$.
+任取参数函数 $\psi=g(\theta)$，以 $L_g(v)=\sup_{g(\theta)=v}L(\theta)$ 定义像域上的剖面似然，则 $g(\hat\theta)$ 最大化 $L_g$.
+\end{theorem}
+\begin{proof}
+对数严格递增，$\ell$ 与 $L$ 的正最大点相同. 在内点沿每一坐标轴作正、负微扰，最大性使单侧差商分别非正、非负，可微性使该偏导数为零.
+对任一 $v$，$L_g(v)\le L(\hat\theta)$，而 $g(\hat\theta)$ 的纤维含有 $\hat\theta$，故在那里取得等号.
+\end{proof}
+
+独立观测的对数似然是各项对数密度之和，其梯度称为\newterm{mthscore}{得分}{score}.
+寻找全局最大点时，应比较得分方程的根、对数似然不可微的内点以及属于参数域的边界点上的似然值.
+例如，在单位尺度的拉普拉斯位置模型中，最大化似然等价于最小化 $\sum_i |x_i-\theta|$，故任一样本中位数都是极大似然估计. 只有一个观测 $x$ 时，唯一最大点 $\theta=x$ 是不可微内点.
+例如 $n$ 次伯努利试验共成功 $s$ 次，$0<s<n$ 时 $\ell'(p)=s/p-(n-s)/(1-p)$ 在 $p=s/n$ 变号，由正变负.
+当 $s=0$ 或 $s=n$ 时，在 $[0,1]$ 上的最大点分别为 $0$ 或 $1$.
+
+\begin{theorem}[Fisher 信息恒等式与 Cramér--Rao 下界]\label{thm:ch01-cramer-rao}
+设标量参数 $\theta$ 位于开区间内，密度 $f_\theta$ 在共同支撑上正且对参数二次连续可微（可忽略共同零集）.
+在所考察 $\theta$ 的一个邻域内，$|\partial_\theta f_\theta|,\ |\partial_\theta^2 f_\theta|,\ |W\partial_\theta f_\theta|$ 分别有 $\nu$ 可积的控制函数，
+其中 $W=W(X)$ 与参数无关且在该邻域可积. 设 $W$ 在所考察点有有限方差，
+$U=\partial_\theta\log f_\theta(X)$ 的\newterm{mthfisherinfo}{费舍尔信息}{Fisher information} $I(\theta)=\mathbb E_\theta U^2$ 有限且正.
+记 $\tau(\theta)=\mathbb E_\theta W$，则
+\begin{align*}
+ \mathbb E_\theta U&=0,& I(\theta)&=-\mathbb E_\theta\partial_\theta^2\log f_\theta(X),&
+ \operatorname{Var}_\theta W&\ge\frac{\tau'(\theta)^2}{I(\theta)}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+对 $\int f_\theta\,d\nu=1$ 求一次导数得 $\mathbb E_\theta U=0$，求两次得 $\int\partial_\theta^2 f_\theta\,d\nu=0$.
+因 $\partial_\theta^2\log f_\theta=(\partial_\theta^2 f_\theta)/f_\theta-U^2$，积分即得信息恒等式.
+再对 $\int W f_\theta\,d\nu$ 求导，得
+$\tau'(\theta)=\mathbb E_\theta(WU)=\mathbb E_\theta[(W-\tau)U]$. 由 Cauchy--Schwarz 不等式，
+$\tau'(\theta)^2\le\operatorname{Var}_\theta(W) I(\theta)$，相除即得.
+上述求导均由所列控制条件保证. 当且仅当 $W-\tau$ 几乎处处为 $U$ 的常数倍时等号成立.
+\end{proof}
+
+对 $n$ 个独立同分布观测，得分相加，交叉项因独立且均值为零而消失，故信息为 $nI_1(\theta)$.
+例如单次泊松计数的得分为 $X/\theta-1$，信息为 $1/\theta$. 样本均值无偏且方差为 $\theta/n$，恰好达到下界.
+
+\subsection{贝叶斯层次复合与混合分布}\label{sec:ch01-bayes}
+
+若参数本身由另一次随机试验产生，抽去这个参数就得到一元观测律，保留它则得到联合律.
+观察数据后，沿同一个联合律反向条件化便得到后验律.
+
+\begin{theorem}[层次复合]\label{thm:ch01-compound}
+设 $\Theta$ 的律为 $\Pi$，给定 $\Theta=\theta$ 时 $X$ 的条件律为概率核 $K(\theta,B)$.
+则 $X$ 的\newterm{mthcompound}{混合分布}{mixture distribution}为 $P_X(B)=\int K(\theta,B)\,\Pi(d\theta)$.
+若条件律对共同的 $\sigma$ 有限测度 $\nu$ 有联合可测密度 $f(x\mid\theta)$，则
+\begin{align*}
+ p_X(x)&=\int f(x\mid\theta)\,\Pi(d\theta).
+\end{align*}
+当混合变量有密度 $\pi$ 时这是 $\int f(x\mid\theta)\pi(\theta)\,d\theta$，当其取值 $\theta_j$、权重为 $w_j$ 时是 $\sum_j w_jf(x\mid\theta_j)$.
+\end{theorem}
+\begin{proof}
+由条件概率的定义，$\mathbb P(X\in B,\Theta\in A)=\int_A K(\theta,B)\,\Pi(d\theta)$.
+取 $A$ 为全空间即得第一式. 将 $K(\theta,B)=\int_B f(x\mid\theta)\,\nu(dx)$ 代入，以 Tonelli 定理交换两个积分即得密度，取 $B$ 为全空间又验证其积分为一.
+最后两式分别代入绝对连续测度与离散测度即得.
+\end{proof}
+
+\begin{theorem}[全期望与全方差]\label{thm:ch01-total-var}
+若 $\mathbb E|X|<\infty$，则 $\mathbb E X=\mathbb E[\mathbb E(X\mid\Theta)]$.
+若 $\mathbb E X^2<\infty$，则
+\begin{align*}
+ \operatorname{Var}(X)=\mathbb E[\operatorname{Var}(X\mid\Theta)]
+                   +\operatorname{Var}(\mathbb E[X\mid\Theta]).
+\end{align*}
+后一式称为\newterm{mthtotalvar}{全方差公式}{law of total variance}，亦称 Eve 公式.
+\end{theorem}
+\begin{proof}
+记 $m=\mathbb E(X\mid\Theta)$，在条件期望的定义 $\int_A m\,d\mathbb P=\int_A X\,d\mathbb P$ 中取 $A=\Omega$ 即得全期望式.
+条件 Jensen 不等式给出 $\mathbb E m^2\le\mathbb E X^2$，故以下各乘积均可积.
+写 $X-\mathbb EX=(X-m)+(m-\mathbb EX)$，平方取期望.
+交叉项为零，因为再对 $\Theta$ 条件化，得到 $(m-\mathbb EX)\mathbb E(X-m\mid\Theta)=0$.
+第一平方项的期望等于条件方差的期望，第二平方项的期望等于 $m$ 的方差，即得结论.
+\end{proof}
+
+\begin{theorem}[共轭先验与后验更新]\label{thm:ch01-conjugate}
+设条件于自然参数 $\eta$ 的观测独立，具有定理~\ref{thm:ch01-expfamily} 的共同密度.
+给 $\eta$ 指定先验，相对于固定测度 $\lambda$ 的密度为
+\begin{align*}
+ \pi(\eta\mid\xi,\nu_0)&=Z(\xi,\nu_0)^{-1}\exp\{\eta^\top\xi-\nu_0 A(\eta)\},
+\end{align*}
+其中 $Z$ 是该核对 $\lambda$ 的积分. 若先验及更新后的归一化常数均有限且正，样本的边缘密度为正且有限，
+则后验仍属此族，超参数更新为 $(\xi+\sum_iT(x_i),\,\nu_0+n)$. 这种对更新封闭的先验族称为\newterm{mthconjugate}{共轭先验族}{conjugate prior family}.
+\end{theorem}
+\begin{proof}
+将先验密度乘以 $\prod_i f(x_i\mid\eta)$，合并指数，得到联合密度中与 $\eta$ 有关的因子
+\begin{align*}
+ \exp\Bigl\{\eta^\top\Bigl(\xi+\sum_i T(x_i)\Bigr)-(\nu_0+n)A(\eta)\Bigr\}.
+\end{align*}
+固定样本后将它除以对 $\lambda$ 的积分即得后验密度. 分母正且有限保证这是概率分布.
+\end{proof}
+
+\begin{example}[三条贝叶斯边的参数与边缘]
+以下 $\mathrm{Ga}(a,r)$ 的两个参数依次为形状和速率，均为正数. 对 $a,b>0$，记 $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$.
+\begin{enumerate}
+\item 在\distref{binomial}{二项分布}中令成功概率 $P\sim\mathrm{Beta}(a,b)$，给定 $P=p$ 时 $X\sim\mathrm{Bin}(n,p)$.
+将先验密度乘以质量函数，依 $p$ 归一化即得 $P\mid X=k\sim\mathrm{Beta}(a+k,b+n-k)$.
+依 $p$ 积分则得到\edgeref{BinomialBetabinomial}{二项复合边}的目标\distref{beta_binomial}{贝塔–二项分布}
+\begin{align*}
+ \mathbb P(X=k)=\binom nk \frac{B(a+k,b+n-k)}{B(a,b)},\qquad 0\le k\le n,\ k\in\mathbb Z.
+\end{align*}
+\item 在\distref{poisson}{泊松分布}中令随机强度 $\Lambda\sim\mathrm{Ga}(a,r)$，给定 $\Lambda=\lambda$ 时 $X\sim\mathrm{Pois}(\lambda)$.
+观测到 $X=k$ 后，关于 $\lambda$ 的后验核为 $\lambda^{a+k-1}e^{-(r+1)\lambda}$，故后验为 $\mathrm{Ga}(a+k,r+1)$.
+以伽马积分消去 $\lambda$ 即得\edgeref{PoissonGammapoisson}{泊松复合边}的目标\distref{gamma_poisson}{伽马–泊松分布}
+\begin{align*}
+ \mathbb P(X=k)=\frac{\Gamma(a+k)}{\Gamma(a)k!}
+       \left(\frac r{r+1}\right)^a\left(\frac1{r+1}\right)^k,\qquad k\ge0,\ k\in\mathbb Z.
+\end{align*}
+全方差公式给出 $\operatorname{Var}X=\mathbb E\Lambda+\operatorname{Var}\Lambda=a/r+a/r^2$，比均值多出的项正是强度的方差.
+\item 对\distref{normal}{正态分布}，取 $\Lambda\sim\mathrm{Ga}(a,r)$，$M\mid\Lambda=\lambda\sim N(m,1/(c\lambda))$，$c>0$.
+\edgeref{NormalGammanormal}{正态层次边}所列\distref{gamma_normal}{伽马–正态分布}是 $(M,\Lambda)$ 的二元联合律.
+用精度表示时，它的联合密度及 $M$ 的边缘密度为
+\begin{align*}
+ p(u,\lambda)
+ &=\frac{r^a\sqrt c}{\Gamma(a)\sqrt{2\pi}}\,
+    \lambda^{a-1/2}e^{-\lambda[r+c(u-m)^2/2]},\qquad \lambda>0,\ u\in\mathbb R,\\
+ p_M(u)
+ &=\frac{\Gamma(a+1/2)\sqrt c}{\Gamma(a)\sqrt{2\pi r}}\,
+       \left(1+\frac{c(u-m)^2}{2r}\right)^{-(a+1/2)}.
+\end{align*}
+第一式由两个密度相乘得到，第二式把第一式对 $\lambda$ 积分得到. 所以 $M$ 的一元边缘为位置 $m$、尺度 $\sqrt{r/(ac)}$、自由度 $2a$ 的 $t$ 律，
+而给定 $M=u$ 的精度后验为 $\mathrm{Ga}(a+1/2,r+c(u-m)^2/2)$.
+若把 $(M,\Lambda)$ 用作未知均值与精度的联合先验，并另观测 $n$ 个条件独立的 $N(M,1/\Lambda)$ 数据 $x_i$，
+则仍可直接求出联合后验. 记 $c'=c+n$，$m'=(cm+n\bar x)/c'$，配方给出
+\begin{align*}
+ c(u-m)^2+\sum_i(x_i-u)^2
+ =c'(u-m')^2+\sum_i(x_i-\bar x)^2+\frac{cn}{c'}(\bar x-m)^2.
+\end{align*}
+将此式代入先验与似然之积，$u\mid\lambda,x$ 的核为均值 $m'$、精度 $c'\lambda$ 的正态核.
+提取该正态密度的 $\lambda^{1/2}$ 因子后，精度后验为形状 $a+n/2$、
+速率 $r+\tfrac12\sum_i(x_i-\bar x)^2+\tfrac{cn}{2c'}(\bar x-m)^2$ 的伽马律.
+\end{enumerate}
+\end{example}
+
+\subsection{次序统计量、可靠性函数与极值极限}\label{sec:ch01-order-extreme}
+
+将样本从小到大排列，所得 $X_{(1)}\le\cdots\le X_{(n)}$ 称为\newterm{mthorderstat}{次序统计量}{order statistics}.
+并联系统在最后一个部件失效时失效，串联系统在第一个部件失效时失效，因此同一组寿命可产生两种相反的极值运算.
+
+\begin{theorem}[次序统计量的联合与边缘密度]\label{thm:ch01-orderstat}
+设 $X_1,\ldots,X_n$ 独立同分布，公共分布函数 $F$ 绝对连续，密度为 $f$.
+所有次序统计量的联合密度在 $x_1<\cdots<x_n$ 上为 $n!\prod_i f(x_i)$，在其余处取零.
+更一般地，选秩 $1\le k_1<\cdots<k_m\le n$. 设 $k_0=0,\ k_{m+1}=n+1$，$d_j=k_{j+1}-k_j-1$，
+并约定 $y_0=-\infty,\ y_{m+1}=\infty$. 所选各秩在 $y_1<\cdots<y_m$ 上的联合密度为
+\begin{align*}
+ n!\prod_{i=1}^m f(y_i)\prod_{j=0}^m
+ \frac{[F(y_{j+1})-F(y_j)]^{d_j}}{d_j!},
+\end{align*}
+其中零次幂取 $1$. 特别地，
+\begin{align*}
+ f_{(k)}(x)&=\frac{n!}{(k-1)!(n-k)!}F(x)^{k-1}[1-F(x)]^{n-k}f(x),\\
+ f_{(1)}(x)&=n[1-F(x)]^{n-1}f(x),&
+ f_{(n)}(x)&=nF(x)^{n-1}f(x).
+\end{align*}
+\end{theorem}
+\begin{proof}
+原联合密度是对称的乘积密度，任何两坐标相等的集合皆为零测集.
+给定严格有序区域内的可测集，其在排序映射下的原像是该集的 $n!$ 个坐标置换，不交且积分相同，故有全体秩的密度.
+固定所选的 $y_i$，第 $j$ 个间隔中须积去 $d_j$ 个有序坐标.
+在该间隔的 $d_j$ 重直积上，乘积密度的积分为 $[F(y_{j+1})-F(y_j)]^{d_j}$.
+由对称性，有序部分恰占 $1/d_j!$. 无坐标须积去时因子为一.
+按各间隔相乘即得第二式，取单秩并分别代入 $k=1,n$ 得末三式.
+\end{proof}
+
+\begin{theorem}[生存函数、风险率与重构]\label{thm:ch01-hazard}
+设实随机变量 $X$ 的分布绝对连续，密度为 $f$，\newterm{mthsurvival}{生存函数}{survival function}为 $S(x)=\mathbb P(X>x)=1-F(x)$.
+在 $S(x)>0$ 处置 $h(x)=f(x)/S(x)$，称为\newterm{mthhazard}{风险率}{hazard rate}或失效率.
+则\newterm{mthcumhazard}{累积风险}{cumulative hazard}及重构公式为
+\begin{align*}
+ H(x)&=-\log S(x)=\int_{-\infty}^x h(v)\,dv,& S(x)&=e^{-H(x)},& f(x)&=h(x)e^{-H(x)}.
+\end{align*}
+若 $S(x)=0$，约定 $H(x)=+\infty$，生存函数的重构仍成立.
+\end{theorem}
+\begin{proof}
+若 $S(x)>0$，则 $S$ 在任一 $[a,x]$ 上以 $S(x)$ 为正下界，故 $-\log S$ 在此绝对连续，几乎处处导数为 $-S'/S=f/S$.
+积分后令 $a\to-\infty$，因 $S(a)\to1$，得累积风险公式. 取指数及乘以 $h$ 得其余两式.
+若存在有限右端点，$S$ 连续趋于零，故累积风险从左趋于无穷，与端点约定一致.
+\end{proof}
+
+在 $F$ 可微且 $F'(x)=f(x)$、$S(x)>0$ 处，
+$\mathbb P(x<X\le x+\Delta\mid X>x)/\Delta\to h(x)$（$\Delta\downarrow0$）.
+若独立部件的生存函数为 $S_i$，串联系统寿命的生存函数是 $\prod_i S_i$，故在乘积为正处累积风险相加，风险率几乎处处相加.
+
+\begin{theorem}[概率积分变换与分位数生成]\label{thm:ch01-pit}
+对任意分布函数 $F$ 及 $0<u<1$，定义\newterm{mthquantile}{分位数函数}{quantile function}
+$Q(u)=F^{-1}(u)=\inf\{x:F(x)\ge u\}$. 若 $U$ 在 $(0,1)$ 上均匀，则 $Q(U)$ 服从 $F$.
+若 $X$ 服从连续的 $F$，则 $F(X)$ 在 $(0,1)$ 上均匀，此即\newterm{mthpit}{概率积分变换}{probability integral transform}.
+\end{theorem}
+\begin{proof}
+$F$ 的两端极限使上述下确界有限，单调性与右连续性使 $\{x:F(x)\ge u\}=[Q(u),\infty)$.
+故 $Q(u)\le x$ 当且仅当 $u\le F(x)$，于是 $\mathbb P(Q(U)\le x)=\mathbb P(U\le F(x))=F(x)$.
+若 $F$ 连续，则 $F(Q(u))\ge u$，而从 $Q(u)$ 左侧逼近得 $F(Q(u))\le u$.
+因此 $F(Q(U))=U$. 由 $X$ 与 $Q(U)$ 同律，$F(X)$ 也与 $U$ 同律.
+\end{proof}
+
+\begin{example}[次序统计量的共同刻度]
+设总体分布函数 $F$ 连续，则 $U_i=F(X_i)$ 相互独立且都在 $(0,1)$ 上均匀.
+因 $F$ 单调不减，先排序再变换与先变换再排序给出相同的结果，即 $F(X_{(k)})=U_{(k)}$.
+将均匀密度代入定理~\ref{thm:ch01-orderstat}，得到 $F(X_{(k)})\sim\mathrm{Beta}(k,n+1-k)$.
+故可先在 $(0,1)$ 上确定秩的概率，再由 $Q$ 还原为寿命、强度等原有单位.
+\end{example}
+
+\begin{theorem}[极值吸引域与 Fisher--Tippett--Gnedenko 分类]\label{thm:ch01-extreme}
+设 $M_n=\max_{1\le i\le n}X_i$，其中 $X_i$ 独立且有共同分布函数 $F$.
+若存在 $a_n>0,b_n\in\mathbb R$ 使 $(M_n-b_n)/a_n$ 弱收敛至非退化律 $G$，则称 $F$ 属于 $G$ 的\newterm{mthdoa}{吸引域}{domain of attraction}.
+对给定的 $a_n,b_n,G$，这种收敛等价于在 $G$ 的每个连续点满足
+\begin{align}
+ n[1-F(a_nx+b_n)]\longrightarrow-\log G(x),\qquad -\log 0=+\infty.
+ \label{eq:ch01-tailcriterion}
+\end{align}
+一切非退化极限经位置和正尺度变换后恰为
+\begin{align*}
+ G_\xi(x)&=\exp\{-(1+\xi x)^{-1/\xi}\}\quad (1+\xi x>0,\ \xi\ne0),\\
+ G_0(x)&=\exp\{-e^{-x}\}\quad (x\in\mathbb R).
+\end{align*}
+当 $\xi>0$ 时在左端点及其左侧补零，当 $\xi<0$ 时在右端点及其右侧补一.
+这三种类型分别为 Fréchet 型（$\xi>0$）、反向 Weibull 型（$\xi<0$）与 Gumbel 型（$\xi=0$）.
+\end{theorem}
+\begin{proof}
+独立性给出 $\mathbb P(M_n\le z)=F(z)^n$. 记 $p_n=1-F(a_nx+b_n)$.
+当 $np_n$ 有有限极限时，$p_n\to0$，由 $-\log(1-p_n)\sim p_n$ 得 $(1-p_n)^n$ 的极限.
+当 $np_n\to\infty$，由 $(1-p_n)^n\le e^{-np_n}$ 得极限零.
+反之，若 $(1-p_n)^n$ 趋于正数，则 $p_n\to0$，取对数得相应有限极限.
+若其趋于零而 $np_n$ 有有界子列，则可再取收敛子列，按第一种情况将得到正极限，矛盾. 这证明了判据.
+
+为分类，先说明两个仿射归一化怎样比较. 若 $H_n\Rightarrow H$，其分位数 $Q_n$ 在 $Q_H$ 的每个连续点 $0<p<1$ 满足 $Q_n(p)\to Q_H(p)$.
+事实上，可在 $Q_H(p)$ 任意小的左右邻域各取 $H$ 的连续点 $l,r$ 使 $H(l)<p<H(r)$.
+左边来自分位数定义，若右边做不到则 $Q_H$ 在 $p$ 处有右跳.
+最后用 $H_n(l)<p<H_n(r)$ 夹逼. 因而若 $Z_n\Rightarrow H$ 且 $c_n Z_n+d_n\Rightarrow J$，其中 $c_n>0$，$H,J$ 均非退化，
+可取两个共同分位数连续点 $p_1,p_2$ 使两律的相应分位数差皆正（分别靠近 $0,1$，避开可数个跳点）.
+以两组分位数之差相除，得 $c_n\to c>0$，再代入任一分位数得 $d_n\to d$.
+故 $J$ 是 $cZ+d$ 的律，其中 $Z\sim H$. 这是定理~\ref{thm:ch01-slutsky} 对缩放与平移的推论. 仿射常数由两分位数唯一确定.
+
+固定 $t>0$，令 $m=\lfloor nt\rfloor$. 在 $a_m,b_m$ 下 $M_m$ 的标准化律趋于 $G$，而在 $a_n,b_n$ 下其分布函数
+$F(a_nx+b_n)^m$ 在 $G$ 的每个连续点趋于 $G(x)^t$，即使 $G(x)=0$ 或 $1$ 也由 $m/n\to t>0$ 成立.
+由上段比较，存在 $A(t)>0,B(t)$，使 $G^t$ 为 $A(t)Z+B(t)$ 的律，$Z\sim G$.
+令 $V(s)=Q_G(e^{-1/s})$，$s>0$. 在任一概率水平比较两律的分位数，得
+\begin{align*}
+ V(ts)=A(t)V(s)+B(t).
+\end{align*}
+$V$ 单调且非常数，比较 $V(tus)$ 的两种表示即得
+$A(tu)=A(t)A(u)$ 与 $B(tu)=A(t)B(u)+B(t)$.
+取 $s_1<s_2$ 使 $V(s_1)<V(s_2)$，则 $A(t)$ 是 $V(ts_2)-V(ts_1)$ 与 $V(s_2)-V(s_1)$ 的比，
+故在 $1/2\le t\le2$ 上有界. 于是 $v\mapsto\log A(e^v)$ 是零点邻域内有界的加性函数
+（下界由 $A(1/t)=1/A(t)$ 给出）. 加性函数若在 $|v|\le\delta$ 上以 $C$ 为界，则在 $|v|\le\delta/k$ 上以 $C/k$ 为界，
+故在零点连续. 再由有理数稠密性，它必为 $\xi v$. 从而 $A(t)=t^\xi$.
+
+若 $\xi=0$，则 $B(tu)=B(t)+B(u)$ 且 $B(t)=V(t)-V(1)$ 单调.
+同一加性论证给出 $V(s)=m_0+d\log s$，其中 $m_0=V(1),\ d>0$.
+若 $\xi\ne0$，由交换 $t,u$ 得 $(A(t)-1)B(u)=(A(u)-1)B(t)$，故 $B(t)$ 是 $t^\xi-1$ 的固定倍数.
+代入 $s=1$ 的等式并利用 $V$ 单调非常数，得 $V(s)=m_0+d(s^\xi-1)/\xi$，$d>0$.
+将两式中的 $s$ 消去，得到 $(Z-m_0)/d$ 的分位数对应的分布函数恰为所列 $G_\xi$. 分位数决定分布，包括端点的取值.
+最后验证每个候选分布都能实现. 令 $F=G_\xi$，
+当 $\xi\ne0$ 时取 $a_n=n^\xi,\ b_n=(n^\xi-1)/\xi$，当 $\xi=0$ 时取 $a_n=1,\ b_n=\log n$.
+逐式代入得 $F(a_nx+b_n)^n=G_\xi(x)$，也包括支撑外各点，故三型均能实现.
+\end{proof}
+
+\begin{historynote}
+Fisher 与 Tippett 从样本分组研究最大值与最小值的可能极限，Gnedenko 给出了极值分布及其吸引域的系统论述\cite{fisher-tippett-1928,gnedenko-1943}.
+求最小值时可先对 $-X_i$ 求最大值再变号. 回到章首的标准均匀样本，对固定 $y\ge0$ 和 $n>y$，由独立性得
+\begin{align*}
+ \mathbb P\bigl(n(1-X_{(n)})>y\bigr)
+ &=\mathbb P(X_1<1-y/n,\ldots,X_n<1-y/n)\\
+ &=(1-y/n)^n\longrightarrow e^{-y}.
+\end{align*}
+右端正是单位指数律的生存函数，这就证明了图~\ref{fig:ch01-unif-exp-excerpt} 中的\edgeref{StandarduniformExponentialT}{极限关系}.
+\end{historynote}
+
+\clearpage
+\subsection{十类 UDR 性质徽章与关系网络查阅指南}\label{sec:ch01-udr-guide}
+
+\begin{definition}[族、性质与关系]
+一个节点表示一个具有指定参数域的分布族 $\mathcal F=\{P_\theta:\theta\in\Theta\}$，也可以只含一个标准化分布.
+从源节点指向目标节点的一条关系称为\newterm{directededge}{有向边}{directed edge}.
+徽章标在一个节点旁，表示关于这个族的命题. 对封闭性命题，结论 $\mathcal L(Y)\in\mathcal F$ 容许参数改变，须逐项说明输入参数的相容条件.
+\end{definition}
+
+\paragraph{十个字母的含义}
+下表按原图记录徽章出现的次数，每行末列可直接跳往该分布及其性质条目.
+表中 $X_i$ 相互独立，$X$ 与各 $X_i$ 均取自所论的族，$n$ 为正整数，$Q$ 为分位数函数.
+凡要求同分布、共同参数或指定时间格点之处，按下列定义及各分布节的参数条件理解.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lcl>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+徽章 & 项数 & 性质 & 数学表述 & 分布与条目 \\
+\midrule
+\badgetag{C} & 8 & 卷积封闭 & 相容参数下 $\mathcal L(\sum_i X_i)\in\mathcal F$. & \distref{poisson}{泊松} \badgeref{PoissonC}{求和} \\
+\badgetag{F} & 2 & 无记忆 & 已经存活 $s$ 后，剩余寿命仍与原寿命同律. & \distref{geometric}{几何} \badgeref{GeometricF}{条件律} \\
+\badgetag{I} & 4 & 倒数封闭 & $\mathbb P(X=0)=0$ 且 $\mathcal L(1/X)\in\mathcal F$. & \distref{f}{$F$ 分布} \badgeref{FI}{倒数} \\
+\badgetag{L} & 2 & 线性组合封闭 & 对非全零的允许系数，$\mathcal L(\sum_i a_i X_i)\in\mathcal F$. & \distref{normal}{正态} \badgeref{NormalL}{线性组合} \\
+\badgetag{M} & 8 & 极小封闭 & 同分布时 $\mathcal L(\min_{i\le n} X_i)\in\mathcal F$. & \distref{weibull}{威布尔} \badgeref{WeibullM}{极小} \\
+\badgetag{P} & 2 & 乘积封闭 & 在规定的参数范围内 $\mathcal L(\prod_i X_i)\in\mathcal F$. & \distref{bernoulli}{伯努利} \badgeref{BernoulliP}{乘积} \\
+\badgetag{R} & 2 & 左截断封闭 & 若阈值 $s$ 在支撑内且 $\mathbb P(X>s)>0$，则 $\mathcal L(X\mid X>s)\in\mathcal F$. & \distref{uniform}{均匀} \badgeref{UniformR}{左截断} \\
+\badgetag{S} & 15 & 正缩放封闭 & 对每个 $c>0$，$\mathcal L(cX)\in\mathcal F$. & \distref{gamma}{伽马} \badgeref{GammaS}{缩放} \\
+\badgetag{V} & 31 & 随机变量生成 & 连续情形有闭式 $Q$，离散情形有下述常数步数算法. & \distref{arcsin}{反正弦} \badgeref{ArcsinV}{分位数} \\
+\badgetag{X} & 3 & 极大封闭 & 同分布时 $\mathcal L(\max_{i\le n} X_i)\in\mathcal F$. & \distref{power}{幂分布} \badgeref{PowerX}{极大} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\badgetag{C} 要检验哪些参数必须相同. 例如两个二项变量的试验次数可不同，求和仍为二项变量的通常条件是成功概率相同.
+\badgetag{L} 还须说明系数范围. 正态族允许任意实系数，只需结果有正方差.
+\badgetag{M} 与 \badgetag{X} 可直接检验 $1-(1-F)^n$ 与 $F^n$ 是否分别是族中的分布函数.
+
+\badgetag{F} 的\newterm{mthmemoryless}{无记忆性}{memorylessness}对连续非负寿命写作
+$\mathbb P(X>s+t\mid X>s)=\mathbb P(X>t)$，其中 $s,t\ge0$ 且条件事件有正概率.
+对以失败次数计数、支撑从零开始的几何律则用 $\mathbb P(X\ge s+t\mid X\ge s)=\mathbb P(X\ge t)$，$s,t$ 为非负整数.
+\badgetag{R} 保留原时间坐标，只改变截断点及分布参数. 例如 $U\sim\mathrm{Unif}(a,b)$ 时，
+$U\mid U>s\sim\mathrm{Unif}(s,b)$，而 $U-s\mid U>s$ 的右端点为 $b-s$，一般不再有原寿命的分布.
+
+\badgetag{V} 中的\newterm{mthvariategen}{随机变量生成}{random variate generation}按原图的计算约定理解.
+对连续律，要求能在条目规定的参数范围内以闭式写出 $Q(u)$，从而对输入的均匀数直接求值.
+对离散律，要求从基本均匀随机数出发，在单位代价的算术模型下用 $O(1)$ 步生成样本，步数不随支撑大小或生成值增长，且不逐点扫描支撑或借用另一项特殊性质.
+例如在 $\{a,\ldots,b\}$ 上均匀取样可取 $a+\lfloor(b-a+1)U\rfloor$.
+对科尔莫戈罗夫–斯米尔诺夫分布，原图的\badgeref{KolmogorovsmirnovV}{闭式分位数条目}附有 $n\le4$ 的限制.
+
+\paragraph{原图勘误如何影响计数}
+十类共 $77$ 项是图上的标记数. 原站将以下三个 \badgetag{S} 徽章列为错标，即
+\badgeref{StandardcauchyS}{标准柯西}、\badgeref{StandardwaldS}{标准沃尔德}、\badgeref{VonmisesS}{冯·米塞斯}.
+取 $c>0$ 且 $c\ne1$. 乘以 $c$ 后，标准柯西的尺度和标准沃尔德的均值都由 $1$ 变为 $c$. 例如取 $c=2$，即得这两个缩放徽章各自的反例.
+冯·米塞斯变量取固定的整圆作为角度域，其实数坐标的一般正缩放会改变该域. 这三个缩放徽章均保留原图入口，按错项登记.
+
+另有四项被原站列为未给出证明，须分别判断\cite{leemis-mcqueston-udr}.
+\begin{enumerate}
+\item \badgeref{CauchyC}{柯西的 \badgetag{C}} 可由特征函数补证. 对 $t\ge0$，沿上半圆对 $e^{\mathrm i tz}/(1+z^2)$ 作留数积分，
+半径 $R>1$ 的圆弧积分绝对值至多 $\pi R/(R^2-1)\to0$，极点 $\mathrm i$ 给出实轴积分 $\pi e^{-t}$.
+共轭对称性给出标准柯西的特征函数 $e^{-|t|}$，故位置 $m$、尺度 $s>0$ 的柯西律的特征函数为 $e^{\mathrm i mt-s|t|}$.
+独立求和使位置相加、尺度相加.
+\item \badgeref{CauchyI}{柯西的 \badgetag{I}} 可用定理~\ref{thm:ch01-piecewise} 补证.
+若 $f(x)=s/[\pi((x-m)^2+s^2)]$，则 $f(1/y)/y^2=s/[\pi((1-my)^2+s^2y^2)]$.
+配方得新位置 $m/(m^2+s^2)$、新尺度 $s/(m^2+s^2)$.
+\item \badgeref{InversegaussianL}{逆高斯的 \badgetag{L}} 所附原命题允许任意非零实系数.
+即使只取两个系数 $-1,-1$，正值变量的线性组合也几乎必然为负，故这一表述有反例. 正系数下的封闭性还需核对形状与尺度之间的条件.
+\item \badgeref{LognormalP}{对数正态的 \badgetag{P}} 可直接由取对数补证. 独立对数正态变量的对数为独立正态变量，
+乘积的对数为其和，仍为正态变量，均值与方差分别相加.
+\end{enumerate}
+本节汇总十类徽章，并说明如何依据证明、参数限制或反例核对原站标记. 各项勘误与补证见附录~\ref{app:appC_badges_errata}.
+
+\paragraph{四种箭头与章节地图}
+特例（Special Case）把参数固定在指定值，得到精确的目标律，如\edgeref{BinomialBernoulli}{二项取一次试验}.
+变换（Transformation）对一个变量或一组按条件联合抽取的变量作运算，如\edgeref{GammaBeta}{两个伽马变量取份额}.
+极限（Limiting）须指定参数序列和归一化，如\edgeref{BinomialNormal}{二项标准化后的正态极限}.
+贝叶斯复合（Bayesian）给条件模型配上先验，须辨明边的终点是联合律还是边缘律，如\edgeref{BinomialBetabinomial}{贝塔先验混合二项律}.
+第三版总图与各章的局部关系图用以下四种线型区分操作，箭头一律由源指向目标.
+
+\begin{udrgraph}
+ \draw[udrout,udrspecial] (0,0) -- (1.2,0) node[right]{特例};
+ \draw[udrout,udrtrans] (3.0,0) -- (4.2,0) node[right]{变换};
+ \draw[udrout,udrlimit] (6.0,0) -- (7.2,0) node[right]{极限};
+ \draw[udrout,udrbayes] (9.0,0) -- (10.2,0) node[right]{贝叶斯复合};
+\end{udrgraph}
+
+把图~\ref{fig:udr-master-zoned} 中同章的节点合并，选取十一条跨章关系，便得到连接第 2--13 章的树. 点击章名可进入该章.
+例如，从第~\ref{ch:ch05_uniform_bounded} 章到第~\ref{ch:ch06_exponential_phase} 章，树中只画了图~\ref{fig:ch01-unif-exp-excerpt} 的实线，即 $-\alpha\log X$ 这条变换边. 另一条虚线对应样本极值的极限.
+
+\begin{udrgraph}
+ \newcommand*{\udrchapterlink}[2]{\hyperref[#1]{\shortstack{第~\ref*{#1} 章\\[2pt]#2}}}
+ \begin{scope}[every node/.style={draw,rounded corners=1pt,align=center,font=\small,
+     minimum width=2.4cm,minimum height=1cm,inner sep=2pt}]
+ \node (c2)  at (3,1.1)  {\udrchapterlink{ch:ch02_discrete_core}{基础离散计数}};
+ \node (c3)  at (3,-.6)  {\udrchapterlink{ch:ch05_uniform_bounded}{均匀与有界族}};
+ \node (c4)  at (3,-2.3) {\udrchapterlink{ch:ch06_exponential_phase}{指数与相型}};
+ \node (c5)  at (6,-.6)  {\udrchapterlink{ch:ch07_gamma_family}{伽马族}};
+ \node (c6)  at (6,1.1)  {\udrchapterlink{ch:ch08_normal_sampling}{正态与抽样}};
+ \node (c7)  at (0,-2.3) {\udrchapterlink{ch:ch10_reliability_extreme}{可靠性与极值}};
+ \node (c8)  at (6,-2.3) {\udrchapterlink{ch:ch11_heavy_tail_logistic}{重尾与帕累托}};
+ \node (c9)  at (9,2.7)  {\udrchapterlink{ch:ch12_cauchy_circular}{柯西与圆周}};
+ \node (c10) at (0,1.1)  {\udrchapterlink{ch:ch03_discrete_sampling_mixture}{抽样与混合}};
+ \node (c11) at (0,2.7)  {\udrchapterlink{ch:ch04_discrete_heavy_lifetime}{离散重尾}};
+ \node (c12) at (6,2.7)  {\udrchapterlink{ch:ch09_noncentral_sampling}{非中心抽样}};
+ \node (c13) at (9,1.1)  {\udrchapterlink{ch:ch13_inverse_gaussian}{首达时与逆高斯}};
+ \end{scope}
+ \draw[udrout,udrspecial] (c11) -- (c2);
+ \draw[udrout,udrbayes] (c2) -- (c10);
+ \draw[udrout,udrlimit] (c2) -- (c6);
+ \draw[udrout,udrspecial] (c12) -- (c6);
+ \draw[udrout,udrtrans] (c6) -- (c9);
+ \draw[udrout,udrlimit] (c13) -- (c6);
+ \draw[udrout,udrlimit] (c5) -- (c6);
+ \draw[udrout,udrtrans] (c5) -- (c3);
+ \draw[udrout,udrtrans] (c3) -- (c4);
+ \draw[udrout,udrspecial] (c7) -- (c4);
+ \draw[udrout,udrtrans] (c8) -- (c4);
+\end{udrgraph}
+
+从左上角出发，\edgeref{ZipfDiscreteuniform}{把齐普夫分布的指数取为零}，就得到第~\ref{ch:ch02_discrete_core} 章的离散均匀律. 从这一章向左是\edgeref{PoissonGammapoisson}{泊松强度的伽马混合}，向右是\edgeref{BinomialNormal}{二项计数的正态极限}.
+汇入正态与经典抽样分布区的还有\edgeref{NoncentralchisquareChisquare}{非中心参数取零时的卡方律}、\edgeref{InversegaussianStandardnormal}{逆高斯的标准化极限}与\edgeref{GammaNormal1}{伽马的标准化极限}. 从该区向右上方走，\edgeref{StandardnormalStandardcauchy}{两个独立标准正态变量之商}给出标准柯西律.
+
+章节图上相接的两条箭头，在总图中可能还差一步. 例如，两个独立同速率伽马变量的\edgeref{GammaBeta}{份额 $X/(X+Y)$} 服从贝塔分布，而下一条\edgeref{StandarduniformExponentialB}{负对数变换}从标准均匀分布出发.
+要接上这一步，可将\edgeref{BetaStandarduniform}{贝塔分布的两个形状参数都取为 $1$}.
+图中通往指数节点的另两条边是\edgeref{WeibullExponential}{威布尔的指数特例}与\edgeref{ParetoExponential}{帕累托的对数变换}.
+
+恢复原图的所有节点后，忽略方向可在全部 $76$ 个节点间通行，称为弱连通. 保留方向时只能沿箭头前进. 例如总图的\distref{benford}{本福德分布}节点只有入边.
+
+\paragraph{从一个问题查到一条证明}
+例如，想查正态样本怎样给出卡方变量，可先打开第~\ref{ch:ch08_normal_sampling} 章的\distref{chi_square}{卡方分布}节，核对支撑与自由度.
+在该节的局部关系图中，找到从\distref{normal}{正态分布}指向卡方分布的箭头，再点击直接入边表中这一行的 \edgeref{NormalChisquare}{\texttt{NormalChisquare}}.
+链接直达正态分布节的证明. 对独立同服从 $N(\mu,\sigma^2)$ 的 $n$ 个观测，按已知的 $\mu$ 和 $\sigma>0$ 逐个标准化，所得变量的平方和服从自由度为 $n$ 的卡方分布.
+从卡方节点沿入边回查，可以找到这项推导的来历. 若要沿反方向推出概率律，还须有相应的逆定理. 附录~\ref{app:appA_summary_table}--\ref{app:appC_badges_errata} 依次提供分布公式与矩的速查表、最短路径索引，以及性质徽章汇总、勘误与补证. 单步证明可由正文的边号直接查阅.

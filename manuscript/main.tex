@@ -1,0 +1,165 @@
+% !TeX program = xelatex
+\documentclass{mathtranslations-translation-template}
+
+% The template loads amsthm, booktabs, TikZ, hyperref and biblatex.
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\usepackage{needspace}
+\usetikzlibrary{arrows.meta,positioning}
+\xeCJKsetup{experiment/halfright-prebreakpenalty=true}
+% Keep inline math wrapping balanced (0 overfull) while strictly preventing page-break widow/orphan splits
+\relpenalty=700
+\binoppenalty=900
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=1.5em
+
+\renewcommand{\BookTitleCN}{一元概率分布及其关系网络教程}
+\renewcommand{\BookTitleEN}{Univariate Probability Distributions and Their Relationship Network}
+\renewcommand{\OriginalAuthor}{基于 Lawrence M. Leemis \& Jacquelyn T. McQueston (UDR) 体系编著}
+\renewcommand{\OriginalEdition}{第四版·递进体系与全矢量图谱工具手册版（覆盖 76 种分布与 124 条有向关系）}
+\renewcommand{\OriginalPublisher}{GitHub 开源学术整理版}
+\renewcommand{\OriginalYear}{2026}
+\renewcommand{\Translator}{人类：蓬蒿人 \&\& 方木}
+\renewcommand{\ModelUsed}{AI：Gemini 4 Neon \&\& GPT-6.2 Astra $\to$ GPT-6.3 Astra}
+\renewcommand{\TranslationDate}{2026-12-17}
+
+\hypersetup{
+  pdftitle={一元概率分布及其关系网络教程（第四版）},
+  pdfauthor={蓬蒿人 \&\& 方木; AI: Gemini 4 Neon \&\& GPT-6.2 Astra -> GPT-6.3 Astra},
+  pdfsubject={基于 Leemis \& McQueston (UDR) 体系的 76 种一元概率分布与 124 条有向关系教材与速查手册},
+  pdfkeywords={概率论, 一元概率分布, UDR, 中心极限定理, 数学教材, Leemis, McQueston}
+}
+
+% Full-bleed S1 editorial cover on page 1 (zero intrusion on template .cls).
+\newcommand{\udrcover}{%
+  \begin{titlepage}%
+    \thispagestyle{empty}%
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[anchor=north west, inner sep=0pt] at (current page.north west)
+        {\includegraphics[width=\paperwidth,height=\paperheight]{graphics/UDR_Cover_S1_ScienceCosmic.pdf}};
+    \end{tikzpicture}%
+    \null
+  \end{titlepage}%
+}
+
+\theoremstyle{mtfang}
+\newtheorem*{theorem*}{定理}
+\newtheorem*{proposition*}{命题}
+\newtheorem*{lemma*}{引理}
+\newtheorem*{corollary*}{推论}
+\newtheorem*{definition*}{定义}
+\newtheorem*{remark*}{注}
+\theoremstyle{mtsong}
+\newtheorem*{example*}{例}
+\AtEndEnvironment{remark*}{\envenddiamond}
+\AtEndEnvironment{example*}{\envenddiamond}
+\newenvironment{derivation}{\begin{proof}[推导]}{\end{proof}}
+\AtBeginEnvironment{exercises}{\Needspace{3\baselineskip}}
+
+% One two-column card. Entries use the usual & and \\ syntax.
+\NewDocumentEnvironment{distcard}{+b}{%
+  \par\smallskip\noindent
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    项目 & 说明 \\
+    \midrule
+    #1
+    \bottomrule
+  \end{tabularx}%
+  \par\smallskip
+}{}
+
+\newenvironment{historynote}{%
+  \begin{quote}\small\noindent\textbf{历史与文献}\enspace\ignorespaces
+}{\end{quote}}
+
+\newcommand{\distref}[2]{\hyperref[dist:#1]{#2}}
+\newcommand{\edgeref}[2]{\hyperref[edge:#1]{#2}}
+\newcommand{\badgeref}[2]{\hyperref[badge:#1]{#2}}
+\newcommand{\badgetag}[1]{\textsf{[#1]}}
+
+\newcounter{udredge}[subsection]
+\newcounter{udrbadge}[subsection]
+\renewcommand{\theudredge}{\thesubsection-R\arabic{udredge}}
+\renewcommand{\theudrbadge}{\thesubsection-P\arabic{udrbadge}}
+\providecommand{\udredgeautorefname}{关系}
+\providecommand{\udrbadgeautorefname}{性质}
+
+% Use arrows in source-to-target order. Styles may be combined.
+\tikzset{
+  udrnode/.style={draw, thin, font=\small, align=center, inner sep=3pt,
+    text width=.20\linewidth, minimum height=2em},
+  udrcenter/.style={udrnode, semithick},
+  udrin/.style={-{Latex[length=4pt]}, thin},
+  udrout/.style={-{Latex[length=4pt]}, semithick},
+  udrspecial/.style={densely dotted},
+  udrtrans/.style={solid},
+  udrlimit/.style={dashed},
+  udrbayes/.style={dash dot},
+  udrlabel/.style={font=\footnotesize, align=center, text width=.14\linewidth,
+    fill=white, inner sep=1pt},
+}
+\NewDocumentEnvironment{udrgraph}{+b}{%
+  \par\smallskip\noindent\makebox[\linewidth][c]{%
+    \adjustbox{max width=\linewidth}{\begin{tikzpicture}#1\end{tikzpicture}}%
+  }\par\smallskip
+}{}
+
+% Break before titlesec and hyperref create the chapter destination.
+\renewcommand{\sectionbreak}{}
+\let\udrTemplateSection\section
+\renewcommand{\section}{\clearpage\udrTemplateSection}
+
+% Back matter uses unnumbered headings after the three lettered appendices.
+\newcommand{\udrbackheading}[1]{%
+  \section*{#1}%
+  \phantomsection
+  \addcontentsline{toc}{section}{#1}%
+}
+\patchcmd{\printterminology}{\section{术语索引}}{\udrbackheading{术语索引}}{}{%
+  \PackageError{udr-textbook}{Unexpected template terminology heading}{}%
+}
+\addbibresource{references.bib}
+
+
+\IfFileExists{generated/only.tex}{\input{generated/only.tex}}{}
+
+\begin{document}
+\udrcover
+\frontmatter
+\include{chapters/frontmatter}
+\makecontents
+\mainmatter
+\include{chapters/ch01_foundations}
+\include{chapters/ch02_discrete_core}
+\include{chapters/ch05_uniform_bounded}
+\include{chapters/ch06_exponential_phase}
+\include{chapters/ch07_gamma_family}
+\include{chapters/ch08_normal_sampling}
+\include{chapters/ch10_reliability_extreme}
+\include{chapters/ch11_heavy_tail_logistic}
+\include{chapters/ch12_cauchy_circular}
+\include{chapters/ch03_discrete_sampling_mixture}
+\include{chapters/ch04_discrete_heavy_lifetime}
+\include{chapters/ch09_noncentral_sampling}
+\include{chapters/ch13_inverse_gaussian}
+\clearpage
+\appendix
+\makeatletter
+\immediate\write\@mainaux{\string\@writefile{toc}{\string\InAppendixToctrue}}
+\makeatother
+\include{chapters/appA_summary_table}
+\include{chapters/appB_paths_index}
+\include{chapters/appC_badges_errata}
+\udrbackheading{参考文献}
+\begingroup
+\raggedright
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburlucpenalty}{200}
+\setcounter{biburllcpenalty}{200}
+\printbibliography[heading=none]
+\endgroup
+\printterminology
+\end{document}

@@ -1,0 +1,242 @@
+\section{十类性质徽章汇总与补充证明}
+\label{app:appC_badges_errata}
+
+若 $Z$ 服从标准柯西分布，则 $2Z$ 仍属柯西族，尺度却从 $1$ 变为 $2$. 读性质徽章时，先要看清分布族中哪些参数可以改变. 对参数族 $\mathcal F=\{P_\theta:\theta\in\Theta\}$，若在规定的输入条件下，某项运算所得的分布仍为 $\mathcal F$ 中的某个 $P_{\theta_*}$，就称该运算具有\newterm{appCclosure}{族内封闭性}{closure within a family}. 固定一个或多个参数后，须对相应的子族重新检验封闭性.
+
+\subsection{按字母查找性质命题}
+
+十类徽章的定义见第~\ref{sec:ch01-udr-guide} 节，关系图的体系出处见 Leemis 与 McQueston 的工作\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}. 下列 77 项按徽章字母分组（括号内项数包含下文需用反例辨析的三项固定参数缩放条目，不含下文补充证实的两项一般族缩放条目）. 点击分布名可查正文中的命题、适用条件或反例. 记 $H$ 为分布函数，$\bar H=1-H$，$n$ 为正整数.
+
+\begin{enumerate}
+\item \badgetag{C} 卷积（8）. 独立变量相加，检验各特征函数的乘积能否写成同族的一个特征函数. 例如二项计数须有相同成功概率，伽马变量须有相同尺度. 按 UDR 的定义，独立低指数变量相加时，只有拼接后所有指数阶段的速率两两不同，和才仍属低指数族. 例如，两个速率同为 $r>0$ 的独立指数阶段之和的拉普拉斯变换为 $r^2/(s+r)^2$，在 $s=-r$ 处有二阶极点，而速率两两不同时，变换 $\prod_j r_j/(s+r_j)$ 只有一阶极点. 允许阶段速率重复的扩展族对独立卷积无条件封闭.
+\par\nobreak 入口：\badgeref{BinomialC}{二项}、\badgeref{CauchyC}{柯西}、\badgeref{ChisquareC}{卡方}、\badgeref{GammaC}{伽马}、\badgeref{HypoexponentialC}{低指数}、\badgeref{NoncentralchisquareC}{非中心卡方}、\badgeref{PascalC}{帕斯卡}、\badgeref{PoissonC}{泊松}.
+
+\item \badgetag{F} 无记忆性（2）. 对非负连续寿命，在 $s,t\ge0$ 且 $\bar H(t)>0$ 时要求 $\bar H(t+s)/\bar H(t)=\bar H(s)$. 即已活过 $t$ 的个体再活 $s$ 的概率，等于新个体活过 $s$ 的概率. 若 $X$ 计首次成功前的失败数，则几何分布的无记忆性写作 $\Pr(X\ge t+s\mid X\ge t)=\Pr(X\ge s)$，其中 $s,t$ 为非负整数.
+\par\nobreak 入口：\badgeref{ExponentialForgetfulness}{指数}、\badgeref{GeometricF}{几何}.
+
+\item \badgetag{I} 倒数（4）. 在 $\Pr(X=0)=0$ 时考察 $1/X$. 例如，两个独立卡方变量各除以自己的自由度后再相除，取比值的倒数就交换了分子与分母. 因此若 $X\sim F_{p,q}$，则 $1/X\sim F_{q,p}$.
+\par\nobreak 入口：\badgeref{CauchyI}{柯西}、\badgeref{FI}{$F$}、\badgeref{LoglogisticI}{对数逻辑斯蒂}、\badgeref{StandardcauchyI}{标准柯西}.
+
+\item \badgetag{L} 线性组合（2）. 对独立的 $X_i$ 考察 $\sum_i c_i X_i$，实权重 $c_i$ 不全为零. 若 $X_i$ 是方差为 $\sigma_i^2$ 的正态变量，只须满足 $\sum_i c_i^2\sigma_i^2>0$. 若 $X_i$ 服从均值为 $\mu_i$、形状为 $\lambda_i$ 的逆高斯分布，则所有非零权重都须为正，且相应的 $c_i\mu_i^2/\lambda_i$ 必须相同.
+\par\nobreak 入口：\badgeref{InversegaussianL}{逆高斯（有条件）}、\badgeref{NormalL}{正态}.
+
+\item \badgetag{M} 最小值（8）. 独立同分布样本的最小值超过 $x$，要求每个观测都超过 $x$，故其生存函数为 $\bar H(x)^n$. 例如速率为 $\lambda$ 的指数样本给出速率 $n\lambda$，量纲仍为时间的倒数.
+\par\nobreak 入口：\badgeref{BernoulliM}{伯努利}、\badgeref{ExponentialM}{指数}、\badgeref{ExtremevalueM}{极值（最小值型）}、\badgeref{GeometricM}{几何}、\badgeref{MinimaxM}{极小极大}、\badgeref{ParetoM}{帕累托}、\badgeref{RayleighM}{瑞利}、\badgeref{WeibullM}{威布尔}.
+
+\item \badgetag{P} 乘积（2）. 独立变量相乘后仍在族内. 伯努利乘积等于一的概率为各成功概率之积；正值变量的乘积则可在取对数后用卷积处理.
+\par\nobreak 入口：\badgeref{BernoulliP}{伯努利}、\badgeref{LognormalP}{对数正态}.
+
+\item \badgetag{R} 左截断（2）. 给定支撑内阈值 $t$ 且 $\bar H(t)>0$，在 $x>t$ 上考察 $X\mid X>t$ 的生存函数 $\bar H(x)/\bar H(t)$. 连续均匀律 $U(a,b)$ 在 $a<t<b$ 时变为 $U(t,b)$；若再减去 $t$，剩余量服从 $U(0,b-t)$. 这也说明 R 容许参数改变，而 F 要求剩余量恢复原律. 离散均匀律在整数格点上截断，只剩一点时得到退化边界.
+\par\nobreak 入口：\badgeref{DiscreteuniformR}{离散均匀}、\badgeref{UniformR}{均匀}.
+
+\item \badgetag{S} 正倍数缩放（15）. 对每个 $c>0$，参数族须能表示分布函数 $x\mapsto H(x/c)$. 若族中有位置和尺度，两者都要按量纲换算；缩放后还须检查固定参数约束.
+\par\nobreak 入口：\badgeref{ArctangentS}{反正切}、\badgeref{CauchyS}{柯西}、\badgeref{ErlangS}{埃尔朗}、\badgeref{ErrorS}{误差}、\badgeref{ExponentialS}{指数}、\badgeref{GammaS}{伽马}、\badgeref{LogisticS}{逻辑斯蒂}、\badgeref{LogisticexponentialS}{逻辑斯蒂–指数}、\badgeref{LoglogisticS}{对数逻辑斯蒂}、\badgeref{PowerS}{幂}、\badgeref{RayleighS}{瑞利}、\badgeref{WeibullS}{威布尔}. 原图另标有\badgeref{StandardcauchyS}{标准柯西}、\badgeref{StandardwaldS}{标准沃尔德}、\badgeref{VonmisesS}{冯·米塞斯}，三项均有反例.
+
+\item \badgetag{V} 随机数生成（31）. 连续情形要求在条目规定的参数范围内，分位数 $Q(u)=\inf\{x:H(x)\ge u\}$ 有闭式. 取 $U\sim U(0,1)$，由 $Q(U)\le x$ 当且仅当 $U\le H(x)$ 可知，$Q(U)$ 的分布函数为 $H$. 离散情形按原图约定，要求常数次运算即可直接生成，无须逐点搜索支撑或借助其他性质徽章；计数时将一次均匀抽样和一次基本函数运算各视为一步.
+\par\nobreak 离散分布（5 项）\enspace \badgeref{BenfordV}{本福德}、\badgeref{DiscreteuniformV}{离散均匀}、\badgeref{DiscreteweibullV}{离散威布尔}、\badgeref{GeometricV}{几何}、\badgeref{RectangularV}{矩形}.
+\par 有界支撑的连续分布（10 项）\enspace \badgeref{ArcsinV}{反正弦}、\badgeref{KolmogorovsmirnovV}{柯尔莫哥洛夫–斯米尔诺夫}、\badgeref{MinimaxV}{极小极大}、\badgeref{PowerV}{幂}、\badgeref{StandardpowerV}{标准幂}、\badgeref{StandardtriangularV}{标准三角}、\badgeref{StandarduniformV}{标准均匀}、\badgeref{TSPV}{双侧幂}、\badgeref{TriangularV}{三角}、\badgeref{UniformV}{均匀}. 其中，双侧柯尔莫哥洛夫–斯米尔诺夫统计量的这一徽章限于零假设分布已知且连续、$1\le n\le4$ 的情形. 确定分位数所在的区间后，所求解的多项式方程次数不超过四，因而可用根式反演.
+\par 无界支撑的连续分布（16 项）\enspace \badgeref{ArctangentV}{反正切}、\badgeref{CauchyV}{柯西}、\badgeref{ExponentialV}{指数}、\badgeref{ExponentialpowerV}{指数幂}、\badgeref{ExtremevalueV}{极值}、\badgeref{GompertzV}{冈珀茨}、\badgeref{HyperbolicsecantV}{双曲正割}、\badgeref{LaplaceV}{拉普拉斯}、\badgeref{LogisticV}{逻辑斯蒂}、\badgeref{LogisticexponentialV}{逻辑斯蒂–指数}、\badgeref{LoglogisticV}{对数逻辑斯蒂}、\badgeref{LomaxV}{洛马克斯}、\badgeref{ParetoV}{帕累托}、\badgeref{RayleighV}{瑞利}、\badgeref{StandardcauchyV}{标准柯西}、\badgeref{WeibullV}{威布尔}.
+
+\item \badgetag{X} 最大值（3）. 独立同分布样本的最大值不超过 $x$，要求每个观测都不超过 $x$，故其分布函数为 $H(x)^n$. 例如标准幂律在 $(0,1)$ 上有 $H(x)=x^p$，取最大值便把形状 $p>0$ 变为 $np$.
+\par\nobreak 入口：\badgeref{BernoulliX}{伯努利}、\badgeref{PowerX}{幂}、\badgeref{StandardpowerX}{标准幂}.
+\end{enumerate}
+
+\subsection{尺度封闭性的边界反例与族内封闭性证明}
+
+对正倍数缩放性质 \badgetag{S}，固定某些参数的子族或圆周支撑分布往往不具封闭性，而对应的完整位置–尺度族则封闭. 本节先列出三项典型反例与两项一般族扩展结论，随后给出四项典型族内封闭性证明.
+
+\begin{enumerate}
+\item \textbf{标准柯西 S.}
+记 $C(m,s)$ 为位置 $m\in\mathbb R$、尺度 $s>0$ 的柯西律. 若 $Z\sim C(0,1)$，则 $\Pr(Z\le1)=3/4$，但 $\Pr(2Z\le1)=1/2+\arctan(1/2)/\pi<3/4$. 一般地，$X=m+sZ$ 给出 $cX=cm+csZ$，故 $cX\sim C(cm,cs)$，$c>0$. 完整位置尺度族满足 S，固定标准律只有 $c=1$ 时保持原律. 见\badgeref{StandardcauchyS}{标准律反例}与\badgeref{CauchyS}{全族的缩放命题}.
+
+\item \textbf{标准沃尔德 S 与逆高斯 S.}
+记 $\mathrm{IG}(\mu,\lambda)$ 的两参数依次为均值与形状，均为正. 若 $X$ 服从此律且 $c>0$，则在 $y>0$ 处用 $x=y/c$ 换元得到
+\begin{align*}
+ f_{cX}(y)&=\frac{1}{c}f_X(y/c)
+ =\sqrt{\frac{c\lambda}{2\pi y^3}}\,
+   \exp\!\left[-\frac{c\lambda(y-c\mu)^2}{2(c\mu)^2 y}\right].
+\end{align*}
+所以 $cX\sim\mathrm{IG}(c\mu,c\lambda)$，证实了\distref{inverse_gaussian}{逆高斯}的候选 S. 标准沃尔德限定 $\mu=1$，即使允许改变形状，取 $c=2$ 后均值为二，已不在子族中. 两个判断共用\badgeref{StandardwaldS}{同一缩放推导}.
+
+\item \textbf{冯·米塞斯 S.}
+在周长 $2\pi$ 的圆上取 $[0,2\pi)$ 中的代表元 $\Theta$，按 $Y=c\Theta\bmod 2\pi$ 缩放. 取 $c=1/2$，则 $\Pr(\pi\le Y<2\pi)=0$，而任何有限集中度的冯·米塞斯律在这个半圆都有正质量. 若不指定代表元，$\theta$ 与 $\theta+2\pi$ 经非整数倍缩放还可能给出不同的点. 对代表元无关的整数倍映射，\badgeref{VonmisesS}{二倍角反例}也说明全族不封闭. 圆周旋转只平移方向参数，集中度为零时分布保持均匀.
+
+\item \textbf{均匀 S.}
+设 $X\sim U(a,b)$，$a<b$ 且 $c>0$. 变量 $cX$ 在 $(ca,cb)$ 上的密度为 $1/[c(b-a)]$，恰为 $U(ca,cb)$. 因此\distref{uniform}{两端点可变的均匀族}满足 S.
+\end{enumerate}
+
+\subsubsection{四项典型族内封闭性证明}
+
+\begin{enumerate}
+\item \badgeref{CauchyC}{柯西 C}. 位置尺度柯西律的特征函数为 $\exp(imt-s|t|)$；即使一阶矩不存在，特征函数仍可相乘. 若 $X_j\sim C(m_j,s_j)$ 相互独立，则
+\begin{align*}
+ \varphi_{\sum_j X_j}(t)
+ &=\prod_j\exp(im_jt-s_j|t|)
+ =\exp\!\left(it\sum_j m_j-|t|\sum_j s_j\right).
+\end{align*}
+由特征函数的唯一性，位置与尺度分别相加.
+
+\item \badgeref{CauchyI}{柯西 I}. 对 $X\sim C(m,s)$ 令 $D=m^2+s^2$. 在零点两侧分别换元 $x=1/y$，雅可比绝对值为 $1/y^2$，故
+\begin{align*}
+ f_{1/X}(y)&=\frac{s}{\pi[(1-my)^2+s^2y^2]}
+ =\frac{s/D}{\pi[(y-m/D)^2+(s/D)^2]},\qquad y\ne0.
+\end{align*}
+零点没有质量，所以新参数为 $(m/D,s/D)$. 只有原位置为零时才可直接把尺度换成倒数.
+
+\item \badgeref{InversegaussianL}{逆高斯 L}. 设 $X_i\sim\mathrm{IG}(\mu_i,\lambda_i)$ 相互独立. 权重全为零时，加权和恒为零，已不属于逆高斯族. 以下假定权重不全为零，并略去零权重项. 若某个 $c_i<0$，只要 $X_i$ 足够大且其余变量都在 $(1,2)$ 内，加权和就为负. 由独立性及各密度在正半轴上处处为正，这一事件有正概率. 对全为正的权重 $c_i$，置 $m_i=c_i\mu_i$、$q_i=c_i\mu_i^2/\lambda_i$ 和 $m=\sum_i m_i$. 单项的对数矩母函数在零点附近为
+\begin{align*}
+ K_i(t)=\frac{m_i}{q_i}\bigl(1-\sqrt{1-2q_it}\bigr).
+\end{align*}
+当 $q_i=q$ 时相加得同一函数形式，加权和服从 $\mathrm{IG}(m,m^2/q)$. 反之，任一逆高斯律的前三阶累积量由上式求导，满足 $\kappa_1\kappa_3=3\kappa_2^2$. 对独立和，这要求
+\begin{align*}
+ 0&=m\sum_i m_iq_i^2-\left(\sum_i m_iq_i\right)^2
+   =\sum_{i<j}m_im_j(q_i-q_j)^2 .
+\end{align*}
+所有 $m_i>0$，故 $q_i$ 相同也是必要条件. 例如两个均值为一、形状分别为一和二的独立变量，取单位权重相加就会离开此族.
+
+\item \badgeref{LognormalP}{对数正态 P}. 设各 $X_i$ 独立且 $\log X_i\sim N(m_i,s_i^2)$，$s_i>0$. 则 $\log\prod_i X_i=\sum_i\log X_i$ 为正态，均值为 $\sum_i m_i$，方差为 $\sum_i s_i^2$. 在原图的中位数、对数标准差参数 $(\alpha_i,\beta_i)=(e^{m_i},s_i)$ 下，乘积的参数是 $(\prod_i\alpha_i,\sqrt{\sum_i\beta_i^2})$.
+\end{enumerate}
+
+\subsection{关系边的参数辨析与补充推导}
+
+\subsubsection{两组易混参数化辨析}
+
+\begin{enumerate}
+\item \edgeref{BetabinomialNegativehypergeometric}{贝塔二项到负超几何}. 按 Jean Peyhardi 的订正\cite{ch08about}，参数对应应取 $a=n_1$、$b=n_3-n_1$、$n=n_2$. 为看清减一的位置，令 $r=n_1$，$s=n_3$，$N=n_2$，均为整数，$1\le r<s$，$N\ge1$. 将 $s-1$ 个白球与 $N$ 个黑球随机排成一列，在第 $r$ 个白球处停止，用 $K$ 表示此前出现的黑球数. 第 $r$ 个白球在位置 $r+k$ 时，前后两段分别有 $k$ 和 $N-k$ 个黑球. 记 $B$ 为贝塔函数，则对 $k=0,\ldots,N$ 有
+\begin{align*}
+ \Pr(K=k)
+ &=\frac{\binom{r+k-1}{k}\binom{s-r+N-k-1}{N-k}}{\binom{s+N-1}{N}}\\
+ &=\binom Nk\frac{B(r+k,s-r+N-k)}{B(r,s-r)} .
+\end{align*}
+最后一式也是 $P\sim\mathrm{Beta}(r,s-r)$、$K\mid P\sim\mathrm{Bin}(N,P)$ 的边缘质量. 若题目改数总抽取次数，则统计量应为 $K+r$，支撑随之平移.
+
+\item \edgeref{StandarduniformLogisticexponential}{标准均匀到逻辑斯蒂–指数}. 取速率 $\lambda>0$、形状 $\kappa>0$，时间尺度为 $1/\lambda$. 在 $y>0$ 上，目标分布函数的胜算为 $(e^{\lambda y}-1)^\kappa$. 将胜算等于 $u/(1-u)$ 的方程解出便得
+\begin{align*}
+ Q(u)&=\lambda^{-1}\log\!\left[1+\left(\frac{u}{1-u}\right)^{1/\kappa}\right],
+ &0<u<1 .
+\end{align*}
+故 $U\sim U(0,1)$ 时，$Q(U)$ 有目标律. 参数记号 $(\alpha,\beta)$ 对应 $(\lambda,\kappa)$，两个正参数均可自由指定. 胜算方程确定了幂次 $1/\kappa$，取 $\kappa=1$ 时分位数化为 $-\log(1-u)/\lambda$，可核对外面的因子 $1/\lambda$.
+\end{enumerate}
+
+\subsubsection{八条典型极限与构造关系的补充证明}
+
+下文以 $\Rightarrow$ 表示依分布收敛，并区分有限参数下精确成立的构造关系与渐近极限. 记 $\chi^2_\nu(\delta)$ 为自由度 $\nu$、非中心参数 $\delta$ 的卡方分布.
+
+\begin{enumerate}
+\item \edgeref{DoublynoncentralfNoncentralf}{双重非中心 $F$ 到非中心 $F$}. 设独立的 $A\sim\chi^2_p(\delta_1)$、$B\sim\chi^2_q(\delta_2)$，其中 $p,q>0$、$\delta_1,\delta_2\ge0$. 比值 $(A/p)/(B/q)$ 在分母的 $\delta_2=0$ 时恰为 $F_{p,q}(\delta_1)$. 当 $\delta_2\downarrow0$ 时，分母中泊松混合指标取零的概率 $e^{-\delta_2/2}$ 趋于一，故 $B$ 依分布收敛到中心卡方变量. 由独立性及极限分母几乎必然为正，得比值的分布也收敛到 $F_{p,q}(\delta_1)$.
+
+\item \edgeref{GeneralizedgammaLognormal}{广义伽马到对数正态}. 写 $X_k=A_k Z_k^{1/d_k}$，$Z_k$ 为形状 $k$、单位尺度的伽马变量，原图的尺度、形状、幂次依次为 $(A_k,k,d_k)$. 要得到对数均值 $m\in\mathbb R$、对数标准差 $s>0$，可令形状 $k$ 沿正整数趋于无穷，并令
+\begin{align*}
+ d_k&=(s\sqrt{k})^{-1}, & A_k&=e^m k^{-1/d_k},\\
+ \log X_k&=m+s\sqrt{k}\log(Z_k/k).
+\end{align*}
+$Z_k$ 可写为 $k$ 个独立单位速率指数变量之和，故 $(Z_k-k)/\sqrt{k}\Rightarrow N(0,1)$ 且 $Z_k/k$ 依概率趋于一. 由 $\log z$ 在 $z=1$ 处的导数为 $1$，得 $\log X_k\Rightarrow N(m,s^2)$. 再取指数即得中位数 $e^m$ 的目标律. 这条路径的尺度 $A_k$ 趋于零，同时 $A_k k^{1/d_k}=e^m$；若让两因子都趋于无穷，就无法保持有限的目标中位数.
+
+\item \edgeref{HypoexponentialErlang}{低指数到埃尔朗}. $k$ 个独立指数阶段的速率为 $r_j>0$（阶段尺度为 $1/r_j$）时，总时间的拉普拉斯变换为 $\prod_{j=1}^k r_j/(r_j+t)$，$t\ge0$. 在所有 $r_j=r$ 处它等于 $[r/(r+t)]^k$，对应形状 $k$、速率 $r$ 的埃尔朗律. 若低指数的定义限定速率两两相异，则取 $r_j\to r$；可用同一批独立单位速率指数变量 $E_j$，使 $\sum_j E_j/r_j\to\sum_j E_j/r$ 几乎必然成立. 以两阶段为例，速率为 $r$ 和 $r+h>0$ 时，密度在 $x>0$ 处的极限为
+\begin{align*}
+ \lim_{h\to0}r(r+h)e^{-rx}\frac{1-e^{-hx}}{h}=r^2 x e^{-rx}.
+\end{align*}
+可见部分分式中看似发散的系数须合并后取极限，得到的正是二阶段埃尔朗密度.
+
+\item \edgeref{InversegaussianChisquare}{逆高斯到卡方}. 设 $X\sim\mathrm{IG}(\mu,\lambda)$，令 $R=\sqrt\lambda(X-\mu)/(\mu\sqrt X)$. 作此单调变换，记反函数为 $x(r)$，$\phi$ 为标准正态密度. 由逆高斯密度和导数 $dr/dx=\sqrt\lambda(x+\mu)/(2\mu x^{3/2})$ 得
+\begin{align*}
+ f_R(r)&=\phi(r)\frac{2\mu}{x(r)+\mu}, &
+ x(-r)&=\frac{\mu^2}{x(r)} .
+\end{align*}
+于是 $f_R(r)+f_R(-r)=2\phi(r)$，$r>0$. 因而 $|R|$ 与标准正态变量的绝对值同律，$R^2=\lambda(X-\mu)^2/(\mu^2X)\sim\chi^2_1$. 两个分支都参与这一精确恒等式.
+
+\item \edgeref{InversegaussianStandardnormal}{逆高斯到标准正态}. 设 $X\sim\mathrm{IG}(\mu,\lambda)$，参数沿序列变化且 $\rho=\lambda/\mu\to\infty$. 取 $Z=(X-\mu)/\sqrt{\mu^3/\lambda}$. 由逆高斯矩母函数，对固定实数 $t$ 及充分大的 $\rho$，
+\begin{align*}
+ \log\mathbb E e^{tZ}
+ &=-t\sqrt\rho+\rho\bigl(1-\sqrt{1-2t/\sqrt\rho}\bigr)
+ =t^2/2+O(\rho^{-1/2}).
+\end{align*}
+零点邻域内的矩母函数收敛给出 $Z\Rightarrow N(0,1)$\cite{curtiss-1942}. 若只除以标准差，均值为 $\sqrt\rho$，漏掉的中心化会改变结论.
+
+\item \edgeref{NormalNoncentralchisquare}{正态到非中心卡方}. 令 $X_i\sim N(\mu_i,\sigma_i^2)$ 相互独立，$\sigma_i>0$，$1\le i\le n$. 则 $X_i/\sigma_i$ 的方差为一，均值为 $d_i=\mu_i/\sigma_i$. 按非中心卡方的平方和构造，
+\begin{align*}
+ \sum_{i=1}^n (X_i/\sigma_i)^2 &\sim\chi^2_n(\delta),
+ &\delta&=\sum_{i=1}^n d_i^2 .
+\end{align*}
+同分布时 $\delta=n\mu^2/\sigma^2$；若平方前还减去各自均值，则非中心参数为零.
+
+\item \edgeref{PascalNormal}{帕斯卡到正态}. 固定成功概率 $0<p<1$，独立伯努利试验中，用 $X_n$ 表示第 $n$ 次成功前的失败总数. 相邻成功间的失败数独立，质量为 $p(1-p)^k$，$k\ge0$，均值 $(1-p)/p$，方差 $(1-p)/p^2$. 中心极限定理给出
+\begin{align*}
+ \frac{X_n-n(1-p)/p}{\sqrt{n(1-p)}/p}&\Rightarrow N(0,1).
+\end{align*}
+故原尺度正态近似的均值应为 $n(1-p)/p$. 总试验数 $X_n+n$ 才以 $n/p$ 为中心.
+
+\item \edgeref{PascalPoisson}{帕斯卡到泊松}. 沿用失败数约定，第 $n$ 组试验的成功概率改取 $p_n\in(0,1)$，使 $n\to\infty$ 时 $n(1-p_n)/p_n\to\lambda\in(0,\infty)$. 几何失败数的概率母函数相乘，得
+\begin{align*}
+ \mathbb E z^{X_n}
+ &=\left[1+\frac{1-p_n}{p_n}(1-z)\right]^{-n}
+ \longrightarrow e^{\lambda(z-1)},\qquad 0\le z\le1 .
+\end{align*}
+极限是泊松律的概率母函数，在 $z=1$ 处连续，故 $X_n\Rightarrow\mathrm{Pois}(\lambda)$. 此处趋于零的是失败概率，无须对失败计数作中心化.
+\end{enumerate}
+
+\subsection{二元先验节点：伽马–正态分布的联合与边缘结构}
+
+关系总图将\distref{gamma_normal}{伽马–正态分布}并列于连续分布区，但其数学本质是二维联合先验分布；本书在\edgeref{NormalGammanormal}{条件正态构造与共轭更新}中给出其精确定义. Forbes 等的《Statistical Distributions》第四版讨论了正态模型中未知均值与标准差的联合先验\cite[第 112 页]{ch08forbes2011}. 令 $\Theta$ 为未知均值，$\Lambda=1/\sigma^2$ 为精度. 对照手册的参数 $(\mu_0,\tau,\nu,s^2)$，置
+\begin{align*}
+ h&=\mu_0, & \kappa&=\tau, & a&=\nu/2, & b&=\nu s^2/2 .
+\end{align*}
+其中 $h\in\mathbb R$，$\kappa,a,b>0$，$b$ 是伽马的率，尺度为 $1/b$. 先取 $\Lambda\sim\mathrm{Gamma}(a,\text{率 }b)$，再取独立于 $\Lambda$ 的 $Z\sim N(0,1)$，令 $\Theta=h+Z/\sqrt{\kappa\Lambda}$. 这样给定 $\Lambda=l$ 的条件方差为 $1/(\kappa l)$. 把条件正态密度乘以精度的边缘密度，在 $y\in\mathbb R$、$l>0$ 上得到
+\begin{align*}
+ p_{\Theta,\Lambda}(y,l)
+ &=\sqrt{\frac{\kappa}{2\pi}}\frac{b^a}{\Gamma(a)}
+    l^{a-1/2}\exp\!\left[-\left(b+\frac{\kappa(y-h)^2}{2}\right)l\right].
+\end{align*}
+先对 $y$ 积分，条件密度的积分为一，留下伽马密度，再对 $l$ 积分即得一. 改用方差 $v=1/l$，雅可比为 $v^{-2}$，所以 $v$ 的密度为 $b^a v^{-a-1}e^{-b/v}/\Gamma(a)$，即逆伽马密度. 手册用标准差作坐标时还须换元 $v=\sigma^2$，其密度为
+\begin{align*}
+ f_\sigma(u)&=\frac{2b^a}{\Gamma(a)}u^{-2a-1}e^{-b/u^2},\qquad u>0 .
+\end{align*}
+这一步既确定了逆伽马所作用的是方差，也确定了归一化因子中 $b$ 的幂为 $a=\nu/2$.
+
+反过来，在联合密度中先对 $l$ 积分. 利用形状 $a+1/2$ 的伽马积分，有
+\begin{align*}
+ p_\Theta(y)
+ &=\frac{\Gamma(a+1/2)}{\Gamma(a)}
+   \sqrt{\frac{\kappa}{2\pi b}}
+   \left(1+\frac{\kappa(y-h)^2}{2b}\right)^{-(a+1/2)} .
+\end{align*}
+因此 $(\Theta-h)/\sqrt{b/(a\kappa)}\sim t_{2a}$. 保留精度便得到定义在 $\mathbb R\times(0,\infty)$ 上的联合律，积分消去精度才得到一元 $t$ 边缘. 箭头记录的是为正态模型的未知参数指定这一层次结构；单给一个均值和方差均已固定的正态观测，无法确定这四个先验参数.
+
+\subsection{生存函数性质与若干逆向变换补充证明}
+
+本节补齐两条常用的生存函数结论以及三条与主图箭头互逆的直接变换推导，便于双向对照检索.
+
+\begin{enumerate}
+\item \textbf{\badgeref{ExtremevalueM}{极值分布的最小值封闭性（M）}.}
+对最小值型耿贝尔律，生存函数为 $\exp[-e^{\beta x}/\alpha]$，$\alpha,\beta>0$. 写成位置 $a=(\log\alpha)/\beta$、尺度 $b=1/\beta$ 后，若 $Y_i$ 独立、位置为 $a_i$、尺度同为 $b$，则
+\begin{align*}
+ \Pr(\min_i Y_i>x)
+ &=\exp\!\left[-e^{x/b}\sum_i e^{-a_i/b}\right]
+ =\exp\!\left[-e^{(x-a_*)/b}\right],\\
+ a_*&=-b\log\sum_i e^{-a_i/b}.
+\end{align*}
+同分布时 $a_*=a-b\log n$，即参数变为 $(\alpha/n,\beta)$. 位置向左移动，符合取最小值的方向；将所有变量变号后，即得最大值型的相应结论.
+
+\item \textbf{\edgeref{ExponentialChisquareT}{指数到卡方的尺度二特例}.}
+若 $X$ 为尺度 $\theta>0$、速率 $1/\theta$ 的指数变量，对 $y\ge0$ 有
+\begin{align*}
+ \Pr(2X/\theta>y)=e^{-y/2}.
+\end{align*}
+这正是 $\chi^2_2$ 的生存函数. 取 $\theta=2$ 时变换为恒等，故 $X$ 本身即为两自由度卡方变量. 对任意 $\theta$ 和 $k$ 个独立同尺度观测，$2\sum_i X_i/\theta\sim\chi^2_{2k}$，另见\edgeref{ExponentialChisquareB}{独立指数和的关系}.
+
+\item \textbf{卡分布到卡方分布的平方逆变换.}
+若 $X\sim\chi_k$，$k>0$，则 $X^2\sim\chi_k^2$. 因 $X\ge0$，在 $y>0$ 上有 $\Pr(X^2\le y)=\Pr(X\le\sqrt y)$；求导时只需正根. 这是\edgeref{ChisquareChi}{卡方开平方得到卡分布}的逆运算.
+
+\item \textbf{伽马泊松混合退化为几何分布.}
+设 $K\mid L\sim\mathrm{Pois}(L)$，混合变量 $L$ 为形状一、尺度 $\alpha>0$ 的伽马变量. 在 $k=0,1,\ldots$ 上积分得
+\begin{align*}
+ \Pr(K=k)
+ &=\int_0^\infty\frac{e^{-l}l^k}{k!}
+                  \frac{e^{-l/\alpha}}{\alpha}\,dl
+ =\frac{1}{1+\alpha}\left(\frac{\alpha}{1+\alpha}\right)^k .
+\end{align*}
+所以成功概率为 $p=1/(1+\alpha)$，取 $\alpha=1$ 给出 $p=1/2$. 这也可沿\edgeref{GammapoissonPascal}{伽马泊松到帕斯卡}与\edgeref{PascalGeometric}{一次成功的特例}两步合成核对.
+
+\item \textbf{对数正态到正态的对数逆变换.}
+若 $X$ 为中位数 $\alpha>0$、对数标准差 $\beta>0$ 的对数正态变量，则 $\log X\sim N(\log\alpha,\beta^2)$. 对 $y\in\mathbb R$，其分布函数为 $\Pr(X\le e^y)=\Phi((y-\log\alpha)/\beta)$，其中 $\Phi$ 为标准正态分布函数. 这给出了\edgeref{NormalLognormal}{指数映射}的逆向变换.
+\end{enumerate}

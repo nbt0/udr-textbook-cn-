@@ -1,0 +1,1071 @@
+\section{柯西、双曲正割与圆周分布族}
+\label{ch:ch12_cauchy_circular}
+
+\begin{figure}[!htbp]
+  \centering
+  \setlength{\XeTeXLinkMargin}{0pt}
+  \newcommand{\atlasbox}[2]{\XeTeXLinkBox{%
+    \parbox[c][1.2cm][c]{3.4cm}{\centering\shortstack[c]{#1\\#2}}}}
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      core/.style={draw=blue!72!black, line width=1.1pt, fill=blue!8, align=center},
+      ext/.style={draw=black!62, line width=.8pt, fill=black!4, align=center},
+      box/.style={rounded corners=3pt, inner sep=0pt, font=\small},
+      outbound/.style={draw=blue!76!black, line width=.95pt, -{Stealth[length=2.2mm]}},
+      inbound/.style={draw=black!55, line width=.75pt, -{Stealth[length=2mm]}},
+      btag/.style={solid, draw=blue!65!black, fill=white, rounded corners=2pt,
+        line width=.55pt, inner sep=1.5pt, minimum width=1cm, minimum height=.44cm,
+        font=\scriptsize\bfseries, text=blue!76!black},
+      gtag/.style={solid, draw=black!45, fill=white, rounded corners=2pt,
+        line width=.5pt, inner sep=1.5pt, minimum width=.76cm, minimum height=.44cm,
+        font=\scriptsize, text=black!75}]
+      \hypersetup{hidelinks}
+      \node[core,box] (std) at (0,2.3)
+        {\distref{standard_cauchy}{\atlasbox{\textbf{标准柯西}}{$C(0,1)$\,{\scriptsize$[I, S^{*}, V]$}}}};
+      \node[core,box] (cau) at (5.3,2.3)
+        {\distref{cauchy}{\atlasbox{\textbf{柯西}}{$C(a,s)$\,{\scriptsize$[C, I, S, V]$}}}};
+      \node[core,box] (arc) at (5.3,-.5)
+        {\distref{arctangent}{\atlasbox{\textbf{反正切}}{$\mathrm{AT}(\lambda,\phi)$\,{\scriptsize$[S, V]$}}}};
+      \node[core,box] (hs) at (0,-.5)
+        {\distref{hyperbolic_secant}{\atlasbox{\textbf{双曲正割}}{$\mathrm{HS}$\,{\scriptsize$[V]$}}}};
+      \node[core,box] (vm) at (-2.65,-2.8)
+        {\distref{von_mises}{\atlasbox{\textbf{冯·米塞斯}}{$\mathrm{VM}(\mu,\kappa)$\,{\scriptsize$[S^{*}]$}}}};
+      \node[ext,box] (norm) at (-5.3,3.45)
+        {\distref{standard_normal}{\atlasbox{标准正态}{$N(0,1)$}}};
+      \node[ext,box] (td) at (-5.3,1.15)
+        {\distref{t}{\atlasbox{$t$ 分布}{$t(\nu)$}}};
+      \node[ext,box] (uni) at (2.65,-2.8)
+        {\distref{uniform}{\atlasbox{均匀}{$U(0,2\pi)$}}};
+
+      \draw[outbound, solid] ([yshift=0.31cm]std.east) -- ([yshift=0.31cm]cau.west)
+        node[btag,midway] {\edgeref{StandardcauchyCauchy}{9.1-1}};
+      \draw[outbound, solid] (std.south) -- (hs.north)
+        node[btag,midway] {\edgeref{StandardcauchyHyperbolicsecant}{9.1-2}};
+      \draw[outbound, solid] (cau.south) -- (arc.north)
+        node[btag,midway] {\edgeref{CauchyArctangent}{9.2-1}};
+      \draw[outbound, densely dotted] ([yshift=-0.31cm]cau.west) -- ([yshift=-0.31cm]std.east)
+        node[btag,midway] {\edgeref{CauchyStandardcauchy}{9.2-2}};
+      \draw[outbound, densely dotted] (vm.east) -- (uni.west)
+        node[btag,midway] {\edgeref{VonmisesUniform}{9.5-1}};
+      \draw[inbound, solid] (norm.east) -- ([yshift=0.30cm]std.west)
+        node[gtag,midway] {\edgeref{StandardnormalStandardcauchy}{I1}};
+      \draw[inbound, densely dotted] (td.east) -- ([yshift=-0.30cm]std.west)
+        node[gtag,midway] {\edgeref{TStandardcauchy}{I2}};
+
+      \begin{scope}[yshift=-4.65cm, font=\footnotesize]
+        \draw[rounded corners=3pt, fill=black!2, draw=black!30]
+          (-7,-.72) rectangle (7,.72);
+        \draw[core,rounded corners=1pt] (-6.55,.18) rectangle (-5.65,.48);
+        \draw[ext,rounded corners=1pt] (-3.05,.18) rectangle (-2.15,.48);
+        \node[btag] at (.9,.33) {9.x-k};
+        \node[gtag] at (4.4,.33) {I1--I2};
+        \foreach \x/\what/\kind/\word in {
+          -6.1/本章分布/solid/变换,-2.6/外章分布/densely dotted/特例,
+           .9/本章出边/dashed/极限,4.4/外章入边/dash dot/贝叶斯}{
+          \node[anchor=west,inner sep=0pt] at (\x+.7,.33) {\what};
+          \draw[black!75,line width=.8pt,\kind] (\x-.5,-.33) -- (\x+.5,-.33);
+          \node[anchor=west,inner sep=0pt] at (\x+.7,-.33) {\word};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{第 9 章分布关系图. 边号链接到证明，$S^{*}$ 表示原图误标的尺度性质.}
+  \label{fig:ch12-map}
+\end{figure}
+
+\clearpage
+\subsection{标准柯西分布}
+\label{dist:standard_cauchy}
+
+取一条过原点的直线，使它与水平轴的夹角 $A$ 在 $(-\pi/2,\pi/2)$ 上均匀. 它的斜率 $Z=\tan A$ 服从\newterm{ch12stdcauchy}{标准柯西分布}{standard Cauchy distribution}. 接近竖直的方向虽少，却足以使平均绝对斜率发散.
+
+本章沿用\distref{cauchy}{一般柯西分布}的位置、尺度顺序，把位置为 $0$、尺度为 $1$ 的标准律记作 $C(0,1)$. 原站的标准条目另写作 $\mathrm{Cauchy}(1,0)$. 斜率的密度为
+\begin{align*}
+ f_0(z)&=\frac{1}{\pi(1+z^2)},\qquad z\in\mathbb R,\quad Z\sim C(0,1).
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.88cm,y=6cm,font=\footnotesize]
+  \draw[->] (-4.65,0) -- (4.72,0) node[right] {$z$};
+  \draw[->] (0,0) -- (0,.405) node[above] {$f_0(z)$};
+  \foreach \x in {-4,-2,0,2,4} \draw (\x,0) -- ++(0,-2pt) node[below] {$\x$};
+  \draw (0,{1/pi}) -- ++(-2pt,0) node[above left,inner sep=2pt] {$1/\pi$};
+  \draw[thick,domain=-4.5:4.5,samples=101,smooth] plot (\x,{1/(pi*(1+\x*\x))});
+\end{tikzpicture}
+\caption{标准柯西密度. 从众数向任一侧移动一个尺度单位，密度降到峰值的一半.}
+\end{figure}
+
+图~\ref{fig:ch12-map} 的两条灰色入边在这里汇合. 两个独立\distref{standard_normal}{标准正态变量}的\edgeref{StandardnormalStandardcauchy}{比值}服从标准柯西分布，\distref{t}{$t$ 分布}在\edgeref{TStandardcauchy}{自由度为一}时也给出同一密度. 图中关系取自关系图论文\cite{leemis-mcqueston-2008}，各条边的密度及变换见在线图谱\cite{leemis-mcqueston-udr}. 下文分别证明倒数\badgeref{StandardcauchyI}{性质 I}与反演生成\badgeref{StandardcauchyV}{性质 V}，并辨明\badgeref{StandardcauchyS}{尺度标记 S}的适用范围.
+
+泊松在 1824 年研究多次观测的平均值时，已经考察了这种取平均后仍保留原有散布的误差律\cite{ch12poisson1824}. 今天沿用柯西之名，与其 1853 年用傅里叶方法研究观测误差有关\cite{ch12cauchy1853}. 名称中的“标准”指中心与尺度的选择，无须用均值或标准差作标准化.
+
+\begin{derivation}
+正切在所取区间严格递增. 对任意实数 $z$，角度区间的长度给出累积概率，
+\begin{align*}
+ F_0(z)&=\Pr(A\le\arctan z)\\
+ &=\tfrac12+\pi^{-1}\arctan z,\\
+ F_0'(z)&=\frac1{\pi(1+z^2)}.
+\end{align*}
+两端极限之差为 $1$，所以密度已归一化；$F_0(0)=1/2$ 给出中位数 $0$. 在原点附近，$|z|^pf_0(z)$ 与 $|z|^p$ 同阶，在无穷远则与 $|z|^{p-2}$ 同阶. 前者要求 $p>-1$，后者要求 $p<1$. 在此交集内利用对称性并令 $v=z^2$，由贝塔积分得
+\begin{align*}
+ \mathbb E|Z|^p
+ &=\frac{2}{\pi}\int_0^\infty \frac{z^p}{1+z^2}\,dz\\
+ &=\frac{1}{\pi}\int_0^\infty \frac{v^{(p-1)/2}}{1+v}\,dv\\
+ &=\frac{1}{\sin(\pi(p+1)/2)}\\
+ &=\sec(\pi p/2),\qquad -1<p<1.
+\end{align*}
+一阶矩的正部和负部积分都发散，对称主值 $0$ 不能充当期望. 方差、偏度、原峰度（标准化四阶中心矩）及超额峰度（原峰度减 $3$）也都无定义. 当 $t\ne0$ 时总有一端的 $e^{tz}$ 压过二次幂衰减，故矩母积分只在 $t=0$ 有限，此时值为 $1$.
+
+特征函数却对全部实数有定义. 为求它，先计算可积函数 $g(t)=e^{-|t|}$ 的傅里叶逆变换，
+\begin{align*}
+ \frac1{2\pi}\int_{\mathbb R}e^{-itz}g(t)\,dt
+ &=\frac1\pi\operatorname{Re}\int_0^\infty e^{-(1+iz)t}\,dt\\
+ &=\frac1\pi\operatorname{Re}\frac1{1+iz}\\
+ &=\frac1{\pi(1+z^2)}.
+\end{align*}
+右端也可积，傅里叶反演和 $g$ 的连续性给出所有实数 $t$ 上的 $\varphi_Z(t)=e^{-|t|}$.
+\end{derivation}
+
+\paragraph{固定律的推断}
+参数空间是单点，联合密度本身可作因子分解中的无参数因子，常数统计量即最小充分统计量. 此模型仅在平凡的零维意义下是指数族. 无待估参数，矩法没有矩方程，似然在单点上自动取最大值.
+
+\begin{proposition*}[倒数性质 I]
+\refstepcounter{udrbadge}\label{badge:StandardcauchyI}%
+\textup{(\theudrbadge)}\enspace
+$1/Z$ 仍服从标准柯西分布.
+\end{proposition*}
+\begin{proof}
+由连续性，$\Pr(Z=0)=0$. 在两个开半轴上，倒数映射各是双射；对 $y\ne0$，其逆映射的雅可比绝对值为 $1/y^2$. 因而
+\begin{align*}
+ f_{1/Z}(y)&=f_0(1/y)\frac1{y^2}\\
+ &=\frac{1}{\pi(1+y^{-2})y^2}\\
+ &=\frac1{\pi(1+y^2)}.
+\end{align*}
+单点的密度取值不影响分布.
+\end{proof}
+\textbf{译注.} \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/StandardcauchyI.pdf}{原站的倒数证明}须订正映射的定义域、值域及导数符号. 倒数是 $\mathbb R\setminus\{0\}$ 到自身的双射. 逆映射 $x=1/y$ 的导数为 $dx/dy=-1/y^2$，密度换元取其绝对值 $|dx/dy|=1/y^2$.
+
+\begin{proposition*}[尺度性质 S 的适用范围]
+\refstepcounter{udrbadge}\label{badge:StandardcauchyS}%
+\textup{(\theudrbadge)}\enspace
+对 $k>0$，$kZ$ 服从 $C(0,k)$，它服从固定标准律当且仅当 $k=1$.
+\end{proposition*}
+\begin{proof}
+令 $k>0$. 用逆变换 $z=y/k$ 得
+\begin{align*}
+ f_{kZ}(y)&=k^{-1}f_0(y/k)\\
+ &=\frac{k}{\pi(k^2+y^2)}=f_{0,k}(y),\\
+ f_{kZ}(0)&=\frac1{k\pi}.
+\end{align*}
+两个连续密度若表示同一分布，必处处相等. 取 $k=2$，原点密度减半，已给出反例；相等的必要条件为 $k=1$，它也是充分条件. 在允许位置与尺度变化的族内，$k(a+sZ)=ka+(ks)Z$，新尺度 $ks$ 仍为正.
+\end{proof}
+\textbf{注.} 正尺度变换不能保持这一固定标准律，其在一般位置尺度族中的正确封闭性见\badgeref{CauchyS}{一般柯西的尺度命题}.
+
+\begin{proposition*}[反演生成 V]
+\refstepcounter{udrbadge}\label{badge:StandardcauchyV}%
+\textup{(\theudrbadge)}\enspace
+若 $U$ 在 $(0,1)$ 上均匀，则 $\tan(\pi(U-1/2))$ 服从标准柯西分布.
+\end{proposition*}
+\begin{proof}
+反正切的值域是 $(-\pi/2,\pi/2)$. 对 $0<u<1$ 逐步解分位数方程，
+\begin{align*}
+ F_0(z)=u &\iff \arctan z=\pi(u-1/2),\\
+ Q_0(u)&=\tan\bigl(\pi(u-1/2)\bigr)\\
+ &=-\cot(\pi u).
+\end{align*}
+$Q_0$ 严格递增，故 $\Pr(Q_0(U)\le z)=\Pr(U\le F_0(z))=F_0(z)$.
+\end{proof}
+\textbf{译注.} \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/StandardcauchyV.pdf}{原站的反演证明}将分布函数的被积式误写为 $1/[\pi(1+w)^2]$，它在 $w=-1$ 处有不可积的二阶极点. 分母应为 $\pi(1+w^2)$，积分给出
+\begin{align*}
+ F_0(x)&=\int_{-\infty}^x\frac{dw}{\pi(1+w^2)}
+        =\frac12+\frac{\arctan x}{\pi}.
+\end{align*}
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.95cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{standard_cauchy}{\shortstack[c]{标准柯西\\[-1pt]$C(0,1)$}}};
+  \node[udrnode,box] (src0) at (-4.6,1.6) {\distref{cauchy}{\shortstack[c]{柯西\\[-1pt]$C(a,s)$}}};
+  \draw[udrin,udrspecial] (src0.east) -- ([yshift=0.32cm]hub.west);
+  \node[udrnode,box] (src1) at (-4.6,0) {\distref{standard_normal}{\shortstack[c]{标准正态\\[-1pt]$N(0,1)$}}};
+  \draw[udrin,udrtrans] (src1.east) -- (hub.west);
+  \node[udrnode,box] (src2) at (-4.6,-1.6) {\distref{t}{\shortstack[c]{$t$ 分布\\[-1pt]$t(\nu)$}}};
+  \draw[udrin,udrspecial] (src2.east) -- ([yshift=-0.32cm]hub.west);
+  \node[udrnode,box] (dst0) at (4.6,0.8) {\distref{cauchy}{\shortstack[c]{柯西\\[-1pt]$C(a,s)$}}};
+  \draw[udrout,udrtrans] ([yshift=0.2cm]hub.east) -- (dst0.west);
+  \node[udrnode,box] (dst1) at (4.6,-0.8) {\distref{hyperbolic_secant}{\shortstack[c]{双曲正割\\[-1pt]$\mathrm{HS}$}}};
+  \draw[udrout,udrtrans] ([yshift=-0.2cm]hub.east) -- (dst1.west);
+\end{scope}
+\end{udrgraph}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\toprule
+序号 & 来源分布 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{cauchy}{\shortstack[c]{柯西\\[-1pt]$C(a,s)$}} & 特例 & 在 $C(a,s)$ 中取 $a=0,\ s=1$，得 $C(0,1)$. & \edgeref{CauchyStandardcauchy}{9.2-2} \\
+\addlinespace[.5ex]
+2 & \distref{standard_normal}{\shortstack[c]{标准正态\\[-1pt]$N(0,1)$}} & 变换 & $N_1,N_2$ 独立且均服从 $N(0,1)$，则 $N_2/N_1\sim C(0,1)$. & \edgeref{StandardnormalStandardcauchy}{I1} \\
+\addlinespace[.5ex]
+3 & \distref{t}{\shortstack[c]{$t$ 分布\\[-1pt]$t(\nu)$}} & 特例 & 在 $t(\nu)$ 中取自由度 $\nu=1$，得 $C(0,1)$. & \edgeref{TStandardcauchy}{I2} \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\Needspace{8\baselineskip}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\toprule
+序号 & 目标分布 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{cauchy}{\shortstack[c]{柯西\\[-1pt]$C(a,s)$}} & 变换 & $Z\sim C(0,1)$，$a\in\mathbb R,\ s>0$ 时，$a+sZ\sim C(a,s)$. & \edgeref{StandardcauchyCauchy}{9.1-1} \\
+\addlinespace[.5ex]
+2 & \distref{hyperbolic_secant}{\shortstack[c]{双曲正割\\[-1pt]$\mathrm{HS}$}} & 变换 & $Z\sim C(0,1)$ 时，$\log|Z|/\pi$ 在实线上的密度为 $\operatorname{sech}(\pi y)$. & \edgeref{StandardcauchyHyperbolicsecant}{9.1-2} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[出边 1：从标准律到位置尺度族]
+\refstepcounter{udredge}\label{edge:StandardcauchyCauchy}%
+\textup{(\theudredge)}\enspace
+若 $Z\sim C(0,1)$，$a\in\mathbb R$、$s>0$ 为常数，则 $X=a+sZ\sim C(a,s)$.
+\end{proposition*}
+\begin{proof}
+正尺度保证仿射变换是实线上的递增双射. 对任意实数 $x$，先求原像，再求导，
+\begin{align*}
+ F_X(x)&=\Pr\bigl(Z\le(x-a)/s\bigr)\\
+ &=F_0\bigl((x-a)/s\bigr),\\
+ f_X(x)&=s^{-1}f_0\bigl((x-a)/s\bigr)\\
+ &=\frac{s}{\pi[(x-a)^2+s^2]}.
+\end{align*}
+两个无穷端的分布函数值仍为 $0,1$. 这里只变换一个变量，无独立性假设.
+\end{proof}
+
+\begin{proposition*}[出边 2：从斜率到对数绝对斜率]
+\refstepcounter{udredge}\label{edge:StandardcauchyHyperbolicsecant}%
+\textup{(\theudredge)}\enspace
+若 $Z\sim C(0,1)$，则 $Y=\log|Z|/\pi$ 的支持为 $\mathbb R$，密度为 $1/\cosh(\pi y)$.
+\end{proposition*}
+\begin{proof}
+零点是零概率事件. $|Z|$ 取遍正半轴，取对数后遍及实线. 两支原像必须一起计入，
+\begin{align*}
+ F_Y(y)&=\Pr\bigl(-e^{\pi y}\le Z\le e^{\pi y}\bigr)\\
+ &=F_0(e^{\pi y})-F_0(-e^{\pi y})\\
+ &=\frac2\pi\arctan(e^{\pi y}).
+\end{align*}
+求导后可直接辨认密度，
+\begin{align*}
+ f_Y(y)&=\frac{2e^{\pi y}}{1+e^{2\pi y}}\\
+ &=\frac1{\cosh(\pi y)},\qquad y\in\mathbb R.
+\end{align*}
+两支来自同一变量的正负取值，无须引入独立副本.
+\end{proof}
+
+\clearpage
+\subsection{柯西分布}
+\label{dist:cauchy}
+
+对标准斜率作变换 $X=a+sZ$，便得到\newterm{ch12cauchy}{柯西分布}{Cauchy distribution}. 由此可以用分位数解释两个参数，$a$ 是中位数，$2s$ 是四分位距.
+
+UDR 以 $a$ 记位置，以 $\alpha$ 记尺度；在 $C(a,s)$ 的记法中 $s=\alpha$. 无论位置取何值，斜率的两个尾部都保留下来，密度为
+\begin{align*}
+ f_{a,s}(x)&=\frac{s}{\pi[(x-a)^2+s^2]},\qquad x,a\in\mathbb R,\quad s>0.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.89cm,y=6cm,font=\footnotesize]
+  \draw[->] (-3.75,0) -- (5.75,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,.42) node[above] {$f_{a,s}(x)$};
+  \foreach \x in {-3,-1,1,3,5} \draw (\x,0) -- ++(0,-2pt) node[below] {$\x$};
+  \draw[thick,domain=-3.6:5.6,samples=101,smooth] plot (\x,{1/(pi*(1+(\x-1)*(\x-1)))});
+  \draw[thick,dashed,domain=-3.6:5.6,samples=101,smooth] plot (\x,{2/(pi*(4+(\x-1)*(\x-1)))});
+  \draw[thick] (2.65,.32) -- ++(.78,0) node[right] {$s=1$};
+  \draw[thick,dashed] (2.65,.24) -- ++(.78,0) node[right] {$s=2$};
+\end{tikzpicture}
+\caption{位置同为 $a=1$ 的两条柯西密度曲线. 尺度加倍时，峰高减半，四分位距加倍.}
+\end{figure}
+
+对独立柯西变量求和，或对一个柯西变量取倒数、作正尺度变换，结果都可由新位置和新尺度描述，分别见\badgeref{CauchyC}{性质 C}、\badgeref{CauchyI}{性质 I} 与\badgeref{CauchyS}{性质 S}. 从分位数生成观测的方法见\badgeref{CauchyV}{性质 V}.
+
+柯西在 1853 年的论文中把各次观测的误差组成加权和，并用余弦变换研究和的分布\cite{ch12cauchy1853}. 对今天以他命名的误差律，独立重复观测的算术平均仍有原来的尺度. 这解释了泊松较早研究的误差平均问题为何需要尾部假设\cite{ch12poisson1824}.
+
+\begin{derivation}
+由\edgeref{StandardcauchyCauchy}{仿射命题}，在密度积分中令 $z=(x-a)/s$，雅可比与尺度因子抵消. 因此
+\begin{align*}
+ \int_{\mathbb R} f_{a,s}(x)\,dx&=\int_{\mathbb R}f_0(z)\,dz=1,\\
+ F(x)&=F_0((x-a)/s)\\
+ &=\tfrac12+\pi^{-1}\arctan((x-a)/s).
+\end{align*}
+令 $F(x)$ 分别等于 $1/4,1/2,3/4$，解得 $a-s,a,a+s$. 对仿射变换取特征函数并计算关于位置的绝对幂矩，有
+\begin{align*}
+ \mathbb E e^{itX}&=e^{ita}\varphi_Z(st)\\
+ &=e^{ita-s|t|},\qquad t\in\mathbb R,\\
+ \mathbb E|X-a|^p&=s^p\mathbb E|Z|^p\\
+ &=s^p\sec(\pi p/2),\qquad -1<p<1.
+\end{align*}
+$X$ 在原点的密度严格为正，两尾均与 $|x|^{-2}$ 同阶，故即使 $a\ne0$，关于原点的绝对矩也有同样的存在区间. 均值、方差、偏度、原峰度与超额峰度均无定义. 取 $t\ne0$，$\mathbb E e^{tX}=e^{ta}\mathbb E e^{tsZ}=\infty$，仅 $M_X(0)=1$ 有限.
+\end{derivation}
+
+\paragraph{指数族与充分性}
+固定 $s=1$，令 $a$ 变化. 若此子族嵌入有限维指数族，各位置的对数密度连同常数函数必在一个有限维线性空间中（计入公共基底的对数）. 然而对任意多个不同 $a_j$，若其对数密度的线性组合为常数，对 $x$ 求导即有
+\begin{align*}
+ \sum_j c_j\,\frac{2(x-a_j)}{(x-a_j)^2+1}=0.
+\end{align*}
+这是有理函数恒等式，每一项在 $a_j+i$ 处有自己独有的简单极点，故每个 $c_j=0$. 原族因此也不属有限维指数族. 对独立同分布样本，样本似然是对称函数，故次序统计量的全体充分. 为证最小充分性，设等长样本 $\boldsymbol x,\boldsymbol y$ 的似然比与参数无关. 固定 $s=1$ 并写出分母多项式，
+\begin{align*}
+ P_{\boldsymbol x}(a)&=\prod_{j=1}^n[(a-x_j)^2+1],\\
+ \frac{L(a,1;\boldsymbol x)}{L(a,1;\boldsymbol y)}
+ &=\frac{P_{\boldsymbol y}(a)}{P_{\boldsymbol x}(a)}.
+\end{align*}
+两组首一多项式必成比例，比较首项系数知相等. 由上半平面的根 $x_j+i$ 及其重数可重建无序样本. 反向蕴含由乘积的对称性可知，再用似然比判据即可.
+
+\paragraph{参数估计}
+普通原点矩不能提供矩估计. 由分位数公式可用样本中位数和半四分位距分别估计 $a,s$. 对独立同分布的完整观测 $x_1,\ldots,x_n$，置 $D_j=(x_j-a)^2+s^2$. 对数似然及其内部极值方程为
+\begin{align*}
+ \ell(a,s)&=n\log(s/\pi)-\sum_j\log D_j,\\
+ 0&=\partial_a\ell=\sum_j\frac{2(x_j-a)}{D_j},\\
+ 0&=\partial_s\ell=\frac ns-\sum_j\frac{2s}{D_j}.
+\end{align*}
+当每个观测值的重数均小于 $n/2$ 时，最大值在内部取得. 事实上 $s\to\infty$ 时每个密度至多 $1/(\pi s)$. $|a|\to\infty$ 时由 $D_j\ge2s|x_j-a|$ 得似然也趋零. 设观测值 $b$ 的重数为 $m$. 当 $a\to b$、$s\downarrow0$ 时，与 $b$ 相等的观测各有 $D_j\ge s^2$，其余的 $D_j$ 趋于正数 $(x_j-b)^2$. 因而
+\begin{align*}
+ L(a,s)&=\frac{s^n}{\pi^n[(b-a)^2+s^2]^m}
+           \prod_{j:x_j\ne b}D_j^{-1}
+         =O(s^{n-2m}),\\
+ L(b,s)&=\frac{s^{n-2m}}{\pi^n}
+           \prod_{j:x_j\ne b}\frac{1}{(x_j-b)^2+s^2}
+         \sim c_b s^{n-2m},\\
+ c_b&=\pi^{-n}\prod_{j:x_j\ne b}(x_j-b)^{-2}>0 .
+\end{align*}
+若 $a$ 的有限极限避开全部观测，乘积为 $O(s^n)$. 因而各重数均小于 $n/2$ 时，似然在边界趋零，可在紧子集上取最大值，解上述方程并比较似然即可. 若有 $m>n/2$，则 $n-2m<0$，沿 $a=b$ 的渐近式表明似然趋于无穷.
+
+恰有一半观测等于 $b$ 时，将它们逐一与其余的 $y\ne b$ 配对. 恒等式
+\begin{align*}
+ [(b-a)^2+s^2][(y-a)^2+s^2]-s^2(b-y)^2
+ =[(b-a)(y-a)+s^2]^2
+\end{align*}
+说明每对的似然至多为 $1/[\pi^2(b-y)^2]$. 令 $a=b$、$s\downarrow0$ 可同时逼近各对的上界. 若其余观测全等于同一 $y$，则 $(b-a)(y-a)+s^2=0$ 的整个上半圆都取到最大值. 若其余观测含不同值，各对的等号不能同时成立，只有边界上确界.
+
+\begin{proposition*}[卷积性质 C]
+\refstepcounter{udrbadge}\label{badge:CauchyC}%
+\textup{(\theudrbadge)}\enspace
+设 $X_j\sim C(a_j,s_j)$，$j=1,\ldots,n$，且各变量相互独立. 则 $\sum_j X_j\sim C(\sum_j a_j,\sum_j s_j)$.
+\end{proposition*}
+\begin{proof}
+令 $T=\sum_{j=1}^n X_j$. 独立性给出乘积，而柯西特征函数的指数恰好对两个参数都是线性的，
+\begin{align*}
+ \varphi_T(t)&=\prod_{j=1}^n\varphi_{X_j}(t)\\
+ &=\prod_{j=1}^n\exp(ia_jt-s_j|t|)\\
+ &=\exp\!\left(it\sum_{j=1}^n a_j-|t|\sum_{j=1}^n s_j\right).
+\end{align*}
+由特征函数唯一性即得结论. 同分布时用 $t/n$ 代入，$\overline X\sim C(a,s)$，增加观测次数也没有缩小样本平均的四分位距.
+\end{proof}
+\textbf{注.} 上述特征函数相乘给出了任意正尺度下的卷积封闭公式.
+
+\begin{proposition*}[倒数性质 I]
+\refstepcounter{udrbadge}\label{badge:CauchyI}%
+\textup{(\theudrbadge)}\enspace
+设 $X\sim C(a,s)$，$d=a^2+s^2$. 则 $1/X\sim C(a/d,s/d)$.
+\end{proposition*}
+\begin{proof}
+除去零概率的零点，在两个开半轴上分别换元. 对 $y\ne0$，
+\begin{align*}
+ f_{1/X}(y)&=y^{-2}f_{a,s}(1/y)\\
+ &=\frac{s}{\pi[(1-ay)^2+s^2y^2]}.
+\end{align*}
+为读出参数，先将分母配方，
+\begin{align*}
+ (1-ay)^2+s^2y^2&=dy^2-2ay+1\\
+ &=d\left[(y-a/d)^2+(s/d)^2\right],\\
+ f_{1/X}(y)&=\frac{s/d}{\pi[(y-a/d)^2+(s/d)^2]}.
+\end{align*}
+$d>0$，故新尺度为正，支持仍为实线.
+\end{proof}
+\textbf{译注.} 原站倒数条目给出了变换思路和结论，配方这一步同时确定了新位置与新尺度.
+
+\begin{proposition*}[正尺度性质 S]
+\refstepcounter{udrbadge}\label{badge:CauchyS}%
+\textup{(\theudrbadge)}\enspace
+对 $k>0$，若 $X\sim C(a,s)$，则 $kX\sim C(ka,ks)$.
+\end{proposition*}
+\begin{proof}
+写 $Z=(X-a)/s$，则 $kX=ka+(ks)Z$，其中 $ks>0$. 对 $y\in\mathbb R$，
+\begin{align*}
+ F_{kX}(y)&=F_X(y/k)\\
+ &=\frac12+\frac1\pi\arctan\frac{y/k-a}{s}\\
+ &=\frac12+\frac1\pi\arctan\frac{y-ka}{ks}.
+\end{align*}
+这正是 $C(ka,ks)$ 的分布函数.
+\end{proof}
+\textbf{译注.} 原站尺度证明中由密度求分布函数的积分下限应为 $-\infty$. 从 $0$ 积到 $x$ 得到的是 $F(x)-F(0)$.
+
+\begin{proposition*}[反演生成 V]
+\refstepcounter{udrbadge}\label{badge:CauchyV}%
+\textup{(\theudrbadge)}\enspace
+若 $U$ 在 $(0,1)$ 上均匀，则 $a-s\cot(\pi U)\sim C(a,s)$.
+\end{proposition*}
+\begin{proof}
+由于 $s>0$，分位数也随变量作同一仿射变换. 对 $0<u<1$ 有
+\begin{align*}
+ F(x)=u&\iff F_0((x-a)/s)=u,\\
+ Q(u)&=a+sQ_0(u)\\
+ &=a-s\cot(\pi u).
+\end{align*}
+此函数严格递增，故 $Q(U)$ 具有所求分布.
+\end{proof}
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.95cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{cauchy}{\shortstack[c]{柯西\\[-1pt]$C(a,s)$}}};
+  \node[udrnode,box] (src0) at (-4.6,0) {\distref{standard_cauchy}{\shortstack[c]{标准柯西\\[-1pt]$C(0,1)$}}};
+  \draw[udrin,udrtrans] (src0.east) -- (hub.west);
+  \node[udrnode,box] (dst0) at (4.6,0.8) {\distref{arctangent}{\shortstack[c]{反正切\\[-1pt]$\mathrm{AT}(\lambda,\phi)$}}};
+  \draw[udrout,udrtrans] ([yshift=0.2cm]hub.east) -- (dst0.west);
+  \node[udrnode,box] (dst1) at (4.6,-0.8) {\distref{standard_cauchy}{\shortstack[c]{标准柯西\\[-1pt]$C(0,1)$}}};
+  \draw[udrout,udrspecial] ([yshift=-0.2cm]hub.east) -- (dst1.west);
+\end{scope}
+\end{udrgraph}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\toprule
+序号 & 来源分布 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{standard_cauchy}{\shortstack[c]{标准柯西\\[-1pt]$C(0,1)$}} & 变换 & $Z\sim C(0,1)$，$a\in\mathbb R,\ s>0$ 时，$a+sZ\sim C(a,s)$. & \edgeref{StandardcauchyCauchy}{9.1-1} \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\Needspace{8\baselineskip}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\toprule
+序号 & 目标分布 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{arctangent}{\shortstack[c]{反正切\\[-1pt]$\mathrm{AT}(\lambda,\phi)$}} & 变换 & $X\sim C(a,s)$，$s>0$ 时，给定 $X>0$ 得 $\mathrm{AT}(1/s,a)$. & \edgeref{CauchyArctangent}{9.2-1} \\
+\addlinespace[.5ex]
+2 & \distref{standard_cauchy}{\shortstack[c]{标准柯西\\[-1pt]$C(0,1)$}} & 特例 & 在 $C(a,s)$ 中取 $a=0,\ s=1$，得 $C(0,1)$. & \edgeref{CauchyStandardcauchy}{9.2-2} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[出边 1：正半轴上的条件律]
+\refstepcounter{udredge}\label{edge:CauchyArctangent}%
+\textup{(\theudredge)}\enspace
+若 $X\sim C(a,s)$，给定 $X>0$ 的条件律为反正切分布，UDR 参数为 $\lambda=1/s$、$\phi=a$.
+\end{proposition*}
+\begin{proof}
+在实线上先计算保留概率. 记 $D=\pi/2+\arctan(a/s)\in(0,\pi)$，则
+\begin{align*}
+ \Pr(X>0)&=1-F(0)\\
+ &=\tfrac12+\pi^{-1}\arctan(a/s)=D/\pi.
+\end{align*}
+在正半轴上把原密度除以此概率，再以 $\lambda=1/s,\ \phi=a$ 改写，
+\begin{align*}
+ f_{X\mid X>0}(x)&=\frac{\pi}{D}f_{a,s}(x)\\
+ &=\frac{s}{D[(x-a)^2+s^2]}\\
+ &=\frac{\lambda}{D[1+\lambda^2(x-\phi)^2]},\qquad x>0.
+\end{align*}
+负半轴密度为零，零点无原子. 这是对一个变量取条件律. 若通过重复试验抽样，各次重新抽取独立的 $X$，保留第一个正值即可.
+\end{proof}
+
+\begin{proposition*}[出边 2：一般柯西的标准特例]
+\refstepcounter{udredge}\label{edge:CauchyStandardcauchy}%
+\textup{(\theudredge)}\enspace
+柯西族取 $a=0,s=1$ 即为标准柯西律.
+\end{proposition*}
+\begin{proof}
+把位置与尺度同时固定，对每个 $x\in\mathbb R$ 都有
+\begin{align*}
+ \left.f_{a,s}(x)\right|_{a=0,s=1}
+ &=\frac{1}{\pi[(x-0)^2+1]}\\
+ &=f_0(x).
+\end{align*}
+这是参数特例，无须对观测作任何运算. 给定任意 $a,s$ 时，变换 $(X-a)/s$ 也产生标准律，但需对每个观测实行变换.
+\end{proof}
+
+\clearpage
+\subsection{反正切分布}
+\label{dist:arctangent}
+
+若寿命只能取正值，可以保留柯西模型在正半轴上的形状，再校准总质量. 这种\edgeref{CauchyArctangent}{条件化}给出\newterm{ch12arctan}{反正切分布}{arctangent distribution}. 也可以在一段角度区间上均匀取角，对其正切值先作伸缩再平移.
+
+UDR 的 $\lambda>0$ 是母柯西分布尺度 $s=1/\lambda$ 的倒数，$\phi\in\mathbb R$ 是母分布的位置. 记 $B=\arctan(\lambda\phi)$，$D=\pi/2+B\in(0,\pi)$. 以下用 $\mathrm{AT}(\lambda,\phi)$ 表示这一条件律，其密度为
+\begin{align*}
+ f(x)&=\begin{cases}
+ \dfrac{\lambda}{D[1+\lambda^2(x-\phi)^2]},&x\ge0,\\
+ 0,&x<0.
+ \end{cases}
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.15cm,y=5.6cm,font=\footnotesize]
+  \draw[->] (-1.35,0) -- (6.25,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,.52) node[above] {$f(x)$};
+  \foreach \x in {0,1,3,5} \draw (\x,0) -- ++(0,-2pt) node[below] {$\x$};
+  \draw (0,{4/(3*pi)}) -- ++(-2pt,0) node[left] {$4/(3\pi)$};
+  \draw[thick] (-1.25,0) -- (0,0);
+  \draw[thick,domain=0:6,samples=91,smooth] plot (\x,{4/(3*pi*(1+(\x-1)*(\x-1)))});
+  \fill (0,{2/(3*pi)}) circle[radius=1.2pt];
+\end{tikzpicture}
+\caption{反正切密度，$\lambda=1,\ \phi=1$. 保留的正半轴原有概率为 $3/4$，密度因此乘以 $4/3$.}
+\end{figure}
+
+改变寿命的计量单位会同时改变 $\lambda$ 和 $\phi$，见\badgeref{ArctangentS}{性质 S}. 条件化把角度区间的左端移到 $-B$，从这段区间均匀取角就得到\badgeref{ArctangentV}{反演生成公式}.
+
+Glen 与 Leemis 于 1997 年从反正切函数构造生存函数，以描述失效率先升后降的寿命，并用轴承失效时间作例子\cite{ch12glenleemis1997}. 论文以生存函数的形式给模型命名，也指出它等价于在零处左截断的柯西分布.
+
+\begingroup\setlength{\emergencystretch}{1em}
+\begin{derivation}
+换元 $v=\arctan((x-\phi)/s)$，则正半轴对应 $-B<v<\pi/2$. 雅可比正好消去柯西核，
+\begin{align*}
+ x&=\phi+s\tan v,\\
+ f(x)\,dx&=\frac{s\sec^2 v}{sD(1+\tan^2v)}\,dv=\frac{dv}{D},\\
+ \int_0^\infty f(x)\,dx&=\frac1D\int_{-B}^{\pi/2}dv=1.
+\end{align*}
+积分至 $x$ 对应的角即得分布函数，
+\begin{align*}
+ F(x)&=\begin{cases}
+ 0,&x<0,\\
+ [\arctan(\lambda(x-\phi))+B]/D,&x\ge0.
+ \end{cases}
+\end{align*}
+从寿命的角度看，更自然的问题是物件已工作到 $x$ 时的瞬时失效率. 令 $v_x=\arctan((x-\phi)/s)$，则尚未失效所对应的角区间长度为 $\pi/2-v_x$. 因而对 $x\ge0$，
+\begin{align*}
+ S(x)&=\Pr(X>x)=\frac{\pi/2-v_x}{D},\\
+ h(x)&=\frac{f(x)}{S(x)}\\
+ &=\frac{s}{[(x-\phi)^2+s^2](\pi/2-v_x)}.
+\end{align*}
+截断改变了生存概率，密度与生存概率中的归一化因子却在失效率的比值中相消.
+
+在同一个角区间上积分也可求变换. 对 $\operatorname{Re}z\le0$，被积指数的模不超过 $1$，故
+\begin{align*}
+ H(z)&=\mathbb E e^{zX}\\
+ &=D^{-1}\int_{-B}^{\pi/2}\exp[z(\phi+s\tan v)]\,dv,\\
+ M_X(t)&=H(t),\qquad t\le0,\\
+ \varphi_X(t)&=H(it),\qquad t\in\mathbb R.
+\end{align*}
+右尾 $f(x)\sim s/(Dx^2)$，故 $t>0$ 时矩母积分发散. 又 $f(0)>0$，与右尾的可积条件合起来，$\mathbb E X^p$ 有限当且仅当 $-1<p<1$. 因为变量非负，均值发散到 $+\infty$，方差、偏度、原峰度和超额峰度均无定义.
+
+在负实轴上还可用指数积分求矩母函数. 令 $q>0$、$c=-\phi+is$. 由 $c-\bar c=2is$，正半轴上的密度可分解为
+\begin{align*}
+ f(x)&=\frac{s}{D(x+\bar c)(x+c)}
+      =\frac{1}{2iD}\left(\frac1{x+\bar c}-\frac1{x+c}\right).
+\end{align*}
+以 $E_1(z)$ 表示 $\int_z^\infty e^{-v}\,dv/v$ 从正实轴延拓到负实轴割平面的主支. 对正实 $c$ 换元，再对 $c$ 作解析延拓，有
+\begin{align*}
+ K_q(c)&=\int_0^\infty\frac{e^{-qx}}{x+c}\,dx\\
+ &=e^{qc}E_1(qc),\\
+ M_X(-q)&=\int_0^\infty e^{-qx}f(x)\,dx
+          =\frac{K_q(\bar c)-K_q(c)}{2iD}\\
+         &=-\frac{\operatorname{Im}K_q(c)}{D}.
+\end{align*}
+末式用到 $K_q(\bar c)=\overline{K_q(c)}$. 对任意实频率，用上述角积分直接计算 $H(it)$ 即可避开复对数支路的选择.
+
+分数阶矩还能区分尺度与形状. 令 $r=(\phi^2+s^2)^{1/2}$，于是 $\phi=-r\cos D$、$s=r\sin D$. 写 $w=x/r$ 后，分母中的二次式化为 $w^2+2w\cos D+1$. 对 $-1<p<0$，分解为两个一次因子，以 $\int_0^\infty w^p/(w+c)\,dw=-\pi c^p/\sin(\pi p)$ 计算（先取 $c>0$ 用贝塔积分，再在割平面上解析延拓，复幂取主值）. 从而
+\begin{align*}
+ \mathbb E X^p
+ &=\frac{r^p}{2iD}\int_0^\infty w^p
+ \left(\frac{1}{w+e^{-iD}}-\frac{1}{w+e^{iD}}\right)dw\\
+ &=r^p\frac{\pi\sin(pD)}{D\sin(\pi p)}.
+\end{align*}
+标准化变量 $W=X/r$ 的密度在 $w\mapsto1/w$ 并乘雅可比后不变，所以 $\mathbb E W^p=\mathbb E W^{-p}$，同式延至 $0<p<1$，在 $p=0$ 取连续值 $1$.
+\end{derivation}
+\endgroup
+
+\textbf{译注.} 条目将 $\lambda$ 称为正的位置参数. 密度及尺度命题表明 $\lambda$ 量纲是寿命的倒数，可平移的母柯西位置是 $\phi$. 条目所述的“矩不存在”要限定阶数，正的一阶矩准确地说发散到 $+\infty$.
+
+\paragraph{指数族与充分性}
+对独立同分布的正值样本 $\boldsymbol x$，记 $P_{\boldsymbol x}(\phi,s)=\prod_{j=1}^n[(x_j-\phi)^2+s^2]$. 比较两个等长样本的似然，归一化因子相消，
+\begin{align*}
+ \frac{L(\phi,s;\boldsymbol x)}{L(\phi,s;\boldsymbol y)}
+ &=\frac{(s/D)^n/P_{\boldsymbol x}(\phi,s)}{(s/D)^n/P_{\boldsymbol y}(\phi,s)}
+   =\frac{P_{\boldsymbol y}(\phi,s)}{P_{\boldsymbol x}(\phi,s)}.
+\end{align*}
+若此比值恒为 $k$，固定 $s=1$ 后，等式两边关于 $\phi$ 的最高次项系数给出 $k=1$，于是
+\begin{align*}
+ P_{\boldsymbol y}(\phi,1)&=kP_{\boldsymbol x}(\phi,1)=P_{\boldsymbol x}(\phi,1),\\
+ \prod_{j=1}^n[(\phi-y_j)^2+1]&=\prod_{j=1}^n[(\phi-x_j)^2+1].
+\end{align*}
+两边在上半平面的根及其重数相同，故两组样本排序后相同. 反之，观测值的排列保持似然，故全体次序统计量最小充分.
+
+固定 $s=1$，归一化因子与 $x$ 无关. 对任意位置 $\phi$ 有
+\begin{align*}
+ \frac{d}{dx}\log f_{\phi,1}(x)&=-\frac{2(x-\phi)}{(x-\phi)^2+1},\qquad x>0.
+\end{align*}
+若不同位置的对数密度的线性组合为常数，求导便得一个在 $(0,\infty)$ 上为零的有理函数，它必恒等于零. 每一项在其独有的 $\phi+i$ 处有简单极点，故每个系数都为零. 不同位置可任取多个，而有限维指数族的对数密度连同公共基底的对数只能张成有限维空间，故截断后的族也不属有限维指数族.
+
+\paragraph{矩估计与似然估计}
+普通一、二阶矩法不可用. 固定 $0<p<1$，可用阶数为 $p$ 和 $-p$ 的两个矩作估计. 设 $m_\pm=n^{-1}\sum_j x_j^{\pm p}$，将经验矩与总体矩分别相等，先取比，再取几何平均，消去另一未知量，
+
+\begin{align*}
+ m_+/m_-&=\widehat r^{2p},\\
+ \widehat r&=(m_+/m_-)^{1/(2p)},\\
+ \sqrt{m_+m_-}&=\frac{\pi\sin(p\widehat D)}{\widehat D\sin(\pi p)}.
+\end{align*}
+最后一式的右端在 $(0,\pi)$ 从 $\pi p/\sin(\pi p)$ 严格降到 $1$（$\sin v/v$ 在 $(0,\pi)$ 严格递减）. 左端在这两个界之间才有唯一内部解，继而取 $\widehat\phi=-\widehat r\cos\widehat D$、$\widehat\lambda=1/(\widehat r\sin\widehat D)$.
+
+对无删失正观测令 $Q_j=(x_j-\phi)^2+s^2$、$r^2=\phi^2+s^2$. 由 $D_\phi=s/r^2$、$D_s=-\phi/r^2$ 得
+\begin{align*}
+ \ell&=n\log s-n\log D-\sum_j\log Q_j,\\
+ \partial_\phi\ell&=\sum_j\frac{2(x_j-\phi)}{Q_j}-\frac{ns}{Dr^2},\\
+ \partial_s\ell&=\frac ns-\sum_j\frac{2s}{Q_j}+\frac{n\phi}{Dr^2}.
+\end{align*}
+内部极大值可数值求解两个得分为零的方程，回代比较似然. 忽略 $D$ 的导数会把条件抽样误当作无截断抽样. 为判定全局最大值，改用 $(r,D)$，则
+\begin{align*}
+ f(x)=\frac{r(\sin D/D)}{x^2+2rx\cos D+r^2},\qquad x>0.
+\end{align*}
+对固定正观测，$r\to0$ 或 $r\to\infty$ 时密度一致趋零，因为分母至少为 $(x-r)^2$. 在 $r$ 有有限正极限时，还须分别考察 $D$ 的两个端点.
+\begin{enumerate}
+\item $r\to b>0$，$D\downarrow0$ 时，密度趋于 $b/(x+b)^2$. 将各观测的极限密度相乘，取对数并求导，得
+\begin{align*}
+ \ell_0(b)&=n\log b-2\sum_{j=1}^n\log(x_j+b),\\
+ b\ell_0'(b)&=n-2\sum_{j=1}^n\frac{b}{x_j+b}.
+\end{align*}
+因 $x_j>0$，每个 $b/(x_j+b)$ 随 $b$ 从 $0$ 到 $\infty$ 严格递增至 $1$. 因此 $b\ell_0'(b)$ 从 $n$ 严格递减至 $-n$，其唯一零点满足 $\sum_j b/(x_j+b)=n/2$. 在该点两侧 $\ell_0'$ 由正变负，故此处取得边界最大值. 该极限密度本身不在原参数空间内.
+\item $r\to b>0$，$D\uparrow\pi$ 时，$\phi\to b$、$s\downarrow0$，条件化因子 $\pi/D\to1$. 由\distref{cauchy}{柯西似然}的重数判别，观测值 $b$ 的重数小于 $n/2$ 时似然趋零，大于 $n/2$ 时可使似然无界. 恰等于 $n/2$ 时，配对上界的乘积就是此处的边界上确界，沿 $\phi=b$ 逼近.
+\end{enumerate}
+以上边界值须与所有内部候选值比较. 若上确界仅能在边界逼近，原模型没有极大似然估计.
+
+\begin{proposition*}[正尺度性质 S]
+\refstepcounter{udrbadge}\label{badge:ArctangentS}%
+\textup{(\theudrbadge)}\enspace
+对 $k>0$，$kX$ 的反正切参数从 $(\lambda,\phi)$ 变为 $(\lambda/k,k\phi)$.
+\end{proposition*}
+\begin{proof}
+$k>0$ 保持正半轴. 新参数的乘积 $(\lambda/k)(k\phi)=\lambda\phi$，所以新归一化因子仍为 $D$. 对 $y>0$ 有
+\begin{align*}
+ f_{kX}(y)&=k^{-1}f_X(y/k)\\
+ &=\frac{\lambda/k}{D[1+\lambda^2(y/k-\phi)^2]}\\
+ &=\frac{\lambda/k}{D[1+(\lambda/k)^2(y-k\phi)^2]}.
+\end{align*}
+负半轴上的密度仍为零.
+\end{proof}
+
+\begin{proposition*}[反演生成 V]
+\refstepcounter{udrbadge}\label{badge:ArctangentV}%
+\textup{(\theudrbadge)}\enspace
+若 $U$ 在 $(0,1)$ 上均匀，则 $X=\phi+s\tan(DU-B)$ 服从所述反正切律.
+\end{proposition*}
+\begin{proof}
+$DU-B$ 在 $(-B,\pi/2)$ 均匀，正切在这个区间严格递增. 对 $0<u<1$，
+\begin{align*}
+ F(x)=u&\iff\arctan((x-\phi)/s)=Du-B,\\
+ Q(u)&=\phi+s\tan(Du-B),\\
+ F(Q(u))&=\frac{Du-B+B}{D}=u.
+\end{align*}
+左、右端点的极限分别为 $0$ 和 $+\infty$，所以 $Q(U)$ 取遍所需的正半轴.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.95cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{arctangent}{\shortstack[c]{反正切\\[-1pt]$\mathrm{AT}(\lambda,\phi)$}}};
+  \node[udrnode,box] (src0) at (-4.6,0) {\distref{cauchy}{\shortstack[c]{柯西\\[-1pt]$C(a,s)$}}};
+  \draw[udrin,udrtrans] (src0.east) -- (hub.west);
+\end{scope}
+\end{udrgraph}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\toprule
+序号 & 来源分布 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{cauchy}{\shortstack[c]{柯西\\[-1pt]$C(a,s)$}} & 变换 & $X\sim C(a,s)$，$s>0$ 时，给定 $X>0$ 得 $\mathrm{AT}(1/s,a)$. & \edgeref{CauchyArctangent}{9.2-1} \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\subsection{双曲正割分布}
+\label{dist:hyperbolic_secant}
+
+由\badgeref{StandardcauchyI}{标准柯西分布的倒数性质}，若 $Z\sim C(0,1)$，则 $|Z|$ 与 $1/|Z|$ 同分布. 由于 $\log(1/|Z|)=-\log|Z|$，$Y=\log|Z|/\pi$ 的分布关于零对称. 由此得到的\newterm{ch12sech}{双曲正割分布}{hyperbolic secant distribution}具有指数衰减的双尾. 以下写 $\operatorname{sech}v=1/\cosh v$.
+
+常用的单位方差变量 $W=2Y$ 的密度为 $\tfrac12\operatorname{sech}(\pi w/2)$. UDR 采用的是 $Y$ 的分布，记作 $\mathrm{HS}$，其密度为
+\begin{align*}
+ f_Y(y)&=\operatorname{sech}(\pi y)=\frac{2}{e^{\pi y}+e^{-\pi y}},\qquad y\in\mathbb R.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.8cm,y=2.6cm,font=\footnotesize]
+  \draw[->] (-2.28,0) -- (2.32,0) node[right] {$y$};
+  \draw[->] (0,0) -- (0,1.22) node[above] {$f_Y(y)$};
+  \foreach \x in {-2,-1,0,1,2} \draw (\x,0) -- ++(0,-2pt) node[below] {$\x$};
+  \draw (0,1) -- ++(-2pt,0) node[above left,inner sep=2pt] {$1$};
+  \draw[thick,domain=-2.2:2.2,samples=101,smooth] plot (\x,{2/(exp(pi*\x)+exp(-pi*\x))});
+\end{tikzpicture}
+\caption{UDR 尺度的双曲正割密度. 对数把正、负斜率的绝对值映到同一条实线上.}
+\end{figure}
+
+密度在零点达到最大值；对称性和密度处处为正又说明零是唯一中位数. 对数绝对值的分布函数可以逐步解回原变量，见\badgeref{HyperbolicsecantV}{反演生成命题}.
+
+Baten 在 1934 年研究了密度为 $(2h)^{-1}\operatorname{sech}(\pi x/(2h))$ 的独立变量之和\cite{ch12baten1934}. 论文标题直接列出了这个密度，分布名称“双曲正割”也来自密度的函数形式. 取 $h=1/2$ 就得到 UDR 的尺度，取 $h=1$ 则得到单位方差尺度. 这篇论文提供了早期使用实例，首创者的归属还须另有文献才能确定.
+
+\begin{derivation}
+由\edgeref{StandardcauchyHyperbolicsecant}{对数绝对值命题}，取 $v=e^{\pi y}$ 把归一化积分化为半条柯西曲线下的面积，
+\begin{align*}
+ \int_{-\infty}^y\operatorname{sech}(\pi u)\,du
+ &=\frac2\pi\int_0^{e^{\pi y}}\frac{dv}{1+v^2}\\
+ &=\frac2\pi\arctan(e^{\pi y})=F_Y(y),\\
+ F_Y(+\infty)-F_Y(-\infty)&=1.
+\end{align*}
+原点附近 $f_Y(y)\to1$，尾部 $f_Y(y)\sim2e^{-\pi|y|}$，所以绝对幂矩有限当且仅当 $p>-1$. 指数矩要求 $|t|<\pi$，域外发散，连两个端点也不能包括，因为至少有一侧的被积函数趋于正的常数. 写回 $Y=\log|Z|/\pi$，实指数矩化成前面求出的幂矩，
+\begin{align*}
+ M_Y(t)&=\mathbb E|Z|^{t/\pi}\\
+ &=\sec(t/2),\qquad |t|<\pi.
+\end{align*}
+对纯虚指数，用同一个贝塔积分，其两个参数的实部均为 $1/2$，
+\begin{align*}
+ \varphi_Y(t)&=\frac1\pi\int_0^\infty\frac{v^{(it/\pi-1)/2}}{1+v}\,dv\\
+ &=\frac1{\cos(it/2)}\\
+ &=\operatorname{sech}(t/2),\qquad t\in\mathbb R.
+\end{align*}
+密度关于零对称，各奇数阶矩均为零，特别是均值和偏度均为零. 在矩母函数的收敛域内逐阶求导，得
+\begin{align*}
+ M_Y(t)&=1+t^2/8+5t^4/384+O(t^6),\\
+ \operatorname{Var}Y&=M_Y''(0)=1/4,\\
+ \mathbb E Y^4&=M_Y^{(4)}(0)=5/16,\\
+ \frac{\mathbb E Y^4}{(\operatorname{Var}Y)^2}&=\frac{5/16}{(1/4)^2}=5.
+\end{align*}
+原峰度为 $5$，超额峰度为 $2$.
+\end{derivation}
+
+\textbf{译注.} 原站主条目的变换公式混用了积分变量与变换参数，分位数也与所列分布函数不相合. 对该条目明确给出的密度，正确变换见上式，正确分位数见下述命题. 方差 $1$ 对应 $2Y$. 峰度栏的 $2$ 是超额峰度，不能放在标准化四阶矩的等号右边.
+
+\paragraph{固定律与充分性}
+独立样本的似然只是已知数 $\prod_j\operatorname{sech}(\pi y_j)$，因此常数统计量最小充分，模型是零维指数族. 矩法与似然法都无参数需要估计. 若另将 $e^{ty}f(y)/M_Y(t)$ 用作密度，$|t|<\pi$ 才定义了一个有自由参数的自然指数族. 它的存在解释了矩母函数的作用，并不改变图中节点的参数个数.
+
+\begin{proposition*}[反演生成 V]
+\refstepcounter{udrbadge}\label{badge:HyperbolicsecantV}%
+\textup{(\theudrbadge)}\enspace
+若 $U$ 在 $(0,1)$ 上均匀，则 UDR 尺度的双曲正割变量可取为
+\begin{align*}
+ Y=\frac1\pi\log\tan(\pi U/2).
+\end{align*}
+\end{proposition*}
+\begin{proof}
+对 $0<u<1$ 依次消去反正切与指数，
+\begin{align*}
+ F(y)=u &\iff \arctan(e^{\pi y})=\pi u/2\\
+ &\iff e^{\pi y}=\tan(\pi u/2),\\
+ Q(u)&=\pi^{-1}\log\tan(\pi u/2).
+\end{align*}
+此区间上正切严格为正，所得函数严格递增且遍及实线. 因此 $\Pr(Q(U)\le y)=F(y)$.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.95cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{hyperbolic_secant}{\shortstack[c]{双曲正割\\[-1pt]$\mathrm{HS}$}}};
+  \node[udrnode,box] (src0) at (-4.6,0) {\distref{standard_cauchy}{\shortstack[c]{标准柯西\\[-1pt]$C(0,1)$}}};
+  \draw[udrin,udrtrans] (src0.east) -- (hub.west);
+\end{scope}
+\end{udrgraph}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\toprule
+序号 & 来源分布 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{standard_cauchy}{\shortstack[c]{标准柯西\\[-1pt]$C(0,1)$}} & 变换 & $Z\sim C(0,1)$ 时，$\log|Z|/\pi$ 在实线上的密度为 $\operatorname{sech}(\pi y)$. & \edgeref{StandardcauchyHyperbolicsecant}{9.1-2} \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\subsection{冯·米塞斯分布}
+\label{dist:von_mises}
+
+指南针的读数 $1^\circ$ 与 $359^\circ$ 只相隔 $2^\circ$，而这两个数字的算术平均却是 $180^\circ$. 对\newterm{ch12vonmises}{冯·米塞斯分布}{von Mises distribution}，先把角映到单位圆，再对单位向量取平均，方向与集中程度才不依赖于读数的切口. 以下角度一律用弧度，密度相对于弧长 $d\theta$.
+
+在圆 $\mathbb R/(2\pi\mathbb Z)$ 上取切口 $0$. UDR 把集中度 $k$ 写在方向 $\mu_0$ 前面，本文用 $\mathrm{VM}(\mu,\kappa)$，其中 $\kappa=|k|$. 若 $k\ge0$ 则 $\mu=\mu_0$，若 $k<0$ 则 $\mu=\mu_0+\pi$，方向均按模 $2\pi$ 取值. $I_0(\kappa)$ 是 $e^{\kappa\cos v}$ 在一周上的平均值，于是代表元的密度为
+\begin{align*}
+ f(\theta)&=\frac{\exp\{\kappa\cos(\theta-\mu)\}}{2\pi I_0(\kappa)},
+ \qquad 0\le\theta<2\pi,\quad \kappa\ge0,\quad\mu\in\mathbb R/(2\pi\mathbb Z).
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.2cm,y=6.9cm,font=\footnotesize]
+  \draw[->] (-.18,0) -- (6.84,0) node[right] {$\theta$};
+  \draw[->] (0,0) -- (0,.41) node[above] {$f(\theta)$};
+  \foreach \x/\lab in {0/0,1.5708/{\pi/2},3.14159/{\pi},4.71239/{3\pi/2},6.28318/{2\pi}}
+    \draw (\x,0) -- ++(0,-2pt) node[below] {$\lab$};
+  \draw[dashed] (0,{1/(2*pi)}) -- ({2*pi},{1/(2*pi)});
+  \draw[thick,domain=0:6.28318,samples=101,smooth] plot (\x,{exp(-cos(deg(\x)))/(2*pi*1.26606588)});
+\end{tikzpicture}
+\caption{以 $\pi$ 为方向的一周密度. 实线取 $\kappa=1$，虚线取 $\kappa=0$；切口两侧对应同一方向.}
+\end{figure}
+
+转动指南针表盘只改变 $\mu$. 如果把角度数值乘以常数，就必须说明如何选择代表元以及是否绕回同一个圆，见\badgeref{VonmisesS}{尺度性质的反例}.
+
+Richard von Mises 在 1918 年讨论原子量的“整数性”问题\cite{ch12vonmises1918}. 若考察一个数偏离整数的程度，整数平移后的余数有相同意义，把一个周期首尾相接就得到圆周上的位置. 今天以他的姓氏命名的模型用周期密度描述这种围绕某一相位的聚集.
+
+\begin{derivation}
+对整数 $j\ge0$，第一类修正贝塞尔函数的积分表示为
+\begin{align*}
+ I_j(\kappa)&=\frac1{2\pi}\int_0^{2\pi}e^{\kappa\cos v}\cos(jv)\,dv.
+\end{align*}
+令 $h=\kappa/2$. 把余弦写成两个复指数之和，再分别展开指数函数，
+\begin{align*}
+ e^{\kappa\cos v}
+ &=e^{h e^{-iv}}e^{h e^{iv}}\\
+ &=\left(\sum_{m=0}^\infty\frac{h^m e^{-imv}}{m!}\right)
+   \left(\sum_{n=0}^\infty\frac{h^n e^{inv}}{n!}\right).
+\end{align*}
+乘积级数绝对一致收敛，可以逐项积分. 对任意整数 $j$，整周期积分只保留 $m-n=j$ 的项，正弦部分由反射对称性为零，故
+\begin{align*}
+ \frac1{2\pi}\int_0^{2\pi}e^{i(j-m+n)v}\,dv
+ &=\begin{cases}1,&m-n=j,\\0,&m-n\ne j,\end{cases}\\
+ I_{|j|}(\kappa)
+ &=\frac1{2\pi}\int_0^{2\pi}e^{ijv}e^{\kappa\cos v}\,dv\\
+ &=\sum_{\substack{m,n\ge0\\m-n=j}}\frac{h^{m+n}}{m!\,n!}
+   =\sum_{\ell=0}^\infty\frac{(\kappa/2)^{2\ell+|j|}}{\ell!(\ell+|j|)!}.
+\end{align*}
+取 $j=0$ 得归一化常数 $2\pi I_0(\kappa)$. 记 $A_j=I_j(\kappa)/I_0(\kappa)$（$j\ge0$）. 令 $v=\theta-\mu$，利用整周期积分的平移不变性，得整数频率的矩及密度的傅里叶展开，
+\begin{align*}
+ \mathbb E e^{ij\Theta}
+ &=\frac{e^{ij\mu}}{2\pi I_0(\kappa)}
+   \int_0^{2\pi}e^{ijv}e^{\kappa\cos v}\,dv
+   =e^{ij\mu}A_{|j|},\\
+ f(\theta)&=\frac1{2\pi}
+ \left[1+2\sum_{j=1}^\infty A_j\cos(j(\theta-\mu))\right].
+\end{align*}
+第一式的 $j=1$ 给出平均向量的长度 $A_1$，圆方差为 $1-A_1$. 当 $\kappa>0$ 时 $I_1(\kappa)>0$，平均方向为 $\mu$. $j=2$ 给出以平均方向为中心的二次谐波. 采用未标准化的圆偏度 $\mathbb E\sin(2(\Theta-\mu))$ 和圆峰度 $\mathbb E\cos(2(\Theta-\mu))$ 时，它们分别为 $0$ 与 $A_2$. 这些名称涉及角矩约定，若把代表元作为实数观测，须另外计算它的线性矩.
+
+还可用同一展开计算任意实频率的特征函数以及切口上的各阶矩. 在固定切口 $0$ 处，分布函数在 $x<0$ 为零，在 $x\ge2\pi$ 为一. 中段可将密度的傅里叶级数逐项积分，
+\begin{align*}
+ F(x)&=\int_0^x f(v)\,dv\\
+ &=\frac{x}{2\pi}+\frac1\pi\sum_{j=1}^\infty\frac{A_j}{j}
+    \bigl[\sin(j(x-\mu))+\sin(j\mu)\bigr],\qquad 0\le x<2\pi.
+\end{align*}
+令 $H(z)=\int_0^{2\pi}e^{zv}f(v)\,dv$，$J(q)=(e^{2\pi q}-1)/(2\pi q)$，以 $J(0)=1$ 连续延拓. 对代表元作整周期积分并在原点求导，得到
+\begin{align*}
+ H(z)&=\sum_{j\in\mathbb Z} A_{|j|} e^{-ij\mu} J(z+ij),\\
+ b_j&=H^{(j)}(0)=\mathbb E\Theta^j,\qquad m=b_1,\\
+ c_j&=\sum_{\ell=0}^j \binom{j}{\ell}(-m)^{j-\ell} b_\ell .
+\end{align*}
+因 $0\le\Theta<2\pi$，在任意紧的 $z$ 集合上指数及其各阶导数有界，可逐项微分，$H$ 为整函数，$M_\Theta(t)=H(t)$ 对所有实数 $t$ 有限. 对上述代表元，均值为 $m$，其余线性形状量可由中心矩求出，
+\begin{align*}
+ c_j&=\int_0^{2\pi}(v-m)^j f(v)\,dv,\\
+ \operatorname{Var}\Theta&=c_2,\qquad
+ \text{偏度}=\frac{c_3}{c_2^{3/2}},\\
+ \text{原峰度}&=\frac{c_4}{c_2^2},\qquad
+ \text{超额峰度}=\frac{c_4}{c_2^2}-3.
+\end{align*}
+取 $z=it$ 得到实频率上的线性特征函数，只有整数频率才与角度代表元的选择无关. 对实幂矩，只须考察零点附近，$f(0)>0$ 给出 $p>-1$. 若 $\kappa=0$，全部 $A_j$（$j\ge1$）均为零，平均向量为零，平均方向无法辨识. 此时代表元在一个周期上均匀，线性均值为 $\pi$，以它为中心的奇数阶矩均为零. 对正整数 $k$，有
+\begin{align*}
+ c_{2k}&=\frac{1}{2\pi}\int_{-\pi}^{\pi}u^{2k}\,du\\
+ &=\frac{\pi^{2k}}{2k+1}.
+\end{align*}
+取 $k=1,2$ 就得到方差 $\pi^2/3$ 与四阶中心矩 $\pi^4/5$. 偏度为 $0$，原峰度为 $9/5$，超额峰度为 $-6/5$.
+\end{derivation}
+
+\textbf{译注.} 原站允许两种符号的集中参数，因 $\cos(v-\pi)=-\cos v$ 会重复表示同一密度. 取非负集中度可消除这一重复. 条目将 $\mu$ 列作均值与中位数. 在 $\kappa>0$ 时它给出平均方向及反射对称中心. 选定切口后的线性均值与中位数须分别由 $H'(0)$ 和 $F(x)=1/2$ 求出. 例如 $\mu=0$ 时代表元关于 $\pi$ 对称，线性均值与中位数都是 $\pi$. 变换虽通常需要积分或级数，却可由上式精确表示.
+
+\paragraph{指数族、充分性与估计}
+令 $\eta=(\kappa\cos\mu,\kappa\sin\mu)$、$u(\theta)=(\cos\theta,\sin\theta)$，则 $\eta$ 遍及 $\mathbb R^2$，对数密度为
+\begin{align*}
+ \log f_\eta(\theta)
+ &=\eta\cdot u(\theta)-\log\!\left(2\pi I_0(\|\eta\|)\right).
+\end{align*}
+这是满秩的二参数自然指数族，因为常数、正弦和余弦线性无关. 对独立同分布角度 $\theta_j$，令 $T=(C,S)=\sum_j u(\theta_j)$、$R=\sqrt{C^2+S^2}/n$. 对两组等长的角度样本 $\boldsymbol x,\boldsymbol y$，分别记统计量为 $T_{\boldsymbol x},T_{\boldsymbol y}$. 独立性给出
+\begin{align*}
+ \log L_\eta(\boldsymbol x)
+ &=\sum_{j=1}^n\log f_\eta(x_j)
+   =\eta\cdot T_{\boldsymbol x}-n\log\!\left(2\pi I_0(\|\eta\|)\right),\\
+ \log L_\eta(\boldsymbol x)-\log L_\eta(\boldsymbol y)
+ &=\eta\cdot(T_{\boldsymbol x}-T_{\boldsymbol y}).
+\end{align*}
+第一式由因子分解给出 $T$ 充分. 第二式在 $\eta=0$ 时为零，故它在整个 $\mathbb R^2$ 上为常数当且仅当 $T_{\boldsymbol x}=T_{\boldsymbol y}$. 由似然比判据，$T$ 最小充分.
+
+令样本的第一三角矩等于总体矩，便得到方向与集中度的两个矩估计方程. 它们可合写为一个向量等式，
+\begin{align*}
+ n^{-1}(C,S)&=A_1(\kappa)(\cos\mu,\sin\mu).
+\end{align*}
+这组方程也可用似然推出. 当 $R>0$ 且 $\kappa>0$ 时，把 $\mu$ 取为 $\widehat\mu=\arg(C+iS)$ 可使内积最大. 写 $\ell_p$ 为此时的剖面对数似然，则
+\begin{align*}
+ \ell(\mu,\kappa)&=\kappa(C\cos\mu+S\sin\mu)-n\log(2\pi I_0(\kappa)),\\
+ \ell_p(\kappa)&=n\kappa R-n\log(2\pi I_0(\kappa)),\\
+ \ell_p'(\kappa)&=n[R-A_1(\kappa)].
+\end{align*}
+最后一步用到 $I_0'=I_1$. 再对积分求导，将所得比值写成 $\mathrm{VM}(0,\kappa)$ 下的期望，得
+\begin{align*}
+ A_1'(\kappa)&=\frac{I_0''(\kappa)}{I_0(\kappa)}
+             -\left(\frac{I_0'(\kappa)}{I_0(\kappa)}\right)^2\\
+ &=\operatorname{Var}_{\mathrm{VM}(0,\kappa)}(\cos\Theta)>0.
+\end{align*}
+$A_1(0)=0$. 为看清另一端的极限，任取 $0<\delta<\pi$，在以零为中心的代表区间上给分子取上界，给分母只保留 $|\Theta|\le\delta/2$ 的积分，
+\begin{align*}
+ \Pr_{0,\kappa}(|\Theta|\ge\delta)
+ &\le \frac{2\pi e^{\kappa\cos\delta}}{\delta e^{\kappa\cos(\delta/2)}}\\
+ &= (2\pi/\delta)\exp\{-\kappa[\cos(\delta/2)-\cos\delta]\}
+ \longrightarrow0.
+\end{align*}
+因而余弦依概率趋于 $1$，有界性保证期望 $A_1(\kappa)\uparrow1$. 现在可以判别全部样本情形.
+\begin{enumerate}
+\item 当 $0<R<1$，唯一的集中度解为 $\widehat\kappa=A_1^{-1}(R)$，方向取上述辐角. 单调性给出全局最大值，也允许用二分法求根.
+\item 当 $R=0$，最大值在 $\widehat\kappa=0$ 取得，所有方向给出相同的均匀律，自然参数估计就是零向量.
+\item 当 $R=1$，所有观测方向相同. 矩方程没有有限集中度解，似然沿该方向随 $\kappa$ 严格增加. 事实上 $2\pi e^{-\kappa}I_0(\kappa)=\int_0^{2\pi}e^{-\kappa(1-\cos v)}\,dv\to0$（支配收敛），故似然无界.
+\end{enumerate}
+
+\begin{proposition*}[尺度徽章 S 的反例]
+\refstepcounter{udrbadge}\label{badge:VonmisesS}%
+\textup{(\theudrbadge)}\enspace
+在固定周长 $2\pi$ 的圆上，冯·米塞斯族对旋转封闭，对任意正数的角度乘法不封闭. 即使只考虑圆上定义良好的倍角映射，二倍角也可离开此族.
+\end{proposition*}
+\begin{proof}
+旋转 $\theta\mapsto\theta+b$（模 $2\pi$）把方向变为 $\mu+b$，保持集中度. 若先选 $[0,2\pi)$ 代表元再乘 $1/2$，像只落在半圆，任何有限集中度的冯·米塞斯密度却在全圆为正. 一般非整数 $c$ 的映射还依赖代表元，因为相差 $2\pi$ 的输入经乘法后相差 $2\pi c$.
+
+倍角是圆上定义良好的映射. 取 $\mu=0,\ \kappa>0$，令 $Y=2\Theta\bmod 2\pi$. 对 $0<y<2\pi$，两个原像的雅可比绝对值均为 $1/2$，故
+\begin{align*}
+ g(y)&=\tfrac12 f(y/2)+\tfrac12 f(y/2+\pi)\\
+ &=\frac{e^{\kappa\cos(y/2)}+e^{-\kappa\cos(y/2)}}{4\pi I_0(\kappa)}\\
+ &=\frac{\cosh(\kappa\cos(y/2))}{2\pi I_0(\kappa)}.
+\end{align*}
+此密度连续延拓到全圆，是偶函数且非常数. 若它属于冯·米塞斯族，偶性迫使自然参数的正弦分量为零，于是 $\log g(y)=d+h\cos y$，须有 $g(\pi/2)^2=g(0)g(\pi)$. 另一方面，
+\begin{align*}
+ (2\pi I_0(\kappa))^2g(\pi/2)^2
+ &=\cosh^2(\kappa/\sqrt2)\\
+ &=\tfrac12[1+\cosh(\sqrt2\kappa)]\\
+ &>\cosh\kappa=(2\pi I_0(\kappa))^2g(0)g(\pi).
+\end{align*}
+严格不等式来自幂级数，从四次项起左侧系数都更大. 这与必要等式矛盾.
+\end{proof}
+\textbf{注.} 同时改变角度单位与周长只是坐标换算；保持周长不变时，上述反例说明正尺度封闭性不成立.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.95cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{von_mises}{\shortstack[c]{冯·米塞斯\\[-1pt]$\mathrm{VM}(\mu,\kappa)$}}};
+  \node[udrnode,box] (dst0) at (4.6,0) {\distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(0,2\pi)$}}};
+  \draw[udrout,udrspecial] (hub.east) -- (dst0.west);
+\end{scope}
+\end{udrgraph}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\toprule
+序号 & 目标分布 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(0,2\pi)$}} & 特例 & $\kappa=0$，$\mu$ 任意. 在 $[0,2\pi)$ 上取代表元，得 $U(0,2\pi)$. & \edgeref{VonmisesUniform}{9.5-1} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[出边 1：零集中度与均匀分布]
+\refstepcounter{udredge}\label{edge:VonmisesUniform}%
+\textup{(\theudredge)}\enspace
+对任意方向 $\mu$，$\mathrm{VM}(\mu,0)$ 的代表元服从\distref{uniform}{均匀分布} $U(0,2\pi)$. 沿任意方向参数取 $\kappa\downarrow0$，也在全变差意义下趋于该律.
+\end{proposition*}
+\begin{proof}
+由级数的常数项，对 $0\le\theta<2\pi$ 有
+\begin{align*}
+ I_0(0)&=1,\\
+ f_{\mu,0}(\theta)&=\frac{e^{0\cdot\cos(\theta-\mu)}}{2\pi I_0(0)}\\
+ &=\frac1{2\pi}.
+\end{align*}
+端点取舍不影响分布. 再令 $\kappa\downarrow0$；下列界对所有 $\mu,\theta$ 同时成立，
+\begin{align*}
+ \frac{e^{-\kappa}}{2\pi I_0(\kappa)}
+ &\le f_{\mu,\kappa}(\theta)\le\frac{e^{\kappa}}{2\pi I_0(\kappa)},\\
+ \sup_{\mu,\theta}\bigl|f_{\mu,\kappa}(\theta)-1/(2\pi)\bigr|&\longrightarrow0.
+\end{align*}
+全变差距离等于密度差绝对值积分的一半，至多为最后一个上确界的 $\pi$ 倍. 图中直接出边取的是精确参数值 $0$，无需极限或独立性条件.
+\end{proof}
+
+\clearpage
+\subsection{族的综合与观测方式}
+
+一对独立标准正态读数 $(N_1,N_2)$ 同时给出了长度、方向和斜率. 在图~\ref{fig:ch12-paths} 中，从方向读出斜率之后，取正值、取绝对值和改变计量单位各有不同的概率意义. 先写 $N_1=R\cos A,\ N_2=R\sin A$. 极坐标变换给出
+\begin{align*}
+ f_{R,A}(r,v)&=\frac1{2\pi}e^{-r^2/2}r\\
+ &=\bigl(re^{-r^2/2}\bigr)\frac1{2\pi},
+ \qquad r>0,\quad 0\le v<2\pi.
+\end{align*}
+两个因子各自积分为一，故方向均匀且与半径独立. 将方向模 $\pi$ 取在 $(-\pi/2,\pi/2)$ 内，忽略竖直方向这一零概率事件，仍得均匀角. 此角的正切是 $Z=N_2/N_1\sim C(0,1)$；另一入口 $t(1)$ 到达同一标准律，因而共用一个分位数公式.
+
+\paragraph{尾概率随读数怎样变化}
+对 $x>0$，利用 $\arctan x+\arctan(1/x)=\pi/2$ 得
+\begin{align*}
+ \Pr(|Z|>x)&=1-\tfrac2\pi\arctan x\\
+ &=\tfrac2\pi\arctan(1/x)\\
+ &\sim \tfrac{2}{\pi x},\qquad x\to\infty.
+\end{align*}
+此尾概率对 $x$ 的积分发散，正是 $\mathbb E|Z|=\infty$ 的几何原因. 若只保留正斜率，对称性给出同样的尾概率. 若改读 $Y=\log|Z|/\pi$，阈值发生指数变化，
+\begin{align*}
+ \Pr(Y>y)&=\Pr(|Z|>e^{\pi y})\\
+ &=\tfrac2\pi\arctan(e^{-\pi y})\\
+ &\sim \tfrac2\pi e^{-\pi y},\qquad y\to\infty.
+\end{align*}
+在单位方差尺度上 $W=2Y$，相应的右尾衰减率从 $\pi$ 变成 $\pi/2$. 由 $M_Y(t)\cos(t/2)=1$ 比较至六次项可得
+\begin{align*}
+ [t^6]M_Y(t)&=\frac{5}{384\cdot8}-\frac1{8\cdot384}+\frac1{46080}
+ =\frac{61}{46080},\\
+ \mathbb E Y^6&=6!\,[t^6]M_Y(t)=61/64,\\
+ \frac{\mathbb E Y^6}{(\operatorname{Var}Y)^3}
+ &=\frac{\mathbb E W^6}{(\operatorname{Var}W)^3}=61 .
+\end{align*}
+这里 $[t^6]$ 表示取六次项系数. 两种刻度给出不同的六阶矩，却给出同一个标准化六阶矩.
+
+\paragraph{保留正值与折叠负值}
+若 $X\sim C(a,s)$，给定 $X>0$ 是舍去负观测；取 $|X|$ 则把负观测折叠到正半轴. 记 $p_+=\Pr(X>0)=D/\pi$. 在 $x>0$ 上，
+\begin{align*}
+ f_{X\mid X>0}(x)&=f_{a,s}(x)/p_+,\\
+ f_{|X|}(x)&=f_{a,s}(x)+f_{a,s}(-x).
+\end{align*}
+两式相等要求 $f_{a,s}(-x)/f_{a,s}(x)$ 恒为 $(1-p_+)/p_+$. 当 $x\to\infty$ 时此比趋于一，故 $p_+=1/2$，即 $a=0$. 反过来，$a=0$ 时密度为偶函数，两式确实相等. 对独立抽取的 $n$ 个保留值，条件似然比这些正值按完整模型计算的似然多出因子 $(\pi/D)^n$.
+
+在反正切族中，$r=(\phi^2+s^2)^{1/2}$ 有直接的分位数解释. 记 $T=X/r$，由其密度可得
+\begin{align*}
+ f_T(w)&=\frac{\sin D}{D(w^2+2w\cos D+1)},\qquad w>0,\\
+ w^{-2}f_T(1/w)&=f_T(w).
+\end{align*}
+因此 $\Pr(T\le1)=\Pr(T\ge1)=1/2$，$X$ 的唯一中位数为 $r$. 固定 $r$，令 $D\downarrow0$，密度在每个有限区间 $[0,x]$ 上一致收敛到 $r/(v+r)^2$. 极限分布函数在 $x\ge0$ 为
+\begin{align*}
+ F_*(x)&=\int_0^x\frac{r}{(v+r)^2}\,dv\\
+ &=\frac{x}{x+r}.
+\end{align*}
+在负半轴上 $F_*=0$，在 $r$ 处仍有 $F_*(r)=1/2$. 似然估计所遇到的这一边界保留了原来的中位数.
+
+\paragraph{位置与平均方向的估计}
+在实线上，中位数给出柯西位置. 即使改变平均时的权重，极重的尾部仍可阻止平均值集中. 设 $X_1,\dots,X_n$ 独立同服从 $C(a,s)$，实权重 $w_j$ 不全为零. 对 $T=\sum_j w_jX_j$ 有
+\begin{align*}
+ \varphi_T(t)&=\prod_j\exp(iaw_jt-s|w_jt|)\\
+ &=\exp\!\left(iat\sum_j w_j-s|t|\sum_j|w_j|\right).
+\end{align*}
+所得位置是 $a\sum_j w_j$，尺度是 $s\sum_j|w_j|$. 若权重之和为一，尺度至少为 $s$，恰在全部权重非负时取等. 特别地，$\Pr(|\overline X-a|>s)=1/2$ 对每个 $n$ 都成立；算术平均不能依概率收敛到位置 $a$，而排序后的样本可用来估计中位数.
+
+在圆上，先对单位向量求和，切口两侧的邻近读数就会汇入同一方向. 以两次观测为例，
+\begin{align*}
+ (0,\pi):\quad &e^{i0}+e^{i\pi}=0,\\
+ (\varepsilon,2\pi-\varepsilon):\quad
+ &e^{i\varepsilon}+e^{-i\varepsilon}=2\cos\varepsilon,
+ \qquad 0<\varepsilon<\pi/2.
+\end{align*}
+第一组给出 $\widehat\kappa=0$，方向不可辨识. 第二组给出 $\widehat\mu=0$，$\widehat\kappa=A_1^{-1}(\cos\varepsilon)$ 随 $\varepsilon\downarrow0$ 而趋于无穷. 两组代表元的算术平均分别是 $\pi/2$ 和 $\pi$，前者给对消的向量指派了方向，后者恰好指向聚集处的反面.
+
+\par\medskip\Needspace{15\baselineskip}
+\refstepcounter{figure}\label{fig:ch12-paths}
+\noindent\textbf{图~\thefigure\quad 柯西变量的变换与圆周上的均匀特例}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.65cm,minimum height=1.12cm,align=center},
+              op/.style={font=\scriptsize,inner sep=2pt}]
+  \node[udrnode,box] (norm) at (0,3.8)
+    {\distref{standard_normal}{\shortstack[c]{标准正态\\[-1pt]$N(0,1)$}}};
+  \node[udrnode,box] (td) at (0,1.8)
+    {\distref{t}{\shortstack[c]{$t$ 分布\\[-1pt]$t(\nu)$}}};
+  \node[udrcenter,box] (std) at (4.7,2.8)
+    {\distref{standard_cauchy}{\shortstack[c]{标准柯西\\[-1pt]$C(0,1)$}}};
+  \node[udrcenter,box] (cau) at (9.7,2.8)
+    {\distref{cauchy}{\shortstack[c]{柯西\\[-1pt]$C(a,s)$}}};
+  \node[udrcenter,box] (hs) at (4.7,0)
+    {\distref{hyperbolic_secant}{\shortstack[c]{双曲正割\\[-1pt]$\mathrm{HS}$}}};
+  \node[udrcenter,box] (arc) at (9.7,0)
+    {\distref{arctangent}{\shortstack[c]{反正切\\[-1pt]$\mathrm{AT}(\lambda,\phi)$}}};
+  \node[udrcenter,box] (vm) at (2.5,-2.3)
+    {\distref{von_mises}{\shortstack[c]{冯·米塞斯\\[-1pt]$\mathrm{VM}(\mu,\kappa)$}}};
+  \node[udrnode,box] (uni) at (7.2,-2.3)
+    {\distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(0,2\pi)$}}};
+  \draw[udrin,udrtrans] (norm.east) -- node[op,above,sloped]{$N_2/N_1$} ([yshift=.24cm]std.west);
+  \draw[udrin,udrspecial] (td.east) -- node[op,below,sloped]{$\nu=1$} ([yshift=-.24cm]std.west);
+  \draw[udrout,udrtrans] ([yshift=.26cm]std.east) -- node[op,above]{$a+sZ$} ([yshift=.26cm]cau.west);
+  \draw[udrout,udrspecial] ([yshift=-.26cm]cau.west) -- node[op,below]{$a=0,\ s=1$} ([yshift=-.26cm]std.east);
+  \draw[udrout,udrtrans] (std.south) -- node[op,right]{$\log|Z|/\pi$} (hs.north);
+  \draw[udrout,udrtrans] (cau.south) -- node[op,left]{给定 $X>0$} (arc.north);
+  \draw[udrout,udrspecial] (vm.east) -- node[op,above]{$\kappa=0$} (uni.west);
+\end{scope}
+\end{udrgraph}

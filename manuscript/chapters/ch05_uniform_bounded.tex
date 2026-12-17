@@ -1,0 +1,2000 @@
+\section{标准均匀枢纽与有界支撑分布族}
+\label{ch:ch05_uniform_bounded}
+
+\begin{figure}[!htbp]
+  \centering
+  \setlength{\XeTeXLinkMargin}{0pt}
+  \newcommand{\chThreeAtlasBox}[2][1.12cm]{%
+    \XeTeXLinkBox{\parbox[c][#1][c]{2.82cm}{\centering
+      \adjustbox{max width=2.62cm,max totalheight=.94cm}{\shortstack[c]{#2}}}}}
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      core/.style={draw=blue!72!black, line width=1.1pt, fill=blue!8,
+        rounded corners=2pt, inner sep=0pt, font=\small},
+      ext/.style={draw=black!62, line width=0.8pt, fill=black!4,
+        rounded corners=2pt, inner sep=0pt, font=\small},
+      outbound/.style={draw=blue!76!black, line width=.95pt, -{Stealth[length=2mm]}},
+      inbound/.style={draw=black!55, line width=.75pt, -{Stealth[length=1.8mm]}},
+      btag/.style={solid, draw=blue!65!black, text=blue!55!black, fill=white, rounded corners=1.6pt,
+        line width=.55pt, inner xsep=1.7pt, inner ysep=1.3pt, font=\footnotesize\sffamily},
+      gtag/.style={solid, draw=black!45, text=black!80, fill=white, rounded corners=1.6pt,
+        line width=.55pt, inner xsep=1.7pt, inner ysep=1.3pt, font=\footnotesize\sffamily}]
+      \hypersetup{hidelinks}
+      \node[core] (standard_uniform) at (0,0)
+        {\distref{standard_uniform}{\chThreeAtlasBox[1.46cm]{\textbf{标准均匀}\\[-1pt]$U(0,1)$~{\scriptsize[V]}}}};
+      \node[core] (uniform) at (0,-4.8)
+        {\distref{uniform}{\chThreeAtlasBox{\textbf{均匀}\\[-1pt]$U(a,b)$~{\scriptsize[R,V]}}}};
+      \node[core] (standard_triangular) at (5.1,-4.8)
+        {\distref{standard_triangular}{\chThreeAtlasBox{\textbf{标准三角}\\[-1pt]$\mathrm{Tri}(-1,0,1)$~{\scriptsize[V]}}}};
+      \node[core] (triangular) at (9.8,-4.8)
+        {\distref{triangular}{\chThreeAtlasBox{\textbf{三角}\\[-1pt]$\mathrm{Tri}(a,m,b)$~{\scriptsize[V]}}}};
+      \node[core] (beta) at (0,4.8)
+        {\distref{beta}{\chThreeAtlasBox{\textbf{贝塔}\\[-1pt]$\mathrm{Beta}(a,b)$}}};
+      \node[core] (arcsin) at (5.1,8)
+        {\distref{arcsin}{\chThreeAtlasBox{\textbf{反正弦}\\[-1pt]$\mathrm{Beta}(\tfrac12,\tfrac12)$~{\scriptsize[V]}}}};
+      \node[core] (standard_power) at (5.1,0)
+        {\distref{standard_power}{\chThreeAtlasBox[1.46cm]{\textbf{标准幂}\\[-1pt]$\mathrm{Pow}(1,p)$~{\scriptsize[V,X]}}}};
+      \node[core] (power) at (9.8,4.8)
+        {\distref{power}{\chThreeAtlasBox{\textbf{幂}\\[-1pt]$\mathrm{Pow}(A,p)$~{\scriptsize[S,V,X]}}}};
+      \node[core] (minimax) at (9.8,0)
+        {\distref{minimax}{\chThreeAtlasBox{\textbf{极小极大}\\[-1pt]$\mathrm{Minimax}(p,q)$~{\scriptsize[M,V]}}}};
+      \node[core] (tsp) at (5.1,-8)
+        {\distref{tsp}{\chThreeAtlasBox{\textbf{双侧幂}\\[-1pt]$\mathrm{TSP}(a,b,m,p)$~{\scriptsize[V]}}}};
+      \node[core] (noncentral_beta) at (-4.25,8)
+        {\distref{noncentral_beta}{\chThreeAtlasBox{\textbf{非中心贝塔}\\[-1pt]$\mathrm{NCB}(a,b,\delta)$}}};
+      \node[core] (kolmogorov_smirnov) at (0,-8)
+        {\distref{kolmogorov_smirnov}{\chThreeAtlasBox{\textbf{双侧 K--S}\\[-1pt]$D_n$~{\scriptsize[V]}}}};
+      \node[ext] (benford) at (-6.3,4.8)
+        {\distref{benford}{\chThreeAtlasBox{本福德\\[-1pt]$\mathrm{Benford}_{10}$}}};
+      \node[ext] (exponential) at (-6.3,3.2)
+        {\distref{exponential}{\chThreeAtlasBox{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+      \node[ext] (exponential_power) at (-6.3,1.6)
+        {\distref{exponential_power}{\chThreeAtlasBox{指数幂\\[-1pt]$\mathrm{EP}(\lambda,\kappa)$}}};
+      \node[ext] (gompertz) at (-6.3,0)
+        {\distref{gompertz}{\chThreeAtlasBox{冈珀茨\\[-1pt]$\mathrm{Gompertz}(\delta,\kappa)$}}};
+      \node[ext] (logistic_exponential) at (-6.3,-1.6)
+        {\distref{logistic_exponential}{\chThreeAtlasBox{逻辑斯蒂–指数\\[-1pt]$\mathrm{LE}(\lambda,\kappa)$}}};
+      \node[ext] (log_logistic) at (-6.3,-3.2)
+        {\distref{log_logistic}{\chThreeAtlasBox{对数逻辑斯蒂\\[-1pt]$\mathrm{LL}(\lambda,\kappa)$}}};
+      \node[ext] (pareto) at (-6.3,-4.8)
+        {\distref{pareto}{\chThreeAtlasBox{帕累托\\[-1pt]$\mathrm{Pareto}(\lambda,\kappa)$}}};
+      \node[ext] (von_mises) at (-4.25,-8)
+        {\distref{von_mises}{\chThreeAtlasBox{冯·米塞斯\\[-1pt]$\mathrm{vM}(\mu,\kappa)$}}};
+      \node[ext] (inverted_beta) at (0,8)
+        {\distref{inverted_beta}{\chThreeAtlasBox{逆贝塔\\[-1pt]$\mathrm{BetaPrime}(a,b)$}}};
+      \node[ext] (normal) at (5.1,4.8)
+        {\distref{normal}{\chThreeAtlasBox{正态\\[-1pt]$N(\mu,\sigma^2)$}}};
+      \node[ext] (gamma) at (-6.3,6.4)
+        {\distref{gamma}{\chThreeAtlasBox{伽马\\[-1pt]$\Gamma(a,\theta)$}}};
+
+      \draw[outbound, solid] ([yshift=.56cm]standard_uniform.west)
+        .. controls (-1.96,2.45) and (-2.23,4.8) .. (-2.95,4.8) -- (benford.east)
+        node[btag, pos=.45] {\edgeref{StandarduniformBenford}{3.1-1}};
+      \draw[outbound, solid] ([xshift=-.65cm]standard_uniform.north) -- ([xshift=-.65cm]beta.south)
+        node[btag, midway] {\edgeref{StandarduniformBeta}{3.1-2}};
+      \draw[outbound, solid] ([yshift=.40cm]standard_uniform.west)
+        .. controls (-1.96,1.82) and (-2.23,3.5) .. (-2.95,3.5) -- ([yshift=.30cm]exponential.east)
+        node[btag, pos=.45] {\edgeref{StandarduniformExponentialB}{3.1-3}};
+      \draw[outbound, dashed] ([yshift=.24cm]standard_uniform.west)
+        .. controls (-1.96,1.34) and (-2.23,2.9) .. (-2.95,2.9) -- ([yshift=-.30cm]exponential.east)
+        node[btag, pos=.45] {\edgeref{StandarduniformExponentialT}{3.1-4}};
+      \draw[outbound, solid] ([yshift=.08cm]standard_uniform.west)
+        .. controls (-1.96,.72) and (-2.23,1.6) .. (-2.95,1.6) -- (exponential_power.east)
+        node[btag, pos=.45] {\edgeref{StandarduniformExponentialpower}{3.1-5}};
+      \draw[outbound, solid] ([yshift=-.08cm]standard_uniform.west)
+        .. controls (-1.96,-.08) and (-2.23,0) .. (-2.95,0) -- (gompertz.east)
+        node[btag, pos=.45] {\edgeref{StandarduniformGompertz}{3.1-6}};
+      \draw[outbound, solid] ([yshift=-.24cm]standard_uniform.west)
+        .. controls (-1.96,-.91) and (-2.23,-1.6) .. (-2.95,-1.6) -- (logistic_exponential.east)
+        node[btag, pos=.45] {\edgeref{StandarduniformLogisticexponential}{3.1-7}};
+      \draw[outbound, solid] ([yshift=-.40cm]standard_uniform.west)
+        .. controls (-1.96,-1.78) and (-2.23,-3.2) .. (-2.95,-3.2) -- (log_logistic.east)
+        node[btag, pos=.45] {\edgeref{StandarduniformLoglogistic}{3.1-8}};
+      \draw[outbound, solid] ([yshift=-.56cm]standard_uniform.west)
+        .. controls (-1.96,-2.45) and (-2.23,-4.8) .. (-2.95,-4.8) -- (pareto.east)
+        node[btag, pos=.45] {\edgeref{StandarduniformPareto}{3.1-9}};
+      \draw[outbound, solid] ([yshift=.52cm]standard_uniform.east) -- ([yshift=.52cm]standard_power.west)
+        node[btag, pos=.46] {\edgeref{StandarduniformStandardpowerB}{3.1-10}};
+      \draw[outbound, solid] (standard_uniform.east) -- (standard_power.west)
+        node[btag, pos=.46] {\edgeref{StandarduniformStandardpowerT}{3.1-11}};
+      \draw[outbound, solid] ([xshift=1.12cm]standard_uniform.south) -- ([xshift=-.86cm]standard_triangular.north)
+        node[btag, midway] {\edgeref{StandarduniformStandardtriangular}{3.1-12}};
+      \draw[outbound, solid] ([xshift=.65cm]standard_uniform.south) -- ([xshift=.65cm]uniform.north)
+        node[btag, midway] {\edgeref{StandarduniformUniform}{3.1-13}};
+      \draw[outbound, densely dotted] ([xshift=-.70cm]uniform.south) -- ([xshift=-.70cm]kolmogorov_smirnov.north)
+        node[btag, midway] {\edgeref{UniformKolmogorovsmirnov}{3.2-1}};
+      \draw[outbound, densely dotted] ([xshift=-.65cm]uniform.north) -- ([xshift=-.65cm]standard_uniform.south)
+        node[btag, midway] {\edgeref{UniformStandarduniform}{3.2-2}};
+      \draw[outbound, densely dotted] (triangular.west) -- (standard_triangular.east)
+        node[btag, pos=.45] {\edgeref{TriangularStandardtriangular}{3.4-1}};
+      \draw[outbound, densely dotted] ([xshift=.91cm]beta.north) -- ([xshift=-.91cm]arcsin.south)
+        node[btag, midway] {\edgeref{BetaArcsin}{3.5-1}};
+      \draw[outbound, solid] (beta.north) -- (inverted_beta.south)
+        node[btag, midway] {\edgeref{BetaInvertedbeta}{3.5-2}};
+      \draw[outbound, dashed] (beta.east) -- (normal.west)
+        node[btag, pos=.45] {\edgeref{BetaNormal}{3.5-3}};
+      \draw[outbound, densely dotted] ([xshift=.65cm]beta.south) -- ([xshift=.65cm]standard_uniform.north)
+        node[btag, midway] {\edgeref{BetaStandarduniform}{3.5-4}};
+      \draw[outbound, densely dotted] ([yshift=-.52cm]standard_power.west) -- ([yshift=-.52cm]standard_uniform.east)
+        node[btag, pos=.54] {\edgeref{StandardpowerStandarduniform}{3.7-1}};
+      \draw[outbound, densely dotted] ([xshift=-.88cm]power.south) -- ([xshift=.88cm]standard_power.north)
+        node[btag, midway] {\edgeref{PowerStandardpower}{3.8-1}};
+      \draw[outbound, densely dotted] (minimax.west) -- (standard_power.east)
+        node[btag, pos=.45] {\edgeref{MinimaxStandardpower}{3.9-1}};
+      \draw[outbound, densely dotted] ([xshift=.84cm]tsp.north) -- ([xshift=-.84cm]triangular.south)
+        node[btag, midway] {\edgeref{TSPTriangular}{3.10-1}};
+      \draw[outbound, densely dotted] ([xshift=-.84cm]tsp.north) -- ([xshift=1.14cm]uniform.south)
+        node[btag, midway] {\edgeref{TSPUniform}{3.10-2}};
+      \draw[outbound, dashed] ([xshift=.80cm]noncentral_beta.south) -- ([xshift=-.88cm]beta.north)
+        node[btag, midway] {\edgeref{NoncentralbetaBeta}{3.11-1}};
+      \draw[outbound, densely dotted] ([xshift=.70cm]kolmogorov_smirnov.north) -- ([xshift=.70cm]uniform.south)
+        node[btag, midway] {\edgeref{KolmogorovsmirnovUniform}{3.12-1}};
+      \draw[inbound, densely dotted] ([xshift=.80cm]von_mises.north) -- ([yshift=-.34cm]uniform.west)
+        node[gtag, midway] {\edgeref{VonmisesUniform}{I1}};
+      \draw[inbound, solid] (gamma.east) -- ([yshift=.31cm]beta.west)
+        node[gtag, midway] {\edgeref{GammaBeta}{I2}};
+
+      \begin{scope}[xshift=-7.71cm,yshift=-11.1cm,font=\small]
+        \draw[rounded corners=3pt,draw=black!30,fill=black!2] (0,-.05) rectangle (18.92,1.94);
+        \draw[draw=blue!72!black,fill=blue!8,line width=1.1pt] (.34,1.15) rectangle (1.19,1.55);
+        \node[anchor=west] at (1.33,1.35) {本章分布（12）};
+        \draw[outbound,solid] (4.53,1.35) -- (6.41,1.35) node[btag,pos=.45] {3.x-k};
+        \node[anchor=west] at (6.47,1.35) {本章出边（27）};
+        \draw[draw=black!62,fill=black!4,line width=.8pt] (9.77,1.15) rectangle (10.62,1.55);
+        \node[anchor=west] at (10.76,1.35) {相邻分布（11）};
+        \draw[inbound,solid] (13.99,1.35) -- (15.87,1.35) node[gtag,pos=.45] {I1--I2};
+        \node[anchor=west] at (15.93,1.35) {外章入边（2）};
+        \foreach \x/\pattern/\relationname in {.34/solid/变换,4.53/densely dotted/特例,9.77/dashed/极限,13.99/dash dot/贝叶斯}{
+          \draw[\pattern,line width=.95pt] (\x,.52) -- ++(1.20,0) node[right,solid] {\relationname};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{第 3 章标准均匀与有界支撑分布族. 蓝色编号给出源分布的小节号和出边序号，灰色编号标示外章入边. 点击编号可查证明.}
+  \label{fig:ch05-map}
+\end{figure}
+
+\clearpage
+\subsection{标准均匀分布}
+\label{dist:standard_uniform}
+\newterm{ch05-standard-uniform}{标准均匀分布}{Standard uniform}用单位区间上的长度给事件赋概率. 两端固定在零和一，UDR 与通常的记号都是 $U(0,1)$. 子区间所占的长度就是它的概率，因此密度为
+\begin{align*}
+ f_U(x)&=\mathbf1_{\{0<x<1\}}.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=6.8cm,y=2.35cm,font=\footnotesize]
+  \draw[->] (-0.05,0) -- (1.1,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.2) node[above] {$f(x)$};
+  \draw (0,0) -- ++(0,-0.028) node[below] {$0$};
+  \draw (1,0) -- ++(0,-0.028) node[below] {$1$};
+  \draw (0,1) -- ++(-0.018,0) node[left] {$1$};
+  \draw[thick] (0,1) -- (1,1);
+  \draw[densely dotted] (1,0) -- (1,1);
+\end{tikzpicture}
+\caption{标准均匀密度. 高为一的矩形在单位区间上面积为一.}
+\end{figure}
+
+贝叶斯的遗稿由普赖斯于 1763 年提交，文中用桌面上一个随机落点的位置确定以后各次投球的成功概率. 把桌边长度取为一，该位置坐标便是今天的标准均匀变量. “标准”指选定了长度单位和原点\cite{ch05bayes1763}.
+
+图~\ref{fig:ch05-map} 中有十三条箭头从标准均匀分布出发\cite{leemis-mcqueston-2008}. 先看通往\distref{exponential}{指数分布}的两条. 沿实线，对一个标准均匀数作\edgeref{StandarduniformExponentialB}{负对数变换}，就得到单位指数变量. 沿虚线，取 $n$ 个独立标准均匀数的最大值，将它与右端点的间距乘以 $n$，令 $n\to\infty$，得到\edgeref{StandarduniformExponentialT}{单位指数极限}. 图左侧还有多种寿命分布和重尾分布. 对离散型的\distref{benford}{本福德分布}，首位数字的概率等于相应对数区间的长度.
+
+沿向上的实线，取独立标准均匀样本的\edgeref{StandarduniformBeta}{第 $k$ 小值}，得到整数形状的贝塔变量. 若 $X,Y$ 是两个独立同尺度的伽马变量，\edgeref{GammaBeta}{份额 $X/(X+Y)$} 也服从贝塔分布. 从贝塔节点出发，还可读出通往逆贝塔分布的变换和通往正态分布的极限.
+
+沿向下的两条实线，作仿射变换得到一般的\distref{uniform}{均匀分布}，将两个独立标准均匀数相减得到\distref{standard_triangular}{标准三角分布}. 右侧的\distref{standard_power}{标准幂分布}可由单次幂变换生成，形状为正整数时也可取样本最大值. 后文中，把\distref{power}{幂分布}的上端点或\distref{minimax}{极小极大分布}的第二个形状参数固定为一，也能得到标准幂分布. 箭头方向沿用 UDR 在线关系图的约定\cite{leemis-mcqueston-udr}.
+
+以下通常只在支撑内部写密度 $f$ 与分布函数 $F$，区间外密度为零，$F$ 在左、右两侧分别延拓为零和一. 端点的密度取值不影响概率，涉及端点估计时将明示似然采用的版本. 记 $m_j=E(X^j)$，$m_0=1$. 将均值、方差、偏度和普通峰度（未减三）合记为四元组 $\mathcal C(m)$. 记 $v=m_2-m_1^2$，则
+\begin{align*}
+ \mathcal C(m)&=(m_1,v,c_3/v^{3/2},c_4/v^2),\\
+ c_3&=m_3-3m_1m_2+2m_1^3,\\
+ c_4&=m_4-4m_1m_3+6m_1^2m_2-3m_1^4.
+\end{align*}
+这些式子由展开 $(X-m_1)^j$ 得到. 超额峰度为普通峰度减三. 记 $G(z)=E(e^{zX})$，矩母函数为 $M(t)=G(t)$，特征函数为 $\varphi(t)=G(it)$，二者的实自变量域均为 $\mathbb R$，$G(0)=1$. 事实上若 $|X|\le C$，对 $|z|\le R$，指数级数的绝对值和由 $e^{RC}$ 控制，故
+\begin{align*}
+ G(z)=\mathcal E(m;z):=\sum_{j=0}^{\infty}m_j z^j/j!
+\end{align*}
+在复平面上为整函数. 本章用 $B(u,v)=\int_0^1 t^{u-1}(1-t)^{v-1}\,dt$ 表示贝塔函数，其中 $u,v>0$. 下文还给出实数阶绝对矩 $E|X|^r$ 的精确存在域. 推断均基于 $N$ 个独立同分布的观测，记 $s_j=N^{-1}\sum_i x_i^j$，$v_N=s_2-s_1^2$，$x_{(i)}$ 为第 $i$ 个次序统计量.
+
+等长区间具有等概率. 对 $0<x<1$ 积分，并依次代入整数阶，得到
+\begin{align*}
+ F(x)&=\int_0^x 1\,du=x,\qquad F(1)=1,\\
+ E(U^r)&=\int_0^1 u^r\,du=\frac1{r+1},\qquad r>-1,\\
+ (m_1,m_2,m_3,m_4)&=(1/2,1/3,1/4,1/5),\\
+ \mathcal C(m)&=(1/2,1/12,0,9/5),\\
+ G(z)&=\int_0^1e^{zu}\,du=\frac{e^z-1}{z},\qquad z\ne0.
+\end{align*}
+$r\le-1$ 时矩积分在零端发散. 端点固定意味着这是一种零维指数族，常数统计量已充分，没有待作矩估计或极大似然估计的参数.
+
+对以下单变量变换，$U$ 总表示一次标准均匀抽取. 若 $Q$ 严格单调且取遍目标支撑，求原像的长度就能算出目标概率，
+\begin{align*}
+ P\{Q(U)\le y\}&=P\{U\le Q^{-1}(y)\}=Q^{-1}(y) &&(Q\text{ 递增}),\\
+ P\{Q(U)>y\}&=P\{U<Q^{-1}(y)\}=Q^{-1}(y) &&(Q\text{ 递减}).
+\end{align*}
+
+单次均匀抽取的分位数见性质 \badgeref{StandarduniformV}{\badgetag{V}}.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 V，恒等分位数]
+\refstepcounter{udrbadge}\label{badge:StandarduniformV}
+对 $0<u<1$，$Q(u)=u$.
+\end{proposition*}
+\begin{proof}
+在单位区间内，分布函数就是长度，
+\begin{align*}
+ F(x)&=\int_0^x dv=x,\\
+ F(x)=u&\iff x=u=Q(u).
+\end{align*}
+所以 $Q(U)$ 具有标准均匀律.
+\end{proof}
+
+\par\medskip\Needspace{\dimexpr12.5cm+2\baselineskip\relax}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[
+  box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt},
+  code/.style={solid,draw=black!45,fill=white,rounded corners=1.4pt,
+    line width=.4pt,inner xsep=1.5pt,inner ysep=1pt,font=\scriptsize\sffamily}]
+  \node[udrcenter,box,minimum height=2.5cm,font=\small] (hub) at (0,0) {\distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}};
+  \node[udrnode,box] (in0) at (-4.45,1.14) {\distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}}};
+  \node[udrnode,box] (in1) at (-4.45,0) {\distref{standard_power}{\shortstack[c]{标准幂\\[-1pt]$\mathrm{Pow}(1,p)$}}};
+  \node[udrnode,box] (in2) at (-4.45,-1.14) {\distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(a,b)$}}};
+  \node[udrnode,box] (out0) at (6.5,5.7) {\distref{benford}{\shortstack[c]{本福德\\[-1pt]$\mathrm{Benford}_{10}$}}};
+  \node[udrnode,box] (out1) at (6.5,4.56) {\distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}}};
+  \node[udrnode,box] (out2) at (6.5,3.42) {\distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+  \node[udrnode,box] (out3) at (6.5,2.28) {\distref{exponential_power}{\shortstack[c]{指数幂\\[-1pt]$\mathrm{EP}(\lambda,\kappa)$}}};
+  \node[udrnode,box] (out4) at (6.5,1.14) {\distref{gompertz}{\shortstack[c]{冈珀茨\\[-1pt]$\mathrm{Gompertz}(\delta,\kappa)$}}};
+  \node[udrnode,box] (out5) at (6.5,0) {\distref{logistic_exponential}{\shortstack[c]{逻辑斯蒂–指数\\[-1pt]$\mathrm{LE}(\lambda,\kappa)$}}};
+  \node[udrnode,box] (out6) at (6.5,-1.14) {\distref{log_logistic}{\shortstack[c]{对数逻辑斯蒂\\[-1pt]$\mathrm{LL}(\lambda,\kappa)$}}};
+  \node[udrnode,box] (out7) at (6.5,-2.28) {\distref{pareto}{\shortstack[c]{帕累托\\[-1pt]$\mathrm{Pareto}(\lambda,\kappa)$}}};
+  \node[udrnode,box] (out8) at (6.5,-3.42) {\distref{standard_power}{\shortstack[c]{标准幂\\[-1pt]$\mathrm{Pow}(1,p)$}}};
+  \node[udrnode,box] (out9) at (6.5,-4.56) {\distref{standard_triangular}{\shortstack[c]{标准三角\\[-1pt]$\mathrm{Tri}(-1,0,1)$}}};
+  \node[udrnode,box] (out10) at (6.5,-5.7) {\distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(a,b)$}}};
+
+  \draw[udrin,udrspecial] (in0.east) -- ([yshift=0.6cm]hub.west); % BetaStandarduniform
+  \draw[udrin,udrspecial] (in1.east) -- (hub.west); % StandardpowerStandarduniform
+  \draw[udrin,udrspecial] (in2.east) -- ([yshift=-0.6cm]hub.west); % UniformStandarduniform
+
+  \draw[udrout,udrtrans] ([yshift=1.08cm]hub.east)
+        .. controls (2.04,3.39) and (2.59,5.7) .. (3.36,5.7) -- (out0.west)
+        node[code,pos=.45] {\edgeref{StandarduniformBenford}{3.1-1}};
+  \draw[udrout,udrtrans] ([yshift=0.9cm]hub.east)
+        .. controls (2.04,2.73) and (2.59,4.56) .. (3.36,4.56) -- (out1.west)
+        node[code,pos=.45] {\edgeref{StandarduniformBeta}{3.1-2}};
+  \draw[udrout,udrtrans] ([yshift=0.72cm]hub.east)
+        .. controls (2.04,2.19) and (2.59,3.65) .. (3.36,3.65) -- ([yshift=0.23cm]out2.west)
+        node[code,pos=.45] {\edgeref{StandarduniformExponentialB}{3.1-3}};
+  \draw[udrout,udrlimit] ([yshift=0.54cm]hub.east)
+        .. controls (2.04,1.86) and (2.59,3.19) .. (3.36,3.19) -- ([yshift=-0.23cm]out2.west)
+        node[code,pos=.45] {\edgeref{StandarduniformExponentialT}{3.1-4}};
+  \draw[udrout,udrtrans] ([yshift=0.36cm]hub.east)
+        .. controls (2.04,1.32) and (2.59,2.28) .. (3.36,2.28) -- (out3.west)
+        node[code,pos=.45] {\edgeref{StandarduniformExponentialpower}{3.1-5}};
+  \draw[udrout,udrtrans] ([yshift=0.18cm]hub.east)
+        .. controls (2.04,0.66) and (2.59,1.14) .. (3.36,1.14) -- (out4.west)
+        node[code,pos=.45] {\edgeref{StandarduniformGompertz}{3.1-6}};
+  \draw[udrout,udrtrans] (hub.east) -- (3.36,0) -- (out5.west)
+        node[code,pos=.45] {\edgeref{StandarduniformLogisticexponential}{3.1-7}};
+  \draw[udrout,udrtrans] ([yshift=-0.18cm]hub.east)
+        .. controls (2.04,-0.66) and (2.59,-1.14) .. (3.36,-1.14) -- (out6.west)
+        node[code,pos=.45] {\edgeref{StandarduniformLoglogistic}{3.1-8}};
+  \draw[udrout,udrtrans] ([yshift=-0.36cm]hub.east)
+        .. controls (2.04,-1.32) and (2.59,-2.28) .. (3.36,-2.28) -- (out7.west)
+        node[code,pos=.45] {\edgeref{StandarduniformPareto}{3.1-9}};
+  \draw[udrout,udrtrans] ([yshift=-0.54cm]hub.east)
+        .. controls (2.04,-1.86) and (2.59,-3.19) .. (3.36,-3.19) -- ([yshift=0.23cm]out8.west)
+        node[code,pos=.45] {\edgeref{StandarduniformStandardpowerB}{3.1-10}};
+  \draw[udrout,udrtrans] ([yshift=-0.72cm]hub.east)
+        .. controls (2.04,-2.19) and (2.59,-3.65) .. (3.36,-3.65) -- ([yshift=-0.23cm]out8.west)
+        node[code,pos=.45] {\edgeref{StandarduniformStandardpowerT}{3.1-11}};
+  \draw[udrout,udrtrans] ([yshift=-0.9cm]hub.east)
+        .. controls (2.04,-2.73) and (2.59,-4.56) .. (3.36,-4.56) -- (out9.west)
+        node[code,pos=.45] {\edgeref{StandarduniformStandardtriangular}{3.1-12}};
+  \draw[udrout,udrtrans] ([yshift=-1.08cm]hub.east)
+        .. controls (2.04,-3.39) and (2.59,-5.7) .. (3.36,-5.7) -- (out10.west)
+        node[code,pos=.45] {\edgeref{StandarduniformUniform}{3.1-13}};
+\end{scope}
+\end{udrgraph}
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{BetaStandarduniform}{特例} & $a=b=1$，得 $U(0,1)$. \\
+2 & \distref{standard_power}{\shortstack[c]{标准幂\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{StandardpowerStandarduniform}{特例} & $p=1$，$F(x)=x$，$0<x<1$. \\
+3 & \distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(a,b)$}} & \edgeref{UniformStandarduniform}{特例} & 固定 $(a,b)=(0,1)$，得单位区间上的常密度. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{benford}{\shortstack[c]{本福德\\[-1pt]$\mathrm{Benford}_{10}$}} & \edgeref{StandarduniformBenford}{变换} & $U\sim U(0,1)$，$\lfloor10^U\rfloor$ 是十进制本福德首位数. \\
+2 & \distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{StandarduniformBeta}{变换} & $n$ 个独立标准均匀数的第 $k$ 小值服从 $\mathrm{Beta}(k,n+1-k)$，$1\le k\le n$. \\
+3 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{StandarduniformExponentialB}{变换} & $\alpha>0$，$-\alpha\log U$ 的指数尺度为 $\alpha$. \\
+4 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{StandarduniformExponentialT}{极限} & $n$ 个独立标准均匀数的最大值 $M_n$ 满足 $n(1-M_n)\Rightarrow\mathrm{Exp}(1)$，$n\to\infty$. \\
+5 & \distref{exponential_power}{\shortstack[c]{指数幂\\[-1pt]$\mathrm{EP}(\lambda,\kappa)$}} & \edgeref{StandarduniformExponentialpower}{变换} & $\lambda,\kappa>0$，$Y=\{\log[1-\log(1-U)]/\lambda\}^{1/\kappa}$. \\
+6 & \distref{gompertz}{\shortstack[c]{冈珀茨\\[-1pt]$\mathrm{Gompertz}(\delta,\kappa)$}} & \edgeref{StandarduniformGompertz}{变换} & $\kappa>1,\delta>0$，$h=\log\kappa$，$Y=h^{-1}\log[1-(h/\delta)\log U]$. \\
+7 & \distref{logistic_exponential}{\shortstack[c]{逻辑斯蒂–指数\\[-1pt]$\mathrm{LE}(\lambda,\kappa)$}} & \edgeref{StandarduniformLogisticexponential}{变换} & $\lambda,\kappa>0$，$Y=\lambda^{-1}\log[1+(U/(1-U))^{1/\kappa}]$. \\
+8 & \distref{log_logistic}{\shortstack[c]{对数逻辑斯蒂\\[-1pt]$\mathrm{LL}(\lambda,\kappa)$}} & \edgeref{StandarduniformLoglogistic}{变换} & $\lambda,\kappa>0$，$Y=\lambda^{-1}[(1-U)/U]^{1/\kappa}$. \\
+9 & \distref{pareto}{\shortstack[c]{帕累托\\[-1pt]$\mathrm{Pareto}(\lambda,\kappa)$}} & \edgeref{StandarduniformPareto}{变换} & $\lambda,\kappa>0$，$Y=\lambda U^{-1/\kappa}$，下界为 $\lambda$. \\
+10 & \distref{standard_power}{\shortstack[c]{标准幂\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{StandarduniformStandardpowerB}{变换} & $p>0$，$U^{1/p}$ 是形状 $p$ 的标准幂变量. \\
+11 & \distref{standard_power}{\shortstack[c]{标准幂\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{StandarduniformStandardpowerT}{变换} & $n\ge1$ 个独立标准均匀数的最大值具有整数形状 $n$. \\
+12 & \distref{standard_triangular}{\shortstack[c]{标准三角\\[-1pt]$\mathrm{Tri}(-1,0,1)$}} & \edgeref{StandarduniformStandardtriangular}{变换} & $U,V$ 是独立标准均匀数，$U-V$ 的密度为 $(1-|x|)_+$. \\
+13 & \distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(a,b)$}} & \edgeref{StandarduniformUniform}{变换} & $a<b$，$a+(b-a)U\sim U(a,b)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 1：从长度到首位数字]
+\refstepcounter{udredge}\label{edge:StandarduniformBenford}
+$D=\lfloor10^U\rfloor$ 服从十进制本福德分布.
+\end{proposition*}
+\begin{proof}
+$10^U$ 落在 $(1,10)$，逐个计算数字 $d=1,\ldots,9$ 的原像长度，
+\begin{align*}
+ P(D=d)&=P\{\log_{10}d\le U<\log_{10}(d+1)\}\\
+ &=\log_{10}(d+1)-\log_{10}d=\log_{10}(1+1/d),\\
+ \sum_{d=1}^9 P(D=d)&=\log_{10}10-\log_{10}1=1.
+\end{align*}
+这给出十进制首位数字的对数概率\cite{ch04newcomb1881,ch04benford1938}.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 2：第 $k$ 小的均匀观测]
+\refstepcounter{udredge}\label{edge:StandarduniformBeta}
+$U_1,\ldots,U_n$ 独立标准均匀，$1\le k\le n$，则 $U_{(k)}\sim\mathrm{Beta}(k,n+1-k)$.
+\end{proposition*}
+\begin{proof}
+对 $0<x<1$，至少 $k$ 个观测不超过 $x$ 的概率可由二项计数求得. 微分时用 $j\binom nj=n\binom{n-1}{j-1}$ 配对消项，
+\begin{align*}
+ F_{U_{(k)}}(x)&=\sum_{j=k}^n\binom nj x^j(1-x)^{n-j},\\
+ f_{U_{(k)}}(x)&=n\binom{n-1}{k-1}x^{k-1}(1-x)^{n-k}\\
+ &=\frac{x^{k-1}(1-x)^{n-k}}{B(k,n+1-k)}.
+\end{align*}
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 3：对数变换]
+\refstepcounter{udredge}\label{edge:StandarduniformExponentialB}
+$\alpha>0$ 时 $Y=-\alpha\log U$ 服从均值为 $\alpha$ 的指数律.
+\end{proposition*}
+\begin{proof}
+$y>0$ 时对数变换递减，因而
+\begin{align*}
+ P(Y>y)&=P(U<e^{-y/\alpha})=e^{-y/\alpha},\\
+ f_Y(y)&=-\frac{d}{dy}P(Y>y)=\frac1\alpha e^{-y/\alpha}.
+\end{align*}
+UDR 的尺度 $\alpha$ 对应速率 $1/\alpha$.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 4：最大值的端点间距]
+\refstepcounter{udredge}\label{edge:StandarduniformExponentialT}
+令 $M_n$ 为 $n$ 个独立标准均匀数的最大值，则 $n(1-M_n)$ 依分布收敛到单位速率指数律.
+\end{proposition*}
+\begin{proof}
+写 $Y_n=n(1-M_n)$，它的取值在 $(0,n)$ 内. 对固定 $y\ge0$，只要 $n>y$，独立性便给出
+\begin{align*}
+ P(Y_n>y)&=P\{U_i<1-y/n,\ 1\le i\le n\}\\
+ &=(1-y/n)^n,\\
+ n\log(1-y/n)&\longrightarrow-y,\qquad P(Y_n>y)\longrightarrow e^{-y}.
+\end{align*}
+对 $y<0$，生存概率恒为一，因此在极限分布函数的所有点均收敛.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 5：反演复合累积风险]
+\refstepcounter{udredge}\label{edge:StandarduniformExponentialpower}
+设 $\lambda,\kappa>0$，则下式生成正半轴上的 UDR 指数幂寿命变量 $Y$，
+\begin{align*}
+ Y&=\{\log[1-\log(1-U)]/\lambda\}^{1/\kappa}.
+\end{align*}
+\end{proposition*}
+\begin{proof}
+对 $y>0$ 逐层解递增不等式，再求生存函数的负导数，
+\begin{align*}
+ Y\le y&\iff 1-\log(1-U)\le e^{\lambda y^\kappa}\\
+ &\iff U\le1-\exp(1-e^{\lambda y^\kappa}),\\
+ P(Y>y)&=\exp(1-e^{\lambda y^\kappa}),\\
+ f_Y(y)&=\lambda\kappa y^{\kappa-1}e^{\lambda y^\kappa}\exp(1-e^{\lambda y^\kappa}).
+\end{align*}
+指数内的 $\lambda y^\kappa$ 也可写成 $(y/s)^\kappa$，其中 $s=\lambda^{-1/\kappa}$.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 6：指数风险的反演]
+\refstepcounter{udredge}\label{edge:StandarduniformGompertz}
+令 $\kappa>1,\ \delta>0,\ h=\log\kappa$. 具有初始风险 $\delta$ 和增长率 $h$ 的冈珀茨变量可写为
+\begin{align*}
+ Y=h^{-1}\log[1-(h/\delta)\log U].
+\end{align*}
+\end{proposition*}
+\begin{proof}
+因 $h>0$，变换递减. 在 $y>0$ 上有
+\begin{align*}
+ P(Y>y)&=P\{U<\exp[-\delta(e^{hy}-1)/h]\}\\
+ &=\exp[-\delta(e^{hy}-1)/h],\\
+ H_Y(y)&=-\log P(Y>y)=\delta(e^{hy}-1)/h,\\
+ H'_Y(y)&=\delta e^{hy}.
+\end{align*}
+初始风险为 $\delta$，UDR 的底数 $\kappa$ 对应增长率 $h=\log\kappa$.
+
+\textbf{译注}\quad UDR 关系页将参数次序颠倒，写作 $\mathrm{Gompertz}(\kappa,\delta)$. 本章按分布页记作 $\mathrm{Gompertz}(\delta,\kappa)$，其风险函数为 $h_Y(y)=\delta\kappa^y$.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 7：先变换胜算再取对数]
+\refstepcounter{udredge}\label{edge:StandarduniformLogisticexponential}
+对 $\lambda,\kappa>0$，逻辑斯蒂–指数变量可写为
+\begin{align*}
+ Y&=\lambda^{-1}\log\!\left[1+\{U/(1-U)\}^{1/\kappa}\right].
+\end{align*}
+\end{proposition*}
+\begin{proof}
+在 $y>0$ 上令 $w=(e^{\lambda y}-1)^\kappa$. 胜算与概率一一对应，
+\begin{align*}
+ Y\le y&\iff U/(1-U)\le w,\\
+ F_Y(y)&=P\{U\le w/(1+w)\}=w/(1+w),\\
+ f_Y(y)&=\frac{w'}{(1+w)^2}=\frac{\lambda\kappa e^{\lambda y}(e^{\lambda y}-1)^{\kappa-1}}{(1+w)^2}.
+\end{align*}
+\textbf{译注}\quad 图上此边的参数标记有误\cite{ch08about}. 对照目标密度，UDR 分布页的 $(\alpha,\beta)=(\lambda,\kappa)$，时间尺度为 $1/\lambda$，形状为 $\kappa$，均可任取正数. 例如 $\kappa=1$ 恰给出速率 $\lambda$ 的指数分布.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 8：对数逻辑斯蒂的尺度]
+\refstepcounter{udredge}\label{edge:StandarduniformLoglogistic}
+设 $\lambda,\kappa>0$，则 $Y=\lambda^{-1}[(1-U)/U]^{1/\kappa}$ 服从形状 $\kappa$、尺度 $1/\lambda$ 的对数逻辑斯蒂律.
+\end{proposition*}
+\begin{proof}
+对于每个 $y>0$，由变换的递减性，
+\begin{align*}
+ Y>y&\iff 1-U>(\lambda y)^\kappa U,\\
+ P(Y>y)&=P\{U<[1+(\lambda y)^\kappa]^{-1}\}\\
+ &=[1+(\lambda y)^\kappa]^{-1}.
+\end{align*}
+取 $y=1/\lambda$ 时该概率为一半，故中位数也等于尺度.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 9：幂尾的下端点]
+\refstepcounter{udredge}\label{edge:StandarduniformPareto}
+$\lambda,\kappa>0$ 时，$Y=\lambda U^{-1/\kappa}$ 服从下界 $\lambda$、尾指数 $\kappa$ 的帕累托律.
+\end{proposition*}
+\begin{proof}
+函数 $u\mapsto\lambda u^{-1/\kappa}$ 递减，将 $(0,1)$ 映到 $(\lambda,\infty)$. 故对 $y\ge\lambda$，
+\begin{align*}
+ P(Y>y)&=P\{U<(\lambda/y)^\kappa\}\\
+ &=(\lambda/y)^\kappa,\\
+ f_Y(y)&=\kappa\lambda^\kappa y^{-1-\kappa},\qquad y>\lambda.
+\end{align*}
+\textbf{译注}\quad 关系页末式写作 $y>0$，变换值域要求 $y>\lambda$，下界以下的密度为零. 原证明还漏写了反函数导数的负号. 在 $y>\lambda$ 上，反函数递减，密度变换取其导数的绝对值，故
+\begin{align*}
+ u&=(\lambda/y)^\kappa,\qquad \frac{du}{dy}=-\kappa\lambda^\kappa y^{-\kappa-1},\\
+ f_Y(y)&=f_U(u)\left|\frac{du}{dy}\right|=\kappa\lambda^\kappa y^{-\kappa-1},\qquad y>\lambda.
+\end{align*}
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 10：用一次抽取生成任意正形状]
+\refstepcounter{udredge}\label{edge:StandarduniformStandardpowerB}
+$Y=U^{1/p}$ 服从标准幂律，形状 $p>0$.
+\end{proposition*}
+\begin{proof}
+幂指数为正，故在 $0<y<1$ 有
+\begin{align*}
+ F_Y(y)&=P(U^{1/p}\le y)=P(U\le y^p)\\
+ &=y^p,\\
+ f_Y(y)&=py^{p-1}.
+\end{align*}
+\textbf{译注}\quad 关系页所列 $p>1$ 可放宽到 $p>0$，也须将反演限制在单位区间.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 11：用最大次序统计量生成整数形状]
+\refstepcounter{udredge}\label{edge:StandarduniformStandardpowerT}
+对正整数 $n$，$n$ 个独立标准均匀数的最大值服从形状 $n$ 的标准幂律.
+\end{proposition*}
+\begin{proof}
+在 $0<y<1$ 上，独立性将交事件的概率化为乘积，
+\begin{align*}
+ P(M_n\le y)&=P(U_1\le y,\ldots,U_n\le y)\\
+ &=\prod_{i=1}^nP(U_i\le y)=y^n,\\
+ f_{M_n}(y)&=ny^{n-1}.
+\end{align*}
+这一构造用 $n$ 次抽取，上一条边的单次幂变换也容许非整数形状.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 12：独立均匀数之差]
+\refstepcounter{udredge}\label{edge:StandarduniformStandardtriangular}
+若 $U,V$ 独立且均为标准均匀，则 $U-V$ 服从支撑 $[-1,1]$ 的标准三角律.
+\end{proposition*}
+\begin{proof}
+独立性使联合密度在单位正方形内恒为一. 以 $(y,v)=(u-v,v)$ 为新坐标，
+\begin{align*}
+ u&=v+y,\qquad \left\lvert \partial(u,v)/\partial(y,v)\right\rvert =1,\\
+ f_{U-V}(y)&=\int_{(0,1)\cap(-y,1-y)}1\,dv\\
+ &=(1-\lvert y\rvert)_+.
+\end{align*}
+被积区间的长度给出两条直线，在 $y=0$ 处相接.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 13：改变原点和单位]
+\refstepcounter{udredge}\label{edge:StandarduniformUniform}
+对实数 $a<b$，$Y=a+(b-a)U$ 服从 $U(a,b)$.
+\end{proposition*}
+\begin{proof}
+变换递增且取遍 $(a,b)$. 对 $a<y<b$ 有
+\begin{align*}
+ F_Y(y)&=P\{U\le (y-a)/(b-a)\}\\
+ &=(y-a)/(b-a),\\
+ f_Y(y)&=1/(b-a).
+\end{align*}
+\end{proof}
+
+\begin{example*}[五次均匀观测的中位数]
+单个均匀观测落在 $(1/4,3/4)$ 的概率为 $1/2$. 五次独立观测的中位数 $V=U_{(3)}$ 仍以 $1/2$ 为对称中心. 为比较两者在这个区间内的集中程度，由\edgeref{StandarduniformBeta}{次序统计量的密度}，$V$ 的密度为 $30x^2(1-x)^2$. 积分得
+\begin{align*}
+ F_V(x)&=10x^3-15x^4+6x^5,\qquad 0<x<1,\\
+ P(1/4<V<3/4)&=1-2F_V(1/4)=203/256.
+\end{align*}
+中位数偏向一端要求至少三个观测同时偏向该端，这解释了区间概率的增加.
+\end{example*}
+
+\clearpage
+\subsection{均匀分布}
+\label{dist:uniform}
+\newterm{ch05-uniform}{均匀分布}{Uniform}由两个端点确定. 设左、右端点 $a,b$ 为有限实数，$a<b$. UDR 用端点作参数，写成位置与尺度时则取位置 $a$、尺度 $L=b-a$. 由 $X=a+LU$ 得
+\begin{align*}
+ f_X(x)&=\frac{1}{L}\mathbf1_{\{a<x<b\}}.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.26667cm,y=4.7cm,font=\footnotesize]
+  \draw[->] (-0.15,0) -- (3.3,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,0.6) node[above] {$f(x)$};
+  \draw (0,0) -- ++(0,-0.014) node[below] {$0$};
+  \draw (1,0) -- ++(0,-0.014) node[below] {$1$};
+  \draw (3,0) -- ++(0,-0.014) node[below] {$3$};
+  \draw (0,0.5) -- ++(-0.054,0) node[left] {$\tfrac12$};
+  \draw[thick] (1,0.5) -- (3,0.5);
+  \draw[densely dotted] (3,0) -- (3,0.5);
+  \draw[densely dotted] (1,0) -- (1,0.5);
+\end{tikzpicture}
+\caption{端点 $a=1,b=3$ 的均匀密度，区间长度为二.}
+\end{figure}
+
+贝叶斯投球模型中，球落在桌面某条带内的概率等于条带宽度与桌宽之比\cite{ch05bayes1763}. 用一般坐标保留桌边的左右端点，便得到 1763 年这一几何构造的区间形式. “均匀”指长度相同的子区间具有相同的概率.
+
+变换 $X=a+LU$ 的逆雅可比为 $1/L$. 积分到右端点给出归一化，关于中点的反射则使奇数阶中心矩为零. 记 $\mu=(a+b)/2$，有
+\begin{align*}
+ F(x)&=\int_a^x\frac{dy}{L}=\frac{x-a}{L},\qquad F(b)=1,\\
+ E[(X-\mu)^{2j}]&=\frac{2}{L}\int_0^{L/2}y^{2j}\,dy=\frac{(L/2)^{2j}}{2j+1},\\
+ (v,c_4)&=(L^2/12,L^4/80),\\
+ \mathcal C(m)&=(\mu,L^2/12,0,9/5),\\
+ G_X(z)&=e^{az}G_U(Lz)=\frac{e^{bz}-e^{az}}{Lz},\qquad z\ne0.
+\end{align*}
+若 $0\in[a,b]$，零附近的常密度要求 $r>-1$ 才有有限的 $E|X|^r$. 若区间与零有正距离，则任意实阶绝对矩均有限.
+
+以样本均值和方差匹配总体矩. 当 $v_N>0$ 时，解线性位置方程与长度方程得
+\begin{align*}
+ a_*+b_*&=2s_1,\qquad (b_*-a_*)^2=12v_N,\\
+ (a_*,b_*)&=(s_1-\sqrt{3v_N},s_1+\sqrt{3v_N}).
+\end{align*}
+矩解的区间未必覆盖全样本. 在似然推断中应先选定密度版本. 取闭端点版本，有
+\begin{align*}
+ \mathcal L(a,b)&=(b-a)^{-N}\mathbf1_{\{a\le x_{(1)},\,x_{(N)}\le b\}},\\
+ b-a&\ge x_{(N)}-x_{(1)},\\
+ (\widehat a,\widehat b)&=(x_{(1)},x_{(N)})\qquad (x_{(1)}<x_{(N)}).
+\end{align*}
+因子分解表明两端次序统计量充分，最短覆盖区间给出最大似然. 严格开端点版本只有相应的上确界. 若观测重合，区间长度可趋于零，似然无界，矩解也不满足 $a<b$. 支撑随参数变，因而全族不属于共同支撑的正则指数族.
+
+截断改变左端点，反演则恢复原坐标，这两种运算分别对应 \badgeref{UniformR}{\badgetag{R}} 和 \badgeref{UniformV}{\badgetag{V}}.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 R，左截断后的剩余区间]
+\refstepcounter{udrbadge}\label{badge:UniformR}
+若 $a<c<b$，则 $X\mid X>c\sim U(c,b)$，且 $X-c\mid X>c\sim U(0,b-c)$.
+\end{proposition*}
+\begin{proof}
+若 $c<x<b$，条件事件是原区间的右段. 用两个长度相除得
+\begin{align*}
+ P(X>x\mid X>c)&=\frac{P(X>x)}{P(X>c)}=\frac{b-x}{b-c},\\
+ f_{X\mid X>c}(x)&=-\frac{d}{dx}\frac{b-x}{b-c}=\frac1{b-c},\\
+ P(X-c\le y\mid X>c)&=\frac{y}{b-c},\qquad 0<y<b-c.
+\end{align*}
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 V，区间上的分位数]
+\refstepcounter{udrbadge}\label{badge:UniformV}
+$Q(u)=a+Lu$，$0<u<1$.
+\end{proposition*}
+\begin{proof}
+由于 $L>0$，方程有唯一的支撑内解，
+\begin{align*}
+ F(x)=u&\iff (x-a)/L=u,\\
+ Q(u)&=a+Lu,\qquad 0<u<1.
+\end{align*}
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(a,b)$}}};
+  \node[udrnode,box] (in0) at (-4.8,1.62) {\distref{kolmogorov_smirnov}{\shortstack[c]{双侧 K--S\\[-1pt]$D_n$}}};
+  \draw[udrin,udrspecial] (in0.east) -- ([yshift=0.3cm]hub.west); % KolmogorovsmirnovUniform
+  \node[udrnode,box] (in1) at (-4.8,0.54) {\distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}};
+  \draw[udrin,udrtrans] (in1.east) -- ([yshift=0.1cm]hub.west); % StandarduniformUniform
+  \node[udrnode,box] (in2) at (-4.8,-0.54) {\distref{tsp}{\shortstack[c]{双侧幂\\[-1pt]$\mathrm{TSP}(a,b,m,p)$}}};
+  \draw[udrin,udrspecial] (in2.east) -- ([yshift=-0.1cm]hub.west); % TSPUniform
+  \node[udrnode,box] (in3) at (-4.8,-1.62) {\distref{von_mises}{\shortstack[c]{冯·米塞斯\\[-1pt]$\mathrm{vM}(\mu,\kappa)$}}};
+  \draw[udrin,udrspecial] (in3.east) -- ([yshift=-0.3cm]hub.west); % VonmisesUniform
+  \node[udrnode,box] (out0) at (4.8,0.54) {\distref{kolmogorov_smirnov}{\shortstack[c]{双侧 K--S\\[-1pt]$D_n$}}};
+  \draw[udrout,udrspecial] ([yshift=0.1cm]hub.east) -- (out0.west); % UniformKolmogorovsmirnov
+  \node[udrnode,box] (out1) at (4.8,-0.54) {\distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}};
+  \draw[udrout,udrspecial] ([yshift=-0.1cm]hub.east) -- (out1.west); % UniformStandarduniform
+\end{scope}
+\end{udrgraph}
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{kolmogorov_smirnov}{\shortstack[c]{双侧 K--S\\[-1pt]$D_n$}} & \edgeref{KolmogorovsmirnovUniform}{特例} & 已知连续零假设，$n=1$，$D_1=\max(U,1-U)\sim U(1/2,1)$. \\
+2 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformUniform}{变换} & $a<b$，$a+(b-a)U\sim U(a,b)$. \\
+3 & \distref{tsp}{\shortstack[c]{双侧幂\\[-1pt]$\mathrm{TSP}(a,b,m,p)$}} & \edgeref{TSPUniform}{特例} & $a<m<b$，形状 $p=1$，得 $U(a,b)$. \\
+4 & \distref{von_mises}{\shortstack[c]{冯·米塞斯\\[-1pt]$\mathrm{vM}(\mu,\kappa)$}} & \edgeref{VonmisesUniform}{特例} & 任意方向参数 $\mu$，浓度 $\kappa=0$，在 $(0,2\pi)$ 上得均匀律. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{kolmogorov_smirnov}{\shortstack[c]{双侧 K--S\\[-1pt]$D_n$}} & \edgeref{UniformKolmogorovsmirnov}{特例} & 固定 $(a,b)=(1/2,1)$，得到已知连续零假设的双侧 $D_1$ 分布. \\
+2 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & \edgeref{UniformStandarduniform}{特例} & 固定 $(a,b)=(0,1)$，得单位区间上的常密度. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 1：样本量为一时的检验分布]
+\refstepcounter{udredge}\label{edge:UniformKolmogorovsmirnov}
+$U(1/2,1)$ 等于已知连续零假设下双侧统计量 $D_1$ 的分布.
+\end{proposition*}
+\begin{proof}
+零假设下观测的概率积分变换为标准均匀 $U$. 经验分布在跳点前、后的偏差分别为 $U$ 和 $1-U$. 对 $1/2\le d\le1$，
+\begin{align*}
+ D_1&=\max(U,1-U),\\
+ P(D_1\le d)&=P(1-d\le U\le d)\\
+ &=2d-1=\frac{d-1/2}{1-1/2}.
+\end{align*}
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 2：固定单位区间]
+\refstepcounter{udredge}\label{edge:UniformStandarduniform}
+将 $U(a,b)$ 的端点置为 $a=0,b=1$ 得标准均匀.
+\end{proposition*}
+\begin{proof}
+对 $0<x<1$，固定端点给出
+\begin{align*}
+ f_{0,1}(x)&=1/(1-0)=1,\\
+ F_{0,1}(x)&=(x-0)/(1-0)=x.
+\end{align*}
+一般端点也可用 $(X-a)/(b-a)$ 标准化为同一分布.
+\end{proof}
+
+
+\clearpage
+\subsection{标准三角分布}
+\label{dist:standard_triangular}
+\newterm{ch05-standard-triangular}{标准三角分布}{Standard triangular}描述两个独立单位均匀数之差. 本节按 UDR 取固定的 $(a,m,b)=(-1,0,1)$. 映到单位区间的 $(X+1)/2$ 的众数为 $1/2$. 在原坐标上，
+\begin{align*}
+ f(x)&=(1-|x|)\mathbf1_{\{-1<x<1\}}.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=3.4cm,y=2.35cm,font=\footnotesize]
+  \draw[->] (-1.1,0) -- (1.2,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.2) node[above] {$f(x)$};
+  \draw (-1,0) -- ++(0,-0.028) node[below] {$-1$};
+  \draw (0,0) -- ++(0,-0.028) node[below] {$0$};
+  \draw (1,0) -- ++(0,-0.028) node[below] {$1$};
+  \draw (0,1) -- ++(-0.036,0) node[left] {$1$};
+  \draw[thick] (-1,0) -- (0,1) -- (1,0);
+\end{tikzpicture}
+\caption{两个独立标准均匀数之差的密度.}
+\end{figure}
+
+Simpson 在 1757 年的论著中以天文重复观测为背景，讨论对称三角形误差下取平均的效果\cite{ch05simpson1757}. 将误差半宽定为一便得到这里的“标准三角”. UDR 同时记录了另一种用法，即把端点定在零与一而保留可调众数. 引用公式时须先确定是哪一种约定\cite{leemis-mcqueston-udr}.
+
+以零为中心对称，两半的面积相等. 积分左尾并反射得到右尾，进而有
+\begin{align*}
+ \int_{-1}^1 f(x)\,dx&=2\int_0^1(1-x)\,dx=1,\\
+ F(x)&=\begin{cases}(1+x)^2/2,&-1<x<0,\\1-(1-x)^2/2,&0\le x<1,\end{cases}\\
+ E|X|^r&=2\int_0^1x^r(1-x)\,dx=\frac{2}{(r+1)(r+2)},\qquad r>-1.
+\end{align*}
+$r\le-1$ 时积分发散. 全部奇数阶原点矩为零. 由偶数阶矩与独立均匀差的构造，得到
+\begin{align*}
+ m_2&=1/6,\qquad m_4=1/15,\\
+ \mathcal C(m)&=(0,1/6,0,12/5),\\
+ G(z)&=G_U(z)G_U(-z)=\frac{e^z+e^{-z}-2}{z^2},\qquad z\ne0.
+\end{align*}
+固定律的常数统计量充分，指数族维数为零，没有未知参数可作矩估计或似然估计.
+
+对称性使性质 \badgeref{StandardtriangularV}{\badgetag{V}} 中的分支点恰为一半.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 V，对称三角密度的反演]
+\refstepcounter{udrbadge}\label{badge:StandardtriangularV}
+分位数的两个分支在中位数相接，
+\begin{align*}
+ Q(u)&=\begin{cases}-1+\sqrt{2u},&0<u<1/2,\\1-\sqrt{2(1-u)},&1/2\le u<1.\end{cases}
+\end{align*}
+\end{proposition*}
+\begin{proof}
+分支由中位数划定，平方根的符号由支撑决定，
+\begin{align*}
+ 0<u<1/2:\quad (1+x)^2&=2u,\qquad x=-1+\sqrt{2u},\\
+ 1/2\le u<1:\quad (1-x)^2&=2(1-u),\qquad x=1-\sqrt{2(1-u)},\\
+ Q(1/2)&=0.
+\end{align*}
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{standard_triangular}{\shortstack[c]{标准三角\\[-1pt]$\mathrm{Tri}(-1,0,1)$}}};
+  \node[udrnode,box] (in0) at (-4.8,0.54) {\distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}};
+  \draw[udrin,udrtrans] (in0.east) -- ([yshift=0.1cm]hub.west); % StandarduniformStandardtriangular
+  \node[udrnode,box] (in1) at (-4.8,-0.54) {\distref{triangular}{\shortstack[c]{三角\\[-1pt]$\mathrm{Tri}(a,m,b)$}}};
+  \draw[udrin,udrspecial] (in1.east) -- ([yshift=-0.1cm]hub.west); % TriangularStandardtriangular
+\end{scope}
+\end{udrgraph}
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformStandardtriangular}{变换} & $U,V$ 是独立标准均匀数，$U-V$ 的密度为 $(1-|x|)_+$. \\
+2 & \distref{triangular}{\shortstack[c]{三角\\[-1pt]$\mathrm{Tri}(a,m,b)$}} & \edgeref{TriangularStandardtriangular}{特例} & $(a,m,b)=(-1,0,1)$，密度为 $(1-|x|)_+$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+
+\clearpage
+\subsection{三角分布}
+\label{dist:triangular}
+\newterm{ch05-triangular}{三角分布}{Triangular}用支撑端点和众数确定两侧斜率. UDR 依次列左端点 $a$、众数 $m$ 与右端点 $b$，其中 $a<m<b$. 设 $L=b-a$，$t=(x-a)/L$，则单位区间上的众数是 $\theta=(m-a)/L$. 在原来的长度单位下，
+\begin{align*}
+ f(x)&=\frac{2}{L}\begin{cases}t/\theta,&a<x<m,\\
+ (1-t)/(1-\theta),&m\le x<b,\\0,&\text{其余}.\end{cases}
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.26667cm,y=3.525cm,font=\footnotesize]
+  \draw[->] (-0.15,0) -- (3.3,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,0.8) node[above] {$f(x)$};
+  \draw (0,0) -- ++(0,-0.01867) node[below] {$0$};
+  \draw (1,0) -- ++(0,-0.01867) node[below] {$1$};
+  \draw (3,0) -- ++(0,-0.01867) node[below] {$3$};
+  \draw (0,0.66667) -- ++(-0.054,0) node[left] {$\tfrac23$};
+  \draw[thick] (0,0) -- (1,0.66667) -- (3,0);
+\end{tikzpicture}
+\caption{三角密度，$(a,m,b)=(0,1,3)$.}
+\end{figure}
+
+在风险分析中，专家往往较容易给出下限、最可能值和上限. Johnson 在 1997 年比较了由此确定的三角密度与贝塔模型\cite{ch05johnson1997}. 名称来自两段直线围成的三角形. 允许最可能值偏离中点，就能区分两侧风险.
+
+设峰高为 $h$，由面积 $Lh/2=1$ 得 $h=2/L$. 两侧斜率分别是 $2/[L(m-a)]$ 和 $-2/[L(b-m)]$. 左段积分密度，右段积分尾部，得到
+\begin{align*}
+ F(x)&=\begin{cases}t^2/\theta,&0<t<\theta,\\1-(1-t)^2/(1-\theta),&\theta\le t<1.\end{cases}\\
+ F(m)&=\theta,\qquad F(b)=1.
+\end{align*}
+对 $z\ne0$，在众数两侧分别作分部积分. 因 $f(a)=f(b)=0$ 且 $f$ 在 $m$ 处连续，第一次分部积分的边界项相消. 代入两侧的常斜率，再分别求出指数函数的积分，得
+\begin{align*}
+ G(z)&=\int_a^b e^{zx}f(x)\,dx=-\frac1z\int_a^b e^{zx}f'(x)\,dx\\
+ &=\frac{2}{Lz}\left(\frac1{b-m}\int_m^b e^{zx}\,dx-\frac1{m-a}\int_a^m e^{zx}\,dx\right)\\
+ &=\frac{2}{Lz^2}\left(\frac{e^{bz}-e^{mz}}{b-m}-\frac{e^{mz}-e^{az}}{m-a}\right).
+\end{align*}
+展开指数函数，括号内的常数项与一次项均为零. 对 $j\ge0$，$G(z)=\mathcal E(m_\bullet;z)$ 中 $z^j/j!$ 的系数为
+\begin{align*}
+ m_j&=\frac{2j!}{L(j+2)!}
+ \left(\frac{b^{j+2}-m^{j+2}}{b-m}-\frac{m^{j+2}-a^{j+2}}{m-a}\right)\\
+ &=\frac{2}{(j+1)(j+2)}\sum_{i=0}^j m^i\frac{b^{j+1-i}-a^{j+1-i}}{b-a}\\
+ &=\frac{2}{(j+1)(j+2)}\sum_{h+i+k=j}a^hm^ib^k.
+\end{align*}
+这里两次使用幂差公式，求和指标均为非负整数. 记 $H=a^2+m^2+b^2-am-ab-mb$. 取前四个矩并中心化，得
+\begin{align*}
+ \mu&=(a+m+b)/3,\qquad v=H/18,\\
+ \gamma_1&=\frac{\sqrt2(2a-m-b)(2m-a-b)(2b-a-m)}{5H^{3/2}},\\
+ \beta_2&=12/5.
+\end{align*}
+若零在支撑外，任意实阶绝对矩均有限. 若零在内部，密度在零附近为正且有限，须 $r>-1$. 若零是端点，密度线性消失，须 $r>-2$. \textbf{译注}\quad 变换不限于正实数，零处奇点可去. 实阶绝对矩条件由零附近密度为常数量级或线性量级得到.
+
+矩估计有一个代数解法. 令 $h_j=(j+1)(j+2)s_j/2$，$j=1,2,3$，则所匹配的总体量是三个参数的完全齐次多项式. 它们的形式生成函数与 $(1-at)(1-mt)(1-bt)$ 相乘为一. 比较到三次项，得到初等对称函数的估计，
+\begin{align*}
+ e_1&=h_1,\\
+ e_2&=e_1h_1-h_2,\\
+ e_3&=h_3-e_1h_2+e_2h_1,\\
+ (u-a_*)(u-m_*)(u-b_*)&=u^3-e_1u^2+e_2u-e_3.
+\end{align*}
+若三次式有三个不同实根，由小到大的顺序确定 $(a_*,m_*,b_*)$，否则在严格参数域内无矩解.
+
+样本排序后取 $J=\{i:x_i\le m\}$，$k=|J|$. 忽略常数，对数似然为
+\begin{align*}
+ \ell={}&-N\log L+\sum_{i\in J}\log(x_i-a)+\sum_{i\notin J}\log(b-x_i)\\
+ &-k\log(m-a)-(N-k)\log(b-m).
+\end{align*}
+全样本的次序统计量充分. 支撑随端点变，故全族不属正则指数族. 固定 $a<x_{(1)}$、$b>x_{(N)}$，在相邻样本间对 $m$ 的二阶导数为 $k/(m-a)^2+(N-k)/(b-m)^2>0$. 在最小观测左侧，似然随 $m$ 增加，在最大观测右侧随 $m$ 减少. 因此固定端点时，最大值必在某个观测点取得. 对每个观测点候选 $m$，在端点域内剖面最大化，上式的内点方程为
+\begin{align*}
+ 0&=N/L-\sum_{i\in J}1/(x_i-a)+k/(m-a),\\
+ 0&=-N/L+\sum_{i\notin J}1/(b-x_i)-(N-k)/(b-m).
+\end{align*}
+非恒定样本还给出一个有界的全局搜索区域. 任取一组可行参数，记其似然为 $L_0>0$. 由于每个密度至多为 $2/L$，要使似然不小于 $L_0$，必有
+\begin{align*}
+ x_{(N)}-x_{(1)}\le b-a\le 2L_0^{-1/N},\qquad a\le x_{(1)},\quad b\ge x_{(N)}.
+\end{align*}
+对每个样本点候选 $m$，在这个紧区域上比较内点方程的解与边界值. 计算边界值时，每个 $x_i=m$ 的密度直接写成 $2/L$，其余各项用相应一侧的连续极限. 这样每个候选的似然都有连续延拓. 取各候选的最大值便得全局上确界，若只在 $a=m$ 或 $m=b$ 取得，则原来的严格参数域内没有极大似然估计. 对恒定样本，收缩到该点的三角形可使似然无界.
+
+按众数左侧的概率分段，就能直接构造分位数，见 \badgeref{TriangularV}{\badgetag{V}}.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 V，按众数处分支反演]
+\refstepcounter{udrbadge}\label{badge:TriangularV}
+令 $0<u<1$，则分位数为
+\begin{align*}
+ Q(u)&=\begin{cases}a+L\sqrt{\theta u},&u<\theta,\\ b-L\sqrt{(1-\theta)(1-u)},&u\ge\theta.\end{cases}
+\end{align*}
+\end{proposition*}
+\begin{proof}
+在接点处分布函数等于 $\theta$. 两侧均取支撑内的非负平方根，
+\begin{align*}
+ u<\theta:\quad t^2&=\theta u,\qquad x=a+L\sqrt{\theta u},\\
+ u\ge\theta:\quad (1-t)^2&=(1-\theta)(1-u),\qquad x=b-L\sqrt{(1-\theta)(1-u)},\\
+ Q(\theta)&=a+L\theta=m=b-L(1-\theta).
+\end{align*}
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{triangular}{\shortstack[c]{三角\\[-1pt]$\mathrm{Tri}(a,m,b)$}}};
+  \node[udrnode,box] (in0) at (-4.8,0) {\distref{tsp}{\shortstack[c]{双侧幂\\[-1pt]$\mathrm{TSP}(a,b,m,p)$}}};
+  \draw[udrin,udrspecial] (in0.east) -- (hub.west); % TSPTriangular
+  \node[udrnode,box] (out0) at (4.8,0) {\distref{standard_triangular}{\shortstack[c]{标准三角\\[-1pt]$\mathrm{Tri}(-1,0,1)$}}};
+  \draw[udrout,udrspecial] (hub.east) -- (out0.west); % TriangularStandardtriangular
+\end{scope}
+\end{udrgraph}
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{tsp}{\shortstack[c]{双侧幂\\[-1pt]$\mathrm{TSP}(a,b,m,p)$}} & \edgeref{TSPTriangular}{特例} & $a<m<b$，形状 $p=2$，得 $\mathrm{Tri}(a,m,b)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{standard_triangular}{\shortstack[c]{标准三角\\[-1pt]$\mathrm{Tri}(-1,0,1)$}} & \edgeref{TriangularStandardtriangular}{特例} & $(a,m,b)=(-1,0,1)$，密度为 $(1-|x|)_+$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 1：对称单位半宽的特例]
+\refstepcounter{udredge}\label{edge:TriangularStandardtriangular}
+取 $(a,m,b)=(-1,0,1)$ 得标准三角律.
+\end{proposition*}
+\begin{proof}
+取 $L=2$、$m-a=b-m=1$，两段斜率成为一与负一，峰高为一，
+\begin{align*}
+ f(x)&=\begin{cases}2(x+1)/2,&-1<x<0,\\2(1-x)/2,&0\le x<1,\end{cases}\\
+ &=1-\lvert x\rvert,\qquad -1<x<1.
+\end{align*}
+\end{proof}
+
+
+\clearpage
+\subsection{贝塔分布}
+\label{dist:beta}
+\newterm{ch05-beta}{贝塔分布}{Beta}分别用两个形状控制两个端点附近的质量. UDR 的 $(\beta,\gamma)$ 依次对应 $a,b>0$. 记 $s=a+b$ 与 $(a)_j=\Gamma(a+j)/\Gamma(a)$. 当 $a<1$ 时密度在左端发散，当 $b<1$ 时在右端发散，两种情形都可积分，
+\begin{align*}
+ f(x)&=\frac{x^{a-1}(1-x)^{b-1}}{B(a,b)},\qquad 0<x<1.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=6.8cm,y=1.175cm,font=\footnotesize]
+  \draw[->] (-0.05,0) -- (1.1,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.4) node[above] {$f(x)$};
+  \draw (0,0) -- ++(0,-0.056) node[below] {$0$};
+  \draw (1,0) -- ++(0,-0.056) node[below] {$1$};
+  \draw (0,2) -- ++(-0.018,0) node[left] {$2$};
+  \draw[thick,domain=0:1,samples=85,smooth,variable=\x] plot (\x,{12*\x*(1-\x)*(1-\x)});
+\end{tikzpicture}
+\caption{贝塔密度，$a=2,b=3$.}
+\end{figure}
+
+在贝叶斯 1763 年的投球问题中，给定成功、失败次数后，未知成功概率的密度正比于这两个次数决定的幂函数乘积\cite{ch05bayes1763}. 把指数推广到大于 $-1$ 的实数就得到本节的族. “贝塔”取自归一化所用的贝塔积分，用现代记号描述早期问题时不必假定当时已有此名称.
+
+将两个伽马积分相乘，置 $u=xt,v=(1-x)t$，雅可比为 $t$，积分域为 $0<x<1,t>0$. 两个新变量的积分分离，因而
+\begin{align*}
+ \Gamma(a)\Gamma(b)&=\int_0^1 x^{a-1}(1-x)^{b-1}\,dx\int_0^\infty t^{s-1}e^{-t}\,dt=B(a,b)\Gamma(s),\\
+ F(x)&=I_x(a,b)=\frac{1}{B(a,b)}\int_0^x y^{a-1}(1-y)^{b-1}\,dy,\qquad F(1)=1,\\
+ E(X^r)&=\frac{B(a+r,b)}{B(a,b)},\qquad r>-a,\\
+ m_j&=(a)_j/(s)_j,\qquad G(z)=\mathcal E(m;z)={}_1F_1(a;s;z).
+\end{align*}
+负矩的阈值由左端点决定，$a+r\le0$ 时积分发散. 最后一式由整数阶矩逐项乘以 $z^j/j!$ 得到合流超几何级数. 将前四矩依次代入 $\mathcal C$，得
+\begin{align*}
+ \mu&=a/s,\qquad v=ab/[s^2(s+1)],\\
+ \gamma_1&=\frac{2(b-a)\sqrt{s+1}}{(s+2)\sqrt{ab}},\\
+ \beta_2&=3+\frac{6[(a-b)^2(s+1)-ab(s+2)]}{ab(s+2)(s+3)}.
+\end{align*}
+
+对 $0<x_i<1$，写 $T_1=\sum_i\log x_i$、$T_2=\sum_i\log(1-x_i)$. 样本的对数似然为
+\begin{align*}
+ \ell(a,b)&=(a-1)T_1+(b-1)T_2-N\log B(a,b).
+\end{align*}
+故 $(T_1,T_2)$ 充分，自然参数域 $(-1,\infty)^2$ 为开集，这是一个满秩指数族. 内部非恒定样本满足 $0<v_N<s_1(1-s_1)$. 从均值、方差两式消去总形状，再分别匹配两种形状，得到
+\begin{align*}
+ v_N&=s_1(1-s_1)/(s_*+1),\\
+ s_*&=s_1(1-s_1)/v_N-1,\\
+ a_*&=s_1s_*,\qquad b_*=(1-s_1)s_*.
+\end{align*}
+令 $\psi=(\log\Gamma)'$，对数似然的两个偏导数为零等价于
+\begin{align*}
+ \psi(a)-\psi(s)&=T_1/N,\\
+ \psi(b)-\psi(s)&=T_2/N.
+\end{align*}
+
+对归一化积分微分两次，$\nabla^2\log B$ 为 $(\log X,\log(1-X))$ 的协方差阵，任何非零线性组合皆不可能为常数，故严格正定. 对非恒定内部样本，严格凹曲线 $(\log x,\log(1-x))$ 上至少两个不同点的均值位于其凸支撑内部（上边界为 $\log(1-e^t)$ 的图形），正则满指数族的均值参数判据保证存在唯一根\cite{casella-berger-2002}. 数值求此根即可. 若所有 $x_i=x_0$，让 $a=sx_0,b=s(1-x_0),s\to\infty$，斯特林公式给出 $f(x_0)$ 与 $\sqrt s$ 同阶，故无有限最大值.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}}};
+  \node[udrnode,box] (in0) at (-4.8,1.08) {\distref{gamma}{\shortstack[c]{伽马\\[-1pt]$\Gamma(a,\theta)$}}};
+  \draw[udrin,udrtrans] (in0.east) -- ([yshift=0.2cm]hub.west); % GammaBeta
+  \node[udrnode,box] (in1) at (-4.8,0) {\distref{noncentral_beta}{\shortstack[c]{非中心贝塔\\[-1pt]$\mathrm{NCB}(a,b,\delta)$}}};
+  \draw[udrin,udrlimit] (in1.east) -- (hub.west); % NoncentralbetaBeta
+  \node[udrnode,box] (in2) at (-4.8,-1.08) {\distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}};
+  \draw[udrin,udrtrans] (in2.east) -- ([yshift=-0.2cm]hub.west); % StandarduniformBeta
+  \node[udrnode,box] (out0) at (4.8,1.62) {\distref{arcsin}{\shortstack[c]{反正弦\\[-1pt]$\mathrm{Beta}(\tfrac12,\tfrac12)$}}};
+  \draw[udrout,udrspecial] ([yshift=0.3cm]hub.east) -- (out0.west); % BetaArcsin
+  \node[udrnode,box] (out1) at (4.8,0.54) {\distref{inverted_beta}{\shortstack[c]{逆贝塔\\[-1pt]$\mathrm{BetaPrime}(a,b)$}}};
+  \draw[udrout,udrtrans] ([yshift=0.1cm]hub.east) -- (out1.west); % BetaInvertedbeta
+  \node[udrnode,box] (out2) at (4.8,-0.54) {\distref{normal}{\shortstack[c]{正态\\[-1pt]$N(\mu,\sigma^2)$}}};
+  \draw[udrout,udrlimit] ([yshift=-0.1cm]hub.east) -- (out2.west); % BetaNormal
+  \node[udrnode,box] (out3) at (4.8,-1.62) {\distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}};
+  \draw[udrout,udrspecial] ([yshift=-0.3cm]hub.east) -- (out3.west); % BetaStandarduniform
+\end{scope}
+\end{udrgraph}
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{gamma}{\shortstack[c]{伽马\\[-1pt]$\Gamma(a,\theta)$}} & \edgeref{GammaBeta}{变换} & 独立伽马变量 $A,B$ 的尺度相同、形状分别为 $a,b>0$，则 $A/(A+B)\sim\mathrm{Beta}(a,b)$. \\
+2 & \distref{noncentral_beta}{\shortstack[c]{非中心贝塔\\[-1pt]$\mathrm{NCB}(a,b,\delta)$}} & \edgeref{NoncentralbetaBeta}{极限} & 固定 $a,b>0$，$\delta\downarrow0$，全变差收敛到 $\mathrm{Beta}(a,b)$. \\
+3 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformBeta}{变换} & $n$ 个独立标准均匀数的第 $k$ 小值服从 $\mathrm{Beta}(k,n+1-k)$，$1\le k\le n$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{arcsin}{\shortstack[c]{反正弦\\[-1pt]$\mathrm{Beta}(\tfrac12,\tfrac12)$}} & \edgeref{BetaArcsin}{特例} & $a=b=1/2$，得单位区间反正弦律. \\
+2 & \distref{inverted_beta}{\shortstack[c]{逆贝塔\\[-1pt]$\mathrm{BetaPrime}(a,b)$}} & \edgeref{BetaInvertedbeta}{变换} & $a,b>0$，$X/(1-X)$ 具有形状 $(a,b)$、尺度一的逆贝塔律. \\
+3 & \distref{normal}{\shortstack[c]{正态\\[-1pt]$N(\mu,\sigma^2)$}} & \edgeref{BetaNormal}{极限} & $X_b\sim\mathrm{Beta}(b,b)$，$b\to\infty$ 时 $2\sqrt{2b+1}(X_b-1/2)\Rightarrow N(0,1)$. \\
+4 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & \edgeref{BetaStandarduniform}{特例} & $a=b=1$，得 $U(0,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 1：半形状的对称特例]
+\refstepcounter{udredge}\label{edge:BetaArcsin}
+取 $a=b=1/2$，贝塔律即反正弦律.
+\end{proposition*}
+\begin{proof}
+由伽马函数的半整数值，在 $0<x<1$ 上有
+\begin{align*}
+ B(1/2,1/2)&=\Gamma(1/2)^2/\Gamma(1)=\pi,\\
+ f(x)&=\frac{x^{-1/2}(1-x)^{-1/2}}{\pi}=\frac1{\pi\sqrt{x(1-x)}}.
+\end{align*}
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 2：胜算变换]
+\refstepcounter{udredge}\label{edge:BetaInvertedbeta}
+若 $X\sim\mathrm{Beta}(a,b)$，则 $Y=X/(1-X)$ 服从尺度一、形状 $(a,b)$ 的逆贝塔分布.
+\end{proposition*}
+\begin{proof}
+胜算变换把 $(0,1)$ 双射到 $(0,\infty)$. 对 $y>0$，反变换与密度为
+\begin{align*}
+ x&=y/(1+y),\qquad dx/dy=(1+y)^{-2},\\
+ f_Y(y)&=\frac{1}{B(a,b)}\left(\frac{y}{1+y}\right)^{a-1}\left(\frac1{1+y}\right)^{b-1}\frac1{(1+y)^2}\\
+ &=\frac{y^{a-1}}{B(a,b)(1+y)^{a+b}}.
+\end{align*}
+\textbf{译注}\quad 目标分布页列出两形状至少为一. 由此双射与贝塔积分可知两者严格为正即已足够.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 3：对称贝塔律的局部极限]
+\refstepcounter{udredge}\label{edge:BetaNormal}
+若 $X_b\sim\mathrm{Beta}(b,b)$，则有标准化极限
+\begin{align*}
+ Z_b=2\sqrt{2b+1}(X_b-1/2)\ \xrightarrow{\ d\ }\ N(0,1),\qquad b\to\infty.
+\end{align*}
+\end{proposition*}
+\begin{proof}
+UDR 的关系讲义将这个密度证明署名为 Robin Ryder. 令 $h=\sqrt{2b+1}$，以 $x=(1+z/h)/2$ 换元，其雅可比为 $1/(2h)$. 在 $\lvert z\rvert<h$ 上，用伽马倍增公式得
+\begin{align*}
+ f_{Z_b}(z)&=\frac{1}{2hB(b,b)}\left(\frac{1-z^2/h^2}{4}\right)^{b-1}\\
+ &=\frac{\Gamma(b+1/2)}{h\sqrt\pi\,\Gamma(b)}(1-z^2/h^2)^{b-1}.
+\end{align*}
+每个固定 $z$ 最终落在支撑内. 由斯特林公式与对数在一处的展开，
+\begin{align*}
+ \frac{\Gamma(b+1/2)}{h\sqrt\pi\,\Gamma(b)}&\sim\frac{\sqrt b}{\sqrt{\pi(2b+1)}}\longrightarrow (2\pi)^{-1/2},\\
+ (b-1)\log(1-z^2/h^2)&\longrightarrow -z^2/2,\\
+ f_{Z_b}(z)&\longrightarrow (2\pi)^{-1/2}e^{-z^2/2}.
+\end{align*}
+极限密度积分为一，谢费定理给出分布收敛\cite{scheffe-1947}.
+\textbf{译注}\quad 原图的极限箭头须含上述中心化和放大. 原变量的方差为 $1/(4h^2)$，原变量本身依概率趋于 $1/2$.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 4：单位形状]
+\refstepcounter{udredge}\label{edge:BetaStandarduniform}
+取 $a=b=1$ 得标准均匀分布.
+\end{proposition*}
+\begin{proof}
+在单位区间内，两个密度指数均为零，
+\begin{align*}
+ B(1,1)&=\int_0^1dx=1,\\
+ f(x)&=x^0(1-x)^0/B(1,1)=1.
+\end{align*}
+\end{proof}
+
+
+\clearpage
+\subsection{反正弦分布}
+\label{dist:arcsin}
+\newterm{ch05-arcsin}{反正弦分布}{Arcsin}把均匀角度映为单位区间上的比例. UDR 采用固定的单位区间形式，即两个形状均为 $1/2$ 的贝塔律，无待定的位置或尺度. 两端的可积奇点使靠近零与一的等长区间比靠近中点的区间有更大概率，
+\begin{align*}
+ f(x)&=\frac{1}{\pi\sqrt{x(1-x)}},\qquad 0<x<1.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=6.8cm,y=0.78333cm,font=\footnotesize]
+  \draw[->] (-0.05,0) -- (1.1,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,3.6) node[above] {$f(x)$};
+  \draw (0,0) -- ++(0,-0.084) node[below] {$0$};
+  \draw (1,0) -- ++(0,-0.084) node[below] {$1$};
+  \draw (0,3) -- ++(-0.018,0) node[left] {$3$};
+  % 以中点为原点对称采样，避免横坐标的舍入误差在两端被放大.
+  \draw[thick,domain=-1:1,samples=129,smooth,variable=\x]
+    plot ({.5+.488*\x},{1/(pi*sqrt(.25-(.488*\x)^2))});
+\end{tikzpicture}
+\caption{反正弦密度. 曲线画到 $x=0.012$ 与 $0.988$，在两个端点的极限均为正无穷.}
+\end{figure}
+
+Lévy 在论文集 1940 年卷中推得从零出发的布朗运动处于正半轴的时间比例所服从的分布，并同时写出了密度和含反正弦的分布函数\cite{ch05levy1940}. 名称来自分布函数中的反正弦. 对称性给出平均比例一半，而密度在两端趋于无穷，说明相当大一部分轨迹在观察期内偏居一侧.
+
+令 $x=\sin^2\theta$，$0<\theta<\pi/2$，则 $f(x)\,dx=2\,d\theta/\pi$. 上限取 $\pi/2$ 时总面积为一，取 $\arcsin\sqrt{x}$ 时得到分布函数，
+\begin{align*}
+ F(x)&=\frac{2}{\pi}\int_0^{\arcsin\sqrt x}d\theta=\frac{2}{\pi}\arcsin\sqrt x,\\
+ m_j&=\frac{(1/2)_j}{(1)_j}=\binom{2j}{j}4^{-j},\\
+ \mathcal C(m)&=(1/2,1/8,0,3/2).
+\end{align*}
+第二式来自贝塔矩公式. 左端附近密度与 $x^{-1/2}$ 同阶，故实阶绝对矩恰在 $r>-1/2$ 有限. 取 $V=2\theta$ 均匀于 $(0,\pi)$，则 $X=(1-\cos V)/2$. 用零阶修正贝塞尔函数 $I_0$ 表示指数的角度平均，可得
+\begin{align*}
+ G(z)&=e^{z/2}\frac1\pi\int_0^\pi e^{-(z/2)\cos v}\,dv\\
+ &=e^{z/2}I_0(z/2).
+\end{align*}
+最后一步用 $v\mapsto\pi-v$ 说明积分关于参数为偶函数.
+
+\textbf{译注}\quad 由此也有 $\varphi(t)=e^{it/2}J_0(t/2)$，其中 $J_0(s)=I_0(is)$. 原页未列出这些变换. 两个半形状均为固定数，此零维族的常数统计量充分，矩法及似然法都没有未知量可估.
+
+反正弦函数在支撑上单调，性质 \badgeref{ArcsinV}{\badgetag{V}} 给出相应的生成公式.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 V，反正弦律的分位数]
+\refstepcounter{udrbadge}\label{badge:ArcsinV}
+$Q(u)=\sin^2(\pi u/2)=(1-\cos\pi u)/2$，$0<u<1$.
+\end{proposition*}
+\begin{proof}
+在 $(0,\pi/2)$ 上正弦严格递增. 因而
+\begin{align*}
+ F(x)=u&\iff \arcsin\sqrt x=\pi u/2,\\
+ Q(u)&=\sin^2(\pi u/2)=(1-\cos\pi u)/2.
+\end{align*}
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{arcsin}{\shortstack[c]{反正弦\\[-1pt]$\mathrm{Beta}(\tfrac12,\tfrac12)$}}};
+  \node[udrnode,box] (in0) at (-4.8,0) {\distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}}};
+  \draw[udrin,udrspecial] (in0.east) -- (hub.west); % BetaArcsin
+\end{scope}
+\end{udrgraph}
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{BetaArcsin}{特例} & $a=b=1/2$，得单位区间反正弦律. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+
+\clearpage
+\subsection{标准幂分布}
+\label{dist:standard_power}
+\newterm{ch05-standard-power}{标准幂分布}{Standard power}把幂指数用作形状参数. UDR 写作 $\mathrm{power}(1,\beta)$，第一参数固定上端点，第二参数 $p=\beta>0$ 决定密度在零附近的行为. 这也是 $\mathrm{Beta}(p,1)$ 的密度，
+\begin{align*}
+ f(x)&=p x^{p-1},\qquad 0<x<1.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=6.8cm,y=0.78333cm,font=\footnotesize]
+  \draw[->] (-0.05,0) -- (1.1,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,3.6) node[above] {$f(x)$};
+  \draw (0,0) -- ++(0,-0.084) node[below] {$0$};
+  \draw (1,0) -- ++(0,-0.084) node[below] {$1$};
+  \draw (0,3) -- ++(-0.018,0) node[left] {$3$};
+  \draw[thick,domain=0:1,samples=85,smooth,variable=\x] plot (\x,{3*\x*\x});
+\end{tikzpicture}
+\caption{标准幂密度，形状 $p=3$.}
+\end{figure}
+
+Dallas 于 1976 年并列研究帕累托律与幂函数律的刻画\cite{ch05dallas1976}. 若 $X$ 服从形状为 $p$ 的标准幂分布，则 $-\log X$ 服从速率为 $p$ 的指数分布. UDR 名称中的“标准”指上端点固定为一.
+
+在支撑内部积分，得到分布函数与实阶矩，
+\begin{align*}
+ F(x)&=\int_0^x pu^{p-1}\,du=x^p,\qquad F(1)=1,\\
+ E(X^r)&=p\int_0^1x^{p+r-1}\,dx=\frac{p}{p+r},\qquad r>-p,\\
+ \mu&=\frac{p}{p+1},\qquad v=\frac{p}{(p+2)(p+1)^2}.
+\end{align*}
+若 $r\le-p$，积分在零处发散. 将前四个矩代入中心矩公式并约分，偏度 $g(p)$ 和普通峰度 $k(p)$ 为
+\begin{align*}
+ g(p)&=\frac{2(1-p)\sqrt{p+2}}{(p+3)\sqrt p},\\
+ k(p)&=\frac{3(p+2)(3p^2-p+2)}{p(p+3)(p+4)},\\
+ G(z)&=\sum_{j=0}^\infty\frac{p}{p+j}\frac{z^j}{j!}.
+\end{align*}
+最后一式来自指数函数的逐项积分. 对单位区间内的观测，矩估计只需求解均值方程. 似然则取决于对数观测之和 $T=\sum_i\log x_i<0$，
+\begin{align*}
+ s_1&=p/(p+1)\quad\Longrightarrow\quad \widehat p_{\rm MM}=s_1/(1-s_1),\\
+ \ell(p)&=N\log p+(p-1)T,\\
+ \ell'(p)&=N/p+T,\qquad \ell''(p)=-N/p^2<0,\\
+ \widehat p_{\rm ML}&=-N/T.
+\end{align*}
+自然参数 $p-1$ 取遍 $(-1,\infty)$，故这是以 $T$ 为充分统计量的一维满秩指数族. 严格凹性保证似然的唯一最大值.
+
+同一个幂函数既能求逆，也能作乘积，分别给出 \badgeref{StandardpowerV}{\badgetag{V}} 与 \badgeref{StandardpowerX}{\badgetag{X}}.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 V，正形状的分位数]
+\refstepcounter{udrbadge}\label{badge:StandardpowerV}
+对 $0<u<1$，$Q(u)=u^{1/p}$.
+\end{proposition*}
+\begin{proof}
+正幂在单位区间严格递增，
+\begin{align*}
+ F(x)=u&\iff x^p=u,\\
+ Q(u)&=\exp[(\log u)/p]=u^{1/p}.
+\end{align*}
+\textbf{译注}\quad 原性质页把支撑写成正半轴，超过一以后 $x^p$ 大于一，必须截为 $F(x)=1$.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 X，样本最大值]
+\refstepcounter{udrbadge}\label{badge:StandardpowerX}
+$n$ 个独立同分布的标准幂变量取最大，形状由 $p$ 变为 $np$.
+\end{proposition*}
+\begin{proof}
+独立性使所有观测同时不超过 $x$ 的概率分解，在 $0<x<1$ 有
+\begin{align*}
+ P(X_{(n)}\le x)&=\prod_{i=1}^nP(X_i\le x)\\
+ &=(x^p)^n=x^{np},\\
+ f_{X_{(n)}}(x)&=np x^{np-1}.
+\end{align*}
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[
+  box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt},
+  code/.style={solid,draw=black!45,fill=white,rounded corners=1.4pt,
+    line width=.4pt,inner xsep=1.5pt,inner ysep=1pt,font=\scriptsize\sffamily}]
+  \node[udrcenter,box,minimum height=1.36cm] (hub) at (0,0) {\distref{standard_power}{\shortstack[c]{标准幂\\[-1pt]$\mathrm{Pow}(1,p)$}}};
+  \node[udrnode,box] (in0) at (-5.75,1.2) {\distref{minimax}{\shortstack[c]{极小极大\\[-1pt]$\mathrm{Minimax}(p,q)$}}};
+  \draw[udrin,udrspecial] (in0.east) -- ([yshift=.48cm]hub.west); % MinimaxStandardpower
+  \node[udrnode,box] (in1) at (-5.75,0) {\distref{power}{\shortstack[c]{幂\\[-1pt]$\mathrm{Pow}(A,p)$}}};
+  \draw[udrin,udrspecial] (in1.east) -- ([yshift=.16cm]hub.west); % PowerStandardpower
+  \node[udrnode,box] (in2) at (-5.75,-1.2) {\distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}};
+  \draw[udrin,udrtrans] ([yshift=.23cm]in2.east) -- (-2.66,-.97)
+        node[code,midway] {\edgeref{StandarduniformStandardpowerB}{3.1-10}}
+        .. controls +(.50,0) and +(-.50,0) .. ([yshift=-.16cm]hub.west);
+  \draw[udrin,udrtrans] ([yshift=-.23cm]in2.east) -- (-2.66,-1.43)
+        node[code,midway] {\edgeref{StandarduniformStandardpowerT}{3.1-11}}
+        .. controls +(.50,0) and +(-.50,0) .. ([yshift=-.48cm]hub.west);
+  \node[udrnode,box] (out0) at (4.8,0) {\distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}};
+  \draw[udrout,udrspecial] (hub.east) -- (out0.west); % StandardpowerStandarduniform
+\end{scope}
+\end{udrgraph}
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{minimax}{\shortstack[c]{极小极大\\[-1pt]$\mathrm{Minimax}(p,q)$}} & \edgeref{MinimaxStandardpower}{特例} & $q=1$，$p>0$，得形状 $p$ 的标准幂分布. \\
+2 & \distref{power}{\shortstack[c]{幂\\[-1pt]$\mathrm{Pow}(A,p)$}} & \edgeref{PowerStandardpower}{特例} & $A=1$，$p>0$，得标准幂分布. \\
+3 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformStandardpowerB}{变换} & $p>0$，$U^{1/p}$ 是形状 $p$ 的标准幂变量. \\
+4 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformStandardpowerT}{变换} & $n\ge1$ 个独立标准均匀数的最大值具有整数形状 $n$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & \edgeref{StandardpowerStandarduniform}{特例} & $p=1$，$F(x)=x$，$0<x<1$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 1：形状一的标准幂律]
+\refstepcounter{udredge}\label{edge:StandardpowerStandarduniform}
+$p=1$ 时得到标准均匀律.
+\end{proposition*}
+\begin{proof}
+在单位区间内代入形状值，
+\begin{align*}
+ F_{p=1}(x)&=x^1=x,\\
+ f_{p=1}(x)&=\frac{d}{dx}x=1.
+\end{align*}
+\textbf{译注}\quad 该关系页给一般形状时将上端点误作形状参数. 规范化所用上端点始终为一.
+\end{proof}
+
+
+\clearpage
+\subsection{幂分布}
+\label{dist:power}
+\newterm{ch05-power}{幂分布}{Power}在可变的上端点处截断幂函数. 设 $A=\alpha>0$ 是 UDR 的尺度，$p=\beta>0$ 是形状. 把标准幂变量 $Z$ 的长度单位扩大 $A$ 倍，$X=AZ$ 的上端点便成为 $A$，且
+\begin{align*}
+ f(x)&=\frac{p}{A}\left(\frac{x}{A}\right)^{p-1},\qquad 0<x<A.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=3.4cm,y=1.56667cm,font=\footnotesize]
+  \draw[->] (-0.1,0) -- (2.2,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.8) node[above] {$f(x)$};
+  \draw (0,0) -- ++(0,-0.042) node[below] {$0$};
+  \draw (2,0) -- ++(0,-0.042) node[below] {$2$};
+  \draw (0,1.5) -- ++(-0.036,0) node[left] {$\tfrac32$};
+  \draw[thick,domain=0:2,samples=85,smooth,variable=\x] plot (\x,{.375*\x*\x});
+\end{tikzpicture}
+\caption{幂密度，尺度 $A=2$，形状 $p=3$.}
+\end{figure}
+
+“幂函数”指 $F(x)$ 随 $x$ 的幂次增长. Meniconi 与 Barry 于 1996 年用这一族研究电子元件的可靠性，比较了失效数据在不同寿命模型下的拟合\cite{ch05meniconi1996}. 端点 $A$ 恢复了变量的物理单位，特征如对数比 $\log(A/X)$ 则不依赖单位.
+
+换元 $u=x/A$ 后，密度的积分就是标准幂律的分布函数. 对 $0<x<A$，
+\begin{align*}
+ F_X(x)&=\int_0^{x/A}pu^{p-1}\,du=(x/A)^p,\qquad F_X(A)=1,\\
+ E(X^r)&=A^rE(Z^r)=A^r p/(p+r),\qquad r>-p,\\
+ \mathcal C(m)&=\left(\frac{Ap}{p+1},\frac{A^2p}{(p+1)^2(p+2)},g(p),k(p)\right),\\
+ G_X(z)&=G_Z(Az)=\sum_{j=0}^\infty\frac{p(Az)^j}{(p+j)j!}.
+\end{align*}
+当 $r\le-p$ 时绝对矩发散. 正尺度在中心矩标准化时约去，因此偏度与峰度均保持原值. \textbf{译注}\quad 分布页给出的偏度符号与标准幂页相反，应为 $g(p)$. 例如 $p=2$ 时密度向右递增，左侧长尾给出负偏度. 特征函数可由上述整级数直接计算.
+
+两个未知参数可由两个矩估计. 为消去量纲，取样本变异系数平方 $c=v_N/s_1^2$. 用总体均值与方差配出方程，对 $c>0$ 得
+\begin{align*}
+ c&=\frac{1}{p_*(p_*+2)},\\
+ p_*&=\sqrt{1+1/c}-1,\qquad A_*=s_1(p_*+1)/p_*.
+\end{align*}
+对正值样本，取闭上端点的密度版本. 在 $A\ge x_{(N)}$ 上对数似然为
+\begin{align*}
+ \ell(A,p)&=N\log p+(p-1)\sum_i\log x_i-Np\log A,\\
+ \partial_A\ell&=-Np/A<0,\qquad \widehat A=x_{(N)},\\
+ \partial_p\ell(\widehat A,p)&=N/p-\sum_i\log(\widehat A/x_i),\\
+ \widehat p&=N\Big/\sum_i\log(\widehat A/x_i).
+\end{align*}
+因此 $(x_{(N)},\sum_i\log x_i)$ 充分. 非恒定样本使最后的分母为正，二阶导数 $-N/p^2$ 为负. 全部相等时似然随 $p\to\infty$ 无界，零方差也不能给出有限矩解. 若上端点取开，端点解只给上确界. 未知端点使全族非正则. 固定 $A$ 后，$X/A$ 服从\distref{standard_power}{标准幂分布}，相应的模型是一维正则指数族.
+
+尺度、分位数和最大值怎样改变参数，可依次由 \badgeref{PowerS}{\badgetag{S}}、\badgeref{PowerV}{\badgetag{V}} 和 \badgeref{PowerX}{\badgetag{X}} 读出.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 S，正尺度封闭]
+\refstepcounter{udrbadge}\label{badge:PowerS}
+若 $c>0$，则 $cX$ 的参数为 $(cA,p)$.
+\end{proposition*}
+\begin{proof}
+将正尺度移入界点，得到
+\begin{align*}
+ P(cX\le y)&=P(X\le y/c),\qquad 0<y<cA,\\
+ &=\left(\frac{y}{cA}\right)^p,\\
+ f_{cX}(y)&=\frac{py^{p-1}}{(cA)^p}.
+\end{align*}
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 V，带上端点的分位数]
+\refstepcounter{udrbadge}\label{badge:PowerV}
+$Q(u)=Au^{1/p}$，$0<u<1$.
+\end{proposition*}
+\begin{proof}
+分布函数随 $x$ 严格递增. 依次还原尺度与形状，
+\begin{align*}
+ F(x)=u&\iff (x/A)^p=u,\\
+ x/A&=u^{1/p},\\
+ Q(u)&=Au^{1/p}.
+\end{align*}
+\textbf{译注}\quad 原性质页的幂式只适用于 $0<x<A$，不可将它延伸到整个正半轴.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 X，共同上端点的最大值]
+\refstepcounter{udrbadge}\label{badge:PowerX}
+独立 $X_i$ 的上端点均为 $A$，形状分别为 $p_i>0$，则最大值的形状为 $\sum_i p_i$，上端点仍为 $A$.
+\end{proposition*}
+\begin{proof}
+独立性与共同上端点给出
+\begin{align*}
+ P(\max_i X_i\le x)&=\prod_i P(X_i\le x),\qquad 0<x<A,\\
+ &=\prod_i(x/A)^{p_i}\\
+ &=(x/A)^{\sum_i p_i}.
+\end{align*}
+同形状的 $n$ 个变量给出形状 $np$.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{power}{\shortstack[c]{幂\\[-1pt]$\mathrm{Pow}(A,p)$}}};
+  \node[udrnode,box] (out0) at (4.8,0) {\distref{standard_power}{\shortstack[c]{标准幂\\[-1pt]$\mathrm{Pow}(1,p)$}}};
+  \draw[udrout,udrspecial] (hub.east) -- (out0.west); % PowerStandardpower
+\end{scope}
+\end{udrgraph}
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{standard_power}{\shortstack[c]{标准幂\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{PowerStandardpower}{特例} & $A=1$，$p>0$，得标准幂分布. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 1：尺度一]
+\refstepcounter{udredge}\label{edge:PowerStandardpower}
+$A=1$ 给出形状 $p$ 的标准幂律.
+\end{proposition*}
+\begin{proof}
+在共同的单位区间上取 $A=1$ 得
+\begin{align*}
+ F_{1,p}(x)&=(x/1)^p=x^p,\\
+ f_{1,p}(x)&=px^{p-1}.
+\end{align*}
+一般 $A>0$ 时，$X/A$ 也服从相同的标准幂律.
+\end{proof}
+
+
+\clearpage
+\subsection{极小极大分布}
+\label{dist:minimax}
+\newterm{ch05-minimax}{极小极大分布}{Minimax}可由幂变换与取最小值两种运算构造. 在单位区间上把 $1-x^p$ 作为生存概率，再将它提高到 $q$ 次幂，便可分别调节密度在左右端点的形状. UDR 的 $(\beta,\gamma)=(p,q)$ 就是 Kumaraswamy 分布的两个正形状参数，
+\begin{align*}
+ f(x)&=pqx^{p-1}(1-x^p)^{q-1},\qquad 0<x<1,\quad p,q>0.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=6.8cm,y=1.175cm,font=\footnotesize]
+  \draw[->] (-0.05,0) -- (1.1,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.4) node[above] {$f(x)$};
+  \draw (0,0) -- ++(0,-0.056) node[below] {$0$};
+  \draw (1,0) -- ++(0,-0.056) node[below] {$1$};
+  \draw (0,2) -- ++(-0.018,0) node[left] {$2$};
+  \draw[thick,domain=0:1,samples=85,smooth,variable=\x] plot (\x,{4*\x*(1-\x*\x)});
+\end{tikzpicture}
+\caption{极小极大密度，两形状均为二.}
+\end{figure}
+
+Kumaraswamy 于 1980 年研究同时受上下界限制的水文随机量，提出用两个形状参数拟合不同的密度曲线\cite{ch05kumar1980}. UDR 称为 minimax. 若 $p,q$ 为正整数，每组先取 $p$ 个独立均匀数的最大值，再对 $q$ 个独立组取最小值，恰好得到这两个形状.
+
+令 $y=x^p$，则 $f(x)\,dx=q(1-y)^{q-1}dy$. 对 $0<x<1$，由同一换元分别得到分布函数与原点矩，
+\begin{align*}
+ F(x)&=\int_0^{x^p}q(1-y)^{q-1}\,dy=1-(1-x^p)^q,\qquad F(1)=1,\\
+ E(X^r)&=q\int_0^1 y^{r/p}(1-y)^{q-1}\,dy=qB(1+r/p,q),\qquad r>-p,\\
+ m_j&=qB(1+j/p,q),\qquad G(z)=\mathcal E(m;z).
+\end{align*}
+零端的幂指数给出必要条件 $r>-p$. 将 $m_1,\ldots,m_4$ 代入 $\mathcal C(m)$ 便给出均值、方差、偏度与普通峰度，无须对非整数幂作有限展开. \textbf{译注}\quad 生存函数还给出显式累积风险 $-q\log(1-x^p)$.
+
+矩估计将 $qB(1+j/p,q)=s_j$ 对 $j=1,2$ 联立，在正象限求根. 记生存函数为 $S_{p,q}(x)=(1-x^p)^q$. 固定 $p>0$ 时，均值 $\int_0^1 S_{p,q}(x)\,dx$ 随 $q$ 从零增到无穷而从一严格降至零，故均值方程唯一确定 $q(p)>0$. 均值关于 $(p,q)$ 连续（由控制收敛定理）. 在任意 $p_0>0$ 处，取 $0<q_-<q(p_0)<q_+$，则当 $p$ 充分接近 $p_0$ 时，$q_-$ 和 $q_+$ 对应的均值仍分居 $s_1$ 两侧. 令两者趋近 $q(p_0)$ 即证 $q(p)$ 连续. 因此沿此曲线，方差 $V(p)=2\int_0^1 x S_{p,q(p)}(x)\,dx-s_1^2$ 也连续.
+
+为求 $V(p)$ 的两个端点极限，固定 $0<c<1$，先选取均值趋于 $c$ 的参数作比较. 对 $0<x<1$，两端分别有
+\begin{align*}
+ p\downarrow0:\quad q_c(p)&=\frac{\log c}{\log p},&
+ S_{p,q_c(p)}(x)&\longrightarrow c,\\
+ p\to\infty:\quad q_c(p)&=c^{-p},&
+ S_{p,q_c(p)}(x)&\longrightarrow\mathbf1_{\{x<c\}},\qquad x\ne c.
+\end{align*}
+第一行用到 $1-x^p\sim-p\log x$，故 $\log(1-x^p)/\log p\to1$. 第二行用到 $c^{-p}\log(1-x^p)\sim-(x/c)^p$. 由控制收敛，两行的均值都趋于 $c$，二阶矩 $2\int_0^1 xS_{p,q_c(p)}(x)\,dx$ 则分别趋于 $c$ 和 $c^2$.
+
+任取 $0<c_-<s_1<c_+<1$. 在 $p$ 的任一端充分靠近极限时，两条比较曲线的均值分居 $s_1$ 两侧. 由于生存函数逐点随 $q$ 递减，匹配均值后的二阶矩也介于这两条曲线的二阶矩之间. 令 $c_-,c_+$ 趋于 $s_1$，便得
+\begin{align*}
+ \lim_{p\downarrow0}V(p)&=s_1(1-s_1),&
+ \lim_{p\to\infty}V(p)&=0.
+\end{align*}
+对 $(0,1)$ 内的非恒定样本，$v_N>0$，而 $x_i^2<x_i$ 给出 $v_N=s_2-s_1^2<s_1(1-s_1)$. 由介值定理，至少有一个 $p>0$ 使 $V(p)=v_N$，与相应的 $q(p)$ 一同解出两个矩方程. 恒定样本的零方差无正参数解.
+
+记 $A=\sum_i\log x_i$，$B_p=\sum_i\log(1-x_i^p)<0$. 对数似然及固定 $p$ 的唯一最优解为
+\begin{align*}
+ \ell(p,q)&=N\log(pq)+(p-1)A+(q-1)B_p,\\
+ \widehat q(p)&=-N/B_p.
+\end{align*}
+由于 $\partial_q^2\ell=-N/q^2$，固定 $p$ 时最优的 $q$ 唯一. 记 $\ell_*(p)=\ell(p,\widehat q(p))$，代回后求导得
+\begin{align*}
+ \ell_*(p)&=N\log p+N\log(-N/B_p)+(p-1)A-N-B_p,\\
+ B'_p&=-\sum_i\frac{x_i^p\log x_i}{1-x_i^p},\\
+ \ell_*'(p)&=N/p+A+(\widehat q(p)-1)B'_p.
+\end{align*}
+将最后一式置零可求内点候选. 为说明为什么可以在内部取到最大值，还需考察两端. 当 $p\downarrow0$ 时，$1-x_i^p\sim-p\log x_i$，故
+\begin{align*}
+ B_p&=N\log p+O(1),\\
+ \ell_*(p)&=-N\log|\log p|+O(1)\longrightarrow-\infty.
+\end{align*}
+当 $p\to\infty$ 时，$-B_p$ 与 $x_{(N)}^p$ 同阶，故
+\begin{align*}
+ \ell_*(p)&=p(A-N\log x_{(N)})+N\log p+O(1).
+\end{align*}
+非恒定样本使线性项系数严格为负，故剖面对数似然在两端都趋于负无穷，连续性保证存在内点最大值. 对恒定样本，线性项消失，$N\log p$ 使似然无界.
+
+已知 $p$ 时，$B_p$ 是一维指数族的充分统计量. 两形状未知时，有序全样本充分. 为看出全族不属于固定有限维指数族，固定 $q=2$ 再比较各个 $p$ 的对数密度. 去掉常数与 $\log x$ 项后得到 $\log(1-x^p)$. 任意有限组不同的 $p$ 中，最小幂在 $x\downarrow0$ 时给出唯一的首项 $-x^p$，逐次消去可证线性无关.
+
+生存函数的乘积与反演分别给出性质 \badgeref{MinimaxM}{\badgetag{M}}、\badgeref{MinimaxV}{\badgetag{V}}.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 M，独立最小值]
+\refstepcounter{udrbadge}\label{badge:MinimaxM}
+设 $X_i$（$1\le i\le n$）独立，各服从极小极大律，第一形状同为 $p>0$，第二形状为 $q_i>0$. 则最小值的两个形状为 $(p,\sum_iq_i)$.
+\end{proposition*}
+\begin{proof}
+最小值超过 $y$ 要求每个变量均超过 $y$. 在 $0<y<1$ 由独立性可得
+\begin{align*}
+ P(\min_i X_i>y)&=\prod_iP(X_i>y)\\
+ &=\prod_i(1-y^p)^{q_i}=(1-y^p)^{\sum_i q_i}.
+\end{align*}
+同分布时第二形状成为 $nq$.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 V，逐次反演两个幂函数]
+\refstepcounter{udrbadge}\label{badge:MinimaxV}
+$Q(u)=[1-(1-u)^{1/q}]^{1/p}$，$0<u<1$.
+\end{proposition*}
+\begin{proof}
+由于 $p,q$ 均为正，各步均有唯一的支撑内解，
+\begin{align*}
+ F(x)=u&\iff 1-u=(1-x^p)^q,\\
+ x^p&=1-(1-u)^{1/q},\\
+ Q(u)&=[1-(1-u)^{1/q}]^{1/p}.
+\end{align*}
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{minimax}{\shortstack[c]{极小极大\\[-1pt]$\mathrm{Minimax}(p,q)$}}};
+  \node[udrnode,box] (out0) at (4.8,0) {\distref{standard_power}{\shortstack[c]{标准幂\\[-1pt]$\mathrm{Pow}(1,p)$}}};
+  \draw[udrout,udrspecial] (hub.east) -- (out0.west); % MinimaxStandardpower
+\end{scope}
+\end{udrgraph}
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{standard_power}{\shortstack[c]{标准幂\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{MinimaxStandardpower}{特例} & $q=1$，$p>0$，得形状 $p$ 的标准幂分布. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 1：去掉最小值层]
+\refstepcounter{udredge}\label{edge:MinimaxStandardpower}
+取 $q=1$ 即为形状 $p$ 的标准幂分布.
+\end{proposition*}
+\begin{proof}
+在 $0<x<1$ 上直接化简生存概率，
+\begin{align*}
+ P(X>x)&=(1-x^p)^1=1-x^p,\\
+ F(x)&=1-(1-x^p)=x^p.
+\end{align*}
+在左、右端点分别延拓为零和一.
+\end{proof}
+
+
+\clearpage
+\subsection{双侧幂分布}
+\label{dist:tsp}
+\newterm{ch05-tsp}{双侧幂分布}{two-sided power distribution}用同一个指数控制接点两侧的密度. UDR 的参数次序为 $(a,b,m,n)$，其中 $a<m<b$，形状 $p=n>0$ 可为非整数. 令 $A=m-a$，$D=b-m$，$L=A+D$，标准化接点为 $\theta=A/L$. 从两端向接点度量距离，得到
+\begin{align*}
+ f(x)&=\frac{p}{L}\begin{cases}[(x-a)/A]^{p-1},&a<x<m,\\ \left[(b-x)/D\right]^{p-1},&m\le x<b,\\0,&\text{其余}.\end{cases}
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.26667cm,y=2.35cm,font=\footnotesize]
+  \draw[->] (-0.15,0) -- (3.3,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.2) node[above] {$f(x)$};
+  \draw (0,0) -- ++(0,-0.028) node[below] {$0$};
+  \draw (1,0) -- ++(0,-0.028) node[below] {$1$};
+  \draw (3,0) -- ++(0,-0.028) node[below] {$3$};
+  \draw (0,1) -- ++(-0.054,0) node[left] {$1$};
+  \draw[thick,domain=0:1,samples=85,smooth,variable=\x] plot (\x,{\x*\x});
+  \draw[thick,domain=1:3,samples=85,smooth,variable=\x] plot (\x,{(3-\x)*(3-\x)/4});
+\end{tikzpicture}
+\caption{双侧幂密度，$(a,b,m,p)=(0,3,1,3)$.}
+\end{figure}
+
+van Dorp 与 Kotz 于 2002 年在三点风险估计中给三角模型增加了一个控制两侧曲率的参数，称所得分布为 two-sided power，简称 TSP\cite{ch05dorp2002}. 两段在 $m$ 处相接. $p>1$ 时它是众数，$p=1$ 时全区间等高，$0<p<1$ 时反而是密度最低点.
+
+在左段令 $x=a+Aw$，在右段令 $x=b-Dw$. $w$ 从零走向一时两段各从端点走向接点. 两段的概率元素分别为 $\theta pw^{p-1}dw$ 与 $(1-\theta)pw^{p-1}dw$. 其质量 $\theta$ 和 $1-\theta$ 相加为一. 在左段积出左尾，在右段积出右尾，得到
+\begin{align*}
+ F(x)&=\begin{cases}\theta w^p,&a<x<m,\\1-(1-\theta)w^p,&m\le x<b.\end{cases}
+\end{align*}
+条件于分支，折算坐标 $W$ 均服从形状 $p$ 的标准幂律，而 $X-m$ 分别等于 $-A(1-W)$ 与 $D(1-W)$. 因此
+\begin{align*}
+ E(1-W)^j&=\int_0^1(1-w)^jp w^{p-1}\,dw=pB(j+1,p),\\
+ d_j=E(X-m)^j&=[\theta(-A)^j+(1-\theta)D^j]pB(j+1,p),\\
+ E(X)&=m+\frac{(1-\theta)D-\theta A}{1+p},\\
+ G(z)&=e^{mz}\mathcal E(d;z),\qquad d_0=1.
+\end{align*}
+若 $\mathcal C(d)=(c,v,g,k)$，原变量的四个特征数为 $(m+c,v,g,k)$. 零在区间外时实阶绝对矩全部存在，零在内部时须 $r>-1$，零为端点时须 $r>-p$，分别由零附近密度的局部幂次得到.
+
+四参数矩估计可降为两个形状方程. 令 $Z=(X-a)/L$，在矩公式中取 $a=0,b=1,m=\theta$，得到 $\mu_Z,v_Z,g_Z,k_Z$. 对 $v_N>0$，记样本偏度、普通峰度为 $\hat g,\hat k$. 对每个可行的形状解依次恢复尺度与位置，
+\begin{align*}
+ (g_Z(\theta,p),k_Z(\theta,p))&=(\hat g,\hat k),\qquad 0<\theta<1,\ p>0,\\
+ L_*&=\sqrt{v_N/v_Z},\\
+ a_*&=s_1-L_*\mu_Z,\qquad b_*=a_*+L_*,\qquad m_*=a_*+\theta L_*.
+\end{align*}
+这是前四矩方程的等价消元. 无可行根时矩法无解，$p=1$ 时接点不可识别.
+
+在严格覆盖样本的区间内，令 $w_i$ 为观测所属分支的折算坐标. 给定 $a,b,m$，似然只依赖 $T=\sum_i\log w_i$，
+\begin{align*}
+ \ell(p)&=N\log(p/L)+(p-1)T,\\
+ \ell'(p)&=N/p+T,\qquad \ell''(p)=-N/p^2,\\
+ \widehat p&=-N/T,\qquad T<0.
+\end{align*}
+只要至少一个 $w_i<1$，这个单参数指数族即有唯一的形状估计，$T$ 是充分统计量.
+
+几何参数未知时有序全样本充分，变动支撑排除正则指数族. 全参数域上即使样本各异也没有有限全局极大似然估计. 为证此点，固定 $0<p<1$、$b>x_{(N)}$ 和 $x_{(1)}<m<b$. 当 $a\uparrow x_{(1)}$ 时，因 $p-1<0$，有
+\begin{align*}
+ f(x_{(1)})&=\frac{p}{b-a}\left[\frac{x_{(1)}-a}{m-a}\right]^{p-1}\longrightarrow\infty.
+\end{align*}
+若最小值出现 $r$ 次，它们在似然中的乘积为 $f(x_{(1)})^r$. 对每个 $x_i>x_{(1)}$，折算坐标的极限和相应的密度极限为
+\begin{align*}
+ w_i^*&=\begin{cases}
+ (x_i-x_{(1)})/(m-x_{(1)}),&x_{(1)}<x_i<m,\\
+ (b-x_i)/(b-m),&m\le x_i<b,
+ \end{cases}\\
+ f(x_i)&\longrightarrow\frac{p}{b-x_{(1)}}(w_i^*)^{p-1}\in(0,\infty),
+\end{align*}
+因为 $0<w_i^*\le1$. 故整个似然 $f(x_{(1)})^r\prod_{i:x_i>x_{(1)}}f(x_i)$ 趋于无穷. 若几何参数给定而所有 $w_i=1$，则似然随 $p\to\infty$ 增大，也没有有限的形状估计. 因而固定几何参数时的估计不能当成四参数估计.
+
+性质 \badgeref{TSPV}{\badgetag{V}} 说明一次均匀抽取足以同时选择分支并确定位置.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 V，双侧幂分位数]
+\refstepcounter{udrbadge}\label{badge:TSPV}
+设 $0<u<1$，按左段质量分支，有
+\begin{align*}
+ Q(u)&=\begin{cases}a+A(u/\theta)^{1/p},&u<\theta,\\ b-D[(1-u)/(1-\theta)]^{1/p},&u\ge\theta.\end{cases}
+\end{align*}
+\end{proposition*}
+\begin{proof}
+先从分支概率解出 $w$，再恢复原坐标，
+\begin{align*}
+ u<\theta:\quad w&=(u/\theta)^{1/p},\qquad x=a+Aw,\\
+ u\ge\theta:\quad w&=[(1-u)/(1-\theta)]^{1/p},\qquad x=b-Dw,\\
+ Q(\theta)&=a+A=b-D=m.
+\end{align*}
+
+\textbf{译注}\quad UDR 性质 V 页的生成算法在 \texttt{else} 分支中把分母误写为 $(b-a)^{1-p}$. 由上式，右段的分位数为
+\[
+ Q(u)=b-\left[\frac{(1-u)(b-a)}{(b-m)^{1-p}}\right]^{1/p},
+\]
+故分母应为 $(b-m)^{1-p}$. 例如取 $(a,b,m,p)=(0,3,1,2)$，当 $u=1/3=\theta$ 时，原算法给出 $3-\sqrt{6}$，修正后得到 $Q(1/3)=1=m$.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{tsp}{\shortstack[c]{双侧幂\\[-1pt]$\mathrm{TSP}(a,b,m,p)$}}};
+  \node[udrnode,box] (out0) at (4.8,0.54) {\distref{triangular}{\shortstack[c]{三角\\[-1pt]$\mathrm{Tri}(a,m,b)$}}};
+  \draw[udrout,udrspecial] ([yshift=0.1cm]hub.east) -- (out0.west); % TSPTriangular
+  \node[udrnode,box] (out1) at (4.8,-0.54) {\distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(a,b)$}}};
+  \draw[udrout,udrspecial] ([yshift=-0.1cm]hub.east) -- (out1.west); % TSPUniform
+\end{scope}
+\end{udrgraph}
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{triangular}{\shortstack[c]{三角\\[-1pt]$\mathrm{Tri}(a,m,b)$}} & \edgeref{TSPTriangular}{特例} & $a<m<b$，形状 $p=2$，得 $\mathrm{Tri}(a,m,b)$. \\
+2 & \distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(a,b)$}} & \edgeref{TSPUniform}{特例} & $a<m<b$，形状 $p=1$，得 $U(a,b)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 1：形状二]
+\refstepcounter{udredge}\label{edge:TSPTriangular}
+$p=2$ 给出参数为 $(a,m,b)$ 的三角分布.
+\end{proposition*}
+\begin{proof}
+代入 $p=2$，左、右分支分别给出
+\begin{align*}
+ f(x)&=\frac2L\,\frac{x-a}{m-a},\qquad a<x<m,\\
+ f(x)&=\frac2L\,\frac{b-x}{b-m},\qquad m\le x<b.
+\end{align*}
+两支在 $m$ 处的极限均为 $2/L$，得到同一端点与众数的三角密度.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 2：形状一]
+\refstepcounter{udredge}\label{edge:TSPUniform}
+$p=1$ 给出 $U(a,b)$，与接点 $m$ 无关.
+\end{proposition*}
+\begin{proof}
+两侧的折算坐标均满足 $w>0$. 在任一分支，
+\begin{align*}
+ f(x)&=w^0/L=1/L,\qquad a<x<b,\\
+ F(x)&=\int_a^x\frac{dy}{L}=\frac{x-a}{b-a}.
+\end{align*}
+分布函数与接点无关，$F(b)=1$.
+\end{proof}
+
+
+\clearpage
+\subsection{非中心贝塔分布}
+\label{dist:noncentral_beta}
+\newterm{ch05-noncentral-beta}{非中心贝塔分布}{Noncentral beta}可以通过随机改变第一形状从中心贝塔律构造. 取单侧非中心型，UDR 分布页按 $(\beta,\gamma,\delta)=(a,b,\delta)$ 排列参数，$a,b,\delta>0$，中心边界为 $\delta=0$. 置 $h=\delta/2$，用均值为 $h$ 的泊松计数随机增加第一形状，便得到密度
+\begin{align*}
+ w_j&=e^{-h}h^j/j!,\qquad j=0,1,\ldots,\\
+ f(x)&=\sum_{j=0}^{\infty}w_j\frac{x^{a+j-1}(1-x)^{b-1}}{B(a+j,b)},\qquad 0<x<1.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=6.8cm,y=1.175cm,font=\footnotesize]
+  \draw[->] (-0.05,0) -- (1.1,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.4) node[above] {$f(x)$};
+  \draw (0,0) -- ++(0,-0.056) node[below] {$0$};
+  \draw (1,0) -- ++(0,-0.056) node[below] {$1$};
+  \draw (0,2) -- ++(-0.018,0) node[left] {$2$};
+  \draw[thick,domain=0:1,samples=85,smooth,variable=\x] plot (\x,{exp(\x-1)*(1+\x)});
+\end{tikzpicture}
+\caption{非中心贝塔密度，$a=b=1,\delta=2$.}
+\end{figure}
+
+非中心参数用于描述偏离中心假设后的比值抽样分布. Lenth 在 1987 年的论文\cite{ch05lenth1987}中给出了计算这类贝塔尾部概率所需的分布函数算法，并联系非中心 $F$ 的计算. 在 $A/(A+B)$ 中，若 $A$ 为非中心参数为 $\delta$ 的卡方变量，$B$ 为与之独立的中心卡方变量，则 $A+B$ 也服从非中心参数为 $\delta$ 的卡方分布. 若 $B$ 本身也服从非中心卡方分布，则需为 $B$ 引入第二个非中心参数. 在相应的 $F$ 比值 $(A/(2a))/(B/(2b))$ 中，$B$ 是分母中的卡方变量.
+
+令 $J\sim\mathrm{Pois}(h)$，条件于 $J=j$，取独立的 $A\sim\Gamma(a+j,2)$、$B\sim\Gamma(b,2)$，此处第二参数是尺度. 由伽马比值变换，$A/(A+B)\mid J=j\sim\mathrm{Beta}(a+j,b)$. $A$ 的边缘矩母函数为
+\begin{align*}
+ E(e^{tA})&=\sum_{j\ge0}w_j(1-2t)^{-a-j}\\
+ &=(1-2t)^{-a}\exp\{h[(1-2t)^{-1}-1]\}\\
+ &=(1-2t)^{-a}\exp\{\delta t/(1-2t)\},\qquad t<1/2.
+\end{align*}
+所以 $A$ 为自由度 $2a$、非中心参数 $\delta$ 的卡方，$B$ 是与之独立的中心卡方，自由度 $2b$. 比值本身是一元变量. 记 $f_j$ 为 $\mathrm{Beta}(a+j,b)$ 的密度. 对非负项交换求和与积分，再对整数阶矩取条件期望，得到
+\begin{align*}
+ \int_0^1 f(x)\,dx&=\sum_{j\ge0}w_j\int_0^1 f_j(x)\,dx=\sum_{j\ge0}w_j=1,\\
+ F(x)&=\sum_{j\ge0}w_j I_x(a+j,b),\\
+ m_k&=\sum_{j\ge0}w_j\frac{(a+j)_k}{(a+b+j)_k},\\
+ G(z)&=\mathcal E(m;z)=\sum_{j\ge0}w_j\,{}_1F_1(a+j;a+b+j;z).
+\end{align*}
+取 $k=1,\ldots,4$ 代入 $\mathcal C(m)$ 即得均值、方差、偏度和普通峰度. 对复数 $z$，各条件期望的绝对值均不超过 $e^{|z|}$，故变换的混合也绝对收敛. 若 $-a<r<0$，条件绝对矩由 $j=0$ 时的矩控制，因为加入独立形状 $j$ 的同尺度伽马增量只会增大分子所占比例. 若 $r\le-a$，仅 $j=0$ 这项就发散. \textbf{译注}\quad 关系页在参数次序上将 $\delta$ 移至首位，混合权重的指数因子应为 $e^{-\delta/2}$. 级数亦为原页未展开的矩和变换提供了收敛表示.
+
+以前三个样本矩匹配条件矩的加权和，三条矩估计方程为
+\begin{align*}
+ s_k&=\sum_{j=0}^\infty e^{-h}\frac{h^j}{j!}\frac{(a+j)_k}{(a+b+j)_k},\qquad k=1,2,3.
+\end{align*} 只在 $a,b>0,h\ge0$ 内求根并换回 $\delta=2h$. 截断在 $j=J_0$ 的每个正整数阶矩误差至多为 $P(J>J_0)$，故可以控制数值误差. 方程无可行根时没有该矩估计，全等样本即为一例. 对似然，令 $\tau_{ij}=w_j f_j(x_i)/\sum_k w_k f_k(x_i)$ 表示给定观测后的分量概率. 对 $\ell=\sum_i\log\sum_jw_j f_j(x_i)$ 逐项微分，内点得分方程为
+\begin{align*}
+ Nh&=\sum_{i,j}j\tau_{ij},\\
+ 0&=\sum_{i,j}\tau_{ij}\{\log x_i-\psi(a+j)+\psi(a+b+j)\},\\
+ 0&=\sum_{i,j}\tau_{ij}\{\log(1-x_i)-\psi(b)+\psi(a+b+j)\}.
+\end{align*}
+阶乘衰减保证内部参数紧集上的逐项微分成立. 数值求解时，可先用当前参数计算所有后验权重，再固定这些权重，用第一式更新 $h$，用后两式更新 $a,b$，其目标是加权的贝塔对数似然. 每轮用新权重重复计算，比较各候选的原似然及参数边界. 混合似然的驻点可能仅是局部最优. 在中心边界先拟合普通贝塔，再取 $h$ 的右导数 $\sum_i[f_1(x_i)/f_0(x_i)-1]$. 由 $w_0=1-h+O(h^2)$、$w_1=h+O(h^2)$ 得
+\begin{align*}
+ f_1(x)/f_0(x)&=(a+b)x/a,\\
+ \partial_h^+\ell(a,b,0)&=\sum_i\{f_1(x_i)/f_0(x_i)-1\}\\
+ &=N\{(a+b)s_1/a-1\}.
+\end{align*}
+边界最大须使此值非正. 若严格要求 $\delta>0$，仅在零处达到的上确界没有相应估计.
+
+还须考察被参数域排除的边界 $a\downarrow0$. 固定 $b,h>0$ 和 $0<x<1$，由于 $1/B(a,b)\sim a$，零计数分量的密度趋于零. 其余分量可逐项取极限（相邻混合项之比为 $hx(a+b+j)/[(j+1)(a+j)]$，在 $0<a\le1$ 上随 $j\to\infty$ 一致趋零），得到内点处的极限
+\begin{align*}
+ f_{0+}(x;b,h)&=\sum_{j=1}^{\infty}w_j\frac{x^{j-1}(1-x)^{b-1}}{B(j,b)}.
+\end{align*}
+例如取 $b=h=1$，由 $1/B(a+j,1)=a+j$ 可直接求和，
+\begin{align*}
+ f_a(x)&=e^{-1}x^{a-1}\sum_{j=0}^{\infty}(a+j)\frac{x^j}{j!}
+ =e^{x-1}x^{a-1}(a+x)\longrightarrow e^{x-1},\\
+ \prod_{i=1}^N f_a(x_i)&\longrightarrow\exp\!\left(\sum_{i=1}^N(x_i-1)\right)>0.
+\end{align*}
+因此即使区间内的观测互异，也须将 $\prod_i f_{0+}(x_i;b,h)$ 随 $b,h>0$ 变化的上确界与内点候选、中心边界及其余参数极限的似然值一并比较. 若全局上确界只能沿 $a\downarrow0$ 逼近，则在 $a>0$ 的模型内没有极大似然估计. 全等样本在中心子族的浓缩极限使似然无界，也可由 $\delta\downarrow0$ 逼近.
+
+对未知三参数，有序全样本充分. 取一个单参数子族即可证明混合后的全族不属固定有限维指数族. 在 $a=b=1$ 的子族，密度为 $e^{h(x-1)}(1+hx)$. 去掉对数密度的线性部分，剩余的 $\log(1+hx)$ 随 $h>0$ 张成无限维空间，因为求导所得有理函数各有不同的简单极点 $-1/h$，任意有限组线性无关.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{noncentral_beta}{\shortstack[c]{非中心贝塔\\[-1pt]$\mathrm{NCB}(a,b,\delta)$}}};
+  \node[udrnode,box] (out0) at (4.8,0) {\distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}}};
+  \draw[udrout,udrlimit] (hub.east) -- (out0.west); % NoncentralbetaBeta
+\end{scope}
+\end{udrgraph}
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{NoncentralbetaBeta}{极限} & 固定 $a,b>0$，$\delta\downarrow0$，全变差收敛到 $\mathrm{Beta}(a,b)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 1：非中心参数消失]
+\refstepcounter{udredge}\label{edge:NoncentralbetaBeta}
+固定 $a,b>0$，当 $\delta\downarrow0$ 时，单侧非中心贝塔律在全变差意义下趋于 $\mathrm{Beta}(a,b)$.
+\end{proposition*}
+\begin{proof}
+令 $P_j$ 表示第一形状增加 $j$ 后的贝塔律. 对任意可测集 $C$，拆出 $J=0$ 一项，
+\begin{align*}
+ P_\delta(C)-P_0(C)&=\sum_{j\ge1}w_j[P_j(C)-P_0(C)],\\
+ \sup_C\left\lvert P_\delta(C)-P_0(C)\right\rvert &\le\sum_{j\ge1}w_j\\
+ &=1-e^{-\delta/2}\longrightarrow0.
+\end{align*}
+延拓到 $\delta=0$ 时两分布精确相同.
+\end{proof}
+
+
+\clearpage
+\subsection{柯尔莫哥洛夫–斯米尔诺夫分布}
+\label{dist:kolmogorov_smirnov}
+\newterm{ch05-kolmogorov-smirnov}{柯尔莫哥洛夫–斯米尔诺夫分布}{Kolmogorov-Smirnov}给出经验阶梯与已知连续分布函数间最大距离的抽样概率. 设 $n\ge1$ 是预定的整数，样本独立同分布，连续零假设的参数完全已知. UDR 用单样本双侧未缩放统计量 $D_n$，另一常见约定取 $\sqrt n\,D_n$. 将有序单纯形 $0<u_1<\cdots<u_n<1$ 截在下述各对界限之间，所得区域记为 $\mathcal P_d$. 密度几乎处处由体积的导数给出，
+\begin{align*}
+ L_i&=\max(0,i/n-d),\qquad H_i=\min(1,(i-1)/n+d),\\
+ \mathcal P_d&=\{0<u_1<\cdots<u_n<1:\ L_i\le u_i\le H_i,\ 1\le i\le n\},\\
+ F_n(d)&=n!\operatorname{Vol}(\mathcal P_d),\\
+ f_n(d)&=n!\left.\frac{\mathrm d}{\mathrm dz}\operatorname{Vol}(\mathcal P_z)\right|_{z=d},\qquad \frac{1}{2n}<d<1.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=6.8cm,y=0.5875cm,font=\footnotesize]
+  \draw[->] (-0.05,0) -- (1.1,0) node[right] {$d$};
+  \draw[->] (0,0) -- (0,4.8) node[above] {$f_2(d)$};
+  \draw (0,0) -- ++(0,-0.112) node[below] {$0$};
+  \draw (0.25,0) -- ++(0,-0.112) node[below] {$\tfrac14$};
+  \draw (0.5,0) -- ++(0,-0.112) node[below] {$\tfrac12$};
+  \draw (1,0) -- ++(0,-0.112) node[below] {$1$};
+  \draw (0,2) -- ++(-0.018,0) node[left] {$2$};
+  \draw (0,4) -- ++(-0.018,0) node[left] {$4$};
+  \draw[thick] (0.25,0) -- (0.5,4);
+  \draw[thick] (0.5,2) -- (1,0);
+  \draw[densely dotted] (0.5,0) -- (0.5,4);
+\end{tikzpicture}
+\caption{双侧 $D_2$ 的密度. 在 $d=1/2$ 左右，密度的单侧极限分别为四与二.}
+\end{figure}
+
+Kolmogorov 于 1933 年以经验分布相对已知连续分布的最大偏差研究拟合问题，Smirnov 于 1948 年发表拟合优度的数表\cite{ch05kolm1933,ch05smir1948}. 二人之名现用于一组相关统计量. Birnbaum 于 1952 年专门计算有限样本双侧统计量的分布，这才是本节点所指的律\cite{ch05birnbaum1952}.
+
+设 $X_1,\ldots,X_n$ 独立同分布，连续零假设 $F_0$ 的全部参数事先给定，$\widehat F_n$ 为经验分布函数. 若用同一样本估计参数，各个变换值就共同依赖拟合结果，须另求统计量的零分布. 在零假设下 $U_i=F_0(X_i)$ 为独立标准均匀. 考察经验阶梯每个跳点的左、右极限，有
+\begin{align*}
+ D_n&=\sup_x|\widehat F_n(x)-F_0(x)|\\
+ &=\max_{1\le i\le n}\{i/n-U_{(i)},\,U_{(i)}-(i-1)/n\}.
+\end{align*}
+每对偏差之和为 $1/n$，最大者至少为 $1/(2n)$. 等间距中点配置达到此下界，全部观测趋近零时 $D_n$ 趋近一. 有序单纯形连通，$D_n$ 在其上连续，故两界之间任一开区间均有正概率. 次序统计量的联合密度为 $n!$，因为单位立方体内 $n!$ 种严格排列等概率. 条件 $D_n\le d$ 正是定义 $\mathcal P_d$ 的各对界限，$d=1$ 时单纯形体积为 $1/n!$，给出归一化.
+
+为实际计算密度，将 $0,1$ 与所有 $L_i,H_i$ 排序去重为 $t_0<\cdots<t_m$，记 $\Delta_j=t_j-t_{j-1}$. 分配 $k_j$ 个观测到第 $j$ 个小区间，$C(t_j)=\sum_{h\le j}k_h$，$C(0)=0$. 记 $\mathcal A$ 为满足 $\sum k_j=n$、$k_j\ge0$ 且 $C(L_i)\le i-1,\ C(H_i)\ge i$ 对每个 $i$ 都成立的整数组. 端点等号事件概率为零. 由多项计数，
+\begin{align*}
+ F_n(d)&=\sum_{\boldsymbol k\in\mathcal A}
+              \frac{n!}{\prod_j k_j!}\prod_j\Delta_j^{k_j},\\
+ f_n(d)&=\sum_{\boldsymbol k\in\mathcal A}
+              \frac{n!}{\prod_j k_j!}\prod_j\Delta_j^{k_j}
+                   \sum_{j:k_j>0} k_j\,\frac{\Delta'_j}{\Delta_j}.
+\end{align*}
+只要各界点次序不变，区间长度就是 $d$ 的仿射函数，允许的计数组亦不变. 故第一式在该段为次数至多 $n$ 的多项式，第二式由逐项微分得出. 换段处连续，因为事件 $\{D_n=d\}$ 包含于有限个零概率事件之并，每个事件都要求某个均匀次序统计量恰好取到指定值. 于是密度积分为一，分段积分亦为任意给定 $n$ 提供精确的矩和变换. 对 $d^k$ 与 $e^{zd}$ 分部积分，分别得到
+\begin{align*}
+ m_k&=\int_0^1 d^k\,dF_n(d)=k\int_0^1 d^{k-1}[1-F_n(d)]\,dd,\qquad k\ge1,\\
+ G(z)&=\int_0^1 e^{zd}\,dF_n(d)=e^z-z\int_0^1e^{zd}F_n(d)\,dd.
+\end{align*}
+将 $m_1,\ldots,m_4$ 代入 $\mathcal C(m)$ 即为给定 $n$ 时的四个特征数. 由于支撑左端点 $1/(2n)>0$，负阶矩也全部有限. 例如 $n=1$ 时均值为 $3/4$，方差为 $1/48$，偏度为零，普通峰度为 $9/5$.
+
+实验设计已给定 $n$ 时，零假设下是固定律，常数统计量充分，无矩估计或极大似然估计问题. 若把不同样本量的律排成一族，支撑左端点随离散指标而变，不构成共同支撑的正则指数族. 检验的任务是利用该律计算尾概率.
+
+性质 \badgeref{KolmogorovsmirnovV}{\badgetag{V}} 的适用范围由每段多项式的次数决定.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[性质 V，有限样本的分段反演]
+\refstepcounter{udrbadge}\label{badge:KolmogorovsmirnovV}
+在零假设已知且 $1\le n\le4$ 时，双侧 $D_n$ 的分位数可逐段用根式给出.
+\end{proposition*}
+\begin{proof}
+以分段端点 $d_j$ 的累计概率定位 $u\in(0,1)$. 对含有所求分位数的这一段，前面的体积公式给出某组实系数 $c_k$，
+\begin{align*}
+ F_n(d_j)\le u&\le F_n(d_{j+1}),\\
+ F_n(d)-u&=\sum_{k=0}^{n}c_kd^k-u=0,\qquad d_j\le d\le d_{j+1},\\
+ Q_n(u)&=d.
+\end{align*}
+支撑内部任一开区间皆有正概率，故该段只有一个可取的根，分段端点由连续性确定. 当 $n\le4$ 时方程次数至多四，可用根式求出这一根.
+\textbf{译注}\quad 一般五次方程没有通用根式公式，不足以证明每个 $n>4$ 的每一段都不能反演. 对任意 $n$ 用 $n$ 个均匀数排序也能精确生成 $D_n$，此法与单个分位数的根式表达是两个不同命题.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{kolmogorov_smirnov}{\shortstack[c]{双侧 K--S\\[-1pt]$D_n$}}};
+  \node[udrnode,box] (in0) at (-4.8,0) {\distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(a,b)$}}};
+  \draw[udrin,udrspecial] (in0.east) -- (hub.west); % UniformKolmogorovsmirnov
+  \node[udrnode,box] (out0) at (4.8,0) {\distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(a,b)$}}};
+  \draw[udrout,udrspecial] (hub.east) -- (out0.west); % KolmogorovsmirnovUniform
+\end{scope}
+\end{udrgraph}
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(a,b)$}} & \edgeref{UniformKolmogorovsmirnov}{特例} & 固定 $(a,b)=(1/2,1)$，得到已知连续零假设的双侧 $D_1$ 分布. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\par\medskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型与证明 & 条件与结论 \\
+\midrule
+1 & \distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(a,b)$}} & \edgeref{KolmogorovsmirnovUniform}{特例} & 已知连续零假设，$n=1$，$D_1=\max(U,1-U)\sim U(1/2,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[出边 1：单观测偏差的均匀律]
+\refstepcounter{udredge}\label{edge:KolmogorovsmirnovUniform}
+固定 $n=1$，$D_1$ 是端点为 $1/2$ 和 $1$ 的均匀变量.
+\end{proposition*}
+\begin{proof}
+体积公式在此只含一个积分变量. 对 $1/2\le d\le1$，
+\begin{align*}
+ L_1&=1-d,\qquad H_1=d,\\
+ F_1(d)&=\int_{1-d}^d du=2d-1,\\
+ f_1(d)&=2,\qquad 1/2<d<1.
+\end{align*}
+反向的图边对应于从均匀族固定这两个端点.
+\end{proof}
+
+
+\clearpage
+\subsection{族间综合——端点、形状与抽样机制}
+
+在有限区间上写下一个分布时，先问端点和内部形状各由什么决定. 均匀律只需端点，幂律用一个形状改变靠近端点的概率，三角律和双侧幂律还需指定两段在哪里相接. 标准化为 $Z=(X-a)/(b-a)$ 后，偏度与普通峰度均保持不变. 若未知的是端点，似然的可行域却要随观测更新. 这解释了为何相似的分布图形可以有完全不同的估计问题.
+
+构造一个随机变量需要几个独立观测？对一个标准均匀数作分位数变换，就能得到服从给定分布的随机变量. 取独立标准均匀样本的第 $k$ 个次序统计量，得到的则是整数形状的贝塔律. 对独立变量，求最大值时把分布函数相乘，求最小值时把生存函数相乘. 因此，上端点相同的幂变量取\badgeref{PowerX}{最大值}时，形状参数相加. 第一形状相同的极小极大变量取\badgeref{MinimaxM}{最小值}时，第二形状参数相加.
+
+这两种构造可以合在一个公式里. 给定任意分布函数 $F$，令 $Q(u)=\inf\{x:F(x)\ge u\}$，$0<u<1$. 右连续性保证 $Q(u)\le x$ 当且仅当 $u\le F(x)$. 因此用一个均匀数就有 $P(Q(U)\le x)=F(x)$，即使 $F$ 有跳跃也成立. 若改用独立标准均匀样本的第 $k$ 个次序统计量，由于 $Q$ 非减，先排序再变换等于先变换再排序. 记 $X_i=Q(U_i)$，则
+\begin{align*}
+ X_{(k)}&=Q(U_{(k)}),\\
+ P(X_{(k)}\le x)&=P(U_{(k)}\le F(x))\\
+ &=I_{F(x)}(k,n+1-k).
+\end{align*}
+取 $k=n$，右式为 $F(x)^n$，正是最大值封闭性的出发点. 取 $k=1$，右式为 $1-[1-F(x)]^n$，相乘的对象改成了生存概率.
+
+回到单位区间，两个相邻秩的期望之差可直接从各自的贝塔形状读出. 对 $1\le k<n$，
+\begin{align*}
+ E(U_{(k)})&=\frac{k}{n+1},\\
+ E(U_{(k+1)}-U_{(k)})&=\frac{k+1}{n+1}-\frac{k}{n+1}=\frac1{n+1}.
+\end{align*}
+最后一个间距 $1-U_{(n)}$ 也有这个均值，乘以 $n$ 后有\edgeref{StandarduniformExponentialT}{单位指数极限}. 下列计算说明端点、接点和样本量怎样进入同一张关系图.
+
+\begin{enumerate}
+\item 对幂律样本 $(1,1,1,1,3)$，矩法按平均位置与相对离散程度拟合，而端点似然要求覆盖最大值. 分别代入可得
+\begin{align*}
+ s_1&=7/5,\qquad v_N=16/25,\qquad c=16/49,\\
+ p_*&=\sqrt{65}/4-1,\qquad A_*=\tfrac75(1+1/p_*)\approx2.78,\\
+ \widehat A&=3,\qquad \widehat p=5/(4\log3).
+\end{align*}
+矩估计给出的上界小于实际最大观测值.
+\item 设 $p,q$ 是正整数. 每组取 $p$ 个独立均匀数的最大值，再取 $q$ 个独立组的最小值 $Y$. 乘积法则给出
+\begin{align*}
+ P(Y>x)&=(1-x^p)^q,\qquad 0<x<1,\\
+ E(Y)&=\int_0^1(1-x^p)^q\,dx=qB(1+1/p,q).
+\end{align*}
+以 $[1-(1-U)^{1/q}]^{1/p}$ 代替整组观测可保持此分布，并容许任意正实数形状.
+\item 两端点给定时，双侧幂律在 $p=2$ 化为三角律. 记 $k$ 为接点左侧及接点上的观测数. 在相邻观测之间，关于 $m$ 的对数似然满足
+\begin{align*}
+ \ell(m)&=\mathrm{const}-k\log(m-a)-(N-k)\log(b-m),\\
+ \ell''(m)&=k/(m-a)^2+(N-k)/(b-m)^2>0.
+\end{align*}
+故只需比较各观测点和端点极限，最小观测左侧单调递增，最大观测右侧单调递减. 若 $p=1$，似然恒为 $(b-a)^{-N}$，任何接点都给出同一分布.
+\item 固定单侧非中心贝塔律的 $a,b$，记 $s=a+b$、$\mu_j=(a+j)/(s+j)$，并令 $h=\delta/2$. 泊松混合的前两项给出
+\begin{align*}
+ E_\delta X&=e^{-h}(\mu_0+h\mu_1)+R(h),\\
+ 0\le R(h)&\le 1-e^{-h}(1+h)\le h^2/2,\\
+ \left.\frac{d}{d\delta}E_\delta X\right|_{0+}
+ &=\tfrac12(\mu_1-\mu_0)=\frac{b}{2s(s+1)}.
+\end{align*}
+余项上界用到了 $0\le\mu_j\le1$ 以及 $\int_0^h t e^{-t}\,dt\le h^2/2$.
+\item 对两个独立标准均匀数，在 $1/4\le d\le1/2$ 时，$D_2\le d$ 要求两个有序观测分别落在 $[1/2-d,d]$ 与 $[1-d,1/2+d]$. 此时允许区域是矩形，每边长 $2d-1/2$. 对 $1/2\le d\le1$，只须从有序三角形中扣除两个直角边长为 $1-d$ 的角. 乘以联合密度二，再反演，得到
+\begin{align*}
+ F_2(d)&=\begin{cases}8(d-1/4)^2,&1/4\le d\le1/2,\\
+                       1-2(1-d)^2,&1/2<d\le1,\end{cases}\\
+ Q_2(u)&=\begin{cases}1/4+\sqrt{u/8},&0<u<1/2,\\
+                       1-\sqrt{(1-u)/2},&1/2\le u<1,\end{cases}\\
+ E(D_2)&=\tfrac14+\int_{1/4}^{1/2}[1-8(d-1/4)^2]\,dd
+                    +\int_{1/2}^{1}2(1-d)^2\,dd=\tfrac{13}{24}.
+\end{align*}
+\end{enumerate}
+
+\par\medskip\Needspace{\dimexpr8.6cm+4\baselineskip\relax}\refstepcounter{figure}\label{fig:ch05-paths}
+\noindent\textbf{图~\thefigure\quad 贯穿十二个分布的构造路径}\par\nobreak
+下图选取图~\ref{fig:ch05-map} 中的章内关系. 例如，沿实线取独立标准均匀样本的第 $k$ 小值，得到贝塔变量. 沿反向点线把贝塔分布的两个形状参数都固定为一，就回到标准均匀分布. 虚线表示非中心参数趋于零时的极限.
+\begin{udrgraph}
+\begin{scope}[x=2.7cm,y=1.2cm,
+ every node/.style={font=\small,align=center},
+ box/.style={draw,rounded corners=2pt,fill=teal!6,minimum width=2.35cm,minimum height=1.08cm,inner sep=3pt},
+ tag/.style={font=\scriptsize,solid,fill=white,inner sep=1.6pt}]
+\node[box] (nc) at (0,5) {\distref{noncentral_beta}{\shortstack[c]{非中心贝塔\\[-1pt]$\mathrm{NCB}(a,b,\delta)$}}};
+\node[box] (be) at (1.4,5) {\distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}}};
+\node[box] (ar) at (3,5) {\distref{arcsin}{\shortstack[c]{反正弦\\[-1pt]$\mathrm{Beta}(\tfrac12,\tfrac12)$}}};
+\node[box] (su) at (1.4,3) {\distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}};
+\node[box] (pw) at (4.5,4) {\distref{power}{\shortstack[c]{幂\\[-1pt]$\mathrm{Pow}(A,p)$}}};
+\node[box] (mi) at (4.5,2) {\distref{minimax}{\shortstack[c]{极小极大\\[-1pt]$\mathrm{Minimax}(p,q)$}}};
+\node[box] (sp) at (3,3) {\distref{standard_power}{\shortstack[c]{标准幂\\[-1pt]$\mathrm{Pow}(1,p)$}}};
+\node[box] (u) at (0,1) {\distref{uniform}{\shortstack[c]{均匀\\[-1pt]$U(a,b)$}}};
+\node[box] (ks) at (0,-1) {\distref{kolmogorov_smirnov}{\shortstack[c]{双侧 K--S\\[-1pt]$D_n$}}};
+\node[box] (ts) at (1.4,0) {\distref{tsp}{\shortstack[c]{双侧幂\\[-1pt]$\mathrm{TSP}(a,b,m,p)$}}};
+\node[box] (tr) at (3,0) {\distref{triangular}{\shortstack[c]{三角\\[-1pt]$\mathrm{Tri}(a,m,b)$}}};
+\node[box] (st) at (3,1.5) {\distref{standard_triangular}{\shortstack[c]{标准三角\\[-1pt]$\mathrm{Tri}(-1,0,1)$}}};
+\draw[udrout,udrlimit] (nc)--node[tag,above] {$\delta\downarrow0$}(be);
+\draw[udrout,udrspecial] (be)--node[tag,above] {$a=b=1/2$}(ar);
+\draw[udrout,udrtrans] ([xshift=-.48cm]su.north) -- node[tag,left] {取第 $k$ 小值} ([xshift=-.48cm]be.south);
+\draw[udrout,udrspecial] ([xshift=.48cm]be.south) -- node[tag,right] {$a=b=1$} ([xshift=.48cm]su.north);
+\draw[udrout,udrtrans] (su)--node[tag,above] {幂变换}(sp);
+\draw[udrout,udrspecial] (pw)--node[tag,above,sloped] {$A=1$}(sp);
+\draw[udrout,udrspecial] (mi)--node[tag,below,sloped] {$q=1$}(sp);
+\draw[udrout,udrtrans] (su)--node[tag,above,sloped] {仿射}(u);
+\draw[udrout,udrtrans] (su)--node[tag,above,sloped] {独立作差}(st);
+\draw[udrout,udrspecial] (ts)--node[tag,above,sloped] {$p=1$}(u);
+\draw[udrout,udrspecial] (ts)--node[tag,above] {$p=2$}(tr);
+\draw[udrout,udrspecial] (tr)--node[tag,right] {$(a,m,b)=(-1,0,1)$}(st);
+\draw[udrout,udrspecial] (ks)--node[tag,right] {$n=1$}(u);
+\end{scope}
+\end{udrgraph}

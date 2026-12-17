@@ -1,0 +1,1091 @@
+\section{非中心抽样分布族}
+\label{ch:ch09_noncentral_sampling}
+
+\begin{figure}[!htbp]
+  \centering
+  % The linked box sets the node dimensions; the margin covers half the thickest stroke.
+  \setlength{\XeTeXLinkMargin}{.55pt}
+  \newcommand{\atlasbox}[1]{\XeTeXLinkBox{%
+    \parbox[c][1.15cm][c]{\dimexpr3.45cm+6pt\relax}{\centering #1}}}
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      core/.style={draw=blue!72!black, line width=1.1pt, fill=blue!8, align=center},
+      ext/.style={draw=black!62, line width=0.8pt, fill=black!4, align=center},
+      box/.style={rounded corners=3pt, font=\small, inner sep=0pt, outer sep=.6pt},
+      outbound/.style={draw=blue!76!black, line width=.95pt, -{Stealth[length=2.2mm]}},
+      inbound/.style={draw=black!55, line width=.75pt, -{Stealth[length=2mm]}},
+      btag/.style={solid, draw=blue!65!black, line width=.5pt, fill=white, rounded corners=2pt,
+        inner sep=1.8pt, font=\scriptsize\bfseries, text=blue!76!black},
+      gtag/.style={solid, draw=black!45, line width=.5pt, fill=white, rounded corners=2pt,
+        inner sep=1.8pt, font=\scriptsize, text=black!70}]
+      \hypersetup{hidelinks}
+      \node[ext,box] (norm) at (0,5.7)
+        {\distref{normal}{\atlasbox{\shortstack[c]{正态分布\\[-1pt]$N(\mu,\sigma^2)$}}}};
+      \node[core,box] (ncchi) at (5.9,5.7)
+        {\distref{noncentral_chi_square}{\atlasbox{\shortstack[c]{\textbf{非中心卡方分布}\\[-1pt]$\chi^2_\nu(\lambda)$~{\scriptsize[C]}}}}};
+      \node[ext,box] (chi) at (11.8,5.7)
+        {\distref{chi_square}{\atlasbox{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}}}};
+      \node[core,box] (dt) at (0,3.65)
+        {\distref{doubly_noncentral_t}{\atlasbox{\shortstack[c]{\textbf{双重非中心 $t$ 分布}\\[-1pt]$t''_\nu(d,\gamma)$}}}};
+      \node[core,box] (nt) at (5.9,3.65)
+        {\distref{noncentral_t}{\atlasbox{\shortstack[c]{\textbf{非中心 $t$ 分布}\\[-1pt]$t_\nu(d)$}}}};
+      \node[ext,box] (ct) at (11.8,3.65)
+        {\distref{t}{\atlasbox{\shortstack[c]{Student $t$ 分布\\[-1pt]$t_\nu$}}}};
+      \node[core,box] (df) at (0,1.6)
+        {\distref{doubly_noncentral_f}{\atlasbox{\shortstack[c]{\textbf{双重非中心 $F$ 分布}\\[-1pt]$F''_{p,q}(\lambda,\gamma)$}}}};
+      \node[core,box] (nf) at (5.9,1.6)
+        {\distref{noncentral_f}{\atlasbox{\shortstack[c]{\textbf{非中心 $F$ 分布}\\[-1pt]$F_{p,q}(\lambda)$}}}};
+      \node[ext,box] (cf) at (11.8,1.6)
+        {\distref{f}{\atlasbox{\shortstack[c]{中心 $F$ 分布\\[-1pt]$F_{p,q}$}}}};
+      \draw[inbound,solid] (norm.east) -- (ncchi.west)
+        node[gtag,midway] {\edgeref{NormalNoncentralchisquare}{I1}};
+      \draw[outbound,densely dotted] (ncchi.east) -- (chi.west)
+        node[btag,midway] {\edgeref{NoncentralchisquareChisquare}{12.1-1}};
+      \draw[outbound,densely dotted] (nt.east) -- (ct.west)
+        node[btag,midway] {\edgeref{NoncentraltT}{12.2-1}};
+      \draw[outbound,densely dotted] (dt.east) -- (nt.west)
+        node[btag,midway] {\edgeref{DoublynoncentraltNoncentralt}{12.4-1}};
+      \draw[outbound,dashed] (nf.east) -- (cf.west)
+        node[btag,midway] {\edgeref{NoncentralfF}{12.3-1}};
+      \draw[outbound,dashed] (df.east) -- (nf.west)
+        node[btag,midway] {\edgeref{DoublynoncentralfNoncentralf}{12.5-1}};
+      \begin{scope}[font=\footnotesize]
+        \draw[rounded corners=3pt,fill=black!2,draw=black!30]
+          (-1.87,-1.13) rectangle (13.67,.35);
+        \draw[black!18] (-1.67,-.40) -- (13.47,-.40);
+        \draw[core,rounded corners=1pt] (-1.55,-.17) rectangle (-.94,.12);
+        \node[anchor=west] at (-.84,-.02) {本章分布};
+        \draw[ext,rounded corners=1pt] (2.22,-.17) rectangle (2.83,.12);
+        \node[anchor=west] at (2.93,-.02) {外章分布};
+        \draw[outbound,solid] (6.02,-.02) -- (7.92,-.02) node[btag,pos=.45] {12.x-k};
+        \node[anchor=west] at (7.99,-.02) {出边};
+        \draw[inbound,solid] (9.92,-.02) -- (11.35,-.02) node[gtag,pos=.46] {I1};
+        \node[anchor=west] at (11.42,-.02) {外章入边};
+        \foreach \a/\b/\word/\pattern in
+          {-1.55/-.48/变换/solid,2.22/3.29/特例/densely dotted,
+            6.02/7.09/极限/dashed,9.92/10.99/贝叶斯/dash dot}{
+          \draw[draw=black!75,line width=.85pt,\pattern] (\a,-.76) -- (\b,-.76);
+          \node[anchor=west] at (\b,-.76) {\word};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{第~12~章的三条路径分别通向中心卡方、Student $t$ 和中心 $F$ 分布. 点击边号可查阅相应证明.}
+  \label{fig:ch09-map}
+\end{figure}
+
+\clearpage
+\subsection{非中心卡方分布}
+\label{dist:noncentral_chi_square}
+
+令 $Z_1,\ldots,Z_\nu$ 独立且服从 $N(0,1)$，$m_1,\ldots,m_\nu$ 为常数.
+平方和 $X=\sum_i(Z_i+m_i)^2$ 服从\newterm{ch09ncchi}{非中心卡方分布}{noncentral chi-square distribution}，
+其\newterm{ch09ncp}{非中心参数}{noncentrality parameter}为 $\lambda=\sum_i m_i^2$.
+UDR 按 $(\delta,n)$ 记参数，本书写作 $\chi^2_\nu(\lambda)$，即 $(\nu,\lambda)=(n,\delta)$.
+平方和构造取正整数自由度；下面的混合密度允许任意 $\nu>0$、$\lambda\ge0$.
+置 $a=\nu/2$，记 $g_a$ 为尺度 $2$ 的伽马密度，$w_j$ 为均值 $\lambda/2$ 的泊松权重. 约定 $w_0(0)=1$，$w_j(0)=0$（$j>0$）. 于是
+\begin{align*}
+ g_a(x)&=\frac{x^{a-1}e^{-x/2}}{2^a\Gamma(a)},\qquad
+ w_j(\lambda)=e^{-\lambda/2}\frac{(\lambda/2)^j}{j!},\\
+ f_X(x)&=h_{\nu,\lambda}(x)=\sum_{j=0}^\infty w_j(\lambda)g_{a+j}(x),
+ \qquad x>0.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.74cm,y=13cm,font=\footnotesize]
+  \draw[->] (0,0) -- (12.7,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,.25) node[above] {$f(x)$};
+  \foreach \v in {0,2,4,6,8,10,12} {
+    \draw (\v,0) -- ++(0,-2pt) node[below] {$\v$};
+  }
+  \foreach \v in {.1,.2} {
+    \draw (0,\v) -- ++(-2pt,0) node[left,fill=white,inner sep=1pt] {$\v$};
+  }
+  \draw[black,thick,domain=0:3.4641,samples=101,smooth]
+    plot ({\x*\x},{.19947114*(exp(-.5*(\x-1)^2)-exp(-.5*(\x+1)^2))});
+\end{tikzpicture}
+\caption{$\nu=3,\lambda=1$ 的平方和密度. 此时 $f(x)=[\phi(\sqrt x-1)-\phi(\sqrt x+1)]/2$，其中 $\phi$ 为标准正态密度. 零点没有概率质量.}\label{fig:ch09-ncchi-pdf}
+\end{figure}
+
+密度在负半轴上取零，闭支撑为 $[0,\infty)$. 图~\ref{fig:ch09-map} 的第一行从\distref{normal}{正态分布}出发，先相对于假设中心求标准化平方和，再让真实中心与假设中心重合，得到\distref{chi_square}{卡方分布}.
+原论文说明了箭头的分类\cite{leemis-mcqueston-2008}，在线总图给出各节点及其直接关系\cite{leemis-mcqueston-udr}.
+给定自由度，决定平方和分布的是标准化位移向量的长度.
+
+Fisher 于 1928 年研究总体复相关不为零时样本复相关系数的抽样律，从其极限得到含偏移的平方和分布\cite{ch09fisher1928}. Patnaik 于 1949 年已在题名中并列使用非中心卡方和非中心 $F$，并研究以匹配矩近似这些抽样律的问题\cite{ch09patnaik1949}. 这里的“非中心”指平方以前的正态均值可以偏离零.
+
+一个正态平方的指数矩可由配方求出. 对 $s<1/2$，
+\begin{align*}
+ -z^2/2+s(z+m)^2
+ &=-\tfrac{1-2s}{2}\left(z-\tfrac{2sm}{1-2s}\right)^2
+      +\tfrac{s m^2}{1-2s},\\
+ \mathbb E e^{s(Z+m)^2}
+ &=(1-2s)^{-1/2}\exp\{sm^2/(1-2s)\},\\
+ \mathbb E e^{sX}
+ &=\prod_i\mathbb E e^{s(Z_i+m_i)^2}\\
+ &=(1-2s)^{-\nu/2}\exp\{\lambda s/(1-2s)\}=:L(s).
+\end{align*}
+若原观测为独立的 $X_i\sim N(\mu_i,\sigma_i^2)$，其中 $\sigma_i>0$，则相对于指定值 $c_i$ 要取 $m_i=(\mu_i-c_i)/\sigma_i$. 同均值、同方差且 $c_i=0$ 时 $\lambda=\nu\mu^2/\sigma^2$. 这正是\edgeref{NormalNoncentralchisquare}{正态入边}所需的标准化.
+
+整数自由度的限制在哪里用到？只在数正态坐标时用到.
+对于一般的 $\nu>0$，先取 $J\sim\operatorname{Pois}(\lambda/2)$，给定 $J=j$ 令 $X$ 的密度为 $g_{a+j}$.
+以 $P(A,y)=\Gamma(A)^{-1}\int_0^y t^{A-1}e^{-t}\,dt$ 表示正则化不完全伽马函数.
+非负项可以交换求和与积分，因此
+\begin{align*}
+ \int_0^\infty h_{\nu,\lambda}(x)\,dx
+ &=\sum_{j\ge0}w_j(\lambda)\int_0^\infty g_{a+j}(x)\,dx\\
+ &=\sum_{j\ge0} w_j(\lambda)=1,\\
+ F_X(x)&=\sum_{j\ge0}w_j(\lambda)P(a+j,x/2),\qquad x>0 .
+\end{align*}
+在 $x\le0$ 时 $F_X(x)=0$. 再对条件指数矩取平均，由泊松概率生成函数得
+\begin{align*}
+ M_X(s)&=\sum_{j\ge0} w_j(\lambda)(1-2s)^{-a-j}\\
+ &=(1-2s)^{-a}\exp\!\left\{\tfrac{\lambda}{2}[(1-2s)^{-1}-1]\right\}\\
+ &=L(s),\qquad s<1/2,\\
+ \varphi_X(u)&=(1-2iu)^{-a}\exp\{\lambda iu/(1-2iu)\}=L(iu),\qquad u\in\mathbb R .
+\end{align*}
+零点邻域内的矩母函数（MGF）唯一确定分布，故这两个构造在整数自由度下给出同一分布.
+当 $s\ge1/2$ 时，零号分量的指数积分已发散. 对特征函数（CF），各条件积分绝对收敛，复幂取在 $u=0$ 处连续且值为 $1$ 的分支.
+在零点展开对数矩母函数，比较 $s^r/r!$ 的系数，即得累积量 $\kappa_r$：
+\begin{align*}
+ \log M_X(s)&=-\tfrac{\nu}{2}\log(1-2s)+\frac{\lambda s}{1-2s}\\
+ &=\sum_{r\ge1}2^{r-1}(\nu/r+\lambda)s^r,\qquad |s|<1/2,\\
+ \kappa_r&=2^{r-1}(r-1)!(\nu+r\lambda).
+\end{align*}
+一次与二次累积量直接给出均值与方差，三次与四次累积量给出标准化的形状系数：
+\begin{align*}
+ \mathbb E X&=\kappa_1=\nu+\lambda,\\
+ \operatorname{Var}X&=\kappa_2=2(\nu+2\lambda),\\
+ b_1&=\kappa_3/\kappa_2^{3/2}=2^{3/2}(\nu+3\lambda)/(\nu+2\lambda)^{3/2},\\
+ b_2&=3+\kappa_4/\kappa_2^2=3+12(\nu+4\lambda)/(\nu+2\lambda)^2.
+\end{align*}
+$b_1$ 是偏度，$b_2$ 是原峰度，超额峰度为 $b_2-3$. 后面处理比值时还需要平方和的负阶矩.
+给定计数，积分中的幂次从 $a+j-1$ 变为 $a+j+r-1$，故
+\begin{align}
+ H_r(\nu,\lambda):=\mathbb E X^r
+ &=\sum_{j\ge0}w_j(\lambda)\int_0^\infty x^r g_{a+j}(x)\,dx \nonumber\\
+ &=2^r\sum_{j\ge0}w_j(\lambda)
+       \frac{\Gamma(a+j+r)}{\Gamma(a+j)},\qquad r>-a. \label{eq:ch09-H}
+\end{align}
+伽马比随 $j$ 至多按幂增长，泊松权重保证收敛. 当 $r\le-a$ 时零号分量在原点的积分发散.
+
+\noindent\textbf{译注.} 原站给特征函数附加了实 MGF 的限制. 特征函数对每个实频率都有定义. 分布函数亦可用上面的正则化不完全伽马函数级数直接求值. 原站从正态到非中心卡方的证明只写到单项平方的密度\cite{ch08about}. 上面的配方与独立乘积补足了由单项走到平方和的一步.
+
+\paragraph{从平方和样本估计非中心参数}
+本章的估计问题均指独立同分布的观测 $x_1,\ldots,x_N$，每次只记录最后的统计量. 自由度通常由实验设计给定. 记 $\bar x_r=N^{-1}\sum_i x_i^r$，$\bar x=\bar x_1$. 固定 $\nu$，令 $\bar x=\nu+\lambda$ 得矩估计 $\bar x-\nu$. 若为负则矩方程无可行解，最小化均值差平方的解为零.
+若 $\nu,\lambda$ 同时未知，记 $v_N=\bar x_2-\bar x^2$，先匹配均值与方差，再相减消元：
+\begin{align*}
+ \bar x&=\nu+\lambda,\qquad v_N/2=\nu+2\lambda,\\
+ \widehat\lambda&=v_N/2-\bar x,\\
+ \widehat\nu&=2\bar x-v_N/2.
+\end{align*}
+要求 $\widehat\lambda\ge0,\widehat\nu>0$，在整数自由度模型中还须检验整性.
+
+对 $x_i>0$，对数似然为 $\ell=\sum_i\log h_{\nu,\lambda}(x_i)$. 写 $\pi_{ij}=w_j(\lambda)g_{a+j}(x_i)/h_{\nu,\lambda}(x_i)$，它是给定观测的计数概率. 逐项微分泊松权重（在紧参数区间级数及导数一致收敛），内点得
+\begin{align}
+ \partial_\lambda w_j(\lambda)&=w_j(\lambda)(j/\lambda-1/2),\qquad \lambda>0,\nonumber\\
+ \partial_\lambda\ell&=\sum_{i,j}\pi_{ij}(j/\lambda-1/2)\nonumber\\
+ &=\sum_i\left(\frac{\sum_j j\pi_{ij}}{\lambda}-\frac12\right),\nonumber\\
+ \lambda&=\frac{2}{N}\sum_{i,j}j\pi_{ij}\quad\text{（驻点）}. \label{eq:ch09-countscore}
+\end{align}
+零点右导数为 $\tfrac12\sum_i(x_i/\nu-1)$，来自 $g_{a+1}/g_a=x/\nu$. 固定 $x_i$ 时，$g_{a+j}(x_i)\to0$ 且有界，随 $\lambda\to\infty$ 泊松质量逃向大 $j$，故似然趋零，比较内点根与零点的似然即可求出极大似然估计. 例如所有 $x_i\le\nu$ 时，$g_{a+j+1}(x_i)/g_{a+j}(x_i)=x_i/[2(a+j)]\le1$，全局最大值就在零点. 若 $\nu$ 也未知，用相同似然对每个候选自由度先取上确界，再比较所得剖面似然.
+
+\paragraph{指数族与充分性}
+对本章任一模型，以 $\theta$ 表示未知参数，记 $x_{(i)}$ 为第 $i$ 个次序统计量. 独立同分布给出因子分解
+\begin{align*}
+ L(\theta;x_1,\ldots,x_N)&=\prod_{i=1}^N f_\theta(x_i)\\
+ &=\prod_{i=1}^N f_\theta(x_{(i)}).
+\end{align*}
+联合密度通过排序样本依赖观测，因此整个次序统计量向量充分. 若参数全部给定，模型只有一个分布，常数统计量已经充分，也没有待估参数. 有潜在计数时，完整数据和仅观测统计量这两个实验的充分统计量可以不同.
+
+固定自由度后，能否用有限个自然统计量写出非中心族的似然？记 $(a)_j=\Gamma(a+j)/\Gamma(a)$，将密度除以中心密度：
+\begin{align*}
+ \frac{h_{\nu,\lambda}(x)}{g_a(x)}
+ &=e^{-\lambda/2}A(\lambda x/4),\qquad
+ A(z)=\sum_{j\ge0}\frac{z^j}{j!(a)_j},\\
+ 1\le A(z)&\le e^{z/a},\qquad z\ge0,\\
+ A''(0)&=1/[a(a+1)]\ne A'(0)^2 .
+\end{align*}
+若 $\log A$ 在零点的展开是多项式，实解析延拓和上述增长界迫使它至多一次，最后一式又排除了这种可能. 故展开有无穷多个非零项. 若存在固定有限个自然统计量，则所有对数密度比落在它们与常数张成的空间中，对参数在零点求各阶右导数仍应在此空间中（有限维函数空间对逐点收敛封闭，可在一组线性无关的取值点解出系数）. 这些导数却包括任意高次的不同单项式 $x^j$，线性无关. 因此即使固定 $\nu$，变化 $\lambda$ 的观测模型也不属于有限维指数族. 固定 $\lambda=0$ 而让 $\nu$ 变化则恢复伽马指数族. 对 $x_1,\ldots,x_N>0$，联合密度分解为
+\begin{align*}
+ L(\nu;x)&=\prod_{i=1}^N g_{\nu/2}(x_i)\\
+ &=\bigl[2^{\nu/2}\Gamma(\nu/2)\bigr]^{-N}
+   \exp\!\left\{(\nu/2-1)\sum_i\log x_i-\tfrac12\sum_i x_i\right\}.
+\end{align*}
+因子 $\exp(-\tfrac12\sum_i x_i)$ 与 $\nu$ 无关，其余因子仅通过 $\sum_i\log x_i$ 依赖样本. 由因子分解定理，$\sum_i\log x_i$ 对 $\nu$ 充分.
+
+独立实验所得的平方和可以相加. \badgeref{NoncentralchisquareC}{性质 \badgetag{C}} 给出了合并实验后的两个参数.
+
+\begin{proposition*}[独立平方和的卷积]
+\refstepcounter{udrbadge}\label{badge:NoncentralchisquareC}
+若 $X_i\sim\chi^2_{\nu_i}(\lambda_i)$ 相互独立，$\nu_i>0$，$\lambda_i\ge0$，则
+\begin{align*}
+ \sum_{i=1}^k X_i\ \sim\ \chi^2_{\sum_i\nu_i}\!\left(\sum_i\lambda_i\right).
+\end{align*}
+\end{proposition*}
+\begin{proof}
+各项取同一尺度 $2$. 令 $S=\sum_iX_i$，先用独立性分解指数矩，再分别合并两个因子. 对 $s<1/2$，
+\begin{align*}
+ M_S(s)&=\mathbb E\prod_i e^{sX_i}\\
+ &=\prod_i\mathbb E e^{sX_i}\\
+ &=\prod_i(1-2s)^{-\nu_i/2}\exp\{\lambda_i s/(1-2s)\}\\
+ &=(1-2s)^{-(\sum_i\nu_i)/2}\exp\!\left\{\frac{s\sum_i\lambda_i}{1-2s}\right\}.
+\end{align*}
+该函数在零点邻域内等于参数为 $\sum_i\nu_i,\sum_i\lambda_i$ 的非中心卡方矩母函数. 唯一性即给出结论.
+\end{proof}
+
+% Size the boxes to the longest name before udrgraph scales the whole picture.
+\tikzset{noncentral graph/.style={
+  x=5.6cm, y=1.95cm,
+  udrnode/.append style={text width=, minimum width=3.6cm, minimum height=1.2cm},
+  op/.style={font=\scriptsize, inner sep=2pt}}}
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+  \tikzset{noncentral graph}
+  \node[udrnode] (a) at (-1,0) {\distref{normal}{\shortstack[c]{正态分布\\[-1pt]$N(\mu,\sigma^2)$}}};
+  \node[udrcenter] (b) at (0,0) {\distref{noncentral_chi_square}{\shortstack[c]{非中心卡方分布\\[-1pt]$\chi^2_\nu(\lambda)$}}};
+  \node[udrnode] (c) at (1,0) {\distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}}};
+  \draw[udrin,udrtrans] (a.east) -- node[op,above] {标准化平方和} (b.west);
+  \draw[udrout,udrspecial] (b.east) -- node[op,above] {$\lambda=0$} (c.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{4pt}\noindent\textbf{直接入边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+序号 & 来源 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{normal}{\shortstack[c]{正态分布\\[-1pt]$N(\mu,\sigma^2)$}} & 变换 & 独立 $X_i\sim N(\mu_i,\sigma_i^2)$，$\sigma_i>0$. 标准化平方和 $\sum_i[(X_i-c_i)/\sigma_i]^2$ 的自由度为项数 $\nu$，$\lambda=\sum_i[(\mu_i-c_i)/\sigma_i]^2$. & \edgeref{NormalNoncentralchisquare}{6.2-4} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{4pt}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+序号 & 目标 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}} & 特例 & 固定 $\nu>0$，有 $\chi^2_\nu(0)=\chi^2_\nu$（同分布）. & \edgeref{NoncentralchisquareChisquare}{12.1-1} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\begin{proposition*}[出边 1：平方和的中心特例]
+\refstepcounter{udredge}\label{edge:NoncentralchisquareChisquare}
+固定 $\nu>0$，$\chi^2_\nu(0)$ 是中心 $\chi^2_\nu$.
+\end{proposition*}
+\begin{proof}
+在混合构造中固定 $\nu>0$ 并取 $\lambda=0$，于是 $J=0$ 几乎处处. 对 $x>0$，
+\begin{align*}
+ h_{\nu,0}(x)&=\sum_{j\ge0}w_j(0)g_{\nu/2+j}(x)\\
+ &=g_{\nu/2}(x)\\
+ &=\frac{x^{\nu/2-1}e^{-x/2}}{2^{\nu/2}\Gamma(\nu/2)}.
+\end{align*}
+这是原自由度下的中心卡方密度，两者在负半轴的概率均为零. 在整数自由度的独立正态平方和构造中，$\sum_i m_i^2=0$ 等价于每个标准化位移均为零.
+\end{proof}
+
+\clearpage
+\subsection{非中心 \texorpdfstring{$t$}{t} 分布}
+\label{dist:noncentral_t}
+
+设 $Z\sim N(0,1)$ 与 $V\sim\chi^2_\nu$ 独立，令 $R=\sqrt{V/\nu}$. 带位移的正态量除以这个独立的尺度估计，
+所得 $T=(Z+d)/R$ 服从\newterm{ch09nct}{非中心 $t$ 分布}{noncentral t distribution}.
+UDR 的 $(n,\delta)$ 对应 $t_\nu(d)$ 的 $(\nu,d)=(n,\delta)$；原图取正整数 $n$，卡方密度允许 $\nu>0$，而 $d\in\mathbb R$ 保留位移的方向.
+记 $\phi,\Phi$ 为标准正态密度和分布函数. 给定正的 $R$，反变换 $z=Rx-d$ 的雅可比为 $R$，故密度为
+\begin{align*}
+ f_{\nu,d}(x)&=\mathbb E[R\phi(Rx-d)]\\
+ &=\int_0^\infty \sqrt{v/\nu}\,\phi(x\sqrt{v/\nu}-d)g_{\nu/2}(v)\,dv,
+ \qquad x\in\mathbb R.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.92cm,y=8cm,font=\footnotesize]
+  \draw[->] (-5.3,0) -- (5.45,0) node[right] {$x$};
+  \draw[->] (-5.3,0) -- (-5.3,.42) node[above] {$f(x)$};
+  \foreach \v in {-4,-2,0,2,4} {
+    \draw (\v,0) -- ++(0,-2pt) node[below] {$\v$};
+  }
+  \foreach \v in {.1,.2,.3} {
+    \draw (-5.3,\v) -- ++(-2pt,0) node[left,fill=white,inner sep=1pt] {$\v$};
+  }
+  \draw[black,thick,domain=-5:5,samples=101,smooth]
+    plot (\x,{1/((2+\x*\x)*sqrt(2+\x*\x))});
+\end{tikzpicture}
+\caption{$\nu=2$ 时非中心 $t$ 族的中心特例. 取 $d=0$，密度为 $f(x)=(2+x^2)^{-3/2}$.}\label{fig:ch09-nct-pdf}
+\end{figure}
+
+从正态总体 $N(\mu,\sigma^2)$（$\sigma>0$）独立抽取 $n\ge2$ 个观测，令 $S^2$ 为分母取 $n-1$ 的样本方差.
+检验 $\mu=\mu_0$ 时，用样本标准差 $S$ 估计 $\sigma$. 写成相互独立的正态与残差平方和，有
+\begin{align*}
+ Z&=\frac{\sqrt n(\bar X-\mu)}{\sigma},\qquad
+ V=\frac{(n-1)S^2}{\sigma^2},\qquad \nu=n-1,\\
+ d&=\frac{\sqrt n(\mu-\mu_0)}{\sigma},\\
+ \frac{\bar X-\mu_0}{S/\sqrt n}&=\frac{Z+d}{\sqrt{V/\nu}}.
+\end{align*}
+这里的独立性来自正态样本均值与残差向量的独立性. 统计量的支撑为整个实轴，右侧检验在临界值 $c$ 的功效为 $1-F_{\nu,d}(c)$.
+图~\ref{fig:ch09-nct-comparison} 比较了同一自由度下的零位移与正位移.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.92cm,y=4.5cm,font=\footnotesize]
+  \draw[->] (-5.3,0) -- (5.45,0) node[right] {$x$};
+  \draw[->] (-5.3,0) -- (-5.3,.76) node[above] {$f(x)$};
+  \foreach \v in {-4,-2,0,2,4} {
+    \draw (\v,0) -- ++(0,-2pt) node[below] {$\v$};
+  }
+  \foreach \v in {.2,.4,.6} {
+    \draw (-5.3,\v) -- ++(-2pt,0) node[left,fill=white,inner sep=1pt] {$\v$};
+  }
+  \draw[black!70,dashed,thick,domain=-5:5,samples=101,smooth]
+    plot (\x,{1/((2+\x*\x)*sqrt(2+\x*\x))});
+  \draw[black,thick] plot[smooth] coordinates {
+    (-5,0.001125) (-4.875,0.001209) (-4.75,0.001302) (-4.625,0.001405) (-4.5,0.001519) (-4.375,0.001645)
+    (-4.25,0.001785) (-4.125,0.001941) (-4,0.002116) (-3.875,0.002312) (-3.75,0.002532) (-3.625,0.002781)
+    (-3.5,0.003062) (-3.375,0.003382) (-3.25,0.003747) (-3.125,0.004164) (-3,0.004643) (-2.875,0.005197)
+    (-2.75,0.005839) (-2.625,0.006586) (-2.5,0.00746) (-2.375,0.008489) (-2.25,0.009705) (-2.125,0.01115)
+    (-2,0.012876) (-1.875,0.014951) (-1.75,0.017457) (-1.625,0.020502) (-1.5,0.024218) (-1.375,0.028777)
+    (-1.25,0.034388) (-1.125,0.041315) (-1,0.049872) (-0.875,0.06043) (-0.75,0.073399) (-0.625,0.089194)
+    (-0.5,0.108173) (-0.375,0.130528) (-0.25,0.156152) (-0.125,0.184491) (0,0.214441) (0.125,0.244358)
+    (0.25,0.272236) (0.375,0.296022) (0.5,0.314004) (0.625,0.325116) (0.75,0.329076) (0.875,0.32633)
+    (1,0.317852) (1.125,0.304898) (1.25,0.28878) (1.375,0.27071) (1.5,0.251702) (1.625,0.23255)
+    (1.75,0.213831) (1.875,0.195937) (2,0.17911) (2.125,0.163477) (2.25,0.149085) (2.375,0.135924)
+    (2.5,0.123947) (2.625,0.113086) (2.75,0.103259) (2.875,0.094381) (3,0.086368) (3.125,0.079137)
+    (3.25,0.072611) (3.375,0.066718) (3.5,0.061394) (3.625,0.056578) (3.75,0.052218) (3.875,0.048266)
+    (4,0.044679) (4.125,0.041419) (4.25,0.038453) (4.375,0.035749) (4.5,0.033281) (4.625,0.031026)
+    (4.75,0.028961) (4.875,0.027069) (5,0.025332)
+  };
+\end{tikzpicture}
+\caption{自由度 $\nu=2$ 时分子位移的作用. 虚线为 $d=0$ 的密度 $(2+x^2)^{-3/2}$，实线按条件正态积分取值，$d=1$. 实线在零右侧的面积为 $\Phi(1)$.}\label{fig:ch09-nct-comparison}
+\end{figure}
+
+
+Student 在 1908 年的论文\cite{ch08student1908}中研究了小样本下如何用样本标准差估计均值误差. 为求真实均值偏离假设值时漏拒的概率，Neyman 与 Tokarska 于 1936 年研究了 Student 检验的第二类错误\cite{ch09neymantokarska1936}. 到 1940 年，Johnson 与 Welch 已以“非中心 $t$ 分布的应用”为题发表论文\cite{ch09johnsonwelch1940}. 这条历史线索区分了中心统计量的来源与备择分布名称的使用.
+
+从条件事件 $Z\le Rx-d$ 得到分布函数. 对条件密度逐个 $R$ 换元，再对条件正态分布取指数矩，有
+\begin{align*}
+ F_{\nu,d}(x)&=\mathbb E[\Phi(Rx-d)],\\
+ \int_{\mathbb R} f_{\nu,d}(x)\,dx
+ &=\mathbb E\int_{\mathbb R} R\phi(Rx-d)\,dx=1,\\
+ \varphi_T(u)&=\mathbb E\exp\{iud/R-u^2/(2R^2)\},\qquad u\in\mathbb R,\\
+ M_T(s)&=\mathbb E\exp\{sd/R+s^2/(2R^2)\}.
+\end{align*}
+最后一个期望在 $s=0$ 等于一. 若 $s\ne0$，取 $\epsilon>0$ 足够小，则 $0<R<\epsilon$ 时指数至少为 $s^2/(4R^2)$. $R$ 的密度在零附近渐近于正常数乘 $r^{\nu-1}$，而 $\int_0^\epsilon r^{\nu-1}e^{s^2/(4r^2)}\,dr=\infty$. 故非零实参数均不在 MGF 的有限域内.
+
+记 $B_r=\mathbb E R^{-r}$，$p_r(d)=\mathbb E(Z+d)^r$（$r$ 为非负整数）. 独立性给出
+\begin{align*}
+ \mathbb E|T|^r&=\mathbb E|Z+d|^r\,B_r,\\
+ B_r&=\nu^{r/2}H_{-r/2}(\nu,0)\\
+ &=(\nu/2)^{r/2}\frac{\Gamma((\nu-r)/2)}{\Gamma(\nu/2)},\qquad r<\nu .
+\end{align*}
+正态密度在 $-d$ 处严格为正，所以第一因子有限当且仅当 $r>-1$. 第二因子有限当且仅当 $r<\nu$. 两个端点均发散；即使 $d=0$，需要先确定绝对可积，才能用对称性判定奇次矩为零.
+对 $\exp(dt+t^2/2)$ 在零点求前四阶导数，再乘相应的 $B_r$，得到各个存在的原点矩：
+\begin{align*}
+ p_1(d)&=d,\qquad p_2(d)=1+d^2,\\
+ p_3(d)&=3d+d^3,\qquad p_4(d)=3+6d^2+d^4,\\
+ m_r&=\mathbb E T^r=p_r(d)B_r,\qquad r=1,2,\ldots,\quad r<\nu .
+\end{align*}
+具体地，$\mu=dB_1$（$\nu>1$）；$B_2=\nu/(\nu-2)$，故 $v=(1+d^2)B_2-d^2B_1^2$（$\nu>2$）.
+为使后面各节都能从原点矩直接算出形状，展开 $(T-\mu)^r$：
+\begin{align}
+ \mu&=m_1,\qquad v=m_2-m_1^2,\nonumber\\
+ b_1&=(m_3-3m_1m_2+2m_1^3)/v^{3/2},\nonumber\\
+ b_2&=(m_4-4m_1m_3+6m_1^2m_2-3m_1^4)/v^2. \label{eq:ch09-shape}
+\end{align}
+代入上述 $m_r$，偏度 $b_1$ 在 $\nu>3$ 时存在，原峰度 $b_2$ 与超额峰度 $b_2-3$ 在 $\nu>4$ 时存在.
+
+\noindent\textbf{译注.} 原站将若干变换合称为难以处理. MGF 在任何包含零的开区间上都不存在，而 CF 的条件正态积分对所有实频率成立，二者的情形不同.
+
+\paragraph{位移的推断}
+已知 $\nu>1$ 时，由 $\bar x=dB_1$ 得矩估计 $\bar x/B_1$. 对任何 $\nu>0$，正分母保持符号，故 $\Pr(T>0)=\Phi(d)$. 把正值比例代入 $\Phi^{-1}$ 可得有界指标函数的矩估计，样本全同号时这个方程无有限解. 这与观测全值的极大似然方程不同. 令 $E_i$ 表示用权重 $R\phi(Rx_i-d)/f(x_i)$ 对 $R$ 的边际分布加权后的期望. 对 $\ell=\sum_i\log f(x_i)$ 微分有
+\begin{align*}
+ \partial_d f(x_i)&=\mathbb E\{R(Rx_i-d)\phi(Rx_i-d)\},\\
+ \partial_d\ell&=\sum_i E_i(Rx_i-d),\\
+ d&=N^{-1}\sum_i x_i E_iR\quad\text{（内点驻点）}.
+\end{align*}
+导数可移入积分，因为正态核的一阶导数有界，$\mathbb E R<\infty$. 对固定样本，$|d|\to\infty$ 时每项密度由支配收敛趋零，支配函数为 $R/\sqrt{2\pi}$. 故有有限最大值，可通过比较驻点似然求得.
+
+固定 $\nu$ 时，若还观测了 $R_i$，则 $R_ix_i$ 是独立的 $N(d,1)$ 观测，$\sum_i R_ix_i$ 对 $d$ 充分. 只记录比值时，似然要对每个 $R_i$ 积分. 在密度积分中令 $y=R\sqrt{\nu+x^2}$，除去中心密度和 $e^{-d^2/2}$，余项为 $A(dq)/A(0)$，其中
+\begin{align*}
+ q&=\frac{x}{\sqrt{\nu+x^2}},&
+ A(z)&=\int_0^\infty y^\nu e^{-y^2/2+zy}\,dy .
+\end{align*}
+这也给出 UDR 所列的密度级数. 展开 $e^{zy}$，各项绝对值的和受 $y^\nu e^{-y^2/2+|z|y}$ 的可积控制.
+逐项作换元 $u=y^2/2$，有
+\begin{align*}
+ \int_0^\infty y^{\nu+j}e^{-y^2/2}\,dy
+ &=2^{(\nu+j-1)/2}\Gamma((\nu+j+1)/2),\\
+ f_{\nu,d}(x)&=f_{\nu,0}(x)e^{-d^2/2}\frac{A(dq)}{A(0)}\\
+ &=\frac{\nu^{\nu/2}e^{-d^2/2}}
+ {\sqrt\pi\,\Gamma(\nu/2)(\nu+x^2)^{(\nu+1)/2}}
+ \sum_{j\ge0}\frac{\Gamma((\nu+j+1)/2)}{j!}(\sqrt2\,dq)^j.
+\end{align*}
+这里的中心密度 $f_{\nu,0}$ 也将在\edgeref{NoncentraltT}{本节的出边证明}中由伽马积分直接算出.
+
+回到充分性问题，$A$ 处处实解析且为正. 对 $s>0$ 换元 $y=v/s$，被积函数受 $v^\nu e^{-v}$ 支配，于是
+\begin{align*}
+ s^{\nu+1}A(-s)&=\int_0^\infty v^\nu e^{-v-v^2/(2s^2)}\,dv\\
+ &\longrightarrow\Gamma(\nu+1),\qquad s\to+\infty .
+\end{align*} 因此 $\log A$ 不可能是多项式，零点展开有无穷多个非零系数. 如同卡方情形，各阶对数密度导数张成无穷多线性无关的 $q^j$（可忽略常数），故带未知位移的边际分布不属于有限维指数族. 次序统计量向量充分.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+  \tikzset{noncentral graph}
+  \node[udrnode] (a) at (-1,0) {\distref{doubly_noncentral_t}{\shortstack[c]{双重非中心 $t$ 分布\\[-1pt]$t''_\nu(d,\gamma)$}}};
+  \node[udrcenter] (b) at (0,0) {\distref{noncentral_t}{\shortstack[c]{非中心 $t$ 分布\\[-1pt]$t_\nu(d)$}}};
+  \node[udrnode] (c) at (1,0) {\distref{t}{\shortstack[c]{Student $t$ 分布\\[-1pt]$t_\nu$}}};
+  \draw[udrin,udrspecial] (a.east) -- node[op,above] {$\gamma=0$} (b.west);
+  \draw[udrout,udrspecial] (b.east) -- node[op,above] {$d=0$} (c.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{4pt}\noindent\textbf{直接入边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+序号 & 来源 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{doubly_noncentral_t}{\shortstack[c]{双重非中心 $t$ 分布\\[-1pt]$t''_\nu(d,\gamma)$}} & 特例 & 固定 $\nu>0$、$d\in\mathbb R$，令 $\gamma=0$，得 $t_\nu(d)$. & \edgeref{DoublynoncentraltNoncentralt}{12.4-1} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{4pt}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+序号 & 目标 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{t}{\shortstack[c]{Student $t$ 分布\\[-1pt]$t_\nu$}} & 特例 & 固定 $\nu>0$，分子位移 $d=0$ 时，$t_\nu(0)$ 化为 $t_\nu$. & \edgeref{NoncentraltT}{12.2-1} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\begin{proposition*}[出边 1：撤去正态位移]
+\refstepcounter{udredge}\label{edge:NoncentraltT}
+固定 $\nu>0$，若 $T\sim t_\nu(0)$，则 $T$ 服从中心 $t_\nu$.
+\end{proposition*}
+\begin{proof}
+在独立表示中，分子恢复为标准正态，分母仍为正的 $\sqrt{V/\nu}$. 对 $x\in\mathbb R$，将 $d=0$ 代入条件密度积分. 令 $A=(\nu+1)/2$、$b=(1+x^2/\nu)/2$，作换元 $t=bv$ 得
+\begin{align*}
+ f_{\nu,0}(x)&=\int_0^\infty\sqrt{v/\nu}\,\phi(x\sqrt{v/\nu})g_{\nu/2}(v)\,dv\\
+ &=\frac{1}{\sqrt{2\pi\nu}\,2^{\nu/2}\Gamma(\nu/2)}
+       \int_0^\infty v^{A-1}e^{-bv}\,dv\\
+ &=\frac{b^{-A}\Gamma(A)}{\sqrt{2\pi\nu}\,2^{\nu/2}\Gamma(\nu/2)}\\
+ &=\frac{\Gamma((\nu+1)/2)}{\sqrt{\pi\nu}\,\Gamma(\nu/2)}
+             (1+x^2/\nu)^{-(\nu+1)/2}.
+\end{align*}
+这就是中心 $t_\nu$ 密度. 若用同一对 $(Z,V)$ 令 $d\to0$，因 $V>0$ 几乎处处，还得到比值的几乎处处收敛.
+\end{proof}
+
+\clearpage
+\subsection{非中心 \texorpdfstring{$F$}{F} 分布}
+\label{dist:noncentral_f}
+
+在固定设计的正态线性模型中，设计在观测前确定效应子空间与误差子空间. 将观测向量分别投影到这两个子空间. 若两个子空间正交、误差独立且服从 $N(0,\sigma^2)$（$\sigma>0$），则投影相互独立. 设秩分别为 $p,q$，真实均值在两个子空间上的投影分别为 $m,0$. 投影的平方范数除以 $\sigma^2$ 后给出 $U\sim\chi^2_p(\lambda)$ 与 $V\sim\chi^2_q$，其中 $\lambda=\|m\|^2/\sigma^2$.
+均方比 $X=(U/p)/(V/q)$ 服从\newterm{ch09ncf}{非中心 $F$ 分布}{noncentral F distribution}.
+UDR 的 $(n_1,n_2,\delta)$ 对应 $F_{p,q}(\lambda)$ 的 $(p,q,\lambda)=(n_1,n_2,\delta)$.
+原图取正整数自由度与 $\delta>0$；混合表示取 $p,q>0$、$\lambda\ge0$.
+令 $a=p/2$、$b=q/2$、$c=p/q$，以 $\mathrm B$ 表示贝塔函数，则正半轴上的密度为
+\begin{align*}
+ k_{A,B}(x)&=\frac{c(cx)^{A-1}}{\mathrm B(A,B)(1+cx)^{A+B}},\qquad A,B>0,\\
+ f(x)&=\sum_{j\ge0}w_j(\lambda)k_{a+j,b}(x),\qquad x>0.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.25cm,y=4.4cm,font=\footnotesize]
+  \draw[->] (0,0) -- (7.6,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,.73) node[above] {$f(x)$};
+  \foreach \v in {0,1,2,3,4,5,6,7} {
+    \draw (\v,0) -- ++(0,-2pt) node[below] {$\v$};
+  }
+  \foreach \v in {.2,.4,.6} {
+    \draw (0,\v) -- ++(-2pt,0) node[left,fill=white,inner sep=1pt] {$\v$};
+  }
+  \draw[black,thick,domain=0:7.3,samples=91,smooth]
+    plot (\x,{exp(-1/(1+\x))*(1+\x/(1+\x))/(1+\x)^2});
+\end{tikzpicture}
+\caption{$p=q=2,\lambda=2$ 时的非中心 $F$ 密度. 对 $a=b=1$ 求和，得到 $f(x)=e^{-1/(1+x)}[1+x/(1+x)]/(1+x)^2$.}\label{fig:ch09-ncf-pdf}
+\end{figure}
+
+每个条件分量所用的 $c$ 都由原始自由度决定. $X$ 几乎必然为正，闭支撑为 $[0,\infty)$. 令 $y(x)=cx/(1+cx)$，设 $I_y(A,B)$ 为正则化不完全贝塔函数. 条件分量的复指数积分为
+\begin{align}
+ D_{A,B}(z)&=\frac{1}{\mathrm B(A,B)}\int_0^1
+   \exp\!\left(\frac{z y}{c(1-y)}\right)y^{A-1}(1-y)^{B-1}\,dy ,
+ \quad \Re z\le0. \label{eq:ch09-beta-kernel}
+\end{align}
+
+Fisher 于 1928 年研究复相关的抽样分布，给出了与非零效应有关的方差比极限\cite{ch09fisher1928}. Snedecor 在 1934 年关于方差与协方差分析的著作中使用 $F$ 名称，以纪念 Fisher\cite{ch08snedecor1934}. 到 Patnaik 的 1949 年论文，“非中心 $F$”已作为分布名出现，所讨论的问题包括如何近似计算备择假设下的概率\cite{ch09patnaik1949}. 在方差分析中，同一临界值在中心模型下给显著性水平，在有非零效应的模型下给功效.
+
+给定分子的泊松计数 $J=j$，$U/2$ 与 $V/2$ 是形状 $A=a+j$ 与 $B=b$、尺度均为一的独立伽马量.
+改用 $S=(U+V)/2$ 与 $Y=U/(U+V)$，分别记录总量与分子所占的份额. 逆变换的雅可比使联合密度分成两个因子：
+\begin{align*}
+ (U/2,V/2)&=(SY,S(1-Y)),\\
+ \left|\frac{\partial(U/2,V/2)}{\partial(S,Y)}\right|&=S,\\
+ f_{S,Y\mid j}(s,y)&=\frac{s^{A+B-1}e^{-s}}{\Gamma(A+B)}
+ \frac{y^{A-1}(1-y)^{B-1}}{\mathrm B(A,B)},\qquad s>0,\quad 0<y<1 .
+\end{align*}
+积分消去 $s$ 后，$Y$ 服从贝塔分布. 还原到比值的刻度时，$X=Y/[c(1-Y)]$ 严格递增，所以
+\begin{align*}
+ y&=y(x)=cx/(1+cx),\qquad \frac{dy}{dx}=\frac{c}{(1+cx)^2},\\
+ f_{X\mid j}(x)&=\frac{y^{A-1}(1-y)^{B-1}}{\mathrm B(A,B)}\frac{dy}{dx}
+                 = k_{A,B}(x),\\
+ \int_0^\infty f(x)\,dx&=\sum_{j\ge0} w_j(\lambda)\int_0^1
+                 \frac{y^{a+j-1}(1-y)^{b-1}}{\mathrm B(a+j,b)}\,dy=1,\\
+ F(x)&=\sum_{j\ge0} w_j(\lambda) I_{y(x)}(a+j,b),\qquad x>0 .
+\end{align*}
+在 $x\le0$ 时 $F(x)=0$. 对同一贝塔密度积分 $e^{zX}$ 得式~\eqref{eq:ch09-beta-kernel} 的 $D_{A,B}$，在 $\Re z\le0$ 时其模至多为一. 对计数求平均，得到
+\begin{align*}
+ L(z)&=\sum_{j\ge0}w_j(\lambda) D_{a+j,b}(z),\\
+ M_X(s)&=L(s),\qquad s\le0,\\
+ \varphi_X(u)&=L(iu),\qquad u\in\mathbb R .
+\end{align*}
+当 $s>0$ 时，零号分量有正权，其密度在无穷远渐近于正常数乘 $x^{-b-1}$，故指数矩发散.
+
+独立性将 $r$ 阶矩分成分子的正向矩与分母的反向矩. 两个因子的有限域取交集，故
+\begin{align*}
+ m_r&=c^{-r}\mathbb E U^r\,\mathbb E V^{-r}\\
+ &=c^{-r}H_r(p,\lambda)H_{-r}(q,0),\qquad -p/2<r<q/2.
+\end{align*}
+区间外及端点的积分均发散. 对 $q>2$ 有 $\mathbb E V^{-1}=1/(q-2)$，对 $q>4$ 有 $\mathbb E V^{-2}=1/[(q-2)(q-4)]$.
+使用 $\mathbb E U^2=(p+\lambda)^2+2(p+2\lambda)$ 依次得到
+\begin{align*}
+ \mu&=\frac{p+\lambda}{c(q-2)},\qquad q>2,\\
+ v&=\frac{(p+\lambda)^2+2(p+2\lambda)}{c^2(q-2)(q-4)}-\mu^2\\
+ &=\frac{2[(p+\lambda)^2+(q-2)(p+2\lambda)]}
+          {c^2(q-2)^2(q-4)},\qquad q>4.
+\end{align*}
+记 $u_r=\mathbb E U^r$，$\kappa_r=2^{r-1}(r-1)!(p+r\lambda)$ 为分子平方和 $U$ 的累积量.
+将 $M_U(s)=\exp(\log M_U(s))$ 展开至四阶，得到
+\begin{align*}
+ u_3&=\kappa_1^3+3\kappa_1\kappa_2+\kappa_3,\\
+ u_4&=\kappa_1^4+6\kappa_1^2\kappa_2+3\kappa_2^2+4\kappa_1\kappa_3+\kappa_4 .
+\end{align*}
+对中心分母，式~\eqref{eq:ch09-H} 给出 $\mathbb E V^{-r}=1/\prod_{i=1}^r(q-2i)$（正整数 $r<q/2$）.
+令 $D_r=c^r\prod_{i=1}^r(q-2i)$，由两个平方和独立及式~\eqref{eq:ch09-shape}，
+\begin{align*}
+ m_3&=c^{-3}u_3\,\mathbb E V^{-3}=u_3/D_3, & q&>6,\\
+ m_4&=c^{-4}u_4\,\mathbb E V^{-4}=u_4/D_4, & q&>8,\\
+ b_1&=\frac{u_3/D_3-3\mu\,u_2/D_2+2\mu^3}{v^{3/2}}, & q&>6,\\
+ b_2&=\frac{u_4/D_4-4\mu\,u_3/D_3+6\mu^2 u_2/D_2-3\mu^4}{v^2}, & q&>8 .
+\end{align*}
+这里 $b_1$ 是偏度，$b_2$ 是原峰度，超额峰度为 $b_2-3$.
+
+\noindent\textbf{译注.} 原站对分布函数及变换未给出显式算法. 上述贝塔 CDF 混合具有非负权重，截断所造成的概率误差至多是舍去的泊松质量. 在正实轴上指数矩确实发散，负半轴上的积分则均有限.
+
+\paragraph{估计分子信号强度}
+固定 $p,q$，若 $q>2$，匹配均值可以直接估计分子信号：
+\begin{align*}
+ \bar x&=(p+\lambda)/[c(q-2)],\\
+ \widehat\lambda&=c(q-2)\bar x-p.
+\end{align*} 负值表示没有可行的精确均值解，约束最小平方差在零点取得. 若 $q\le2$，这条矩方程不存在. 此时可固定 $x_0>0$，以样本中 $x_i\le x_0$ 的比例匹配 $F(x_0)$. 分子泊松计数随 $\lambda$ 增大而可耦合地增加，新增的卡方量为正，故该概率连续严格递减至零. 只有落在其值域中的频率才给出有限解.
+
+似然为 $\prod_i\sum_j w_j(\lambda)k_{a+j,b}(x_i)$. 将式~\eqref{eq:ch09-countscore} 中的 $\pi_{ij}$ 换成正比于 $w_j(\lambda)k_{a+j,b}(x_i)$ 的后验权重即得内点方程. 由 $k_{a+1,b}/k_{a,b}=(a+b)y/a$，零点的右得分为
+\begin{align*}
+ \ell'(0+)=\tfrac12\sum_i[(a+b)y(x_i)/a-1].
+\end{align*}
+比较零点与内点驻点的似然. 对固定 $0<x_i<\infty$，相继条件密度之比为 $y(x_i)(a+b+j)/(a+j)$，极限小于一. 因而当 $\lambda\to\infty$，泊松平均趋零，最大值可达.
+
+剔除中心密度及 $e^{-\lambda/2}$ 后，密度为 $A(\lambda y/2)$，其中
+\begin{align*}
+ A(z)=\sum_{j\ge0}\frac{(a+b)_j}{(a)_j}\frac{z^j}{j!}.
+\end{align*}
+$1\le A(z)\le\exp((a+b)z/a)$（$z\ge0$），所以若 $\log A$ 为多项式则至多为一次. 但 $(a+b+1)/(a+1)\ne(a+b)/a$，前两阶系数与指数函数不符. 故对数密度导数包含无穷多独立的 $y^j$，非中心参数可变时该边际族无有限维指数族表示. 排序样本充分.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+  \tikzset{noncentral graph}
+  \node[udrnode] (a) at (-1,0) {\distref{doubly_noncentral_f}{\shortstack[c]{双重非中心 $F$ 分布\\[-1pt]$F''_{p,q}(\lambda,\gamma)$}}};
+  \node[udrcenter] (b) at (0,0) {\distref{noncentral_f}{\shortstack[c]{非中心 $F$ 分布\\[-1pt]$F_{p,q}(\lambda)$}}};
+  \node[udrnode] (c) at (1,0) {\distref{f}{\shortstack[c]{中心 $F$ 分布\\[-1pt]$F_{p,q}$}}};
+  \draw[udrin,udrlimit] (a.east) -- node[op,above] {$\gamma\downarrow0$} (b.west);
+  \draw[udrout,udrlimit] (b.east) -- node[op,above] {$\lambda\downarrow0$} (c.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{4pt}\noindent\textbf{直接入边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+序号 & 来源 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{doubly_noncentral_f}{\shortstack[c]{双重非中心 $F$ 分布\\[-1pt]$F''_{p,q}(\lambda,\gamma)$}} & 极限 & 固定 $p,q>0$、$\lambda\ge0$，$\gamma\downarrow0$ 时趋于 $F_{p,q}(\lambda)$，端点处同分布. & \edgeref{DoublynoncentralfNoncentralf}{12.5-1} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{4pt}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+序号 & 目标 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{f}{\shortstack[c]{中心 $F$ 分布\\[-1pt]$F_{p,q}$}} & 极限 & 固定 $p,q>0$，$\lambda\downarrow0$ 时趋于 $F_{p,q}$，端点处同分布. & \edgeref{NoncentralfF}{12.3-1} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\begin{proposition*}[出边 1：非中心 \texorpdfstring{$F$}{F} 的中心极限]
+\refstepcounter{udredge}\label{edge:NoncentralfF}
+固定 $p,q>0$，当 $\lambda\downarrow0$ 时 $F_{p,q}(\lambda)$ 趋于中心 $F_{p,q}$，在 $\lambda=0$ 处两者相等.
+\end{proposition*}
+\begin{proof}
+条件 $J=0$ 下，正半轴上的比值正是两个独立中心卡方各除原自由度后之比.
+对任意可测事件 $E$，记 $P_j(E)=\Pr(X\in E\mid J=j)$ 为由第 $j$ 个条件核给出的概率. 分离零号分量，
+\begin{align*}
+ \Pr_\lambda(X\in E)&=w_0(\lambda)P_0(E)+\sum_{j\ge1}w_j(\lambda)P_j(E),\\
+ \Pr_\lambda(X\in E)-P_0(E)&=\sum_{j\ge1}w_j(\lambda)[P_j(E)-P_0(E)],\\
+ \sup_E\big|\Pr_\lambda(X\in E)-P_0(E)\big|
+ &\le \sum_{j\ge1}w_j(\lambda)=1-e^{-\lambda/2}\longrightarrow0.
+\end{align*}
+这就给出全变差收敛. 在端点只余密度 $k_{a,b}$，所以极限律也可通过直接取 $\lambda=0$ 得到.
+\end{proof}
+
+\clearpage
+\subsection{双重非中心 \texorpdfstring{$t$}{t} 分布}
+\label{dist:doubly_noncentral_t}
+
+沿用有符号的正态分子 $Z+d$，其中 $Z\sim N(0,1)$，把独立分母中的平方和换成 $V\sim\chi^2_\nu(\gamma)$，
+便得到\newterm{ch09dnct}{双重非中心 $t$ 分布}{doubly noncentral t distribution}.
+UDR 的 $(n,\delta,\gamma)$ 对应 $t''_\nu(d,\gamma)$ 的 $(\nu,d,\gamma)=(n,\delta,\gamma)$.
+原表列正整数自由度与正参数；平方和的混合定义允许 $\nu>0$、$d\in\mathbb R$、$\gamma\ge0$.
+设 $R=\sqrt{V/\nu}$，则 $T=(Z+d)/R$ 在实轴上的密度为
+\begin{align*}
+ f(x)&=\mathbb E[R\phi(Rx-d)]\\
+ &=\int_0^\infty\sqrt{v/\nu}\,\phi(x\sqrt{v/\nu}-d)h_{\nu,\gamma}(v)\,dv,
+ \qquad x\in\mathbb R.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.92cm,y=8cm,font=\footnotesize]
+  \draw[->] (-5.3,0) -- (5.45,0) node[right] {$x$};
+  \draw[->] (-5.3,0) -- (-5.3,.42) node[above] {$f(x)$};
+  \foreach \v in {-4,-2,0,2,4} {
+    \draw (\v,0) -- ++(0,-2pt) node[below] {$\v$};
+  }
+  \foreach \v in {.1,.2,.3} {
+    \draw (-5.3,\v) -- ++(-2pt,0) node[left,fill=white,inner sep=1pt] {$\v$};
+  }
+  \draw[black,thick,domain=-5:5,samples=101,smooth]
+    plot (\x,{1/((2+\x*\x)*sqrt(2+\x*\x))});
+\end{tikzpicture}
+\caption{双重非中心 $t$ 族在 $d=\gamma=0$ 时的密度. 取 $\nu=2$，有 $f(x)=(2+x^2)^{-3/2}$.}\label{fig:ch09-dnct-pdf}
+\end{figure}
+
+即使分母偏离中心，$\Pr(T\le0)=\Phi(-d)$ 仍精确成立. 单看符号无法判断分母是否非中心.
+
+Krishnan 在 1968 年以“双重非中心 $t$ 分布的级数表示”为题，研究了两个偏移量同时存在时如何计算分布函数，给出不完全贝塔函数、超几何函数的表示及数表\cite{ch09krishnan1968}. 题名中的“双重”指偏移分别来自分子与分母. 这篇论文可确定该名称当时已在使用，不能据此断定首创年份.
+
+\noindent\textbf{译注.} UDR 的\href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/Doublynoncentralt.pdf}{分布说明}以非中心卡变量 $\chi'(n,\gamma)$ 写出分母 $\chi'(n,\gamma)/\sqrt n$. 从双重型到单重型的\href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/DoublynoncentraltNoncentralt.pdf\#page=1}{关系证明}却将 $Y$ 定义为非中心卡方变量，又在两个比值中都用 $Y/\sqrt n$ 作分母. 按该证明对 $Y$ 的定义，两处均应将 $Y/\sqrt n$ 改为 $\sqrt{Y/n}$，这在 $\gamma=0$ 时也成立. $\gamma/2$ 是混合计数的泊松均值，$\gamma$ 是平方和的非中心参数. 正态分子的位移可取任意实数，变号会将整个分布关于零反射.
+
+引入 $K\sim\operatorname{Pois}(\gamma/2)$，再取 $V\mid K=k\sim\chi^2_{\nu+2k}$，并使 $Z$ 与二者独立.
+令 $\nu_k=\nu+2k$、$c_k=\sqrt{\nu/\nu_k}$. 原始除数仍是 $\nu$，条件化后要校正尺度：
+\begin{align*}
+ T\mid K=k &\ \stackrel{\mathcal D}{=}\ \sqrt{\nu/\nu_k}\,
+                     \frac{Z+d}{\sqrt{\chi^2_{\nu_k}/\nu_k}}
+              \ \stackrel{\mathcal D}{=}\ c_k\,t_{\nu_k}(d),\\
+ f(x)&=\sum_{k\ge0}w_k(\gamma)c_k^{-1} f_{\nu_k,d}(x/c_k),\\
+ \int_{\mathbb R} f(x)\,dx&=\sum_{k\ge0} w_k(\gamma)\int_{\mathbb R} f_{\nu_k,d}(t)\,dt=1,\\
+ F(x)&=\sum_{k\ge0}w_k(\gamma) F_{\nu_k,d}(x/c_k)=\mathbb E[\Phi(Rx-d)] .
+\end{align*}
+图~\ref{fig:ch09-dnct-comparison} 给出这个混合密度与中心密度的比较.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.92cm,y=4.5cm,font=\footnotesize]
+  \draw[->] (-5.3,0) -- (5.45,0) node[right] {$x$};
+  \draw[->] (-5.3,0) -- (-5.3,.76) node[above] {$f(x)$};
+  \foreach \v in {-4,-2,0,2,4} {
+    \draw (\v,0) -- ++(0,-2pt) node[below] {$\v$};
+  }
+  \foreach \v in {.2,.4,.6} {
+    \draw (-5.3,\v) -- ++(-2pt,0) node[left,fill=white,inner sep=1pt] {$\v$};
+  }
+  \draw[black!70,dashed,thick,domain=-5:5,samples=101,smooth]
+    plot (\x,{1/((2+\x*\x)*sqrt(2+\x*\x))});
+  \draw[black,thick] plot[smooth] coordinates {
+    (-5,0.000174) (-4.875,0.000188) (-4.75,0.000204) (-4.625,0.000222) (-4.5,0.000242) (-4.375,0.000264)
+    (-4.25,0.00029) (-4.125,0.000318) (-4,0.000351) (-3.875,0.000388) (-3.75,0.00043) (-3.625,0.000479)
+    (-3.5,0.000536) (-3.375,0.000602) (-3.25,0.00068) (-3.125,0.000771) (-3,0.00088) (-2.875,0.00101)
+    (-2.75,0.001166) (-2.625,0.001356) (-2.5,0.00159) (-2.375,0.00188) (-2.25,0.002243) (-2.125,0.002703)
+    (-2,0.003294) (-1.875,0.004063) (-1.75,0.005079) (-1.625,0.00644) (-1.5,0.008294) (-1.375,0.01086)
+    (-1.25,0.01447) (-1.125,0.019625) (-1,0.027087) (-0.875,0.037996) (-0.75,0.054017) (-0.625,0.077458)
+    (-0.5,0.11125) (-0.375,0.158539) (-0.25,0.221616) (-0.125,0.300077) (0,0.388803) (0.125,0.477207)
+    (0.25,0.551242) (0.375,0.598055) (0.5,0.6108) (0.625,0.590657) (0.75,0.545181) (0.875,0.484627)
+    (1,0.418574) (1.125,0.354091) (1.25,0.295392) (1.375,0.244364) (1.5,0.201334) (1.625,0.165755)
+    (1.75,0.136687) (1.875,0.113096) (2,0.094) (2.125,0.078541) (2.25,0.066) (2.375,0.055791)
+    (2.5,0.047444) (2.625,0.040586) (2.75,0.034922) (2.875,0.030216) (3,0.026286) (3.125,0.022985)
+    (3.25,0.020198) (3.375,0.017832) (3.5,0.015812) (3.625,0.01408) (3.75,0.012588) (3.875,0.011296)
+    (4,0.010173) (4.125,0.009192) (4.25,0.008332) (4.375,0.007575) (4.5,0.006907) (4.625,0.006315)
+    (4.75,0.005788) (4.875,0.005318) (5,0.004898)
+  };
+\end{tikzpicture}
+\caption{固定 $\nu=2$. 实线为 $d=1,\gamma=4$，由条件非中心 $t$ 密度混合求值；虚线为 $d=\gamma=0$ 的密度 $(2+x^2)^{-3/2}$. 与图~\ref{fig:ch09-nct-comparison} 的实线相比，增加分母非中心参数使比值更集中于零附近.}\label{fig:ch09-dnct-comparison}
+\end{figure}
+
+给定 $R$ 时分子仍为正态，故与单重型一样，
+\begin{align*}
+ \varphi_T(u)&=\mathbb E\exp\{iud/R-u^2/(2R^2)\},\qquad u\in\mathbb R,\\
+ M_T(s)&\ge e^{-\gamma/2}\mathbb E[e^{sT}\mid K=0]=\infty,\qquad s\ne0 .
+\end{align*}
+$M_T(0)=1$. 零号分量的权重始终为正，因此增大有限的 $\gamma$ 也不能提高存在矩的最高阶.
+由独立性和式~\eqref{eq:ch09-H}，
+\begin{align*}
+ B_r(\gamma)&=\mathbb E R^{-r}=\nu^{r/2} H_{-r/2}(\nu,\gamma),\qquad r<\nu,\\
+ \mathbb E|T|^r&=\mathbb E|Z+d|^r\,B_r(\gamma)<\infty\quad\Longleftrightarrow\quad -1<r<\nu,\\
+ m_r&=p_r(d)B_r(\gamma),\qquad r=1,2,\ldots,\quad r<\nu,\\
+ \mu&=d B_1(\gamma)\quad(\nu>1),\\
+ v&=(1+d^2)B_2(\gamma)-d^2 B_1(\gamma)^2\quad(\nu>2).
+\end{align*}
+偏度和原峰度由式~\eqref{eq:ch09-shape} 分别取到三阶（$\nu>3$）、四阶（$\nu>4$）得到，超额峰度再减三.
+
+\paragraph{辨别两处偏移}
+固定 $\nu>2$，用前两原点矩匹配 $\bar x,\bar x_2$. 从 $\bar x=dB_1(\gamma)$ 消去 $d$，得到只含 $\gamma$ 的方程：
+\begin{align*}
+ d(\gamma)&=\bar x/B_1(\gamma),\\
+ \bar x_2&=[1+d(\gamma)^2]B_2(\gamma).
+\end{align*}
+只保留 $\gamma\ge0$ 的根. 更能区分两种偏移的方法是先用符号比例估计 $d$，再固定 $c>0$，把 $|x_i|\le c$ 的比例与
+\begin{align*}
+ \mathbb E[\Phi(cR-d)-\Phi(-cR-d)]
+\end{align*}
+匹配. 这两个指标矩对任意 $\nu>0$ 都存在. 括号中函数随 $R$ 严格递增. 增加 $\gamma$ 可在原泊松计数上叠加独立的泊松增量，每新增一次便在 $V$ 上加一个独立的 $\chi^2_2$，故该概率随 $\gamma$ 连续严格递增，且趋于 $1$. 于是给定有限的 $d$，频率等于零参数下的概率时取边界 $\gamma=0$，介于该概率与 $1$ 之间时有唯一内点解，超出可达范围则无精确矩解.
+
+对全值样本，令 $E_i$ 为在观测 $x_i$ 后对 $(K,R)$ 的条件期望，即用 $R\phi(Rx_i-d)$ 加权联合混合律并归一化. 微分正态核及泊松权重得到
+\begin{align*}
+ \partial_d\ell&=\sum_i(x_i E_iR-d),\\
+ \partial_\gamma\ell&=\sum_i(E_iK/\gamma-1/2)\quad(\gamma>0).
+\end{align*}
+这些方程给出内点候选. 令 $q_k(x)=c_k^{-1}f_{\nu_k,d}(x/c_k)$，在 $\gamma=0$ 的右得分为
+\begin{align*}
+ \partial_\gamma\ell(0+)&=\tfrac12\sum_i(q_1(x_i)/q_0(x_i)-1),
+\end{align*}
+边界极大点需使其非正，并对 $d$ 最大化. 应比较边界、内点与参数逃向无穷时的上确界. 例如全体观测为零时，取 $d=0$ 得 $f(0)=\phi(0)\mathbb E R$，随 $\gamma$ 增大而无界（$V/\gamma\to1$ 依概率，由其均值、方差即知），无有限极大似然估计. 次序统计量向量仍充分. 令 $\gamma=0$，便得到第~\ref{dist:noncentral_t}~节的非中心 $t$ 族. 该子族没有有限维指数族表示，故整个观测模型也没有这样的表示. 即便只考虑 $\gamma>0$，对数密度比的逐点边界极限也必须落在同一有限维空间内.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+  \tikzset{noncentral graph}
+  \node[udrcenter] (b) at (0,0) {\distref{doubly_noncentral_t}{\shortstack[c]{双重非中心 $t$ 分布\\[-1pt]$t''_\nu(d,\gamma)$}}};
+  \node[udrnode] (c) at (1,0) {\distref{noncentral_t}{\shortstack[c]{非中心 $t$ 分布\\[-1pt]$t_\nu(d)$}}};
+  \draw[udrout,udrspecial] (b.east) -- node[op,above] {$\gamma=0$} (c.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{4pt}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+序号 & 目标 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{noncentral_t}{\shortstack[c]{非中心 $t$ 分布\\[-1pt]$t_\nu(d)$}} & 特例 & 固定 $\nu>0$、$d\in\mathbb R$，令 $\gamma=0$，得 $t_\nu(d)$. & \edgeref{DoublynoncentraltNoncentralt}{12.4-1} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\begin{proposition*}[出边 1：固定分子，撤去分母的非中心参数]
+\refstepcounter{udredge}\label{edge:DoublynoncentraltNoncentralt}
+对 $\nu>0$ 和 $d\in\mathbb R$，$t''_\nu(d,0)$ 与 $t_\nu(d)$ 同分布.
+\end{proposition*}
+\begin{proof}
+在独立构造中令 $\gamma=0$，则 $\Pr(K=0)=1$，$V$ 为中心卡方，分子仍是 $N(d,1)$. 记 $c_k=\sqrt{\nu/(\nu+2k)}$，由 $c_0=1$，在整个实轴上有
+\begin{align*}
+ F_{T}(x)&=\sum_{k\ge0}w_k(0)F_{\nu+2k,d}(x/c_k)\\
+ &=F_{\nu,d}(x/c_0)\\
+ &=\Pr\big((Z+d)/\sqrt{V/\nu}\le x\big)=F_{\nu,d}(x).
+\end{align*}
+分母严格为正. 若从 $\gamma>0$ 取极限，固定 $\nu,d$ 时对任一可测事件 $E$，
+\begin{align*}
+ |\Pr_\gamma(T\in E)-\Pr_0(T\in E)|
+ &\le\sum_{k\ge1}w_k(\gamma)\,
+      |\Pr(T\in E\mid K=k)-\Pr_0(T\in E)|\\
+ &\le 1-e^{-\gamma/2}\longrightarrow0 .
+\end{align*}
+\end{proof}
+
+\clearpage
+\subsection{双重非中心 \texorpdfstring{$F$}{F} 分布}
+\label{dist:doubly_noncentral_f}
+
+若两个独立的平方和各自围绕偏离真实均值的中心计算，它们的均方比便服从\newterm{ch09dncf}{双重非中心 $F$ 分布}{doubly noncentral F distribution}.
+设 $X=(U/p)/(V/q)$，其中 $U\sim\chi^2_p(\lambda)$，$V\sim\chi^2_q(\gamma)$ 独立.
+UDR 的 $(n_1,n_2,\delta,\gamma)$ 对应 $F''_{p,q}(\lambda,\gamma)$ 的 $(p,q,\lambda,\gamma)=(n_1,n_2,\delta,\gamma)$.
+原图取正整数自由度与正非中心参数，扩展后 $p,q>0$、$\lambda,\gamma\ge0$.
+沿用 $a=p/2$、$b=q/2$、$c=p/q$，分别对两组泊松计数求和，有
+\begin{align*}
+ W_{jk}&=w_j(\lambda)w_k(\gamma),\qquad A_j=a+j,\quad B_k=b+k,\\
+ f(x)&=\sum_{j,k\ge0}W_{jk}\,k_{A_j,B_k}(x),\qquad x>0.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.25cm,y=2.25cm,font=\footnotesize]
+  \draw[->] (0,0) -- (7.6,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.26) node[above] {$f(x)$};
+  \foreach \v in {0,1,2,3,4,5,6,7} {
+    \draw (\v,0) -- ++(0,-2pt) node[below] {$\v$};
+  }
+  \foreach \v in {.5,1,1.5,2} {
+    \draw (0,\v) -- ++(-2pt,0) node[left,fill=white,inner sep=1pt] {$\v$};
+  }
+  \draw[black,thick,domain=0:7.3,samples=101,smooth]
+    plot (\x,{exp(-\x/(1+\x))*(1+1/(1+\x))/(1+\x)^2});
+  \draw[black!70,dashed,thick,domain=0:7.3,samples=101,smooth]
+    plot (\x,{exp(-1/(1+\x))*(1+\x/(1+\x))/(1+\x)^2});
+\end{tikzpicture}
+\caption{$p=q=2$ 时均方比的两条边界密度. 实线为 $(\lambda,\gamma)=(0,2)$，虚线为 $(2,0)$. 交换分子与分母可得 $f_{0,2}(x)=x^{-2}f_{2,0}(1/x)$.}\label{fig:ch09-dncf-pdf}
+\end{figure}
+
+$X$ 的闭支撑为 $[0,\infty)$，零点没有原子. 固定另一组平方和时，增大分子非中心参数使比值依随机序增大，增大分母非中心参数则使比值依随机序减小.
+
+Bulgren 在 1971 年的原文中研究双重非中心 $F$ 分布的表示\cite{ch09bulgren1971}. 这里的计算问题是由两个独立非中心平方和求比值的概率，单一非中心参数的表不能覆盖这个问题. 论文题名已使用“双重非中心 $F$”，可据以确认当年的名称与研究对象，首次命名的归属则不作推定.
+
+分别为 $U,V$ 引入独立的泊松计数 $J,K$，均值为 $\lambda/2,\gamma/2$.
+给定 $j,k$，$U/2,V/2$ 是独立的单位尺度伽马量，形状为 $A_j,B_k$.
+沿用第~\ref{dist:noncentral_f}~节的总量与份额变换，$Y=cX/(1+cX)$ 的条件分布为 $\operatorname{Beta}(A_j,B_k)$，因此
+\begin{align*}
+ f_{X\mid j,k}(x)&=k_{A_j,B_k}(x),\\
+ \int_0^\infty f(x)\,dx&=\sum_{j,k\ge0}W_{jk}\int_0^\infty k_{A_j,B_k}(x)\,dx\\
+ &=\bigg(\sum_{j\ge0}w_j(\lambda)\bigg)\bigg(\sum_{k\ge0}w_k(\gamma)\bigg)=1,\\
+ F(x)&=\sum_{j,k\ge0}W_{jk}I_{y(x)}(A_j,B_k),\qquad x>0.
+\end{align*}
+图~\ref{fig:ch09-dncf-comparison} 将双泊松混合密度与两个边界情形比较.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.25cm,y=2.25cm,font=\footnotesize]
+  \draw[->] (0,0) -- (7.6,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.26) node[above] {$f(x)$};
+  \foreach \v in {0,1,2,3,4,5,6,7} {
+    \draw (\v,0) -- ++(0,-2pt) node[below] {$\v$};
+  }
+  \foreach \v in {.5,1,1.5,2} {
+    \draw (0,\v) -- ++(-2pt,0) node[left,fill=white,inner sep=1pt] {$\v$};
+  }
+  \draw[black,thick,domain=0:7.3,samples=101,smooth]
+    plot (\x,{exp(-\x/(1+\x))*(1+1/(1+\x))/(1+\x)^2});
+  \draw[black!70,dashed,thick,domain=0:7.3,samples=101,smooth]
+    plot (\x,{exp(-1/(1+\x))*(1+\x/(1+\x))/(1+\x)^2});
+  \draw[black,densely dotted,thick] plot[smooth] coordinates {
+    (0,0.735759) (0.125,0.700489) (0.25,0.630827) (0.375,0.555365) (0.5,0.484856) (0.625,0.422652)
+    (0.75,0.369127) (0.875,0.323547) (1,0.284857) (1.125,0.251993) (1.25,0.223999) (1.375,0.20006)
+    (1.5,0.179498) (1.625,0.161751) (1.75,0.146361) (1.875,0.132952) (2,0.121214) (2.125,0.110894)
+    (2.25,0.101781) (2.375,0.093702) (2.5,0.086511) (2.625,0.080087) (2.75,0.074329) (2.875,0.069149)
+    (3,0.064476) (3.125,0.060247) (3.25,0.056408) (3.375,0.052916) (3.5,0.049729) (3.625,0.046814)
+    (3.75,0.044142) (3.875,0.041687) (4,0.039427) (4.125,0.037341) (4.25,0.035413) (4.375,0.033628)
+    (4.5,0.031972) (4.625,0.030433) (4.75,0.029) (4.875,0.027664) (5,0.026417) (5.125,0.025251)
+    (5.25,0.024159) (5.375,0.023135) (5.5,0.022174) (5.625,0.021271) (5.75,0.020421) (5.875,0.01962)
+    (6,0.018865) (6.125,0.018152) (6.25,0.017478) (6.375,0.01684) (6.5,0.016236) (6.625,0.015664)
+    (6.75,0.015121) (6.875,0.014606) (7,0.014116) (7.125,0.01365) (7.25,0.013206)
+  };
+\end{tikzpicture}
+\caption{固定 $p=q=2$，观察偏移分别落在分子、分母或两者时的密度. 实线为 $(\lambda,\gamma)=(0,2)$，虚线为 $(2,0)$，点线为双泊松混合给出的 $(2,2)$. 前两种情形交换分子和分母，故密度满足 $f_{0,2}(x)=x^{-2}f_{2,0}(1/x)$.}\label{fig:ch09-dncf-comparison}
+\end{figure}
+
+在 $x\le0$ 时 $F(x)=0$. 若将条件分布写成中心 $F$，尺度随两个计数一起变化：
+\begin{align*}
+ X\mid(J=j,K=k)
+ &\ \stackrel{\mathcal D}{=}\ \frac{q(p+2j)}{p(q+2k)}
+               \frac{\chi^2_{p+2j}/(p+2j)}{\chi^2_{q+2k}/(q+2k)}\\
+ &\ \stackrel{\mathcal D}{=}\ \frac{q(p+2j)}{p(q+2k)}F_{p+2j,q+2k}.
+\end{align*}
+这里分子与分母中的卡方量独立. 条件变换 $D$ 在左半平面有界，可与混合交换：
+\begin{align*}
+ L(z)&=\sum_{j,k\ge0}W_{jk}D_{A_j,B_k}(z),\qquad \Re z\le0,\\
+ M_X(s)&=L(s),\qquad s\le0,\\
+ \varphi_X(u)&=L(iu),\qquad u\in\mathbb R.
+\end{align*}
+在正实轴，$(j,k)=(0,0)$ 分量已令指数矩发散.
+对条件贝塔密度乘上 $[y/(c(1-y))]^r$ 积分，或者直接使用独立平方和的矩，分别得到
+\begin{align*}
+ m_r&=c^{-r}\sum_{j,k\ge0}W_{jk}
+   \frac{\mathrm B(A_j+r,B_k-r)}{\mathrm B(A_j,B_k)}\\
+ &=c^{-r}H_r(p,\lambda)H_{-r}(q,\gamma),\qquad -p/2<r<q/2 .
+\end{align*}
+两侧端点由零号分子或零号分母分量决定，等号处亦发散. 特别地，
+\begin{align*}
+ \mu=m_1&=c^{-1}(p+\lambda)H_{-1}(q,\gamma),\qquad q>2,\\
+ m_2&=c^{-2}[(p+\lambda)^2+2(p+2\lambda)]H_{-2}(q,\gamma),\qquad q>4,\\
+ v&=m_2-m_1^2,\qquad q>4.
+\end{align*}
+分子平方和与单重型相同，沿用其累积量 $\kappa_r$ 和原点矩 $u_r$. 分母的逆矩则须对计数 $K$ 取平均. 对正整数 $r<q/2$，令
+\begin{align*}
+ I_r&=c^{-r}H_{-r}(q,\gamma)
+     =c^{-r}\sum_{k\ge0}\frac{w_k(\gamma)}{\prod_{i=1}^r(q+2k-2i)} .
+\end{align*}
+由独立性，$m_2=u_2 I_2$，三阶、四阶原点矩分别为
+\begin{align*}
+ m_3&=(\kappa_1^3+3\kappa_1\kappa_2+\kappa_3)I_3=u_3 I_3, & q&>6,\\
+ m_4&=(\kappa_1^4+6\kappa_1^2\kappa_2+3\kappa_2^2+4\kappa_1\kappa_3+\kappa_4)I_4=u_4 I_4, & q&>8 .
+\end{align*}
+按式~\eqref{eq:ch09-shape} 中心化并用方差 $v$ 标准化，得到偏度与原峰度
+\begin{align*}
+ b_1&=\frac{u_3 I_3-3\mu u_2 I_2+2\mu^3}{v^{3/2}}, & q&>6,\\
+ b_2&=\frac{u_4 I_4-4\mu u_3 I_3+6\mu^2 u_2 I_2-3\mu^4}{v^2}, & q&>8 .
+\end{align*}
+超额峰度为 $b_2-3$.
+
+\noindent\textbf{译注.} 原站将双重非中心 $F$ 的均值、方差和形状系数统称为难以求得. 条件贝塔积分给出了这些量的收敛级数，并能判定每个量的存在范围.
+
+\paragraph{两个信号强度的估计}
+固定 $p,q$ 且 $q>4$，令上述 $m_1,m_2$ 分别等于 $\bar x,\bar x_2$. 由第一式消去 $\lambda$，再代入第二式，得到
+\begin{align*}
+ \lambda(\gamma)&=c\bar x/H_{-1}(q,\gamma)-p,\\
+ c^2\bar x_2&=\big[(p+\lambda(\gamma))^2+2(p+2\lambda(\gamma))\big]H_{-2}(q,\gamma).
+\end{align*}
+由第二式求非负根，保留 $\lambda(\gamma)\ge0$ 的解. 均值只能给出一条曲线，不能单凭它求出两参数. $q\le4$ 时上述两原点矩法不可用. 两处不同阈值的经验 CDF 也可用来建立有界矩方程，但须检查是否有唯一可行解.
+
+令 $\pi_{ijk}=W_{jk}k_{A_j,B_k}(x_i)/f(x_i)$，对混合似然 $\ell=\sum_i\log f(x_i)$ 逐项微分，则内点驻点满足
+\begin{align*}
+ \partial_\lambda\ell&=\sum_{i,j,k}\pi_{ijk}(j/\lambda-1/2),\\
+ \partial_\gamma\ell&=\sum_{i,j,k}\pi_{ijk}(k/\gamma-1/2),\\
+ \lambda&=\frac2N\sum_{i,j,k}j\pi_{ijk},\\
+ \gamma&=\frac2N\sum_{i,j,k}k\pi_{ijk}.
+\end{align*}
+在 $\gamma=0$ 的面上先按单重 $F$ 拟合 $\lambda$，再检验沿 $\gamma$ 的右得分. 令
+\begin{align*}
+ f_k(x)&=\sum_j w_j(\lambda)k_{a+j,b+k}(x),
+\end{align*}
+该得分为 $\tfrac12\sum_i[f_1(x_i)/f_0(x_i)-1]$，边界最优的必要条件是其非正. 在 $\lambda=0$ 的面上交换分子、分母并对 $1/x_i$ 拟合，变换的雅可比与参数无关. 比较两面、原点、内点，以及无穷远处的似然上确界，才能判定全局最优. 固定 $\gamma=0$ 的子模型已排除整个族的有限维指数族表示，取开参数空间时同样可用逐点边界极限. 因子分解给出排序样本的充分性.
+
+极大值未必以有限参数取得. 例如取 $p=q$，重复观测值均为 $1$. 沿 $\lambda=\gamma=L$ 令 $h=h_{p,L}$，则比值在 $1$ 处的密度为 $\int_0^\infty v h(v)^2\,dv$. 记 $U$ 的均值、标准差为 $m=p+L$、$\sigma_L=\sqrt{2(p+2L)}$. 由切比雪夫不等式，区间 $I=[m-2\sigma_L,m+2\sigma_L]$ 的概率至少为 $3/4$. 对充分大的 $L$，由柯西不等式，
+\begin{align*}
+ f(1)&=\int_0^\infty v h(v)^2\,dv\\
+ &\ge(m-2\sigma_L)\int_I h(v)^2\,dv\\
+ &\ge(m-2\sigma_L)\frac{(\int_I h(v)\,dv)^2}{4\sigma_L}\\
+ &\ge\frac{9(m-2\sigma_L)}{64\sigma_L}\ \longrightarrow\ \infty .
+\end{align*}
+因此此样本的似然无界.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+  \tikzset{noncentral graph}
+  \node[udrcenter] (b) at (0,0) {\distref{doubly_noncentral_f}{\shortstack[c]{双重非中心 $F$ 分布\\[-1pt]$F''_{p,q}(\lambda,\gamma)$}}};
+  \node[udrnode] (c) at (1,0) {\distref{noncentral_f}{\shortstack[c]{非中心 $F$ 分布\\[-1pt]$F_{p,q}(\lambda)$}}};
+  \draw[udrout,udrlimit] (b.east) -- node[op,above] {$\gamma\downarrow0$} (c.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{4pt}\noindent\textbf{直接出边}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+序号 & 目标 & 类型 & 条件与结果 & 证明 \\
+\midrule
+1 & \distref{noncentral_f}{\shortstack[c]{非中心 $F$ 分布\\[-1pt]$F_{p,q}(\lambda)$}} & 极限 & 固定 $p,q>0$、$\lambda\ge0$，$\gamma\downarrow0$ 时趋于 $F_{p,q}(\lambda)$，端点处同分布. & \edgeref{DoublynoncentralfNoncentralf}{12.5-1} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\begin{proposition*}[出边 1：双重非中心 \texorpdfstring{$F$}{F} 的单重极限]
+\refstepcounter{udredge}\label{edge:DoublynoncentralfNoncentralf}
+固定 $p,q>0$ 和分子参数 $\lambda\ge0$，则
+\begin{align*}
+ F''_{p,q}(\lambda,\gamma)\ \xrightarrow[\gamma\downarrow0]{\mathcal D}
+ F_{p,q}(\lambda).
+\end{align*}
+在 $\gamma=0$ 时为精确恒等.
+\end{proposition*}
+\begin{proof}
+独立性保证给定 $K=0$ 时分子仍为 $U\sim\chi^2_p(\lambda)$，分母恢复为 $V\sim\chi^2_q$，故正半轴上的均方比有目标分布. 记 $P_{jk}(E)$ 为条件核 $k_{a+j,b+k}$ 对可测集 $E$ 所给的概率. 先对全部分子计数求平均，令 $Q_k(E)=\sum_j w_j(\lambda)P_{jk}(E)$，则
+\begin{align*}
+ \Pr_{\lambda,\gamma}(X\in E)&=\sum_{k\ge0}w_k(\gamma)Q_k(E),\\
+ \Pr_{\lambda,\gamma}(X\in E)-Q_0(E)&=\sum_{k\ge1}w_k(\gamma)[Q_k(E)-Q_0(E)],\\
+ \sup_E|\Pr_{\lambda,\gamma}(X\in E)-Q_0(E)|
+ &\le 1-e^{-\gamma/2}\longrightarrow0 .
+\end{align*}
+此界直接给出全变差收敛. 当 $\gamma=0$ 时仅留 $k=0$ 的整列，$Q_0$ 恰为 $F_{p,q}(\lambda)$ 的概率律.
+\end{proof}
+
+\noindent\textbf{译注.} 原站把这条极限边列为未完成\cite{ch08about}. 消去的是分母参数 $\gamma$，全部分子指标 $j$ 都须保留. 若改令分子中心化，则得到另一种律. 当 $\lambda=0$ 时，$1/X\sim F_{q,p}(\gamma)$.
+
+\clearpage
+\subsection{族的综合与检验功效}
+
+图~\ref{fig:ch09-map} 的后两行对应 UDR 总图左下缘的两条路径. 双重非中心 $t$ 和 $F$ 分布先化为各自的单重型，再分别回到第~\ref{ch:ch08_normal_sampling}~章的 \distref{t}{Student $t$ 分布}和\distref{f}{中心 $F$ 分布}.
+$t$ 统计量的分子保留位移的符号，$F$ 统计量则比较两个独立均方的大小. 在双重非中心 $F$ 模型中，两个独立的\distref{poisson}{泊松}计数 $J,K$ 分别给出分子与分母的额外自由度 $2J,2K$. 给定这两个计数，分子占总平方和的份额服从\distref{beta}{贝塔分布}，
+\begin{align*}
+ \frac{U}{U+V}\,\bigg|\,(J=j,K=k)
+ &\sim\operatorname{Beta}(p/2+j,q/2+k).
+\end{align*}
+按 $w_j(\lambda)w_k(\gamma)$ 对 $j,k$ 求平均，即得该份额的双重非中心贝塔混合分布.
+
+平方会把正态分子的位移变为卡方分子的非中心参数. 若 $Z\sim N(0,1)$ 与 $V\sim\chi^2_\nu(\gamma)$ 独立，则 $(Z+d)^2\sim\chi^2_1(d^2)$ 仍与 $V$ 独立. 因此有同一构造上的恒等式
+\begin{align*}
+ T^2=\frac{(Z+d)^2/1}{V/\nu}
+ \ \sim\ F''_{1,\nu}(d^2,\gamma).
+\end{align*}
+置 $\gamma=0$ 得单重型的平方关系. 参数 $d$ 和 $-d$ 给出完全相同的平方律，故仅凭平方样本无法估计位移的符号. 这一点也说明为什么方差比的分子参数必须用 $d^2$. 在可积性方面，$|T|^{2r}=(T^2)^r$ 表明两类公式给出同一个范围 $-1<2r<\nu$.
+
+\begin{example*}[同一效应的单侧与双侧检验]
+从 $N(\mu,\sigma^2)$ 独立抽取 $16$ 个观测. 若真实均值比假设值高半个标准差，则 $d=\sqrt{16}/2=2$，$\nu=15$. 取显著性水平 $0.05$，记 $t_{15,u}$ 为中心 $t_{15}$ 的 $u$ 分位数，令 $G$ 为 $t_{15}(2)$ 的 CDF，$H$ 为 $F_{1,15}(4)$ 的 CDF. 中心 $t_{15}$ 的 $0.95$ 与 $0.975$ 分位数分别约为 $1.7531$ 与 $2.1314$. 用未舍入的分位数计算，可得
+\begin{align*}
+ \Pr(T>t_{15,0.95})&=1-G(t_{15,0.95})\simeq0.6040,\\
+ \Pr(|T|>t_{15,0.975})&=1-H(t_{15,0.975}^2)\simeq0.4649 .
+\end{align*}
+若效应方向反转，平方统计量的功效保持 $0.4649$，右侧检验的功效则改变.
+\end{example*}
+
+\paragraph{自由度也须拟合时}
+前面按实验设计固定了自由度. 若实验设计没有提供自由度，也可以把它们列入未知量. 在原图的整数模型中，可对每个候选自由度或自由度对用前面各节的得分方程与边界比较求剖面似然，再求其上确界. 只有在某个允许的整数点取得上确界时才有相应的极大似然估计. 在正实数扩展中，还可写出自由度的内点似然方程. 令 $\psi=(\log\Gamma)'$. 对每个观测先求条件分量的对数导数，再对潜变量的后验分布取平均，理由是 $\partial\log f=(\partial f)/f$. 紧邻任一内点时，伽马积分在零附近至多多出可积的对数因子，泊松级数可控制计数的任意幂，以下运算可在积分或求和内进行.
+\begin{enumerate}
+\item 对卡方型，$a=\nu/2$. 给定 $J=j$，对 $\log g_{a+j}(x)$ 求导得自由度得分 $[\log(x/2)-\psi(a+j)]/2$.
+\item 对 $t$ 型，以正尺度 $r=\sqrt{V/\nu}$ 为积分变量. 给定 $K=k$（单重型取 $k=0$），令 $A=\nu/2+k$. 此时 $R$ 的密度为 $2(\nu/2)^A r^{2A-1}\exp(-\nu r^2/2)/\Gamma(A)$，观测条件核为 $r\phi(rx-d)$. 固定 $r,k$ 时，观测条件核与 $\nu$ 无关，而 $dA/d\nu=1/2$. 因此
+\begin{align*}
+ \log f_{R\mid K=k}(r)
+ &=\log 2+A\log(\nu/2)+(2A-1)\log r-\nu r^2/2-\log\Gamma(A),\\
+ s_\nu(r,k)
+ &=\frac{dA}{d\nu}\,[\log(\nu/2)+2\log r-\psi(A)]
+     +\frac{A}{\nu}-\frac{r^2}{2}\\
+ &=\tfrac12[\log(\nu r^2/2)-\psi(A)]+A/\nu-r^2/2 .
+\end{align*}
+\item 对 $F$ 型，给定 $j,k$，写 $A=a+j$、$B=b+k$、$y=cx/(1+cx)$，令 $D=A-(A+B)y$. 写成对数密度后，$c=p/q$ 的变化对 $p,q$ 的得分各贡献一项：
+\begin{align*}
+ \log k_{A,B}(x)&=-\log x-\log\mathrm B(A,B)+A\log y+B\log(1-y),\\
+ \frac{\partial y}{\partial\log c}&=y(1-y),\\
+ \frac{\partial\log k_{A,B}(x)}{\partial\log c}\bigg|_{A,B}
+ &=A(1-y)-By=D .
+\end{align*}
+再计入形状参数随自由度的变化，得到
+\begin{align*}
+ s_p&=D/p+\tfrac12[\log y-\psi(A)+\psi(A+B)],\\
+ s_q&=-D/q+\tfrac12[\log(1-y)-\psi(B)+\psi(A+B)] .
+\end{align*}
+\end{enumerate}
+对每个未知的自由度，令各观测的相应后验平均得分之和为零，与非中心参数方程联立. 这些是连续模型的内点必要条件，仍须检验可行性、非中心参数的边界与参数空间端点处的极限.
+
+也可以从已给出的精确矩构造方程. 例如单重 $t$ 型两参数未知且 $\nu>2$ 时，将 $B_1$ 看作 $\nu$ 的函数，把 $d=\bar x/B_1(\nu)$ 代回 $(1+d^2)\nu/(\nu-2)=\bar x_2$ 求 $\nu$. 更一般地，若有 $k$ 个未知参数，选取存在的 $k$ 个矩令 $m_{r_j}(\theta)=\bar x_{r_j}$，逐一检验解是否满足参数约束. 在不能事先保证这些矩存在时，可以改取 $k$ 个固定阈值，匹配相应的经验累积频率. 这些方程只有在相应概率向量能识别参数且观测向量位于其像中时，才定义唯一的精确估计.
+
+\paragraph{从平方和与比值核对推断}
+以下计算把两种常见的资料损失区分开来：平方时会丢失符号，只记录计数或阈值以下的比例时也会丢失大小信息.
+\begin{enumerate}
+\item 设独立的 $X_1,X_2$ 分别服从 $N(2,4)$ 与 $N(-3,9)$，记 $Q=X_1^2/4+X_2^2/9$. 标准化位移为 $1,-1$，故
+\begin{align*}
+ Q&\sim\chi^2_2(1^2+(-1)^2)=\chi^2_2(2),\\
+ \mathbb E Q&=4,\qquad b_1=2^{3/2}(2+6)/6^{3/2}=8/(3\sqrt3).
+\end{align*}
+任意改变两个均值的符号仍给同一非中心参数，平方和样本的似然也相同.
+\item 取 $\nu=2$，观测为 $1/2,1,3/2$. 因 $\bar x=1<2$，约束均值匹配解为零. 在内点将泊松权重的导数写成相邻权重之差，再令 $\lambda\downarrow0$，得到
+\begin{align*}
+ \partial_\lambda h_{\nu,\lambda}(x)
+ &=\tfrac12\sum_{j\ge0}w_j(\lambda)[g_{a+j+1}(x)-g_{a+j}(x)],\\
+ \ell'(0+)&=\tfrac12\sum_i[g_{a+1}(x_i)/g_a(x_i)-1]=-\tfrac34 .
+\end{align*}
+负的右得分说明似然起初下降. 此例中每个 $x_i<\nu$，每个条件密度随计数递减，故零也是全局似然最大点.
+\item 对 $T\sim t''_\nu(d,\gamma)$，可以同时记录 $\mathbf1_{\{T>0\}}$ 和 $\mathbf1_{\{|T|\le c\}}$，其中 $c>0$. 若增加 $\gamma$，把新增泊松计数对应的独立 $\chi^2_2$ 量加进分母平方和；只要有新增计数，$R$ 就严格增大. 对任何有限的 $d$，
+\begin{align*}
+ \frac{d}{dr}\{\Phi(cr-d)-\Phi(-cr-d)\}
+ &=c[\phi(cr-d)+\phi(-cr-d)]>0.
+\end{align*}
+因此第二个概率严格增加. 例如 $c=1$ 且观测为 $-2,2$ 时，符号方程给 $d=0$，而区间内频率为零；任何有限 $\gamma$ 的区间概率均为正，故无联合矩解.
+\item 交换独立平方和及其自由度，可知 $1/X\sim F''_{q,p}(\gamma,\lambda)$. 当 $p=4,q=7$ 时，$X$ 的正阶矩要求 $r<7/2$，故均值和偏度存在，原峰度不存在. 倒数的正阶矩要求 $r<2$，仅上述均值存在. 有限的非中心参数始终给零号分量以正权，不能移动这些端点.
+\item 计算双重非中心 $F$ 的 CDF 时，令 $F_{J,K}$ 为只保留 $0\le j\le J,0\le k\le K$ 的部分和，$S_J(\lambda)=\sum_{j=0}^Jw_j(\lambda)$. 每个条件 CDF 都介于零与一之间，故
+\begin{align*}
+ 0\le F(x)-F_{J,K}(x)&\le1-S_J(\lambda)S_K(\gamma)\\
+ &\le [1-S_J(\lambda)]+[1-S_K(\gamma)].
+\end{align*}
+例如 $\lambda=4,\gamma=2$ 时可取 $J=12,K=9$. 泊松均值分别为 $2,1$，递推 $w_{j+1}=w_j\lambda/[2(j+1)]$ 后得到两尾之和小于 $4\cdot10^{-7}$，从而对全部 $x$ 满足 $10^{-5}$ 的误差要求.
+\item 对同一正态样本，令 $c=t_{\nu,1-\alpha/2}$，$0<\alpha<1$. 中心律的对称性给出 $c^2$ 为 $F_{1,\nu}$ 的 $1-\alpha$ 分位数. 在任何真实均值下，拒绝事件 $\{|T|>c\}=\{T^2>c^2\}$，故拒绝概率相等. 对同一水平 $\alpha$ 的右侧检验，取临界值 $c_R=t_{\nu,1-\alpha}$. 给定 $R$ 时的拒绝概率 $1-\Phi(c_R R-d)$ 则随 $d$ 严格增大；当 $d>0$ 时，正位移的功效大于反向同幅度位移的功效.
+\end{enumerate}
+
+\par\medskip\Needspace{14\baselineskip}
+下图的六条横向箭头与图~\ref{fig:ch09-map} 一一对应. 纵向箭头表示将同一组独立变量构造的 $t$ 统计量平方，因此 $F$ 行的参数为 $p=1,q=\nu,\lambda=d^2$.
+右列是原图的\edgeref{TF}{中心平方关系}，左、中两列是由本章构造推出的补充关系.
+\begin{udrgraph}
+  \tikzset{noncentral graph}
+  \node[udrnode] (norm) at (-1,2) {\distref{normal}{\shortstack[c]{正态分布\\[-1pt]$N(\mu,\sigma^2)$}}};
+  \node[udrcenter] (ncchi) at (0,2) {\distref{noncentral_chi_square}{\shortstack[c]{非中心卡方分布\\[-1pt]$\chi^2_\nu(\lambda)$}}};
+  \node[udrnode] (chi) at (1,2) {\distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}}};
+  \node[udrcenter] (dt) at (-1,1) {\distref{doubly_noncentral_t}{\shortstack[c]{双重非中心 $t$ 分布\\[-1pt]$t''_\nu(d,\gamma)$}}};
+  \node[udrcenter] (nt) at (0,1) {\distref{noncentral_t}{\shortstack[c]{非中心 $t$ 分布\\[-1pt]$t_\nu(d)$}}};
+  \node[udrnode] (ct) at (1,1) {\distref{t}{\shortstack[c]{Student $t$ 分布\\[-1pt]$t_\nu$}}};
+  \node[udrcenter] (df) at (-1,0) {\distref{doubly_noncentral_f}{\shortstack[c]{双重非中心 $F$ 分布\\[-1pt]$F''_{p,q}(\lambda,\gamma)$}}};
+  \node[udrcenter] (nf) at (0,0) {\distref{noncentral_f}{\shortstack[c]{非中心 $F$ 分布\\[-1pt]$F_{p,q}(\lambda)$}}};
+  \node[udrnode] (cf) at (1,0) {\distref{f}{\shortstack[c]{中心 $F$ 分布\\[-1pt]$F_{p,q}$}}};
+  \draw[udrout,udrtrans] (norm.east) -- node[op,above] {\edgeref{NormalNoncentralchisquare}{标准化平方和}} (ncchi.west);
+  \draw[udrout,udrspecial] (ncchi.east) -- node[op,above] {\edgeref{NoncentralchisquareChisquare}{$\lambda=0$}} (chi.west);
+  \draw[udrout,udrspecial] (nt.east) -- node[op,above] {\edgeref{NoncentraltT}{$d=0$}} (ct.west);
+  \draw[udrout,udrspecial] (dt.east) -- node[op,above] {\edgeref{DoublynoncentraltNoncentralt}{$\gamma=0$}} (nt.west);
+  \draw[udrout,udrlimit] (nf.east) -- node[op,above] {\edgeref{NoncentralfF}{$\lambda\downarrow0$}} (cf.west);
+  \draw[udrout,udrlimit] (df.east) -- node[op,above] {\edgeref{DoublynoncentralfNoncentralf}{$\gamma\downarrow0$}} (nf.west);
+  \draw[udrout,udrtrans] (dt.south) -- node[op,right] {平方（补充）} (df.north);
+  \draw[udrout,udrtrans] (nt.south) -- node[op,right] {平方（补充）} (nf.north);
+  \draw[udrout,udrtrans] (ct.south) -- node[op,right] {\edgeref{TF}{平方}} (cf.north);
+\end{udrgraph}

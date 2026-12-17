@@ -1,0 +1,1065 @@
+\section{重尾、帕累托与对数逻辑斯蒂族}
+\label{ch:ch11_heavy_tail_logistic}
+
+\begin{figure}[!htbp]
+  \centering
+  \setlength{\XeTeXLinkMargin}{0pt}
+  \newcommand{\atlasbox}[2]{\XeTeXLinkBox{%
+    \parbox[c][1.2cm][c]{3.4cm}{\centering\shortstack[c]{#1\\#2}}}}
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      core/.style={draw=blue!72!black, line width=1.1pt, fill=blue!8, align=center},
+      ext/.style={draw=black!62, line width=.8pt, fill=black!4, align=center},
+      box/.style={rounded corners=3pt, inner sep=0pt, font=\small},
+      outbound/.style={draw=blue!76!black, line width=.95pt, -{Stealth[length=2.2mm]}},
+      inbound/.style={draw=black!55, line width=.75pt, -{Stealth[length=2mm]}},
+      btag/.style={solid, draw=blue!65!black, fill=white, rounded corners=2pt,
+        line width=.55pt, inner sep=1.5pt, minimum width=1cm, minimum height=.44cm,
+        font=\scriptsize\bfseries, text=blue!76!black},
+      gtag/.style={solid, draw=black!45, fill=white, rounded corners=2pt,
+        line width=.5pt, inner sep=1.5pt, minimum width=.76cm, minimum height=.44cm,
+        font=\scriptsize, text=black!75}]
+      \hypersetup{hidelinks}
+      \node[core,box] (p) at (0,2.8)
+        {\distref{pareto}{\atlasbox{\textbf{帕累托}}{$\mathrm{Par}(a,k)$~{\scriptsize[M,V]}}}};
+      \node[core,box] (g) at (-5.3,2.8)
+        {\distref{generalized_pareto}{\atlasbox{\textbf{广义帕累托}}{$\mathrm{GP}_{\rm UDR}(d,k,\gamma)$}}};
+      \node[core,box] (m) at (-5.3,-2.8)
+        {\distref{lomax}{\atlasbox{\textbf{洛马克斯}}{$\mathrm{Lomax}(s,k)$~{\scriptsize[V]}}}};
+      \node[core,box] (l) at (0,-2.8)
+        {\distref{log_logistic}{\atlasbox{\textbf{对数逻辑斯蒂}}{$\mathrm{LL}(s,k)$~{\scriptsize[I,S,V]}}}};
+      \node[core,box] (z) at (5.3,-2.8)
+        {\distref{logistic}{\atlasbox{\textbf{逻辑斯蒂}}{$\mathrm{Logis}(\mu,b)$~{\scriptsize[S,V]}}}};
+      \node[ext,box] (e) at (5.3,2.8)
+        {\distref{exponential}{\atlasbox{指数}{$\mathrm{Exp}(\alpha)$}}};
+      \node[ext,box] (u) at (0,0)
+        {\distref{standard_uniform}{\atlasbox{标准均匀}{$U(0,1)$}}};
+
+      \draw[outbound, solid] (p.east) -- (e.west)
+        node[btag,midway] {\edgeref{ParetoExponential}{8.1-1}};
+      \draw[outbound, solid] (g.east) -- (p.west)
+        node[btag,midway] {\edgeref{GeneralizedparetoPareto}{8.3-1}};
+      \draw[outbound, densely dotted] ([yshift=0.31cm]m.east) -- ([yshift=0.31cm]l.west)
+        node[btag,midway] {\edgeref{LomaxLoglogistic}{8.4-1}};
+      \draw[outbound, solid] (l.east) -- (z.west)
+        node[btag,midway] {\edgeref{LoglogisticLogistic}{8.5-1}};
+      \draw[outbound, densely dotted] ([yshift=-0.31cm]l.west) -- ([yshift=-0.31cm]m.east)
+        node[btag,midway] {\edgeref{LoglogisticLomax}{8.5-2}};
+      \draw[inbound, solid] (u.north) -- (p.south)
+        node[gtag,midway] {\edgeref{StandarduniformPareto}{I1}};
+      \draw[inbound, solid] (u.south) -- (l.north)
+        node[gtag,midway] {\edgeref{StandarduniformLoglogistic}{I2}};
+
+      \begin{scope}[yshift=-4.65cm, font=\footnotesize]
+        \draw[rounded corners=3pt, fill=black!2, draw=black!30]
+          (-7,-.72) rectangle (7,.72);
+        \draw[core,rounded corners=1pt] (-6.55,.18) rectangle (-5.65,.48);
+        \draw[ext,rounded corners=1pt] (-3.05,.18) rectangle (-2.15,.48);
+        \node[btag] at (.9,.33) {8.x-k};
+        \node[gtag] at (4.4,.33) {I1--I2};
+        \foreach \x/\what/\kind/\word in {
+          -6.1/本章分布/solid/变换,-2.6/外章分布/densely dotted/特例,
+           .9/本章出边/dashed/极限,4.4/外章入边/dash dot/贝叶斯}{
+          \node[anchor=west,inner sep=0pt] at (\x+.7,.33) {\what};
+          \draw[black!75,line width=.8pt,\kind] (\x-.5,-.33) -- (\x+.5,-.33);
+          \node[anchor=west,inner sep=0pt] at (\x+.7,-.33) {\word};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{第 8 章的两条对数变换路径. 节点链接到分布，边号链接到相应证明.}
+  \label{fig:ch11-map}
+\end{figure}
+
+\clearpage
+\subsection{帕累托分布}\label{dist:pareto}
+从超过门槛 $a>0$ 的收入中抽取一个观测. 若门槛提高到 $ca$ 后，留下的比例恰为 $c^{-k}$（$c\ge1$，$k>0$），则超过原门槛的收入服从第一型\newterm{ch11pareto}{帕累托分布}{Pareto distribution}. 具体地说，设原收入为 $W$ 且 $\Pr(W>a)>0$，上面的比例指 $\Pr(W>ca\mid W>a)$. 以下把条件分布中的收入记为 $X$，写作 $\mathrm{Par}(a,k)$. UDR 的 $(\lambda,\kappa)=(a,k)$ 分别是门槛与形状. 该分布的支撑为 $[a,\infty)$，可取如下含端点的密度版本.
+\begin{align*}
+ f_X(x)&=\begin{cases}ka^k x^{-k-1},&x\ge a,\\0,&x<a.\end{cases}
+\end{align*}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.9cm,y=1.8cm,font=\small]
+  \draw[->] (-0.1,0) -- (5.4,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.22) node[above] {$f(x)$};
+  \foreach \j in {0,1,2,3,4,5}
+    \draw (\j,0) -- ++(0,-2pt) node[below] {$\j$};
+  \foreach \j in {0.5,1,1.5,2}
+    \draw (0,\j) -- ++(-2pt,0) node[left,font=\footnotesize] {$\j$};
+  \draw[semithick] plot[smooth,domain=1:5,samples=101] (\x,{1/(\x*\x)});
+  \draw[semithick,dashed] plot[smooth,domain=1:5,samples=101] (\x,{2/(\x*\x*\x)});
+  \draw[semithick] (3.35,1.865) -- ++(.44,0) node[right] {$k=1$};
+  \draw[semithick,dashed] (3.35,1.51) -- ++(.44,0) node[right] {$k=2$};
+\end{tikzpicture}
+\caption{门槛 $a=1$ 的帕累托密度. 形状越大，门槛处的密度越高，右尾下降越快.}
+\end{figure}
+
+帕累托在 1897 年出版的《政治经济学教程》第二卷中，用税收资料考察收入超过给定水平的人数 $N(x)$. 他在双对数坐标上比较各收入水平对应的点，以直线近似得到 $N(x)\propto x^{-k}$. 今天以他命名的这个概率模型，可由人数之比 $N(x)/N(a)$ 得到\cite{ch11pareto1897}. 门槛表示开始使用此规律的收入水平，未必是全体人口的最低收入.
+
+本章用 $S=1-F$ 表示生存函数，$m_r=\mathrm E X^r$ 表示原点矩. 对有下端点的分布，在端点左侧取 $f=F=0$. 对 $x\ge a$，把门槛提高到 $x$，收入超过新门槛的比例正是密度从 $x$ 到无穷的面积.
+\begin{align*}
+ S(x)&=\int_x^\infty ka^k u^{-k-1}\,du=(a/x)^k,\\
+ F(x)&=1-(a/x)^k,\\
+ \int_a^\infty f(x)\,dx&=S(a)-S(\infty)=1 .
+\end{align*}
+因此风险率 $h=f/S=k/x$，累计风险 $H=-\log S=k\log(x/a)$，中位数为 $a\,2^{1/k}$. 令 $v=x/a$，指数变换与幂矩都可化成无量纲积分. 记 $M(t)=\mathrm E e^{tX}$，$\phi(t)=\mathrm E e^{itX}$，则
+\begin{align*}
+ D_k(z)&=k\int_1^\infty e^{zv}v^{-k-1}\,dv,\\
+ M(t)&=D_k(at),\qquad t\le0,\\
+ \phi(t)&=D_k(iat),\qquad t\in\mathbb R .
+\end{align*}
+当 $\operatorname{Re}z\le0$ 时，绝对值受可积函数 $kv^{-k-1}$ 控制. 当 $z>0$ 时，指数增长压倒分母的幂，故积分发散. 若把指数因子换成 $x^r$，同一代换给出
+\begin{align*}
+ m_r&=ka^r\int_1^\infty v^{r-k-1}\,dv\\
+    &=\frac{ka^r}{k-r},\qquad r<k .
+\end{align*}
+$r=k$ 时已出现对数发散，$r>k$ 时积分也发散. 依次取 $r=1,2$，可得
+\begin{align*}
+ \mathrm E X&=\frac{ka}{k-1}\quad(k>1),\\
+ \operatorname{Var}X&=a^2\left[\frac{k}{k-2}-\frac{k^2}{(k-1)^2}\right]\\
+ &=\frac{ka^2}{(k-1)^2(k-2)}\quad(k>2).
+\end{align*}
+把 $(X-m_1)^j$ 展开后取期望，再用标准差作单位，就得到本章通用的方差 $v$、偏度 $g$ 与普通峰度 $K$ 的公式. 超额峰度为 $K-3$.
+\begin{align}
+ v&=m_2-m_1^2,\nonumber\\
+ g&=(m_3-3m_1m_2+2m_1^3)/v^{3/2},\nonumber\\
+ K&=(m_4-4m_1m_3+6m_1^2m_2-3m_1^4)/v^2 .
+ \label{eq:ch11-central}
+\end{align}
+记 $\mu_j=\mathrm E[(X-m_1)^j]$. 把 $m_j=ka^j/(k-j)$ 代入中心矩的展开式，通分并分解因式，得到
+\begin{align*}
+ \mu_3&=a^3\left[\frac{k}{k-3}-\frac{3k^2}{(k-1)(k-2)}
+                  +\frac{2k^3}{(k-1)^3}\right]\\
+ &=\frac{2a^3k(k+1)}{(k-1)^3(k-2)(k-3)}\qquad(k>3),\\
+ \mu_4&=a^4\left[\frac{k}{k-4}-\frac{4k^2}{(k-1)(k-3)}
+                  +\frac{6k^3}{(k-1)^2(k-2)}-\frac{3k^4}{(k-1)^4}\right]\\
+ &=\frac{3a^4k(3k^2+k+2)}{(k-1)^4(k-2)(k-3)(k-4)}\qquad(k>4).
+\end{align*}
+分别除以 $v^{3/2}$ 与 $v^2$，约去尺度因子 $a^3$ 与 $a^4$，得
+\begin{align}
+ G(k)&=\frac{2(k+1)}{k-3}\sqrt{\frac{k-2}{k}}\quad(k>3),\nonumber\\
+ K(k)&=\frac{3(k-2)(3k^2+k+2)}{k(k-3)(k-4)}\quad(k>4).
+ \label{eq:ch11-paretoshape}
+\end{align}
+\textbf{译注}\quad 原站帕累托分布页将 $M$ 的有限域延伸到了正半轴，且峰度分子括号内印作 $3k^3+k+2$. 积分的尾部判别与式~\eqref{eq:ch11-central} 分别给出上述订正. 以下凡称 $M$ 在 $t\le0$ 有限，均指单侧指数变换. 此时不存在零点开邻域上的矩母函数.
+
+\paragraph{门槛与形状的估计}
+本章的估计均以独立同分布、未经删失的样本 $x_1,\ldots,x_n$ 为依据. 记 $x_{(1)}=\min_i x_i$，$\bar x=n^{-1}\sum_i x_i$，$v_n=n^{-1}\sum_i(x_i-\bar x)^2$. 先设门槛 $a$ 已知且观测均在支撑内. 单个观测的对数密度为
+\begin{align*}
+ \log f(x)&=-\log x+\log k-k\log(x/a).
+\end{align*}
+形状构成满秩正则一参数指数族，自然参数 $-k<0$，充分统计量为 $\sum_i\log(x_i/a)$. 若门槛也未知，支撑随 $a$ 改变，完整族不属于共同支撑的正则指数族. 此时正值样本的似然为
+\begin{align*}
+ L(a,k)&=k^n a^{nk}\exp\!\left[-(k+1)\sum_i\log x_i\right]
+             \mathbf1_{\{0<a\le x_{(1)}\}} .
+\end{align*}
+由因子分解，$(x_{(1)},\sum_i\log x_i)$ 充分. 固定 $k$ 时似然在可行区间随 $a$ 递增，故 $\hat a=x_{(1)}$. 含端点的密度版本使最大值取在边界. 若采用严格不等式 $a<x_{(1)}$，相应门槛只给出单侧上确界. 代入含端点版本的解，再对 $k$ 求导，得
+\begin{align*}
+ \partial_k\ell(\hat a,k)&=n/k-\sum_i\log(x_i/\hat a),\\
+ \partial_k^2\ell(\hat a,k)&=-n/k^2<0,\\
+ \hat k&=\frac{n}{\sum_i\log(x_i/\hat a)} .
+\end{align*}
+已知 $a$ 时将 $\hat a$ 换成该已知值. 两种情形都要求分母为正，分母为零则似然随 $k$ 无界.
+
+若 $a$ 已知，匹配均值要求 $k>1$ 且 $\bar x>a$，得 $\tilde k=\bar x/(\bar x-a)$. 若 $k>1$ 已知，同一方程给出 $\tilde a=(k-1)\bar x/k$. 若两个参数都未知且 $k>2$，方差与均值平方之比消去了尺度，于是
+\begin{align*}
+ \frac{v_n}{\bar x^2}&=\frac{1}{\tilde k(\tilde k-2)},\\
+ \tilde k&=1+\sqrt{1+\bar x^2/v_n},\\
+ \tilde a&=\bar x(1-1/\tilde k).
+\end{align*}
+此解要求 $v_n>0$. 若 $\tilde a>x_{(1)}$，矩解会给观测样本赋予零似然. 即使原始均值发散，仍可利用\edgeref{ParetoExponential}{对数距离的指数律}匹配对数矩. 令 $y_i=\log x_i$，$v_y=n^{-1}\sum_i(y_i-\bar y)^2$，则
+\begin{align*}
+ \mathrm E\log X&=\log a+1/k,\qquad \operatorname{Var}(\log X)=1/k^2,\\
+ \tilde k_{\log}&=1/\sqrt{v_y},\qquad \tilde a_{\log}=\exp(\bar y-\sqrt{v_y})\quad(v_y>0).
+\end{align*}
+同一生存函数还给出\badgeref{ParetoM}{独立寿命的极小值性质 M}和\badgeref{ParetoV}{逆变换生成性质 V}.
+
+\begin{proposition}[性质 M：独立极小值]
+\refstepcounter{udrbadge}\label{badge:ParetoM}
+设 $n\ge1$，$a>0$，$k_i>0$，且 $X_i\sim\mathrm{Par}(a,k_i)$ 相互独立. 则 $\min_i X_i\sim\mathrm{Par}(a,\sum_{i=1}^n k_i)$.
+\end{proposition}
+\begin{proof}
+\textbf{译注}\quad 原站性质 M 的证明从零起积分 $ka^kw^{-k-1}$，该积分在零点发散. 密度在 $w<a$ 时为零，故 $x\ge a$ 时应从门槛 $a$ 起积分，得到
+\begin{align*}
+ F(x)&=\int_a^x ka^kw^{-k-1}\,dw
+      =\left[-a^kw^{-k}\right]_a^x=1-(a/x)^k .
+\end{align*}
+记 $T=\min_{1\le i\le n}X_i$. 在 $x\ge a$ 时，最早失效时间超过 $x$ 恰好要求各寿命都超过 $x$. 独立性给出
+\begin{align*}
+ \Pr(T>x)&=\Pr\!\left(\bigcap_{i=1}^n\{X_i>x\}\right)\\
+ &=\prod_{i=1}^n\Pr(X_i>x)\\
+ &=\prod_{i=1}^n(a/x)^{k_i}\\
+ &=(a/x)^{\sum_{i=1}^n k_i}.
+\end{align*}
+当 $x<a$ 时生存概率为一. 这正是门槛 $a$、形状 $\sum_i k_i$ 的帕累托生存函数. 同分布时各 $k_i=k$，最早失效时间的形状为 $nk$.
+\end{proof}
+
+\begin{proposition}[性质 V：逆分布函数]
+\refstepcounter{udrbadge}\label{badge:ParetoV}
+设 $a,k>0$. 若 $U$ 在 $(0,1)$ 上均匀，则 $a(1-U)^{-1/k}$ 服从门槛 $a$、形状 $k$ 的帕累托分布.
+\end{proposition}
+\begin{proof}
+令 $0<u<1$. 由 $F$ 的严格单调性，在 $x>a$ 上逐步反解，得
+\begin{align*}
+ 1-u&=(a/x)^k,\\
+ Q(u)&=a(1-u)^{-1/k},\\
+ \Pr(Q(U)\le x)&=\Pr(U\le F(x))=F(x),\qquad x\ge a .
+\end{align*}
+$Q$ 把 $(0,1)$ 递增地映到 $(a,\infty)$. 换用同样均匀的 $1-U$ 即得\edgeref{StandarduniformPareto}{标准均匀节的递减变换}. \textbf{译注}\quad 该入边原证的变换值域应为 $(a,\infty)$，因为 $0<U<1$ 且 $U^{-1/k}>1$.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.95cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{pareto}{\shortstack[c]{帕累托\\[-1pt]$\mathrm{Par}(a,k)$}}};
+  \node[udrnode,box] (in0) at (-4.6,0.8) {\distref{generalized_pareto}{\shortstack[c]{广义帕累托\\[-1pt]$\mathrm{GP}_{\rm UDR}(d,k,\gamma)$}}};
+  \draw[udrin,udrtrans] (in0.east) -- ([yshift=0.2cm]hub.west); % GeneralizedparetoPareto
+  \node[udrnode,box] (in1) at (-4.6,-0.8) {\distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}};
+  \draw[udrin,udrtrans] (in1.east) -- ([yshift=-0.2cm]hub.west); % StandarduniformPareto
+  \node[udrnode,box] (out0) at (4.6,0) {\distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+  \draw[udrout,udrtrans] (hub.east) -- (out0.west); % ParetoExponential
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 证明 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{generalized_pareto}{\shortstack[c]{广义帕累托\\[-1pt]$\mathrm{GP}_{\rm UDR}(d,k,\gamma)$}} & \edgeref{GeneralizedparetoPareto}{8.3-1} & 变换 & $d,k>0$，取 $\gamma=0$，则 $X+d\sim\mathrm{Par}(d,k)$. \\
+\addlinespace[.5ex]
+2 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformPareto}{I1} & 变换 & $a,k>0$，$U\sim U(0,1)$，则 $aU^{-1/k}\sim\mathrm{Par}(a,k)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 证明 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ParetoExponential}{8.1-1} & 变换 & $a,k>0$，$\log(X/a)$ 为指数变量，尺度 $\alpha=1/k$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[出边 1：门槛以上的对数距离]
+\refstepcounter{udredge}\label{edge:ParetoExponential}
+若 $X$ 服从门槛 $a>0$、形状 $k>0$ 的帕累托分布，则 $Y=\log(X/a)$ 服从\distref{exponential}{指数分布}，UDR 尺度为 $\alpha=1/k$.
+\end{proposition}
+\begin{proof}
+反变换 $x=ae^y$ 将 $[0,\infty)$ 映至 $[a,\infty)$. 在 $y\ge0$ 时，
+\begin{align*}
+ \Pr(Y>y)&=\Pr(X>ae^y)\\
+ &=(a/(ae^y))^k=e^{-ky},\\
+ f_Y(y)&=-\frac{d}{dy}e^{-ky}=ke^{-ky}\qquad(y>0).
+\end{align*}
+$y<0$ 时生存概率为一，故所得指数律的速率为 $k$，尺度为 $1/k$. 这是单个变量的精确变换，无须独立副本或极限.
+\end{proof}
+
+\clearpage
+\subsection{逻辑斯蒂分布}\label{dist:logistic}
+把收入的对数记作 $Y$，考察事件 $\{Y\le y\}$ 的胜算 $F_Y(y)/[1-F_Y(y)]$. 若对数胜算是 $y$ 的仿射函数 $(y-\mu)/b$，则 $Y$ 服从\newterm{ch11logistic}{逻辑斯蒂分布}{logistic distribution}，其密度关于中位数 $\mu$ 对称. 此时原收入 $e^Y$ 服从\distref{log_logistic}{对数逻辑斯蒂分布}，原尺度上的幂律右尾在对数尺度上变为指数尾. 记 $Y\sim\mathrm{Logis}(\mu,b)$，其中位置 $\mu\in\mathbb R$，尺度 $b>0$，支撑为整条实轴. UDR 的两个正参数满足 $\mu=-\log\lambda$，$b=1/\kappa$，反算为 $(\lambda,\kappa)=(e^{-\mu},1/b)$. 写 $z=(y-\mu)/b$，则密度为
+\begin{align*}
+ f_Y(y)&=\frac{e^{-z}}{b(1+e^{-z})^2},\qquad -\infty<y<\infty .
+\end{align*}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.15cm,y=6cm,font=\small]
+  \draw[->] (-4.4,0) -- (4.4,0) node[right] {$y$};
+  \draw[->] (-4.4,0) -- (-4.4,0.61) node[above] {$f(y)$};
+  \foreach \j in {-4,-2,0,2,4}
+    \draw (\j,0) -- ++(0,-2pt) node[below] {$\j$};
+  \foreach \j in {0.125,0.25,0.375,0.5}
+    \draw (-4.4,\j) -- ++(-2pt,0) node[left,font=\footnotesize] {$\j$};
+  \draw[semithick] plot[smooth,domain=-4:4,samples=101] (\x,{exp(-abs(\x))/(1+exp(-abs(\x)))^2});
+  \draw[semithick,dashed] plot[smooth,domain=-4:4,samples=101] (\x,{2*exp(-2*abs(\x))/(1+exp(-2*abs(\x)))^2});
+  \draw[semithick] (1.78,0.512) -- ++(.7,0) node[right] {$b=1$};
+  \draw[semithick,dashed] (1.78,0.415) -- ++(.7,0) node[right] {$b=1/2$};
+\end{tikzpicture}
+\caption{位置 $\mu=0$ 的逻辑斯蒂密度. 尺度减半时，以中位数为中心、覆盖同一概率的区间长度减半，中央峰高加倍.}
+\end{figure}
+
+Verhulst 从人口增长问题出发，在 1845 年的论文中把随人口接近上限而逐渐变平的增长曲线称为逻辑斯蒂曲线\cite{ch11verhulst1845}. 将曲线的上限归一化为一，同一个函数便可解释为累积概率. Berkson 在 1944 年用它拟合生物测定中的剂量与反应率\cite{ch11berkson1944}. 在人口模型中，曲线的纵坐标是人口占上限的比例；在剂量模型中，同一纵坐标是给定剂量下出现反应的概率.
+
+写 $z=(y-\mu)/b$，则 $e^z=(\lambda e^y)^\kappa$. 从对数胜算回到概率，再对 $y$ 求导，得到
+\begin{align*}
+ F_Y(y)&=\frac{1}{1+e^{-z}},\\
+ F_Y'(y)&=\frac{F_Y(y)[1-F_Y(y)]}{b}=f_Y(y),\\
+ \int_{\mathbb R}f_Y(y)\,dy&=F_Y(+\infty)-F_Y(-\infty)=1 .
+\end{align*}
+\textbf{译注}\quad 原站逻辑斯蒂页的若干分母中出现了 $e^y$ 与 $e^{\kappa y}$ 的混用. 将胜算统一记为 $w=(\lambda e^y)^\kappa$，便有 $F=w/(1+w)$，$S=1/(1+w)$，$f=\kappa w/(1+w)^2$，风险率为 $\kappa w/(1+w)$. 幂作用于整个乘积.
+
+令 $u=F_Y(y)$，则 $du=f_Y(y)\,dy$，而 $y=\mu+b\log[u/(1-u)]$. 对复数 $q$，当且仅当 $-1<b\operatorname{Re}q<1$ 时下式绝对收敛. 在这个带形区域内，
+\begin{align*}
+ \mathrm E e^{qY}&=e^{\mu q}\int_0^1 u^{bq}(1-u)^{-bq}\,du\\
+ &=e^{\mu q}\Gamma(1+bq)\Gamma(1-bq)\\
+ &=e^{\mu q}\frac{\pi bq}{\sin(\pi bq)} .
+\end{align*}
+$q=-1/b$ 时被积函数在零点为 $u^{-1}$ 阶，$q=1/b$ 时在一点为 $(1-u)^{-1}$ 阶，两个端点均不纳入. 分别取 $q=t$ 和 $q=it$，用 $\sin(iv)=i\sinh v$ 得
+\begin{align*}
+ M_Y(t)&=e^{\mu t}\frac{\pi bt}{\sin(\pi bt)},\qquad |t|<1/b,\\
+ \phi_Y(t)&=e^{i\mu t}\frac{\pi bt}{\sinh(\pi bt)},\qquad t\in\mathbb R .
+\end{align*}
+两个比值在零点都按连续性取一. 关于位置 $\mu$ 展开指数变换，在零点的开邻域可逐阶求导.
+\begin{align*}
+ \mathrm E e^{t(Y-\mu)}&=\frac{\pi bt}{\sin(\pi bt)}\\
+ &=1+\frac{(\pi bt)^2}{6}+\frac{7(\pi bt)^4}{360}+O(t^6).
+\end{align*}
+一次项和三次项系数为零. 比较二次和四次项的系数，得
+\begin{align*}
+ \mathrm EY&=\mu,\qquad \operatorname{Var}Y=2!\,(\pi b)^2/6=\pi^2b^2/3,\\
+ \mathrm E(Y-\mu)^4&=4!\,7(\pi b)^4/360=7\pi^4 b^4/15,\\
+ g&=0,\qquad K=\frac{7/15}{(1/3)^2}=\frac{21}{5},\qquad K-3=\frac65 .
+\end{align*}
+两尾的密度按指数衰减，所有非负阶绝对矩均有限. 在原点附近，密度连续且 $f_Y(0)>0$，所以更一般地，$\mathrm E|Y|^r$ 有限当且仅当 $r>-1$.
+
+\paragraph{位置与尺度的推断}
+对于实数样本 $y_i$，用 $\bar y$ 与 $v_y=n^{-1}\sum_i(y_i-\bar y)^2$ 匹配前两阶矩，先定位置，再由方差定尺度，
+\begin{align*}
+ \tilde\mu&=\bar y,\\
+ v_y&=\pi^2\tilde b^2/3,\\
+ \tilde b&=\sqrt{3v_y}/\pi .
+\end{align*}
+$v_y=0$ 时尺度方程仅有不在参数域内的零解. 若 $\mu$ 已知，可将关于 $\bar y$ 的平方偏差改为关于已知 $\mu$ 的平方偏差. 只估计位置时均值方程就足够.
+
+令 $a=1/b>0$，$d=-a\mu$，$z_i=ay_i+d$. 密度可写成 $a/[2\cosh(z_i/2)]^2$，故
+\begin{align*}
+ \ell(a,d)&=n\log a-2\sum_i\log[2\cosh(z_i/2)],\\
+ \partial_d\ell&=-\sum_i\tanh(z_i/2),&
+ \partial_a\ell&=n/a-\sum_i y_i\tanh(z_i/2).
+\end{align*}
+函数 $\log[2\cosh(z/2)]$ 的二阶导数为 $1/[4\cosh^2(z/2)]>0$. 计算对数似然沿任意非零方向 $(u,v)\ne(0,0)$ 的二阶方向导数，
+\begin{align*}
+ \left.\frac{d^2}{dt^2}\ell(a+tu,d+tv)\right|_{t=0}
+ &=-\frac{nu^2}{a^2}-\sum_i\frac{(uy_i+v)^2}{2\cosh^2(z_i/2)}<0 .
+\end{align*}
+若 $u\ne0$，首项严格为负；若 $u=0$，则 $v\ne0$，和式之前的负号使导数严格为负. 因此 $\ell$ 对 $(a,d)$ 严格凹. 若样本极差 $D>0$，因 $2\log[2\cosh(z/2)]\ge |z|$，有
+\begin{align*}
+ \ell(a,d)\le n\log a-\sum_i|ay_i+d|\le n\log a-aD .
+\end{align*}
+故 $a\downarrow0$ 或 $a\uparrow\infty$ 时对数似然趋于 $-\infty$. $a$ 在正紧区间内而 $|d|\to\infty$ 时亦然. 因而零得分方程有唯一解，并给出 $\hat b=1/\hat a,\ \hat\mu=-\hat d/\hat a$. 给定尺度时，只解 $\partial_d\ell=0$. 给定位置 $\mu$ 时沿 $d=-a\mu$ 最大化. 记 $r_i=y_i-\mu$，则得分方程为
+\begin{align*}
+ n/a=\sum_i r_i\tanh(ar_i/2).
+\end{align*}
+若至少一个 $y_i\ne\mu$，则随 $a$ 从零增至无穷，左边从无穷严格降至零，右边从零严格增至 $\sum_i|r_i|>0$. 得分在唯一交点 $\hat a$ 处由正变负，故 $\hat b=1/\hat a$ 是唯一有限的尺度极大似然估计. 若所有 $y_i=\mu$，则右边恒为零，似然 $(a/4)^n$ 随 $a$ 无界. 若位置未知且样本全相同，令位置等于共同观测值，再令 $b\downarrow0$，似然无界.
+
+给定 $a$ 后取 $u_i=e^{ay_i}$、$c=e^{a\mu}>0$，单个观测的密度为 $ac u_i/(c+u_i)^2$. 等长样本的似然比与 $c$ 无关，当且仅当多项式 $\prod_i(c+u_i)$ 的根集及其重数相同. 因而排序样本对完整族最小充分. 因子 $au_i$ 与 $c$ 无关，故单个观测关于 $c$ 的得分为 $s_c(u_i)=1/c-2/(c+u_i)$. 不同 $c$ 对应的得分函数模常数线性无关，因而完整族没有有限维正则指数族表示. 这一线性无关性的多项式证明见后文\distref{generalized_pareto}{广义帕累托分布}一节. 此处估计只需求两个参数，充分统计量却保留了全部次序统计量.
+
+以中位数和尺度表示分布时，\badgeref{LogisticS}{缩放性质 S}直接反映计量单位的改变，\badgeref{LogisticV}{逆变换生成性质 V}则把累计概率换回原观测值.
+
+\begin{proposition}[性质 S：正倍数的参数换算]
+\refstepcounter{udrbadge}\label{badge:LogisticS}
+若 $\mu\in\mathbb R$，$b,c>0$，且 $Y\sim\mathrm{Logis}(\mu,b)$，则 $cY\sim\mathrm{Logis}(c\mu,cb)$.
+\end{proposition}
+\begin{proof}
+对 $v\in\mathbb R$，事件 $cY\le v$ 等价于 $Y\le v/c$. 先标准化，再换回 UDR 参数，得
+\begin{align*}
+ F_{cY}(v)&=\frac1{1+\exp[-(v/c-\mu)/b]}\\
+ &=\frac1{1+\exp[-(v-c\mu)/(cb)]},\\
+ \lambda'&=e^{-c\mu}=(e^{-\mu})^c=\lambda^c,\\
+ \kappa'&=1/(cb)=\kappa/c .
+\end{align*}
+\textbf{译注}\quad 缩放后第一个 UDR 参数是 $\lambda$ 的 $c$ 次幂，不能写成 $c\lambda$. 变换的定义域始终是整条实轴.
+\end{proof}
+
+\begin{proposition}[性质 V：对数胜算分位数]
+\refstepcounter{udrbadge}\label{badge:LogisticV}
+设 $\mu\in\mathbb R$，$b>0$. 若 $U$ 在 $(0,1)$ 上均匀，则 $\mu+b\log[U/(1-U)]$ 具有位置 $\mu$、尺度 $b$ 的逻辑斯蒂分布.
+\end{proposition}
+\begin{proof}
+取 $0<u<1$，由 $F(y)=u$ 先解出胜算，再取自然对数.
+\begin{align*}
+ \exp[(y-\mu)/b]&=u/(1-u),\\
+ Q(u)&=\mu+b\log[u/(1-u)],\\
+ \Pr(Q(U)\le y)&=\Pr(U\le F(y))=F(y),\qquad y\in\mathbb R .
+\end{align*}
+$Q$ 严格递增，两个端点的极限分别为 $-\infty$ 与 $+\infty$，故其像覆盖整条实轴.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.95cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{logistic}{\shortstack[c]{逻辑斯蒂\\[-1pt]$\mathrm{Logis}(\mu,b)$}}};
+  \node[udrnode,box] (in0) at (-4.6,0) {\distref{log_logistic}{\shortstack[c]{对数逻辑斯蒂\\[-1pt]$\mathrm{LL}(s,k)$}}};
+  \draw[udrin,udrtrans] (in0.east) -- (hub.west); % LoglogisticLogistic
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 证明 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{log_logistic}{\shortstack[c]{对数逻辑斯蒂\\[-1pt]$\mathrm{LL}(s,k)$}} & \edgeref{LoglogisticLogistic}{8.5-1} & 变换 & $s,k>0$，$\log X\sim\mathrm{Logis}(\log s,1/k)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 证明 & 类型 & 条件与结论 \\ \midrule
+\multicolumn{5}{@{}l}{原图未列直接出边.} \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\clearpage
+\subsection{广义帕累托分布}\label{dist:generalized_pareto}
+已知寿命超过 $x$，在随后的短时间 $\Delta>0$ 内失效的条件概率为 $h(x)\Delta+o(\Delta)$，其中 $h=f/S$ 是风险率. UDR 的\newterm{ch11generalizedpareto}{广义帕累托分布}{generalized Pareto distribution}取风险率 $h(x)=\gamma+k/(x+d)$. 远端风险为 $\gamma$，初始风险为 $\gamma+k/d$. 记此族为 $\mathrm{GP}_{\rm UDR}(d,k,\gamma)$，其中 $(\delta,\kappa,\gamma)=(d,k,\gamma)$，$d>0$，$\gamma\ge0$，$k\ge-d\gamma$，并排除 $(k,\gamma)=(0,0)$. 支撑为 $[0,\infty)$. 若改用 $X/d$，其尺度为一，形状参数为 $k$ 与无量纲量 $b=\gamma d$. 取零点处的密度为右极限，在原尺度上有
+\begin{align*}
+ f_X(x)&=\begin{cases}
+ \displaystyle\left(\gamma+\frac{k}{x+d}\right)e^{-\gamma x}(1+x/d)^{-k},&x\ge0,\\
+ 0,&x<0 .
+ \end{cases}
+\end{align*}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.9cm,y=1.8cm,font=\small]
+  \draw[->] (-0.1,0) -- (5.4,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.22) node[above] {$f(x)$};
+  \foreach \j in {0,1,2,3,4,5}
+    \draw (\j,0) -- ++(0,-2pt) node[below] {$\j$};
+  \foreach \j in {0.5,1,1.5,2}
+    \draw (0,\j) -- ++(-2pt,0) node[left,font=\footnotesize] {$\j$};
+  \draw[semithick] plot[smooth,domain=0:5,samples=101] (\x,{exp(-\x)*(2+\x)/(1+\x)^2});
+  \draw[semithick,dashed] plot[smooth,domain=0:5,samples=101] (\x,{\x*exp(-\x)});
+  \draw[semithick] (3.35,1.865) -- ++(.44,0) node[right] {$k=1$};
+  \draw[semithick,dashed] (3.35,1.51) -- ++(.44,0) node[right] {$k=-1$};
+\end{tikzpicture}
+\caption{固定 $d=\gamma=1$ 的广义帕累托密度. 在边界 $k=-1$，密度从零起步，在 $x=1$ 处达到峰值.}
+\end{figure}
+
+帕累托在 1897 年研究收入曲线时，除了纯幂律，还考虑过将平移的幂函数乘以指数衰减因子\cite{ch11pareto1897}. 将这种尾人数曲线在零点归一化，即得到本节的生存函数. 在极值理论中，Pickands 于 1975 年研究用极端次序统计量估计上尾，使用了现在超阈值理论中的广义帕累托族\cite{ch11pickands1975}. UDR 将同一名称用于本节指数因子与幂因子的乘积，两者的交集可直接比较风险率得到.
+
+在给定的参数域内，风险率可写成 $h(x)=[\gamma x+(d\gamma+k)]/(x+d)$，故对 $x>0$ 为正. 从零起累积这个风险，便有
+\begin{align*}
+ H(x)&=\int_0^x\left(\gamma+\frac{k}{u+d}\right)du
+       =\gamma x+k\log(1+x/d),\\
+ S(x)&=e^{-H(x)}=e^{-\gamma x}(1+x/d)^{-k},\\
+ F(x)&=1-S(x),\qquad f(x)=-S'(x)=h(x)S(x),\\
+ \int_0^\infty f(x)\,dx&=S(0)-S(\infty)=1 .
+\end{align*}
+最后一步用到 $\gamma>0$ 时指数衰减快于任何幂，而 $\gamma=0$ 时必有 $k>0$.
+
+\textbf{译注}\quad 原站参数不等式包含 $\gamma=k=0$，此时 $S\equiv1$，在实半轴上没有概率密度. $d$ 具有尺度单位，$\gamma$ 具有逆尺度单位. 按极值理论常用的约定，零位置的生存函数为 $(1+\xi x/\sigma)^{-1/\xi}$，其中 $\xi=0$ 取指数极限. $\gamma=0$ 时对应 $\xi=1/k,\ \sigma=d/k$. $k=0,\gamma>0$ 时对应 $\xi=0,\ \sigma=1/\gamma$，$d$ 不可识别. 这两个子族给出了全部交集. 事实上，$\xi<0$ 的超阈值模型具有有限右端点，$\xi>0$ 时其风险率 $1/(\sigma+\xi x)$ 在无穷远处趋于零，$\xi=0$ 时风险率处处为常数. 若 $\gamma>0$ 且 $k\ne0$，UDR 风险率严格单调且趋于正数，这三种情况都不吻合.
+
+对 $r>0$，先写出 $X^r$ 的尾积分，再用非负性交换积分与期望. 令 $u=x/d$，则
+\begin{align*}
+ m_r&=\mathrm E\int_0^X rx^{r-1}\,dx\\
+ &=r\int_0^\infty x^{r-1}S(x)\,dx .
+\end{align*}
+将尺度因子提出积分号，定义
+\begin{align}
+ A_r(b,k)&=r\int_0^\infty u^{r-1}e^{-bu}(1+u)^{-k}\,du,\nonumber\\
+ m_r&=d^r A_r(b,k),\qquad b=\gamma d .
+ \label{eq:ch11-gpmom}
+\end{align}
+取 $j=1,2,3,4$，记 $a_j=A_j(b,k)$，$V=a_2-a_1^2$. 由式~\eqref{eq:ch11-central} 消去标准化形状中的尺度，得到可直接积分求值的结果
+\begin{align*}
+ \mathrm EX&=d a_1,\qquad \operatorname{Var}X=d^2 V,\\
+ g&=(a_3-3a_1a_2+2a_1^3)/V^{3/2},\\
+ K&=(a_4-4a_1a_3+6a_1^2a_2-3a_1^4)/V^2 .
+\end{align*}
+$b>0$ 时所有正阶矩都存在. $b=0$ 时 $A_r=rB(r,k-r)$，要求 $0<r<k$，上述四项依次要求 $k>1,2,3,4$. 对负阶矩则要考察密度的左端. 当 $h(0)>0$ 时，$f(x)\to h(0)$，故原点要求 $r>-1$. 在边界 $k=-d\gamma$ 上，$h(x)=\gamma x/(x+d)$，所以 $f(x)\sim\gamma x/d$，条件放宽为 $r>-2$. 这些左端条件配合 $\gamma=0$ 时额外的尾部条件 $r<k$，正好给出全部实数阶矩的收敛域.
+
+指数矩的临界点由尾部决定. 当 $\gamma>0$ 时，$f(x)\sim\gamma d^k x^{-k}e^{-\gamma x}$；当 $\gamma=0$ 时，密度为 $x^{-k-1}$ 阶. 记
+\begin{align*}
+ T(z)&=\int_0^\infty e^{zx}h(x)S(x)\,dx,\\
+ \phi(t)&=T(it),\qquad t\in\mathbb R .
+\end{align*}
+特征积分绝对收敛，因为 $|e^{itx}|=1$. 对实参数，$M(t)=T(t)$ 在 $t<\gamma$ 有限，在 $t>\gamma$ 发散. 在收敛区内分部积分，得到
+\begin{align*}
+ M(t)&=-[e^{tx}S(x)]_0^\infty+t\int_0^\infty e^{tx}S(x)\,dx\\
+ &=1+td\int_0^\infty e^{-(\gamma-t)du}(1+u)^{-k}\,du .
+\end{align*}
+若 $t=\gamma>0$，须且只须 $k>1$ 才收敛，此时上式仍成立，值为 $1+\gamma d/(k-1)$. 若 $\gamma=0$，端点 $t=0$ 总给出 $M(0)=1$.
+
+\paragraph{三个参数的识别与估计}
+先考察纯幂尾的边界. 当 $\gamma=0$ 且 $d$ 已知时，形状 $k$ 构成一参数指数族，充分统计量为 $\sum_i\log(1+x_i/d)$. 完整三参数族含有 $\gamma=0,k=1$ 的子族，其密度为 $d/(x+d)^2$. 在这个子族中，取两组等长的非负样本 $x,y$，则
+\begin{align*}
+ \frac{L(d;x)}{L(d;y)}&=\left[\frac{\prod_i(d+y_i)}{\prod_i(d+x_i)}\right]^2 .
+\end{align*}
+两组等长样本的似然比与 $d$ 无关，要求首一多项式 $\prod_i(d+x_i)$ 和 $\prod_i(d+y_i)$ 成比例，因而全部根及重数相同. 所以完整模型中排序样本最小充分（排序本身由对称性充分）.
+
+在该子族中令 $c=d$，$u=x$. 单个观测的得分为 $s_c(u)=\partial_c\log[c/(c+u)^2]=1/c-2/(c+u)$. 若完整族有有限维正则指数族表示，沿此子族对其对数密度求导，所得各个 $s_c$ 必在固定的有限个统计量与常数的线性张成空间内. 任取互异的 $c_1,\ldots,c_q>0$，设这些得分的某个线性组合是常数 $B$. 令 $P(u)=\prod_{i=1}^q(u+c_i)$，清除分母得
+\begin{align*}
+ \sum_{i=1}^q t_i\left(\frac1{c_i}-\frac2{u+c_i}\right)&=B
+       &&(u>0),\\
+ \left(\sum_{i=1}^q\frac{t_i}{c_i}-B\right)P(u)
+       &=2\sum_{i=1}^q t_i\prod_{\ell\ne i}(u+c_\ell),\\
+ 0&=2t_j\prod_{\ell\ne j}(c_\ell-c_j)
+       &&(u=-c_j,\ j=1,\ldots,q).
+\end{align*}
+第二行是多项式恒等式，故可在第三行代入支撑以外的点. 各因子 $c_\ell-c_j$ 均非零，遂有所有 $t_j=0$. 由于 $q$ 任意，这些得分模常数线性无关，排除了完整族的有限维正则指数族表示.
+
+以 $B_j=n^{-1}\sum_i x_i^j$ 记样本原点矩. 若 $B_1=0$，非负样本必全为零，而任一均值有限的可行模型都有 $dA_1(b,k)>0$，故第一条矩方程 $B_1=dA_1(b,k)$ 已无解. 若 $B_1>0$ 且模型的三阶矩有限，用一阶矩的幂消去 $d$，再用均值恢复尺度，得到
+\begin{align*}
+ \frac{B_j}{B_1^j}&=\frac{A_j(b,k)}{A_1(b,k)^j}\quad(j=2,3),&
+ \tilde d&=\frac{B_1}{A_1(b,k)},\qquad \tilde\gamma=\frac b{\tilde d}.
+\end{align*}
+只取 $b\ge0,\ k\ge-b$ 且矩有限的可行根. 无根时该组矩没有给出估计，多根时不能由这些方程指定唯一解. 在 $\gamma=0,\ k\le3$ 时不可用全部三个原点矩. 也可事先固定三个互不相同的正阈值 $u_j$，匹配有界指标 $\mathbf1_{\{X>u_j\}}$ 的矩. 相应方程为 $-\log\widehat S(u_j)=\gamma u_j+k\log(1+u_j/d)$，其中 $\widehat S(u)=n^{-1}\sum_i\mathbf1_{\{x_i>u\}}$. 这只对经验生存率为正且方程有可行解时适用.
+
+先考察含零观测的样本. 设 $m$ 为正观测的个数. 若 $0<m<n$，取 $\gamma=0$ 并固定 $0<k<(n-m)/m$. 由端点密度 $f(0)=k/d$，当 $d\downarrow0$ 时有
+\begin{align*}
+ L(d,k,0)&=(k/d)^{n-m}\prod_{i:\,x_i>0}\frac{kd^k}{(d+x_i)^{k+1}}\\
+ &\sim C d^{(k+1)m-n}\longrightarrow\infty,\qquad
+ C=k^n\prod_{i:\,x_i>0}x_i^{-(k+1)}>0 .
+\end{align*}
+若 $m=0$，在 $k=0$ 的指数子族中令 $\gamma\to\infty$，则 $L=\gamma^n\to\infty$. 因此只要样本含零，联合似然就无有限极大值.
+
+以下设观测全为正值. 为将似然最大化归结为二维问题，记 $a_0=h(0)$，$R=a_0+\gamma>0$，$p=\gamma/R\in[0,1]$. 则 $\gamma=Rp$，$k=dR(1-2p)$，且 $h=Rg$，其中
+\begin{align*}
+ g(x)&=\frac{d(1-p)+px}{d+x},&
+ H_0(x)&=\int_0^x g(u)\,du=px+d(1-2p)\log(1+x/d).
+\end{align*}
+对正观测，$g(x_i),H_0(x_i)>0$. 固定 $(d,p)$ 后，比例因子 $R$ 的得分严格递减，有
+\begin{align*}
+ \ell(R,d,p)&=n\log R+\sum_i\log g(x_i)-R\sum_iH_0(x_i),\\
+ \partial_R\ell&=n/R-\sum_iH_0(x_i),\\
+ \partial_R^2\ell&=-n/R^2<0 .
+\end{align*}
+令一阶导数为零，得到剖面对数似然
+\begin{align*}
+ \widehat R(d,p)&=\frac{n}{\sum_iH_0(x_i)},&
+ \ell_{\rm p}(d,p)&=n\log\widehat R(d,p)-n+\sum_i\log g(x_i).
+\end{align*}
+在 $d>0,\ 0\le p\le1$ 上最大化此显式函数即可恢复原参数. 在内点，$R$ 的得分已为零，其他两个参数的得分方程为
+\begin{align*}
+ \sum_i\frac{\partial_\theta g(x_i)}{g(x_i)}
+ &=\widehat R\sum_i\partial_\theta H_0(x_i),\qquad \theta\in\{d,p\}.
+\end{align*}
+搜索须包括 $p=0$ 的洛马克斯面和 $p=1$ 的零初始风险面，并考察 $d\downarrow0$、$d\uparrow\infty$ 时的上确界. 仅由逸出参数序列达到的极限不构成有限极大似然估计. 当 $p=1/2$ 时 $h=R/2$，指数子族的速率估计为 $1/\bar x$，任意 $d>0$ 给出同一似然.
+
+为实际比较这两个尺度极限，任选一个参考时间 $u>0$，把风险率写为 $h(x)=\rho v(x)$，其中 $\rho=h(u)$，
+\begin{align*}
+ v(x)&=\frac{1-\eta+\eta x/u}{1-q+q x/u},&
+ q&=\frac{u}{d+u},&
+ \eta&=\frac{pu}{d(1-p)+pu}.
+\end{align*}
+每个 $0<q<1$ 都对应 $0\le\eta\le1$ 的全范围. 记 $V_i=\int_0^{x_i}v(w)\,dw$. 消去 $\rho$ 后得到同一剖面似然的另一种写法，
+\begin{align*}
+ \widehat\rho&=n/\sum_i V_i,\\
+ \ell_{\rm p}&=n\log\widehat\rho-n+\sum_i\log v(x_i).
+\end{align*}
+
+当 $q\downarrow0$ 时，沿 $\eta\to\eta_0$ 的序列，$v$ 在有限观测区间上一致收敛到 $1-\eta_0+\eta_0 x/u$. 所以 $d\to\infty$ 一侧只需再与这族非负线性风险率的最优值比较，其中非常数成员均为极限模型.
+
+当 $q\uparrow1$ 且 $\eta\to\eta_0<1$ 时，$v$ 的极限在零点有 $1/x$ 型奇性，每个正观测对应的累计风险积分都趋于无穷，而各 $v(x_i)$ 有限，剖面对数似然趋于 $-\infty$. 若同时 $\eta\to1$，则对 $x>0$ 有 $v(x)\to1$，由 Fatou 引理及剖面似然的表达式，得
+\begin{align*}
+ \liminf V_i&\ge\int_0^{x_i}1\,dw=x_i,\\
+ \limsup\widehat\rho&\le1/\bar x,\\
+ \limsup\ell_{\rm p}&\le-n(1+\log\bar x).
+\end{align*}
+右端是已在模型中取得的指数拟合值. 由于每列 $\eta$ 都有收敛子列，这些比较覆盖所有逸向尺度边界的情形.
+
+这族在 UDR 图中没有性质徽章，唯一的直接出边取在 $\gamma=0$ 的边界.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.95cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{generalized_pareto}{\shortstack[c]{广义帕累托\\[-1pt]$\mathrm{GP}_{\rm UDR}(d,k,\gamma)$}}};
+  \node[udrnode,box] (out0) at (4.6,0) {\distref{pareto}{\shortstack[c]{帕累托\\[-1pt]$\mathrm{Par}(a,k)$}}};
+  \draw[udrout,udrtrans] (hub.east) -- (out0.west); % GeneralizedparetoPareto
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 证明 & 类型 & 条件与结论 \\ \midrule
+\multicolumn{5}{@{}l}{原图未列直接入边.} \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 证明 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{pareto}{\shortstack[c]{帕累托\\[-1pt]$\mathrm{Par}(a,k)$}} & \edgeref{GeneralizedparetoPareto}{8.3-1} & 变换 & $d,k>0$，取 $\gamma=0$，则 $X+d\sim\mathrm{Par}(d,k)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[出边 1：平移后的幂尾]
+\refstepcounter{udredge}\label{edge:GeneralizedparetoPareto}
+令 $\gamma=0$，取 $d>0,\ k>0$. 若 $X$ 服从本节的广义帕累托分布，则 $X+d$ 服从\distref{pareto}{帕累托分布}，门槛为 $d$，形状为 $k$.
+\end{proposition}
+\begin{proof}
+把 $\gamma$ 直接置零. 平移 $y=x+d$ 的雅可比为一，像的支撑为 $[d,\infty)$. 对 $y\ge d$，
+\begin{align*}
+ S_{X+d}(y)&=S_X(y-d)\\
+ &=[1+(y-d)/d]^{-k}\\
+ &=(d/y)^k,\\
+ f_{X+d}(y)&=kd^k y^{-k-1}\qquad(y>d).
+\end{align*}
+在 $y<d$ 处生存概率为一，故所得帕累托律的 UDR 参数为 $(d,k)$. 这里无需取参数极限，也未引入其他随机量.
+\end{proof}
+
+\clearpage
+\subsection{洛马克斯分布}\label{dist:lomax}
+从帕累托收入中扣除门槛，得到可任意接近零的超额收入. 这一平移给出\newterm{ch11lomax}{洛马克斯分布}{Lomax distribution}. 在寿命模型中，其风险率 $k/(s+x)$ 随已经历的时间而下降. 记 $X\sim\mathrm{Lomax}(s,k)$，位置为零，支撑为 $[0,\infty)$. 尺度 $s>0$ 与形状 $k>0$ 对应 UDR 的 $(\lambda,\kappa)=(1/s,k)$. 采用含左端点的密度版本，有
+\begin{align*}
+ f_X(x)&=\begin{cases}(k/s)(1+x/s)^{-k-1},&x\ge0,\\0,&x<0.\end{cases}
+\end{align*}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.9cm,y=1.8cm,font=\small]
+  \draw[->] (-0.1,0) -- (5.4,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.22) node[above] {$f(x)$};
+  \foreach \j in {0,1,2,3,4,5}
+    \draw (\j,0) -- ++(0,-2pt) node[below] {$\j$};
+  \foreach \j in {0.5,1,1.5,2}
+    \draw (0,\j) -- ++(-2pt,0) node[left,font=\footnotesize] {$\j$};
+  \draw[semithick] plot[smooth,domain=0:5,samples=101] (\x,{1/(1+\x)^2});
+  \draw[semithick,dashed] plot[smooth,domain=0:5,samples=101] (\x,{2/(1+\x)^3});
+  \draw[semithick] (3.35,1.865) -- ++(.44,0) node[right] {$k=1$};
+  \draw[semithick,dashed] (3.35,1.51) -- ++(.44,0) node[right] {$k=2$};
+\end{tikzpicture}
+\caption{尺度 $s=1$ 的洛马克斯密度. 两条曲线都是从帕累托密度向左平移一个单位得到的.}
+\end{figure}
+
+K.~S.~Lomax 于 1954 年把失效时间分析用于企业倒闭资料，研究企业经营时间与倒闭风险的关系\cite{ch11lomax1954}. 以他命名的这个分布也称零位置的第二型帕累托分布. “第二型”在这里对应密度中的 $1+x/s$，因此左端点是零，$s$ 控制时间单位.
+
+令 $Y=X+s$，则 $Y$ 服从门槛为 $s$ 的第一型帕累托分布. 利用平移的雅可比为一，在 $x\ge0$ 处得到
+\begin{align*}
+ S_X(x)&=\Pr(Y>x+s)=(1+x/s)^{-k},\\
+ F_X(x)&=1-(1+x/s)^{-k},\\
+ \int_0^\infty f_X(x)\,dx&=\int_s^\infty f_Y(y)\,dy=1 .
+\end{align*}
+故累计风险是 $k\log(1+x/s)$，中位数是 $s(2^{1/k}-1)$. 指数矩与特征函数也随平移改变，其乘子只取决于平移量. 使用\distref{pareto}{帕累托分布}一节定义的 $D_k$，有
+\begin{align*}
+ M_X(t)&=e^{-st}\mathrm E e^{tY}=e^{-st}D_k(st),\qquad t\le0,\\
+ \phi_X(t)&=e^{-ist}D_k(ist),\qquad t\in\mathbb R .
+\end{align*}
+$t>0$ 时指数矩发散. 平移保持二阶及以上中心矩，均值则减去 $s$. 因此
+\begin{align*}
+ \mathrm EX&=\frac{ks}{k-1}-s=\frac{s}{k-1}\quad(k>1),\\
+ \operatorname{Var}X&=\frac{ks^2}{(k-1)^2(k-2)}\quad(k>2),\\
+ g&=G(k)\quad(k>3),\qquad K=K(k)\quad(k>4),
+\end{align*}
+其中 $G(k),K(k)$ 见式~\eqref{eq:ch11-paretoshape}. 平移改变了支撑的左端点，负阶原点矩须重新计算. 换元 $u=x/s$，得
+\begin{align*}
+ m_r&=ks^r\int_0^\infty u^r(1+u)^{-k-1}\,du\\
+ &=ks^r B(1+r,k-r)\\
+ &=s^r\frac{\Gamma(1+r)\Gamma(k-r)}{\Gamma(k)},\qquad -1<r<k .
+\end{align*}
+下界来自原点处的 $u^r$，上界来自无穷远处的 $u^{r-k-1}$，两端都不能纳入.
+
+\textbf{译注}\quad 原站以 $1+\lambda x$ 写分布，却在均值及部分估计式中使用了尺度记号. 该参数化的均值应为 $1/[\lambda(k-1)]$. 通常的尺度出现在 $1+x/s$ 中. 方差及高阶标准化矩可直接由上述平移求出.
+
+\paragraph{形状的剖面似然}
+记 $A(s)=\sum_i\log(1+x_i/s)$. 对数似然为
+\begin{align*}
+ \ell(s,k)&=n\log k-n\log s-(k+1)A(s).
+\end{align*}
+尺度给定时，$A(s)$ 为充分统计量，形状子族为正则一参数指数族. 记 $m$ 为正观测的个数. 当 $m>0$ 时，$A(s)>0$. 固定 $s$ 解形状的得分方程，得
+\begin{align*}
+ \partial_k\ell&=n/k-A(s),\\
+ \partial_k^2\ell&=-n/k^2<0,\\
+ \hat k(s)&=n/A(s).
+\end{align*}
+若 $m=0$，固定 $s$ 时似然 $(k/s)^n$ 随 $k$ 无界. 尺度未知时，固定 $k=1$ 并令 $c=s$，$u=x$，即得密度 $c/(c+u)^2$. 由\distref{generalized_pareto}{广义帕累托节}的多项式似然比判别，排序样本对完整族最小充分；由同节得分 $s_c(u)$ 的线性无关性，完整族没有有限维正则指数族表示.
+
+在 $s$ 的内点，代入 $\hat k(s)$ 再求导，利用 $sA'(s)=-\sum_i x_i/(s+x_i)$，得到
+\begin{align*}
+ [1+\hat k(s)]\sum_i\frac{x_i}{s+x_i}=n .
+\end{align*}
+若 $k$ 已知，则以该固定值替代 $\hat k(s)$. 左边减去 $n$ 即为 $s\,\partial_s\ell$. 当 $m>0$ 时，左边随 $s$ 从极限 $(1+k)m$ 严格降至零. 当 $m=0$ 时，左边恒为零. 因而恰在 $(1+k)m>n$ 时有唯一正根，该根即尺度的极大似然估计. 若 $(1+k)m\le n$，似然随 $s$ 严格递减，其上确界在 $s\downarrow0$ 时逼近.
+
+两者未知时，若 $m=0$，由上述固定尺度的情形可知联合似然无界. 若 $0<m<n$，固定 $0<k<(n-m)/m$. 由于零观测的密度为 $k/s$，当 $s\downarrow0$ 时，联合似然满足
+\begin{align*}
+ L(s,k)&\sim k^n\Bigl(\prod_{i:x_i>0}x_i^{-(k+1)}\Bigr)s^{(k+1)m-n}.
+\end{align*}
+系数为正，且 $(k+1)m-n<0$，故似然趋于无穷. 这两种情形均无有限的双参数极大似然估计.
+
+若 $m=n$，须比较各驻点与边界. 由 $kA(s)=n$ 得到剖面对数似然，
+\begin{align*}
+ \ell_{\rm p}(s)&=n\log[n/(sA(s))]-n-A(s).
+\end{align*}
+在小尺度端，所有观测均为正，故可逐项展开对数. 用原对数似然合并含 $\log s$ 的项，得到
+\begin{align*}
+ A(s)&=-n\log s+\sum_i\log x_i+o(1),\\
+ \ell_{\rm p}(s)&=n\log[n/A(s)]-n-\sum_i\log x_i+o(1)\longrightarrow-\infty .
+\end{align*}
+在大尺度端，逐项使用 $\log(1+u)/u\to1$，得
+\begin{align*}
+ sA(s)&\longrightarrow n\bar x,\\
+ \hat k(s)/s&\longrightarrow 1/\bar x,\\
+ \ell_{\rm p}(s)&\longrightarrow -n(1+\log\bar x).
+\end{align*}
+最后一个极限正是拟合指数分布的对数似然. 若上确界只在后一极限取得，便没有有限的双参数极大似然估计.
+
+匹配均值要求 $\bar x>0$，因为对任意 $s>0,\ k>1$ 均有 $\mathrm E[X]=s/(k-1)>0$. 若样本全为零，则 $C=v_n/\bar x^2$ 无定义. 已知形状时均值方程给出不容许的尺度 $s=0$，已知尺度时形状公式的分母 $\bar x$ 为零. 因此全零样本没有可行的均值匹配估计.
+
+设 $\bar x>0$. 当 $k>2$，记 $C=v_n/\bar x^2$，匹配总体比值 $k/(k-2)$ 得
+\begin{align*}
+ C&=\frac{\tilde k}{\tilde k-2},\\
+ \tilde k&=2C/(C-1),\\
+ \tilde s&=(\tilde k-1)\bar x .
+\end{align*}
+$C>1$ 才有有限解，$C=1$ 对应指数极限. $C<1$ 时无解. 只估计一个参数且 $k>1$ 时，均值方程给 $\tilde s=(k-1)\bar x$ 或 $\tilde k=1+s/\bar x$. 在原始均值不存在的区域，固定 $s$ 后仍可匹配 $\mathrm E\log(1+X/s)=1/k$，因为该对数变量服从速率 $k$ 的指数律.
+
+洛马克斯的生存函数容易反解，因而具有\badgeref{LomaxV}{逆变换生成性质 V}.
+
+\begin{proposition}[性质 V：超额的分位数]
+\refstepcounter{udrbadge}\label{badge:LomaxV}
+设 $s,k>0$. 对 $0<u<1$，洛马克斯分布 $\mathrm{Lomax}(s,k)$ 的分位数为 $Q(u)=s[(1-u)^{-1/k}-1]$.
+\end{proposition}
+\begin{proof}
+令 $F(x)=u$，在 $0<u<1$ 时取唯一的正解.
+\begin{align*}
+ (1+x/s)^{-k}&=1-u,\\
+ 1+x/s&=(1-u)^{-1/k},\\
+ Q(u)&=s[(1-u)^{-1/k}-1].
+\end{align*}
+$Q$ 从零递增到无穷. 对标准均匀变量 $U$ 和任意 $x\ge0$，$\Pr(Q(U)\le x)=\Pr(U\le F(x))=F(x)$.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.95cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{lomax}{\shortstack[c]{洛马克斯\\[-1pt]$\mathrm{Lomax}(s,k)$}}};
+  \node[udrnode,box] (in0) at (-4.6,0) {\distref{log_logistic}{\shortstack[c]{对数逻辑斯蒂\\[-1pt]$\mathrm{LL}(s,k)$}}};
+  \draw[udrin,udrspecial] (in0.east) -- (hub.west); % LoglogisticLomax
+  \node[udrnode,box] (out0) at (4.6,0) {\distref{log_logistic}{\shortstack[c]{对数逻辑斯蒂\\[-1pt]$\mathrm{LL}(s,k)$}}};
+  \draw[udrout,udrspecial] (hub.east) -- (out0.west); % LomaxLoglogistic
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 证明 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{log_logistic}{\shortstack[c]{对数逻辑斯蒂\\[-1pt]$\mathrm{LL}(s,k)$}} & \edgeref{LoglogisticLomax}{8.5-2} & 特例 & $s>0$，令 $k=1$，则 $X\sim\mathrm{Lomax}(s,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 证明 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{log_logistic}{\shortstack[c]{对数逻辑斯蒂\\[-1pt]$\mathrm{LL}(s,k)$}} & \edgeref{LomaxLoglogistic}{8.4-1} & 特例 & $s>0$，令 $k=1$，则 $X\sim\mathrm{LL}(s,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[出边 1：洛马克斯族中的公共子族]
+\refstepcounter{udredge}\label{edge:LomaxLoglogistic}
+固定 $s>0$，形状为一的洛马克斯变量也是尺度 $s$、形状为一的\distref{log_logistic}{对数逻辑斯蒂变量}.
+\end{proposition}
+\begin{proof}
+取恒等变换 $Y=X$，像的支撑仍为 $[0,\infty)$. 对 $y>0$，把洛马克斯的形状固定为一，则
+\begin{align*}
+ S_Y(y)&=(1+y/s)^{-1},\\
+ F_Y(y)&=\frac{y/s}{1+y/s},\\
+ \frac{F_Y(y)}{S_Y(y)}&=(y/s)^1.
+\end{align*}
+最后一行就是尺度 $s$、形状一的对数逻辑斯蒂胜算. 两端 UDR 参数均为 $(1/s,1)$，无需独立性或取极限.
+\end{proof}
+
+\textbf{译注}\quad 原图在这两个节点之间各画一条有向边. 两个方向指同一公共子族. 一般洛马克斯密度在零点右极限为正且有限，对数逻辑斯蒂密度有此性质必须形状为一. 再比较尾指数，洛马克斯的形状也须为一.
+
+\clearpage
+\subsection{对数逻辑斯蒂分布}\label{dist:log_logistic}
+设 $X$ 为正的收入或寿命. 如果事件 $\{X\le x\}$ 的胜算 $F(x)/[1-F(x)]$ 与 $x$ 的某个正幂成正比，便得到\newterm{ch11loglogistic}{对数逻辑斯蒂分布}{log-logistic distribution}. 写作 $\mathrm{LL}(s,k)$ 时，$s>0$ 是胜算恰为一的阈值，也就是中位数，$k>0$ 是胜算的幂指数. UDR 记号用逆尺度，故 $(\lambda,\kappa)=(1/s,k)$. 支撑为 $[0,\infty)$，$X>0$ 几乎处处. 密度在零点的取值不影响概率，图中按右极限画出左端. 解胜算方程并求导，得到
+\begin{align*}
+ f_X(x)&=\begin{cases}\displaystyle
+ \frac{k(x/s)^{k-1}}{s[1+(x/s)^k]^2},&x>0,\\0,&x<0.\end{cases}
+\end{align*}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.9cm,y=3.5cm,font=\small]
+  \draw[->] (-0.1,0) -- (5.4,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.14) node[above] {$f(x)$};
+  \foreach \j in {0,1,2,3,4,5}
+    \draw (\j,0) -- ++(0,-2pt) node[below] {$\j$};
+  \foreach \j in {0.25,0.5,0.75,1}
+    \draw (0,\j) -- ++(-2pt,0) node[left,font=\footnotesize] {$\j$};
+  \draw[semithick] plot[smooth,domain=0:5,samples=101] (\x,{1/(1+\x)^2});
+  \draw[semithick,dashed] plot[smooth,domain=0:5,samples=101] (\x,{2*\x/(1+\x*\x)^2});
+  \draw[semithick] (3.35,0.958) -- ++(.44,0) node[right] {$k=1$};
+  \draw[semithick,dashed] (3.35,0.775) -- ++(.44,0) node[right] {$k=2$};
+\end{tikzpicture}
+\caption{中位数 $s=1$ 的对数逻辑斯蒂密度. 形状从一变为二时，密度峰从左端点移到正半轴内部.}
+\end{figure}
+
+Fisk 于 1961 年研究收入频数曲线的拟合，使收入分布在主体和两端都能与资料比较\cite{ch11fisk1961}. 经济统计中常以 Fisk 分布称呼此模型. “对数逻辑斯蒂”一名来自这样的变换关系，即对正变量取自然对数后得到逻辑斯蒂变量.
+
+令 $w=(x/s)^k$，则微分 $dw=(k/s)(x/s)^{k-1}\,dx$ 吸收了密度的分子. 对变换后的密度积分，便有
+\begin{align*}
+ f_X(x)\,dx&=\frac{dw}{(1+w)^2},\\
+ F_X(x)&=\int_0^w\frac{dv}{(1+v)^2}=\frac{w}{1+w},\\
+ \int_0^\infty f_X(x)\,dx&=\lim_{w\to\infty}\frac{w}{1+w}=1 .
+\end{align*}
+生存函数是 $1/(1+w)$，累计风险是 $\log(1+w)$，风险率是 $k(x/s)^{k-1}/[s(1+w)]$. 原点矩只需在同一个积分中加入因子 $x^r=s^r w^{r/k}$. 用贝塔积分、伽马递推公式及反射公式依次化简，得
+\begin{align*}
+ m_r&=s^r\int_0^\infty\frac{w^{r/k}}{(1+w)^2}\,dw\\
+ &=s^r B(1+r/k,1-r/k)\\
+ &=s^r\Gamma(1+r/k)\Gamma(1-r/k)\\
+ &=s^r c_r,\qquad c_r=\frac{\pi r/k}{\sin(\pi r/k)},\quad c_0=1 .
+\end{align*}
+积分两端分别要求 $r/k>-1$ 和 $r/k<1$. 在 $r=\pm k$ 都已发散. 设 $V=c_2-c_1^2$，将式~\eqref{eq:ch11-central} 中的 $m_j$ 换成 $s^j c_j$，得到
+\begin{align*}
+ \mathrm EX&=s c_1\quad(k>1),\\
+ \operatorname{Var}X&=s^2 V\quad(k>2),\\
+ g&=(c_3-3c_1c_2+2c_1^3)/V^{3/2}\quad(k>3),\\
+ K&=(c_4-4c_1c_3+6c_1^2c_2-3c_1^4)/V^2\quad(k>4).
+\end{align*}
+再将 $x^r$ 换成 $e^{zx}$，可得两种变换的积分表示
+\begin{align*}
+ J(z)&=\int_0^\infty \frac{\exp(zs w^{1/k})}{(1+w)^2}\,dw,\\
+ M(t)&=J(t),\qquad t\le0,\\
+ \phi(t)&=J(it),\qquad t\in\mathbb R .
+\end{align*}
+当 $\operatorname{Re}z\le0$ 时积分绝对收敛. 因 $f_X(x)\sim ks^kx^{-k-1}$，任意 $t>0$ 均使指数变换发散.
+
+\textbf{译注}\quad 原站分布页把矩母积分标以 $t>0$，此处恰为发散区. 特征函数则在整个实轴存在. 以 $c_r$ 表示各阶矩，亦避免在方差公式中误用超出收敛域的三角函数值.
+
+\paragraph{原尺度与对数尺度上的估计}
+形状 $k>2$ 时，令 $u=\pi/k$，有
+\begin{align*}
+ \frac{m_2}{m_1^2}&=\frac{2u}{\sin(2u)}\frac{\sin^2 u}{u^2}\\
+ &=\frac{\tan u}{u},\qquad 0<u<\pi/2.
+\end{align*}
+$\tan u/u$ 是 $\sec^2 t$ 在 $[0,u]$ 上的平均，严格递增，由 1 趋于无穷. 用 $1+v_n/\bar x^2$ 代左端，非恒定样本确定唯一 $u$，进而 $\tilde k=\pi/u$，$\tilde s=\bar x/c_1$. 若 $k>1$ 已知，只需后一均值方程. 若 $s$ 已知，匹配均值相当于解 $\bar x/s=u/\sin u$，其中 $0<u<\pi$，$k=\pi/u>1$. 因 $\sin u-u\cos u=\int_0^u v\sin v\,dv>0$，右端严格递增并遍历 $(1,\infty)$，故恰在 $\bar x>s$ 时有解. 对任意 $k>0$，也可令 $y_i=\log x_i$，由\edgeref{LoglogisticLogistic}{对数变换}和\distref{logistic}{逻辑斯蒂分布}的均值、方差公式得
+\begin{align*}
+ \mathrm E\log X&=\log s,& \operatorname{Var}(\log X)&=\pi^2/(3k^2),\\
+ \tilde s_{\log}&=e^{\bar y},& \tilde k_{\log}&=\pi/\sqrt{3v_y},
+ \qquad v_y=n^{-1}\sum_i(y_i-\bar y)^2 .
+\end{align*}
+第二项要求 $v_y>0$. 对数矩法在原始均值发散时仍有定义.
+
+从密度作变换，记 $b=-k\log s$，$z_i=ky_i+b$. 对数似然为
+\begin{align*}
+ \ell(k,b)&=n\log k-\sum_i y_i-2\sum_i\log[2\cosh(z_i/2)] .
+\end{align*}
+分别对截距 $b$ 与斜率 $k$ 求偏导，令其为零，得到
+\begin{align*}
+ \sum_i\tanh(z_i/2)&=0,\\
+ \sum_i y_i\tanh(z_i/2)&=n/k .
+\end{align*}
+在\distref{logistic}{逻辑斯蒂分布}一节的对数似然中取斜率 $a=k$、截距 $d=b$，再加上与参数无关的 $-\sum_i y_i$，就得到这里的对数似然. 因此该节的严格凹性和边界论证仍然适用. 非恒定样本有唯一内点解，且 $\hat s=e^{-\hat b/\hat k}$. 若所有观测值相等，令 $s$ 等于该观测值，再令 $k\uparrow\infty$，似然无界.
+
+若 $s$ 已知，令 $z_i=k(y_i-\log s)$. 这相当于在逻辑斯蒂模型中固定位置 $\mu=\log s$，估计尺度 $1/k$. 由该模型的尺度得分方程可知，恰在至少一个 $x_i\ne s$ 时，方程 $\sum_i(y_i-\log s)\tanh(z_i/2)=n/k$ 有唯一正根，即形状的极大似然估计. 若所有 $x_i=s$，似然 $(k/(4s))^n$ 随 $k$ 无界. 若 $k$ 已知，则只解关于 $b$ 的第一式.
+
+当形状 $k$ 已知时，似然中依赖尺度的因子包括 $\prod_i(s^k+x_i^k)^{-2}$. 由于等长样本的首一多项式之比恒定必有相同的根，排序样本最小充分. 令 $c=s^k$，$u=x^k$，则密度为 $kx^{k-1}c/(c+u)^2$. 关于 $c$ 的得分正是\distref{generalized_pareto}{广义帕累托节}的 $s_c(u)$，由该节的多项式恒等式可知，完整族没有有限维正则指数族表示. 对完整族，排序样本仍由对称性充分，而固定 $k$ 的子族已经要求保留所有次序统计量，故排序样本也最小充分.
+
+胜算的幂函数形式还说明了\badgeref{LoglogisticI}{倒数性质 I}、\badgeref{LoglogisticS}{缩放性质 S}和\badgeref{LoglogisticV}{逆变换生成性质 V}.
+
+\begin{proposition}[性质 I：倒数]
+\refstepcounter{udrbadge}\label{badge:LoglogisticI}
+若 $s,k>0$ 且 $X\sim\mathrm{LL}(s,k)$，则 $1/X\sim\mathrm{LL}(1/s,k)$.
+\end{proposition}
+\begin{proof}
+倒数将整个正半轴映至自身且反转不等号. 由连续性，对 $y>0$，
+\begin{align*}
+ F_{1/X}(y)&=\Pr(X\ge 1/y)\\
+ &=\frac1{1+[1/(sy)]^k}\\
+ &=\frac{[y/(1/s)]^k}{1+[y/(1/s)]^k}.
+\end{align*}
+形状保持为 $k$，尺度换成 $1/s$，相应的 UDR 逆尺度由 $\lambda$ 变为 $1/\lambda$.
+\end{proof}
+
+\begin{proposition}[性质 S：改变计量单位]
+\refstepcounter{udrbadge}\label{badge:LoglogisticS}
+若 $s,k,c>0$ 且 $X\sim\mathrm{LL}(s,k)$，则 $cX\sim\mathrm{LL}(cs,k)$.
+\end{proposition}
+\begin{proof}
+因 $c>0$，$Y=cX$ 仍取正值. 在 $y>0$ 处先将事件还原到原尺度，再求胜算，得
+\begin{align*}
+ F_Y(y)&=F_X(y/c),\\
+ \frac{F_Y(y)}{1-F_Y(y)}&=\frac{F_X(y/c)}{1-F_X(y/c)}\\
+ &=[y/(cs)]^k .
+\end{align*}
+故尺度为 $cs$，对应的 UDR 参数为 $(\lambda/c,k)$.
+\end{proof}
+
+\begin{proposition}[性质 V：均匀胜算的幂]
+\refstepcounter{udrbadge}\label{badge:LoglogisticV}
+若 $s,k>0$，$U\sim U(0,1)$，则 $Q(U)=s[U/(1-U)]^{1/k}$ 服从 $\mathrm{LL}(s,k)$.
+\end{proposition}
+\begin{proof}
+先取 $0<u<1$，用胜算方程解 $F(x)=u$，得到正半轴上的唯一解.
+\begin{align*}
+ (x/s)^k&=u/(1-u),\\
+ Q(u)&=s[u/(1-u)]^{1/k},\\
+ \Pr(Q(U)\le x)&=\Pr(U\le F(x))=F(x),\qquad x>0.
+\end{align*}
+第二行的反函数把 $(0,1)$ 递增地映至 $(0,\infty)$. 换用 $1-U$ 给出\edgeref{StandarduniformLoglogistic}{标准均匀节的等价生成式}. \textbf{译注}\quad 用 UDR 记号时，根号外的尺度是 $1/\lambda$，移入 $1/k$ 次幂内则必须写成 $1/\lambda^k$.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.95cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{log_logistic}{\shortstack[c]{对数逻辑斯蒂\\[-1pt]$\mathrm{LL}(s,k)$}}};
+  \node[udrnode,box] (in0) at (-4.6,0.8) {\distref{lomax}{\shortstack[c]{洛马克斯\\[-1pt]$\mathrm{Lomax}(s,k)$}}};
+  \draw[udrin,udrspecial] (in0.east) -- ([yshift=0.2cm]hub.west); % LomaxLoglogistic
+  \node[udrnode,box] (in1) at (-4.6,-0.8) {\distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}};
+  \draw[udrin,udrtrans] (in1.east) -- ([yshift=-0.2cm]hub.west); % StandarduniformLoglogistic
+  \node[udrnode,box] (out0) at (4.6,0.8) {\distref{logistic}{\shortstack[c]{逻辑斯蒂\\[-1pt]$\mathrm{Logis}(\mu,b)$}}};
+  \draw[udrout,udrtrans] ([yshift=0.2cm]hub.east) -- (out0.west); % LoglogisticLogistic
+  \node[udrnode,box] (out1) at (4.6,-0.8) {\distref{lomax}{\shortstack[c]{洛马克斯\\[-1pt]$\mathrm{Lomax}(s,k)$}}};
+  \draw[udrout,udrspecial] ([yshift=-0.2cm]hub.east) -- (out1.west); % LoglogisticLomax
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 证明 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{lomax}{\shortstack[c]{洛马克斯\\[-1pt]$\mathrm{Lomax}(s,k)$}} & \edgeref{LomaxLoglogistic}{8.4-1} & 特例 & $s>0$，令 $k=1$，则 $X\sim\mathrm{LL}(s,1)$. \\
+\addlinespace[.5ex]
+2 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformLoglogistic}{I2} & 变换 & $s,k>0$，$U\sim U(0,1)$，则 $s[(1-U)/U]^{1/k}\sim\mathrm{LL}(s,k)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 证明 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{logistic}{\shortstack[c]{逻辑斯蒂\\[-1pt]$\mathrm{Logis}(\mu,b)$}} & \edgeref{LoglogisticLogistic}{8.5-1} & 变换 & $s,k>0$，$\log X\sim\mathrm{Logis}(\log s,1/k)$. \\
+\addlinespace[.5ex]
+2 & \distref{lomax}{\shortstack[c]{洛马克斯\\[-1pt]$\mathrm{Lomax}(s,k)$}} & \edgeref{LoglogisticLomax}{8.5-2} & 特例 & $s>0$，令 $k=1$，则 $X\sim\mathrm{Lomax}(s,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[出边 1：取对数]
+\refstepcounter{udredge}\label{edge:LoglogisticLogistic}
+若 $X$ 为尺度 $s>0$、形状 $k>0$ 的对数逻辑斯蒂变量，则 $\log X$ 服从\distref{logistic}{逻辑斯蒂分布}，位置为 $\mu=\log s$，尺度为 $b_0=1/k$.
+\end{proposition}
+\begin{proof}
+取 $Y=\log X$. 反变换 $x=e^y$ 将整条实轴映至正半轴，雅可比为 $e^y$. 对 $y\in\mathbb R$，依次计算概率与密度，得
+\begin{align*}
+ F_Y(y)&=F_X(e^y)\\
+ &=\frac{(e^y/s)^k}{1+(e^y/s)^k}\\
+ &=\frac{e^{k(y-\mu)}}{1+e^{k(y-\mu)}},\\
+ f_Y(y)&=e^yf_X(e^y)\\
+ &=\frac{k e^{k(y-\mu)}}{(1+e^{k(y-\mu)})^2}.
+\end{align*}
+读出 $\mu=\log s$ 与 $b_0=1/k$. 两端 UDR 参数 $(\lambda,\kappa)=(1/s,k)$ 的数值相同，其在通常参数化中的含义随观测尺度改变. 这是一一变换，不附加独立性或极限条件.
+\end{proof}
+
+\begin{proposition}[出边 2：形状为一时回到洛马克斯]
+\refstepcounter{udredge}\label{edge:LoglogisticLomax}
+尺度为 $s>0$、形状为一的对数逻辑斯蒂变量，服从尺度为 $s$、形状为一的\distref{lomax}{洛马克斯分布}.
+\end{proposition}
+\begin{proof}
+直接取 $Y=X$，由形状为一的胜算求生存函数，再求导，得
+\begin{align*}
+ \frac{F_Y(y)}{S_Y(y)}&=y/s,\qquad y>0,\\
+ S_Y(y)&=(1+y/s)^{-1},\\
+ f_Y(y)&=-S'_Y(y)=\frac{1}{s}(1+y/s)^{-2}.
+\end{align*}
+$Y$ 的支撑是 $[0,\infty)$，密度为 UDR 参数 $(1/s,1)$ 的洛马克斯密度. 无需抽取第二个变量或取极限. 与\edgeref{LomaxLoglogistic}{反向特化}的差别仅在出发族.
+\end{proof}
+
+\clearpage
+\subsection{族的综合与比较}
+给定正的观测值，先决定比较哪一种概率比值. 沿图~\ref{fig:ch11-map} 的上排，取 $\gamma=0$，把广义帕累托变量 $X$ \edgeref{GeneralizedparetoPareto}{平移为 $X+d$}，便得到门槛为 $d$ 的帕累托变量. 再取\edgeref{ParetoExponential}{对数距离} $\log(1+X/d)$，就得到速率为 $k$ 的指数变量. 下排从对数逻辑斯蒂变量出发，\edgeref{LoglogisticLogistic}{取对数}便得到整条实轴上的逻辑斯蒂变量. 图采用原论文的关系分类\cite{leemis-mcqueston-2008}及在线图的箭头方向\cite{leemis-mcqueston-udr}. 洛马克斯与对数逻辑斯蒂之间的两个箭头各自固定出发族的形状，所得公共子族在通常记号中有相同的尺度.
+
+把横轴换成 $\log x$，两种幂律对应两条斜率相反的直线. 对于帕累托变量，生存概率的对数为 $-k\log(x/a)$；对于对数逻辑斯蒂变量，胜算的对数为 $k\log(x/s)$. 若把观测门槛增为原来的 $c$ 倍，两种尺度关系分别为
+\begin{align*}
+ \Pr(X>cu\mid X>u)&=\frac{(a/(cu))^k}{(a/u)^k}=c^{-k}
+      &&(u\ge a,\ c\ge1),\\
+ \frac{F(cx)/S(cx)}{F(x)/S(x)}&=\frac{(cx/s)^k}{(x/s)^k}=c^k
+      &&(x,c>0).
+\end{align*}
+第一行与门槛 $u$ 无关，在对数坐标上就是指数分布的无记忆性. 洛马克斯变量加上尺度 $s$ 后才有此种乘法规律. 在第二行，对数收入的位置平移对应原收入的尺度变化，取倒数对应于对数坐标反号.
+
+\begin{example*}[中位数和尾指数相同的两种寿命]
+设两种寿命都以一年为中位数，尾指数都取 $2$. 对洛马克斯寿命，$S(1)=1/2$ 给出 $s=1/(\sqrt2-1)=1+\sqrt2$. 对数逻辑斯蒂寿命则有 $s=1$. 使用各自的生存函数，两种寿命超过两年的概率依次为
+\begin{align*}
+ \Pr(X_{\rm L}>2)&=(1+2/(1+\sqrt2))^{-2}=(2\sqrt2-1)^{-2},\\
+ \Pr(X_{\rm F}>2)&=(1+2^2)^{-1}=1/5 .
+\end{align*}
+前者约为 $0.299$，后者为 $0.200$. 两者都有有限均值和无限二阶矩. 即使固定了中位数和哪些整数阶矩存在，阈值附近的失效概率仍随分布族而变化.
+\end{example*}
+
+\paragraph{沿关系图作进一步推算}
+\begin{enumerate}
+\item 设 $n$ 个独立帕累托寿命的形状为 $k_i$，共同门槛为 $a$. 记 $T$ 为最早失效时间，$J$ 为最早失效的部件编号，$K_*=\sum_i k_i$. 寿命连续，故同时失效的概率为零. 在 $t>a$，以 $f_{T,J}(t,j)$ 表示联合密度，即 $\Pr(T\in dt,J=j)=f_{T,J}(t,j)\,dt$，则
+\begin{align*}
+ f_{T,J}(t,j)&=f_j(t)\prod_{i\ne j}S_i(t)\\
+ &=\frac{k_j}{t}(a/t)^{K_*}\\
+ &=\frac{k_j}{K_*}f_T(t).
+\end{align*}
+故 $J$ 与 $T$ 独立，$\Pr(J=j)=k_j/K_*$. 若门槛改为 $a_i$，则每经过一个门槛，生存概率的乘积多一个因子，
+\begin{align*}
+ \Pr(T>t)&=\prod_{i:\,a_i\le t}(a_i/t)^{k_i}\qquad(t>0).
+\end{align*}
+空乘积取一. 给定最早失效时刻 $t$，可能的编号限于 $a_i\le t$ 的部件，条件概率按这些部件的 $k_i$ 分配，因而通常随 $t$ 改变.
+
+\item 对 UDR 广义帕累托变量，提高门槛后观察超额. 对 $u,x\ge0$，
+\begin{align*}
+ \Pr(X-u>x\mid X>u)&=S(u+x)/S(u)\\
+ &=e^{-\gamma x}[1+x/(d+u)]^{-k}.
+\end{align*}
+形状 $k$ 与远端风险 $\gamma$ 保持不变，尺度成为 $d+u$. 特别地，当 $\gamma,k>0$ 时，若指数寿命与洛马克斯寿命独立，速率和尺度、形状分别为 $\gamma$ 与 $(d,k)$，则二者最小值的生存函数恰为 $S$. 当 $k<0$ 时，幂因子大于一，不能单独充当生存概率.
+
+\item 对样本均值为 $2$、样本方差为 $12$ 的洛马克斯样本，取方差分母为 $n$. 此时 $C=3$，矩估计依次为 $\tilde k=3$ 与 $\tilde s=4$，UDR 参数为 $(1/4,3)$. 保持均值为 $2$，让样本方差从上方趋近 $4$，则 $C\downarrow1$，$\tilde k\to\infty$，$\tilde s=2(\tilde k-1)$. 对每个 $x\ge0$，
+\begin{align*}
+ \log S_{\rm fit}(x)&=-\tilde k\log[1+x/(2(\tilde k-1))]\\
+ &\longrightarrow-x/2 .
+\end{align*}
+极限是均值为 $2$ 的指数律. 方差小于 $4$ 时 $C<1$，不存在可行的两矩估计.
+
+\item 取 $1/2<p<1$. 对数逻辑斯蒂的两个互补分位数满足
+\begin{align*}
+ Q(p)Q(1-p)&=s^2,\\
+ \log[Q(p)/Q(1-p)]&=(2/k)\log[p/(1-p)] .
+\end{align*}
+前式取正平方根恢复 $s$，后式解得 $k=2\log[p/(1-p)]/\log[Q(p)/Q(1-p)]$. 分位数法适用于任何 $k>0$，匹配前两个原点矩则要求 $k>2$. 换成 $1/X$ 后，分位数 $Q(p)$ 变为 $1/Q(1-p)$，故尺度成为 $1/s$，形状仍为 $k$.
+
+\item 逻辑斯蒂尺度 $b$ 已知时，位置得分与 $\sum_i\tanh[(y_i-\mu)/(2b)]$ 同号. 此和随 $\mu$ 严格递减，在样本最小值处非负，在最大值处非正，故根介于两者之间. 保持前 $n-1$ 个观测不变，让 $y_n\to+\infty$. 对每个有限 $\mu$，极限方程为
+\begin{align*}
+ 1+\sum_{i=1}^{n-1}\tanh[(y_i-\mu)/(2b)]&=0 .
+\end{align*}
+左端严格递减，其两端极限分别为 $n$ 与 $2-n$. 当 $n\ge3$ 时，唯一根有限. 在该根两侧任取相邻两点，足够大的 $y_n$ 使原得分在两点处仍异号，故原位置估计趋于此根. 此时矩估计 $\bar y$ 却趋于正无穷.
+
+\item 两个节点共用\distref{standard_uniform}{标准均匀分布}作为来源时，可以共用一次抽样，也可以独立抽两次. 设 $a,s,k,h>0$，用同一 $U$ 构造 $X=aU^{-1/k}$ 与 $Y=s[(1-U)/U]^{1/h}$. 对 $x\ge a,\ y>0$，两件超越事件都等价于 $U$ 小于相应阈值，故
+\begin{align*}
+ p_x&=(a/x)^k,\qquad p_y=[1+(y/s)^h]^{-1},\\
+ \Pr(X>x,Y>y)&=\Pr(U<\min(p_x,p_y))\\
+ &=\min(p_x,p_y).
+\end{align*}
+若分别使用两个独立均匀变量，联合超越概率为 $p_xp_y$. 两种设计给出的边缘分布相同，联合概率由抽样方式决定.
+\end{enumerate}
+
+图~\ref{fig:ch11-family} 中的实线给出变量变换，点线表示参数特化. 上排的广义帕累托分布在 $\gamma=0$ 时是纯幂尾，$\gamma>0$ 时指数因子使各阶正矩都有限. 下排从对数逻辑斯蒂到逻辑斯蒂，原变量可能没有一阶矩，对数变量却有全部非负阶绝对矩. 用矩估计形状时，须先说明在哪个尺度上记录观测.
+
+\par\medskip\Needspace{16\baselineskip}
+\refstepcounter{figure}\label{fig:ch11-family}
+\noindent\textbf{图~\thefigure\quad 共同的均匀入口与两条对数变换路径}\par\nobreak
+
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=3cm,minimum height=1.15cm},
+              op/.style={font=\scriptsize,inner sep=2pt}]
+  \node[udrcenter,box] (p) at (0,2.6) {\distref{pareto}{\shortstack[c]{帕累托\\[-1pt]$\mathrm{Par}(a,k)$}}};
+  \node[udrcenter,box] (g) at (-5.4,2.6) {\distref{generalized_pareto}{\shortstack[c]{广义帕累托\\[-1pt]$\mathrm{GP}_{\rm UDR}(d,k,\gamma)$}}};
+  \node[udrcenter,box] (m) at (-5.4,-2.6) {\distref{lomax}{\shortstack[c]{洛马克斯\\[-1pt]$\mathrm{Lomax}(s,k)$}}};
+  \node[udrcenter,box] (l) at (0,-2.6) {\distref{log_logistic}{\shortstack[c]{对数逻辑斯蒂\\[-1pt]$\mathrm{LL}(s,k)$}}};
+  \node[udrcenter,box] (z) at (5.4,-2.6) {\distref{logistic}{\shortstack[c]{逻辑斯蒂\\[-1pt]$\mathrm{Logis}(\mu,b)$}}};
+  \node[udrnode,box] (e) at (5.4,2.6) {\distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+  \node[udrnode,box] (u) at (0,0) {\distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}};
+  \draw[udrout,udrtrans] (g.east) -- node[op,above] {$\gamma=0$} node[op,below] {$X+d$} (p.west);
+  \draw[udrout,udrtrans] (p.east) -- node[op,above] {$\log(X/a)$} (e.west);
+  \draw[udrin,udrtrans] (u.north) -- node[op,right] {$aU^{-1/k}$} (p.south);
+  \draw[udrin,udrtrans] (u.south) -- node[op,right] {$s[(1-U)/U]^{1/k}$} (l.north);
+  \draw[udrout,udrspecial] ([yshift=.23cm]m.east) -- node[op,above] {$k=1$} ([yshift=.23cm]l.west);
+  \draw[udrout,udrspecial] ([yshift=-.23cm]l.west) -- node[op,below] {$k=1$} ([yshift=-.23cm]m.east);
+  \draw[udrout,udrtrans] (l.east) -- node[op,above] {$\log X$} (z.west);
+\end{scope}
+\end{udrgraph}

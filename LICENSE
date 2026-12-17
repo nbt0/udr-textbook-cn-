@@ -1,0 +1,53 @@
+# License
+
+This repository uses a dual-license scheme to distinguish original Chinese textbook prose/illustrations from accompanying frontend code and LaTeX template files.
+
+---
+
+## 1. Textbook Text & Redrawn Figures — CC BY-NC-SA 4.0
+
+Unless otherwise noted, all original Chinese prose, derivations, restructurings, chapter-opening diagrams, and glossary text under `manuscript/` and `GLOSSARY.md`, as well as the compiled PDF releases, are licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**.
+
+You are free to:
+- **Share** — copy and redistribute the material in any medium or format.
+- **Adapt** — remix, transform, and build upon the material.
+
+Under the following terms:
+- **Attribution** — You must give appropriate credit, provide a link to the license, and indicate if changes were made.
+- **NonCommercial** — You may not use the material for commercial purposes.
+- **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.
+
+Full legal code: <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>
+
+> **Third-Party Knowledge Graph Notice**: This work is structurally based on the *Univariate Distribution Relationships* (UDR) chart and paper by Lawrence M. Leemis and Jacquelyn T. McQueston (*The American Statistician*, 2008, 62(1), 45–53, DOI: `10.1198/000313008X270448`; <https://www.math.wm.edu/~leemis/chart/UDR/UDR.html>). Rights to the original chart, paper, and website remain with their respective authors and publisher. See [NOTICE.md](NOTICE.md) for full attribution and takedown contact information. No original HTML mirror or PDF files from the UDR website are redistributed in this repository.
+
+---
+
+## 2. Companion Web Frontend & Template Files — MIT License
+
+The standalone interactive frontend under `docs/` (`index.html`, `relation.html`) and the MathTranslations template assets (`manuscript/mathtranslations-translation-template.cls`, `manuscript/graphics/logo.pdf`) are licensed under the **MIT License**.
+
+```text
+MIT License
+
+Copyright (c) 2026 nbt0 and contributors
+Copyright (c) 2026 MathTranslations and mathtranslations-skill contributors (template assets)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

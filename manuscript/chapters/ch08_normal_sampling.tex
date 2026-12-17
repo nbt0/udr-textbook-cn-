@@ -1,0 +1,2103 @@
+\section{正态核心与经典抽样分布体系}
+\label{ch:ch08_normal_sampling}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      box/.style={rounded corners=3.5pt, inner sep=0pt, outer sep=.6pt},
+      core/.style={box, draw=blue!72!black, line width=1.1pt, fill=blue!8, font=\small},
+      ext/.style={box, draw=black!62, line width=0.8pt, fill=black!4, font=\footnotesize},
+      outbound/.style={draw=blue!76!black, line width=0.95pt,
+        -{Stealth[length=2.2mm,width=1.6mm]}},
+      inbound/.style={draw=black!55, line width=0.72pt,
+        -{Stealth[length=2.0mm,width=1.4mm]}},
+      btag/.style={solid, draw=blue!65!black, fill=white, rounded corners=1.8pt,
+        line width=.55pt, inner sep=1.5pt, font=\scriptsize\bfseries, text=blue!75!black},
+      gtag/.style={solid, draw=black!45, fill=white, rounded corners=1.5pt,
+        line width=.5pt, inner sep=1.4pt, font=\scriptsize, text=black!75}]
+      \hypersetup{hidelinks}
+      \setlength{\XeTeXLinkMargin}{0pt}
+      \newcommand{\atlascore}[1]{\XeTeXLinkBox{%
+        \parbox[c][1.08cm][c]{2.48cm}{\centering\shortstack[c]{#1}}}}
+      \newcommand{\atlasext}[1]{\XeTeXLinkBox{%
+        \parbox[c][.96cm][c]{2.28cm}{\centering\shortstack[c]{#1}}}}
+
+      \node[core] (stdnorm) at (3.75,13.65)
+        {\distref{standard_normal}{\atlascore{\textbf{标准正态}\\[-1pt]$N(0,1)$}}};
+      \node[core] (norm) at (9.9,13.65)
+        {\distref{normal}{\atlascore{\textbf{正态}\\[-1pt]$N(\mu,\sigma^2)$~{\scriptsize[L]}}}};
+      \node[core] (chisq) at (9.9,7.35)
+        {\distref{chi_square}{\atlascore{\textbf{卡方}\\[-1pt]$\chi^2(n)$~{\scriptsize[C]}}}};
+      \node[core] (chi) at (7.15,10.9)
+        {\distref{chi}{\atlascore{\textbf{卡分布}\\[-1pt]$\chi(n)$}}};
+      \node[core] (tdist) at (3.95,5.25)
+        {\distref{t}{\atlascore{\textbf{$t$ 分布}\\[-1pt]$t(n)$}}};
+      \node[core] (fdist) at (5.85,2.65)
+        {\distref{f}{\atlascore{\textbf{$F$ 分布}\\[-1pt]$F(n_1,n_2)$~{\scriptsize[I]}}}};
+      \node[core] (lognorm) at (14.8,13.65)
+        {\distref{log_normal}{\atlascore{\textbf{对数正态}\\[-1pt]$\mathrm{LN}(\alpha,\beta)$~{\scriptsize[P]}}}};
+      \node[core] (gamnorm) at (15.4,16.95)
+        {\distref{gamma_normal}{\atlascore{\textbf{伽马–正态}\\[-1pt]$(\Theta,\Lambda)$}}};
+      \node[ext] (pascal) at (2.25,16.95)
+        {\distref{pascal}{\atlasext{帕斯卡\\[-1pt]$\mathrm{Pascal}(n,p)$}}};
+      \node[ext] (poisson) at (6.8,16.95)
+        {\distref{poisson}{\atlasext{泊松\\[-1pt]$\mathrm{Pois}(\lambda)$}}};
+      \node[ext] (binomial) at (10.5,16.95)
+        {\distref{binomial}{\atlasext{二项\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+      \node[ext] (invgauss) at (4.55,8.3)
+        {\distref{inverse_gaussian}{\atlasext{逆高斯\\[-1pt]$\mathrm{IG}(\mu,\lambda)$}}};
+      \node[ext] (ncchisq) at (11.85,10.9)
+        {\distref{noncentral_chi_square}{\atlasext{非中心卡方\\[-1pt]$\chi^2_n(\delta)$}}};
+      \node[ext] (gengamma) at (17.4,11.45)
+        {\distref{generalized_gamma}{\atlasext{广义伽马\\[-1pt]$\mathrm{GG}(\alpha,\beta,\gamma)$}}};
+      \node[ext] (gamma) at (15.4,9.25)
+        {\distref{gamma}{\atlasext{伽马\\[-1pt]$G(\beta,\alpha)$}}};
+      \node[ext] (beta) at (17.95,15.45)
+        {\distref{beta}{\atlasext{贝塔\\[-1pt]$\mathrm{Beta}(b,b)$}}};
+      \node[ext] (erlang) at (15.4,6.55)
+        {\distref{erlang}{\atlasext{埃尔朗\\[-1pt]$\mathrm{Erlang}(\alpha,m)$}}};
+      \node[ext] (expdist) at (12.2,3.1)
+        {\distref{exponential}{\atlasext{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+      \node[ext] (stdcauchy) at (0.95,7.1)
+        {\distref{standard_cauchy}{\atlasext{标准柯西\\[-1pt]$C(0,1)$}}};
+      \node[ext] (nct) at (0.95,3.45)
+        {\distref{noncentral_t}{\atlasext{非中心 $t$\\[-1pt]$t(n,\delta)$}}};
+      \node[ext] (ncf) at (1.5,1.65)
+        {\distref{noncentral_f}{\atlasext{非中心 $F$\\[-1pt]$F(n_1,n_2,\delta)$}}};
+
+      \draw[inbound, dashed] (pascal.east)
+        -- ([xshift=-0.96cm]norm.north)
+        node[gtag, pos=0.5] {\edgeref{PascalNormal}{I1}};
+      \draw[inbound, dashed] (poisson.south)
+        -- ([xshift=-0.35cm]norm.north)
+        node[gtag, pos=0.5] {\edgeref{PoissonNormal}{I2}};
+      \draw[inbound, dashed] (binomial.south)
+        -- ([xshift=0.26cm]norm.north)
+        node[gtag, pos=0.5] {\edgeref{BinomialNormal}{I3}};
+      \draw[inbound, dashed] (beta.west)
+        -- ([yshift=0.32cm]norm.east)
+        node[gtag, pos=0.5] {\edgeref{BetaNormal}{I4}};
+      \draw[inbound, dashed] ([xshift=-0.16cm]gamma.north)
+        .. controls (15.05,11.95) and (12.55,12.25) .. ([xshift=0.99cm]norm.south)
+        node[gtag, pos=0.5] {\edgeref{GammaNormal1}{I5}};
+      \draw[inbound, dashed] ([xshift=-0.38cm]gengamma.north)
+        -- ([yshift=-0.18cm]lognorm.east)
+        node[gtag, pos=0.5] {\edgeref{GeneralizedgammaLognormal}{I6}};
+      \draw[inbound, dashed] ([xshift=-0.15cm]invgauss.north)
+        -- ([xshift=-0.18cm]stdnorm.south)
+        node[gtag, pos=0.5] {\edgeref{InversegaussianStandardnormal}{I7}};
+      \draw[inbound, solid] (invgauss.east)
+        -- ([yshift=-0.09cm]chisq.west)
+        node[gtag, pos=0.5] {\edgeref{InversegaussianChisquare}{I8}};
+      \draw[inbound, densely dotted] ([xshift=-0.08cm]ncchisq.south)
+        -- ([xshift=0.49cm]chisq.north)
+        node[gtag, pos=0.5] {\edgeref{NoncentralchisquareChisquare}{I9}};
+      \draw[inbound, densely dotted] ([xshift=0.54cm]nct.north)
+        -- ([xshift=-0.72cm]tdist.south)
+        node[gtag, pos=0.5] {\edgeref{NoncentraltT}{I10}};
+      \draw[inbound, dashed] (ncf.east)
+        -- ([yshift=-0.26cm]fdist.west)
+        node[gtag, pos=0.5] {\edgeref{NoncentralfF}{I11}};
+      \draw[inbound, solid] ([yshift=0.14cm]gamma.west)
+        .. controls (13.3,9.42) and (11.5,8.9) .. ([xshift=0.98cm]chisq.north)
+        node[gtag, pos=0.45] {\edgeref{GammaChisquareB}{I12}};
+      \draw[inbound, densely dotted] ([yshift=-0.22cm]gamma.west)
+        -- ([yshift=0.36cm]chisq.east)
+        node[gtag, pos=0.38] {\edgeref{GammaChisquareT}{I13}};
+      \draw[inbound, solid] ([yshift=0.29cm]erlang.west)
+        .. controls (13,7.25) and (12.25,7.66) .. ([yshift=0.08cm]chisq.east)
+        node[gtag, pos=0.41] {\edgeref{ErlangChisquareB}{I14}};
+      \draw[inbound, densely dotted] (erlang.west)
+        -- ([yshift=-0.16cm]chisq.east)
+        node[gtag, pos=0.38] {\edgeref{ErlangChisquareT}{I15}};
+      \draw[inbound, solid] ([xshift=0.26cm]expdist.north)
+        .. controls (12.95,5.4) and (12.25,6.25) .. ([xshift=1.02cm]chisq.south)
+        node[gtag, pos=0.31] {\edgeref{ExponentialChisquareB}{I16}};
+      \draw[inbound, densely dotted] ([xshift=-0.19cm]expdist.north)
+        -- ([xshift=0.62cm]chisq.south)
+        node[gtag, pos=0.54] {\edgeref{ExponentialChisquareT}{I17}};
+      \draw[inbound, solid] ([yshift=-0.1cm]expdist.west)
+        -- ([yshift=0.01cm]fdist.east)
+        node[gtag, pos=0.5] {\edgeref{ExponentialF}{I18}};
+
+      \draw[outbound, solid] ([xshift=0.96cm]stdnorm.south)
+        -- ([xshift=-0.18cm]chi.north)
+        node[btag, pos=0.5] {\edgeref{StandardnormalChi}{6.1-1}};
+      \draw[outbound, solid] ([xshift=0.4cm]stdnorm.south)
+        .. controls (4.7,10.8) and (6.25,9) .. ([yshift=0.37cm]chisq.west)
+        node[btag, pos=0.52] {\edgeref{StandardnormalChisquare}{6.1-2}};
+      \draw[outbound, solid] ([yshift=0.36cm]stdnorm.east)
+        .. controls (6,14.75) and (7.65,14.75) .. ([yshift=0.36cm]norm.west)
+        node[btag, pos=0.5] {\edgeref{StandardnormalNormal}{6.1-3}};
+      \draw[outbound, solid] ([yshift=-0.09cm]stdnorm.west)
+        .. controls (1.55,12.15) and (0.95,9.4) .. (stdcauchy.north)
+        node[btag, pos=0.5] {\edgeref{StandardnormalStandardcauchy}{6.1-4}};
+      \draw[outbound, solid] ([xshift=-0.16cm]norm.south)
+        -- ([xshift=-0.16cm]chisq.north)
+        node[btag, pos=0.5] {\edgeref{NormalChisquare}{6.2-1}};
+      \draw[outbound, dash dot] ([xshift=0.98cm]norm.north)
+        -- ([yshift=0.06cm]gamnorm.west)
+        node[btag, pos=0.5] {\edgeref{NormalGammanormal}{6.2-2}};
+      \draw[outbound, solid] ([yshift=-0.12cm]norm.east)
+        -- ([yshift=-0.12cm]lognorm.west)
+        node[btag, pos=0.5] {\edgeref{NormalLognormal}{6.2-3}};
+      \draw[outbound, solid] ([xshift=0.38cm]norm.south)
+        -- ([xshift=-0.27cm]ncchisq.north)
+        node[btag, pos=0.5] {\edgeref{NormalNoncentralchisquare}{6.2-4}};
+      \draw[outbound, solid] (norm.west) -- (stdnorm.east)
+        node[btag, pos=0.5] {\edgeref{NormalStandardnormalB}{6.2-5}};
+      \draw[outbound, densely dotted] ([yshift=-0.36cm]norm.west)
+        .. controls (7.65,12.55) and (6,12.55) .. ([yshift=-0.36cm]stdnorm.east)
+        node[btag, pos=0.5] {\edgeref{NormalStandardnormalT}{6.2-6}};
+      \draw[outbound, solid] ([xshift=-0.78cm]chisq.north)
+        -- ([xshift=0.24cm]chi.south)
+        node[btag, pos=0.5] {\edgeref{ChisquareChi}{6.3-1}};
+      \draw[outbound, densely dotted] ([yshift=-0.42cm]chisq.east)
+        .. controls (12.25,6.62) and (13.35,5.94) .. ([yshift=-0.3cm]erlang.west)
+        node[btag, pos=0.61] {\edgeref{ChisquareErlang}{6.3-2}};
+      \draw[outbound, densely dotted] ([xshift=0.18cm]chisq.south)
+        .. controls (10.08,5.42) and (10.55,4.75) .. ([xshift=-0.78cm]expdist.north)
+        node[btag, pos=0.34] {\edgeref{ChisquareExponential}{6.3-3}};
+      \draw[outbound, solid] ([xshift=-0.88cm]chisq.south)
+        -- ([xshift=0.31cm]fdist.north)
+        node[btag, pos=0.4] {\edgeref{ChisquareF}{6.3-4}};
+      \draw[outbound, solid] ([xshift=0.52cm]tdist.south)
+        -- ([xshift=-0.78cm]fdist.north)
+        node[btag, pos=0.5] {\edgeref{TF}{6.4-1}};
+      \draw[outbound, densely dotted] ([yshift=0.15cm]tdist.west)
+        -- ([xshift=0.36cm]stdcauchy.south)
+        node[btag, pos=0.53] {\edgeref{TStandardcauchy}{6.4-2}};
+      \draw[outbound, dashed] ([xshift=-0.32cm]tdist.north)
+        .. controls (2.25,7.65) and (2.65,10.3) .. ([xshift=-0.72cm]stdnorm.south)
+        node[btag, pos=0.5] {\edgeref{TStandardnormal}{6.4-3}};
+      \draw[outbound, dashed] ([xshift=0.98cm]fdist.north)
+        .. controls (8.23,4.05) and (9.05,5.15) .. ([xshift=-0.33cm]chisq.south)
+        node[btag, pos=0.38] {\edgeref{FChisquare}{6.5-1}};
+
+      \begin{scope}[font=\footnotesize, every node/.style={inner sep=0pt}]
+        \draw[rounded corners=3pt, fill=black!2, draw=black!30, line width=0.55pt]
+          (-0.18,-0.73) rectangle (19.07,0.61);
+        \draw[black!16, line width=0.35pt] (0.12,-0.06) -- (18.77,-0.06);
+        \draw[rounded corners=1.6pt, draw=blue!72!black, fill=blue!8, line width=1.1pt]
+          (0.22,0.12) rectangle (0.99,0.44);
+        \node[anchor=west] at (1.20,0.28) {本章分布（8）};
+        \draw[outbound] (4.65,0.28) -- (6.12,0.28)
+          node[btag,pos=0.42] {\texttt{6.x-k}};
+        \node[anchor=west] at (6.32,0.28) {本章出边（18）};
+        \draw[rounded corners=1.6pt, draw=black!62, fill=black!4, line width=0.8pt]
+          (9.77,0.12) rectangle (10.54,0.44);
+        \node[anchor=west] at (10.75,0.28) {外章分布（13）};
+        \draw[inbound] (14.17,0.28) -- (15.97,0.28)
+          node[gtag,pos=0.42] {\texttt{I1}--\texttt{I18}};
+        \node[anchor=west] at (16.17,0.28) {外章入边（18）};
+        \foreach \leftx/\rightx/\labelx/\pattern/\words in {
+          0.22/0.99/1.20/solid/{实线\quad 变换},
+          4.65/6.12/6.32/densely dotted/{点线\quad 特例},
+          9.77/10.54/10.75/dashed/{虚线\quad 极限},
+          14.17/15.97/16.17/dash dot/{点划线\quad 贝叶斯}} {
+          \draw[black!75, line width=0.85pt, \pattern] (\leftx,-0.39) -- (\rightx,-0.39);
+          \node[anchor=west] at (\labelx,-0.39) {\words};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{第~\ref{ch:ch08_normal_sampling} 章正态与经典抽样分布关系图. 蓝色编号 \texttt{6.x-k} 对应第~\texttt{6.x} 节出边表的第 $k$ 行，灰色编号标示外章入边. 点击编号可查阅证明.}
+  \label{fig:ch08-map}
+\end{figure}
+
+\clearpage
+\subsection{标准正态分布}\label{dist:standard_normal}
+若随机变量 $Z$ 的概率密度函数为
+\[
+  \phi(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}, \qquad -\infty < z < \infty,
+\]
+则称 $Z$ 服从\newterm{ch08stdnormal}{标准正态分布}{standard normal distribution}，记作 $Z \sim N(0,1)$.
+如图~\ref{fig:ch08-stdnormal-pdf} 所示，密度曲线呈钟形，关于 $z=0$ 对称，在 $z=0$ 处达到峰值 $\phi(0)=1/\sqrt{2\pi}\approx 0.399$.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.35cm,y=6.5cm,font=\small]
+  \draw[->] (-3.65,0) -- (3.65,0) node[right] {$z$};
+  \draw[->] (0,0) -- (0,0.49) node[above] {$\phi(z)$};
+  \foreach \k in {-3,-2,-1,0,1,2,3}
+    \draw (\k,0) -- ++(0,-0.012) node[below] {$\k$};
+  \draw[semithick] plot[domain=-3.4:3.4, samples=120]
+    (\x,{exp(-\x*\x/2)/sqrt(2*pi)});
+  \fill (0,{1/sqrt(2*pi)}) circle[radius=1.2pt]
+    node[above right=2pt] {$1/\sqrt{2\pi}\approx 0.399$};
+\end{tikzpicture}
+\caption{标准正态密度函数 $\phi(z)$}\label{fig:ch08-stdnormal-pdf}
+\end{figure}
+
+抛一枚均匀硬币许多次，正面次数落在某个区间内的概率是多少？逐项相加二项概率，抛掷次数越多，计算越繁. 德莫弗（Abraham de Moivre）在 1733 年给出了一种近似算法，用钟形曲线下的面积近似对称二项分布在中央区间的概率，并于 1738 年将这一结果收入《机遇论》第二版.\cite{ch08moivre1733,ch08moivre1738}
+后来，拉普拉斯把这种近似推广到更一般的独立随机变量之和，发展出中心极限定理. 对于均值为 $\mu$、标准差为 $\sigma>0$ 的正态变量，减去 $\mu$ 再除以 $\sigma$，就把均值固定在 $0$，标准差固定为 $1$. 因而只需编制一张标准正态概率表，任意均值和标准差的正态概率都能从中查得.
+
+先来验证曲线下的总面积为 $1$. 记 $A=\int_{-\infty}^{\infty}e^{-x^2/2}\,dx$. 将两个这样的积分相乘，被积函数只依赖于 $x^2+y^2$，适合改用极坐标：
+\begin{align*}
+  x&=r\cos\theta,\qquad y=r\sin\theta,\\
+  \left|\frac{\partial(x,y)}{\partial(r,\theta)}\right|
+    &=\left|\begin{matrix}\cos\theta&-r\sin\theta\\
+                            \sin\theta& r\cos\theta\end{matrix}\right|=r,\\
+  A^2&=\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}
+          e^{-(x^2+y^2)/2}\,dx\,dy\\
+     &=\int_0^{2\pi}\int_0^\infty e^{-r^2/2}r\,dr\,d\theta
+       =2\pi\bigl[-e^{-r^2/2}\bigr]_0^\infty=2\pi.
+\end{align*}
+由于 $A>0$，取正平方根便得
+\begin{align*}
+  \int_{-\infty}^{\infty}\phi(z)\,dz
+    &=\frac{A}{\sqrt{2\pi}}=\frac{\sqrt{2\pi}}{\sqrt{2\pi}}=1.
+\end{align*}
+
+把 $z$ 左侧曲线下的面积记作 $\Phi(z)$. 由对称性，原点左侧的面积是 $1/2$. 在从 $0$ 到 $z$ 的积分中令 $v=t/\sqrt{2}$，并记误差函数 $\operatorname{erf}(w)=2\int_0^w e^{-v^2}\,dv/\sqrt\pi$，便有
+\begin{align*}
+  \Phi(z)&=\Pr(Z\le z)=\int_{-\infty}^{z}\phi(t)\,dt\\
+         &=\frac12+\frac{1}{\sqrt{\pi}}\int_0^{z/\sqrt2}e^{-v^2}\,dv
+          =\frac12\bigl[1+\operatorname{erf}(z/\sqrt2)\bigr].
+\end{align*}
+只要知道 $\Phi$ 在非负半轴上的值，就能求出它在整个实轴上的值，因为
+\begin{align*}
+  \phi(-z)&=\frac{e^{-(-z)^2/2}}{\sqrt{2\pi}}=\phi(z),\\
+  \Phi(-z)&=\int_z^\infty\phi(-t)\,dt
+           =\int_z^\infty\phi(t)\,dt=1-\Phi(z).
+\end{align*}
+
+求矩母函数时，配方把积分化为平移后的正态密度的积分. 对任意 $s\in\mathbb R$，
+\begin{align*}
+  sz-\tfrac12 z^2&=-\tfrac12(z-s)^2+\tfrac12s^2,\\
+  M_Z(s)&=\mathbb E e^{sZ}
+          =\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}e^{sz-z^2/2}\,dz\\
+        &=e^{s^2/2}\int_{-\infty}^{\infty}\phi(z-s)\,dz\\
+        &=e^{s^2/2}\int_{-\infty}^{\infty}\phi(t)\,dt
+          =e^{s^2/2},\qquad t=z-s.
+\end{align*}
+
+对于特征函数，可利用密度的导数 $\phi'(z)=-z\phi(z)$. 由于 $|z|\phi(z)$ 可积，可在积分号下对 $u$ 求导. 分部积分给出
+\begin{align*}
+  \varphi_Z(u)&=\int_{-\infty}^{\infty}e^{iuz}\phi(z)\,dz,\\
+  \varphi_Z'(u)&=\int_{-\infty}^{\infty}iz\,e^{iuz}\phi(z)\,dz
+                 =-i\int_{-\infty}^{\infty}e^{iuz}\phi'(z)\,dz\\
+               &=-i\bigl[e^{iuz}\phi(z)\bigr]_{-\infty}^{\infty}
+                 +i(iu)\int_{-\infty}^{\infty}e^{iuz}\phi(z)\,dz
+                 =-u\varphi_Z(u).
+\end{align*}
+边界项为零，因为 $|e^{iuz}|=1$ 而 $\phi(z)\to0$（$|z|\to\infty$）. 由初值 $\varphi_Z(0)=1$ 解得
+\begin{align*}
+  \frac{d}{du}\bigl(e^{u^2/2}\varphi_Z(u)\bigr)
+    &=e^{u^2/2}\bigl(u\varphi_Z(u)+\varphi_Z'(u)\bigr)=0,\\
+  e^{u^2/2}\varphi_Z(u)&=\varphi_Z(0)=1,\\
+  \varphi_Z(u)&=e^{-u^2/2},\qquad u\in\mathbb R.
+\end{align*}
+
+将矩母函数在原点展开，比较同次幂的系数，就能一次求出各阶矩：
+\begin{align*}
+  \sum_{j=0}^{\infty}\frac{\mathbb E Z^j}{j!}s^j
+    &=M_Z(s)=e^{s^2/2}
+     =\sum_{k=0}^{\infty}\frac{s^{2k}}{2^k k!},\\
+  \mathbb E Z^{2k-1}&=0,\qquad
+  \mathbb E Z^{2k}=\frac{(2k)!}{2^k k!}=(2k-1)!!,\qquad k\ge1.
+\end{align*}
+特别地，均值为零，各阶中心矩便等于相应的原点矩. 于是
+\begin{align*}
+  \mathbb E Z&=0,\qquad \operatorname{Var}Z=\mathbb E Z^2-(\mathbb E Z)^2=1,\\
+  g_1&=\frac{\mathbb E Z^3}{(\operatorname{Var}Z)^{3/2}}=0,\\
+  \beta_2&=\frac{\mathbb E Z^4}{(\operatorname{Var}Z)^2}=3,\qquad
+  \gamma_2=\beta_2-3=0.
+\end{align*}
+
+标准正态模型的参数空间只有一点 $(0,1)$，没有待估参数，常量统计量就已充分. 对样本 $z_1,\ldots,z_m$，可将 $\bar z$ 和 $\overline{z^2}$ 分别与理论值 $0$ 和 $1$ 比较，检查拟合程度. UDR 分布关系图未给这个节点标注性质徽章.
+
+\par\medskip\Needspace{14\baselineskip}
+\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.7cm,align=center,minimum height=1.1cm}]
+  \node[udrcenter,box] (hub) at (0,0) {标准正态分布\\[-1pt]$N(0,1)$};
+  \node[udrnode,box] (ininversegaussian) at (-5,1.5)
+    {\distref{inverse_gaussian}{逆高斯分布}\\[-1pt]$\mathrm{IG}(\mu,\lambda)$};
+  \node[udrnode,box] (innormal) at (-5,0)
+    {\distref{normal}{正态分布}\\[-1pt]$N(\mu,\sigma^2)$};
+  \node[udrnode,box] (int) at (-5,-1.5)
+    {\distref{t}{$t$ 分布}\\[-1pt]$t(n)$};
+  \node[udrnode,box] (outchi) at (5,2.1)
+    {\distref{chi}{卡分布}\\[-1pt]$\chi(n)$};
+  \node[udrnode,box] (outchisquare) at (5,0.7)
+    {\distref{chi_square}{卡方分布}\\[-1pt]$\chi^2(n)$};
+  \node[udrnode,box] (outnormal) at (5,-0.7)
+    {\distref{normal}{正态分布}\\[-1pt]$N(\mu,\sigma^2)$};
+  \node[udrnode,box] (outstandardcauchy) at (5,-2.1)
+    {\distref{standard_cauchy}{标准柯西分布}\\[-1pt]$C(0,1)$};
+
+  \draw[udrin,udrlimit] (ininversegaussian.east) -- ([yshift=0.36cm]hub.west); % InversegaussianStandardnormal
+  \draw[udrin,udrtrans] ([yshift=0.12cm]innormal.east) -- ([yshift=0.12cm]hub.west); % NormalStandardnormalB
+  \draw[udrin,udrspecial] ([yshift=-0.12cm]innormal.east) -- ([yshift=-0.12cm]hub.west); % NormalStandardnormalT
+  \draw[udrin,udrlimit] (int.east) -- ([yshift=-0.36cm]hub.west); % TStandardnormal
+  \draw[udrout,udrtrans] ([yshift=0.36cm]hub.east) -- (outchi.west); % StandardnormalChi
+  \draw[udrout,udrtrans] ([yshift=0.12cm]hub.east) -- (outchisquare.west); % StandardnormalChisquare
+  \draw[udrout,udrtrans] ([yshift=-0.12cm]hub.east) -- (outnormal.west); % StandardnormalNormal
+  \draw[udrout,udrtrans] ([yshift=-0.36cm]hub.east) -- (outstandardcauchy.west); % StandardnormalStandardcauchy
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{inverse_gaussian}{逆高斯分布} $\mathrm{IG}(\mu,\lambda)$
+  & \edgeref{InversegaussianStandardnormal}{\texttt{InversegaussianStandardnormal}}
+  & 极限 & 固定 $\mu>0$，$\lambda\to\infty$ 时，$(X-\mu)/\sqrt{\mu^3/\lambda}\Rightarrow N(0,1)$. \\
+2 & \distref{normal}{正态分布} $N(\mu,\sigma^2)$
+  & \edgeref{NormalStandardnormalB}{\texttt{NormalStandardnormalB}}
+  & 变换 & $\sigma>0$，$(X-\mu)/\sigma\sim N(0,1)$. \\
+3 & \distref{normal}{正态分布} $N(\mu,\sigma^2)$
+  & \edgeref{NormalStandardnormalT}{\texttt{NormalStandardnormalT}}
+  & 特例 & 取 $\mu=0$，$\sigma^2=1$. \\
+4 & \distref{t}{$t$分布} $t(n)$
+  & \edgeref{TStandardnormal}{\texttt{TStandardnormal}}
+  & 极限 & $X_n\sim t(n)$，$n\to\infty$ 时，$X_n\Rightarrow N(0,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+（译注：逆高斯入边的讲义在极限前只写了除以标准差. 固定 $\mu>0$ 时标准差趋于零，同时减去 $\mu$ 才得到表中的极限.）
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{chi}{卡分布} $\chi(n)$
+  & \edgeref{StandardnormalChi}{\texttt{StandardnormalChi}}
+  & 变换 & $Z\sim N(0,1)$，$|Z|\sim\chi(1)$. \\
+2 & \distref{chi_square}{卡方分布} $\chi^2(n)$
+  & \edgeref{StandardnormalChisquare}{\texttt{StandardnormalChisquare}}
+  & 变换 & $Z_i$ 独立且均为标准正态，$\sum_{i=1}^n Z_i^2\sim\chi^2(n)$. \\
+3 & \distref{normal}{正态分布} $N(\mu,\sigma^2)$
+  & \edgeref{StandardnormalNormal}{\texttt{StandardnormalNormal}}
+  & 变换 & $Z\sim N(0,1)$，$\sigma>0$，$\mu+\sigma Z\sim N(\mu,\sigma^2)$. \\
+4 & \distref{standard_cauchy}{标准柯西分布} $C(0,1)$
+  & \edgeref{StandardnormalStandardcauchy}{\texttt{StandardnormalStandardcauchy}}
+  & 变换 & $Z_1,Z_2$ 独立且均为标准正态，$Z_1/Z_2\sim C(0,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[出边 1：绝对值与一自由度卡分布 $|Z|\sim\chi(1)$]
+\refstepcounter{udredge}\label{edge:StandardnormalChi}
+若 $Z\sim N(0,1)$，则其绝对值服从一自由度卡分布.
+\end{proposition}
+\begin{proof}
+令 $Y=|Z|$. 当 $y<0$ 时，$F_Y(y)=0$. 当 $y\ge0$ 时，
+\begin{align*}
+  F_Y(y)&=\Pr(-y\le Z\le y)=\int_{-y}^{y}\phi(z)\,dz\\
+        &=\Phi(y)-\Phi(-y)=2\Phi(y)-1,\\
+  F_Y(0)&=2\Phi(0)-1=0.
+\end{align*}
+（译注：原讲义此处分布函数漏写常数 $-1$，代入 $y=0$ 即可检出.）
+原点没有概率质量，在正半轴上求导即得
+\begin{align*}
+  f_Y(y)&=\frac{d}{dy}\bigl(2\Phi(y)-1\bigr)=2\phi(y)\\
+        &=\sqrt{\frac{2}{\pi}}\,e^{-y^2/2}=f_{\chi(1)}(y),\qquad y>0.
+  \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[出边 2：独立标准正态平方和 $\sum_{i=1}^n Z_i^2\sim\chi^2(n)$]
+\refstepcounter{udredge}\label{edge:StandardnormalChisquare}
+若 $Z_1,\ldots,Z_n$ 相互独立且均服从标准正态分布，则它们的平方和服从 $n$ 自由度卡方分布.
+\end{proposition}
+\begin{proof}
+先考察 $Q_i=Z_i^2$. 对每个 $q>0$，平方变换有两个反函数. 由分段变换定理~\ref{thm:ch01-piecewise}，
+\begin{align*}
+  z_\pm(q)&=\pm\sqrt q,\qquad
+  \left|\frac{dz_\pm}{dq}\right|=\frac{1}{2\sqrt q},\\
+  f_{Q_i}(q)&=\frac{\phi(\sqrt q)+\phi(-\sqrt q)}{2\sqrt q}
+             =\frac{q^{-1/2}e^{-q/2}}{\sqrt{2\pi}}.
+\end{align*}
+令 $a=\tfrac12-s>0$，并在积分中取 $t=aq$，于是 $dq=dt/a$. 记 $\Gamma(u)=\int_0^\infty t^{u-1}e^{-t}\,dt$（$u>0$）. 利用 $\Gamma(\tfrac12)=\sqrt{\pi}$ 得
+\begin{align*}
+  M_{Q_i}(s)
+    &=\int_0^\infty e^{sq}f_{Q_i}(q)\,dq
+     =\frac{1}{\sqrt{2\pi}}\int_0^\infty q^{-1/2}e^{-aq}\,dq\\
+    &=\frac{a^{-1/2}}{\sqrt{2\pi}}\int_0^\infty t^{-1/2}e^{-t}\,dt
+     =(1-2s)^{-1/2}.
+\end{align*}
+各 $Q_i$ 相互独立，故 $S=\sum_{i=1}^n Q_i$ 的矩母函数为
+\begin{align*}
+  M_S(s)&=\mathbb E\!\left[\prod_{i=1}^n e^{sQ_i}\right]
+         =\prod_{i=1}^n \mathbb E e^{sQ_i}
+         =(1-2s)^{-n/2}.
+\end{align*}
+再从 $n$ 自由度卡方密度出发，作同一换元：
+\begin{align*}
+  f_{\chi^2(n)}(q)&=\frac{q^{n/2-1}e^{-q/2}}{2^{n/2}\Gamma(n/2)},\qquad q>0,\\
+  M_{\chi^2(n)}(s)&=\frac{1}{2^{n/2}\Gamma(n/2)}
+                     \int_0^\infty q^{n/2-1}e^{-aq}\,dq\\
+                  &=\frac{a^{-n/2}}{2^{n/2}\Gamma(n/2)}
+                     \int_0^\infty t^{n/2-1}e^{-t}\,dt\\
+                  &=(1-2s)^{-n/2}=M_S(s),\qquad s<\tfrac12.
+\end{align*}
+两个矩母函数在原点的一个邻域内相等，由定理~\ref{thm:ch01-mgf} 得 $S\sim\chi^2(n)$.
+\end{proof}
+
+\begin{proposition}[出边 3：仿射变换与一般正态分布 $\mu+\sigma Z\sim N(\mu,\sigma^2)$]
+\refstepcounter{udredge}\label{edge:StandardnormalNormal}
+若 $Z\sim N(0,1)$，$\mu\in\mathbb R$ 且 $\sigma>0$，则 $X=\mu+\sigma Z$ 服从均值为 $\mu$、方差为 $\sigma^2$ 的正态分布.
+\end{proposition}
+\begin{proof}
+由于 $\sigma>0$，解不等式 $\mu+\sigma Z\le x$ 得
+\begin{align*}
+  F_X(x)&=\Pr\!\left(Z\le\frac{x-\mu}{\sigma}\right)
+         =\int_{-\infty}^{(x-\mu)/\sigma}\phi(z)\,dz
+         =\Phi\!\left(\frac{x-\mu}{\sigma}\right).
+\end{align*}
+对 $x$ 求导，逆变换的导数给出密度中的尺度因子：
+\begin{align*}
+  z&=\frac{x-\mu}{\sigma},\qquad \frac{dz}{dx}=\frac1{\sigma},\\
+  f_X(x)&=\Phi'(z)\frac{dz}{dx}
+          =\frac1{\sigma}\phi\!\left(\frac{x-\mu}{\sigma}\right)\\
+        &=\frac{1}{\sigma\sqrt{2\pi}}
+          \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
+          =f_{N(\mu,\sigma^2)}(x),\qquad x\in\mathbb R.
+  \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[出边 4：独立标准正态之商 $Z_1/Z_2\sim C(0,1)$]
+\refstepcounter{udredge}\label{edge:StandardnormalStandardcauchy}
+若 $Z_1,Z_2$ 相互独立且均服从标准正态分布，则其商 $Z_1/Z_2$ 服从\distref{standard_cauchy}{标准柯西分布}.
+\end{proposition}
+\begin{proof}
+由于 $\Pr(Z_2=0)=0$，可在 $z_2\ne0$ 上作变换 $r=z_1/z_2$，$v=z_2$. 逆变换及其雅可比行列式为
+\begin{align*}
+  (z_1,z_2)&=(rv,v),\\
+  \left|\frac{\partial(z_1,z_2)}{\partial(r,v)}\right|
+    &=\left|\det\begin{pmatrix} v&r\\0&1\end{pmatrix}\right|=|v|.
+\end{align*}
+由独立性与定理~\ref{thm:ch01-jacobian} 得到联合密度，再按推论~\ref{cor:ch01-sum-prod-ratio} 对 $v$ 积分：
+\begin{align*}
+  f_{R,V}(r,v)&=\phi(rv)\phi(v)|v|
+                =\frac{|v|}{2\pi}e^{-(1+r^2)v^2/2},\\
+  f_R(r)&=\frac1{2\pi}\int_{-\infty}^\infty |v|e^{-(1+r^2)v^2/2}\,dv\\
+        &=\frac1{\pi}\int_0^\infty v e^{-(1+r^2)v^2/2}\,dv.
+\end{align*}
+在正半轴上令 $w=(1+r^2)v^2/2$，则
+\begin{align*}
+  dw&=(1+r^2)v\,dv,\qquad 0<w<\infty,\\
+  f_R(r)&=\frac{1}{\pi(1+r^2)}\int_0^\infty e^{-w}\,dw\\
+        &=\frac{1}{\pi(1+r^2)}=f_{C(0,1)}(r),\qquad r\in\mathbb R.
+  \qedhere
+\end{align*}
+\end{proof}
+
+\clearpage
+\subsection{正态分布}\label{dist:normal}
+设 $\mu\in\mathbb R$，$\sigma>0$. 若随机变量 $X$ 的密度为
+\[
+  f_X(x)=\frac{1}{\sigma\sqrt{2\pi}}
+    \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),
+  \qquad -\infty<x<\infty,
+\]
+则称 $X$ 服从\newterm{ch08normal}{正态分布}{normal distribution}，记作 $X\sim N(\mu,\sigma^2)$.
+UDR 讲义的第二个参数 $\sigma^2$ 是方差，APPL 的 \texttt{NormalRV} 接受的两个实参是 $(\mu,\sigma)$.
+如图~\ref{fig:ch08-normal-pdf} 所示，峰顶的横坐标为 $\mu$，高度为 $1/(\sigma\sqrt{2\pi})$. 固定 $\sigma$ 而改变 $\mu$，曲线便沿横轴平移. 固定 $\mu$ 而减小 $\sigma$，峰顶升高，两翼收窄.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.1cm,y=4.6cm,font=\small]
+  \draw[->] (-3.8,0) -- (3.85,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,0.91) node[above] {$f_X(x)$};
+  \foreach \k in {-3,-2,-1,0,1,2,3}
+    \draw (\k,0) -- ++(0,-0.018) node[below] {$\k$};
+  \draw[semithick] plot[domain=-3.6:3.6, samples=120]
+    (\x,{exp(-\x*\x/2)/sqrt(2*pi)});
+  \draw[semithick,dashed] plot[domain=-3.6:3.6, samples=120]
+    (\x,{exp(-2*(\x-1)*(\x-1))/(0.5*sqrt(2*pi))});
+  \draw[semithick,densely dotted] plot[domain=-3.6:3.6, samples=120]
+    (\x,{exp(-(\x+0.5)*(\x+0.5)/4.5)/(1.5*sqrt(2*pi))});
+  \draw[semithick] (-3.6,0.84) -- ++(0.65,0) node[right] {$N(0,1)$};
+  \draw[semithick,dashed] (-3.6,0.73) -- ++(0.65,0) node[right] {$N(1,0.5^2)$};
+  \draw[semithick,densely dotted] (-3.6,0.62) -- ++(0.65,0) node[right] {$N(-0.5,1.5^2)$};
+\end{tikzpicture}
+\caption{位置与尺度对正态密度的影响}\label{fig:ch08-normal-pdf}
+\end{figure}
+
+高斯在 1809 年的天体轨道论中研究如何由含误差的观测确定轨道参数. 在独立同精度误差下，平方和最小对应于高斯误差律下的似然最大. 拉普拉斯从另一问题出发，在 1810 年的论文和 1812 年的《概率分析理论》中研究大量随机项之和的近似. 前者给出测量模型，后者解释许多不同误差为何能出现相似的钟形曲线. 到 1889 年，盖尔顿已在《自然遗传》中用 normal 描述这条曲线.\cite{ch08gauss1809,ch08laplace1810,ch08laplace1812,ch08galton1889}
+
+把横坐标标准化为 $z=(x-\mu)/\sigma$，就能用\distref{standard_normal}{标准正态分布}的分布函数 $\Phi$ 计算曲线下的面积. 因为 $dx=\sigma\,dz$，所以
+\begin{align*}
+  \int_{-\infty}^\infty f_X(x)\,dx
+    &=\int_{-\infty}^\infty \frac{\phi(z)}{\sigma}\,\sigma\,dz=1,\\
+  F_X(x)&=\int_{-\infty}^x \frac1\sigma\phi\!\left(\frac{t-\mu}{\sigma}\right)\,dt
+    =\int_{-\infty}^{(x-\mu)/\sigma}\phi(z)\,dz
+    =\Phi\!\left(\frac{x-\mu}{\sigma}\right).
+\end{align*}
+因此可取 $X=\mu+\sigma Z$，其中 $Z\sim N(0,1)$. 将常量移到期望之外，就得到两种变换：
+\begin{align*}
+  M_X(s)&=e^{\mu s}\mathbb E e^{\sigma sZ}
+         =e^{\mu s}M_Z(\sigma s)=e^{\mu s+\sigma^2s^2/2},\\
+  \varphi_X(u)&=e^{i\mu u}\mathbb E e^{i\sigma uZ}
+         =e^{i\mu u}\varphi_Z(\sigma u)=e^{i\mu u-\sigma^2u^2/2},
+         \qquad s,u\in\mathbb R.
+\end{align*}
+对数矩母函数 $K_X=\log M_X$ 是二次多项式. 在零点逐次求导，可读出全部累积量：
+\begin{align*}
+  K_X'(s)&=\mu+\sigma^2s,\qquad K_X''(s)=\sigma^2,\\
+  \kappa_1&=\mu,\qquad \kappa_2=\sigma^2,\qquad \kappa_j=0\quad(j\ge3).
+\end{align*}
+各阶中心矩也可直接从 $Z$ 的矩算出. 因为 $X-\mathbb EX=\sigma Z$，所以
+\begin{align*}
+  \mu_2&=\sigma^2\mathbb E Z^2=\sigma^2,\qquad
+  \mu_3=\sigma^3\mathbb E Z^3=0,\qquad \mu_4=\sigma^4\mathbb E Z^4=3\sigma^4,\\
+  g_1&=\mu_3/\sigma^3=0,\qquad \beta_2=\mu_4/\sigma^4=3,\qquad \gamma_2=0.
+\end{align*}
+
+设有 $m\ge2$ 个独立同分布的观测 $x_1,\ldots,x_m$，写 $v=\sigma^2$. 哪些样本信息足以估计 $\mu$ 和 $v$？展开似然中的平方项，得到
+\begin{align*}
+  T_1&=\sum_{i=1}^m x_i,\qquad T_2=\sum_{i=1}^m x_i^2,\\
+  \sum_{i=1}^m(x_i-\mu)^2&=T_2-2\mu T_1+m\mu^2,\\
+  L(\mu,v)&=(2\pi v)^{-m/2}e^{-m\mu^2/(2v)}
+             \exp\!\left(\frac{\mu}{v}T_1-\frac{1}{2v}T_2\right).
+\end{align*}
+由因子分解定理，$(T_1,T_2)$ 充分，相应的自然参数是 $(\mu/v,-1/(2v))$.
+令前两阶样本矩分别等于理论矩，并记 $A=\sum_{i=1}^m(x_i-\bar x)^2$，得到矩估计
+\begin{align*}
+  \bar x&=\widehat\mu,\qquad T_2/m=\widehat\mu^2+\widehat v,\\
+  \widehat v&=T_2/m-\bar x^2=A/m.
+\end{align*}
+为求极大似然估计，改以样本均值为中心展开平方和：
+\begin{align*}
+  \sum_{i=1}^m(x_i-\mu)^2&=A+m(\bar x-\mu)^2,\\
+  \ell(\mu,v)&=-\tfrac m2\log(2\pi v)-\frac{A+m(\bar x-\mu)^2}{2v},\\
+  \partial_\mu\ell&=\frac{m(\bar x-\mu)}{v},\qquad
+  \frac{d}{dv}\ell(\bar x,v)=\frac{A-mv}{2v^2}.
+\end{align*}
+固定 $v$ 时，唯一峰值在 $\mu=\bar x$. 若 $A>0$，最后一个导数在 $v=A/m$ 两侧由正变负，故极大似然估计也为 $(\bar x,A/m)$，且 $\widehat\sigma=\sqrt{A/m}$. 若所有观测相同，矩方程给出 $v=0$，落在参数域之外，而 $\ell(\bar x,v)$ 在 $v\downarrow0$ 时趋于无穷.
+
+$\bar X$ 的期望是 $\mu$，方差是 $v/m$. 把 $A$ 的展开式用于随机样本，便可看出方差估计的偏差：
+\begin{align*}
+  \mathbb EA&=\sum_{i=1}^m\mathbb E(X_i-\mu)^2-m\mathbb E(\bar X-\mu)^2
+              =mv-m(v/m)=(m-1)v,\\
+  \mathbb E(A/m)&=\frac{m-1}{m}v,\qquad
+  \mathbb ES^2=v,\quad S^2=\frac{A}{m-1}.
+\end{align*}
+
+UDR 用 \badgeref{NormalL}{\badgetag{L}} 标出正态分布在独立线性组合下的闭合性.
+
+\begin{proposition}[性质 L：独立线性组合的闭合性]
+\refstepcounter{udrbadge}\label{badge:NormalL}
+设 $X_i\sim N(\mu_i,\sigma_i^2)$ 相互独立，实数 $a_i$ 不全为零，则 $\sum a_iX_i\sim N(\sum a_i\mu_i,\sum a_i^2\sigma_i^2)$.
+\end{proposition}
+\begin{proof}
+记 $Y=\sum_i a_iX_i$、$b=\sum_i a_i\mu_i$、$v=\sum_i a_i^2\sigma_i^2$. 由独立性，
+\begin{align*}
+  M_Y(s)&=\mathbb E\prod_i e^{sa_iX_i}=\prod_i M_{X_i}(a_is)\\
+        &=\prod_i\exp\!\left(a_i\mu_i s+\tfrac12 a_i^2\sigma_i^2s^2\right)\\
+        &=\exp(bs+vs^2/2)=M_{N(b,v)}(s).
+\end{align*}
+至少一个 $a_i$ 非零，故 $v>0$. 两个矩母函数在原点邻域相同，因此 $Y\sim N(b,v)$. 若所有系数都为零，则 $Y$ 恒等于零.
+\end{proof}
+
+\par\medskip\Needspace{9.8cm}
+\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.7cm,align=center,minimum height=1.1cm}]
+  \node[udrcenter,box,minimum height=1.9cm] (hub) at (0,0) {正态分布\\[-1pt]$N(\mu,\sigma^2)$};
+  \node[udrnode,box] (inbeta) at (-5,3.5)
+    {\distref{beta}{贝塔分布}\\[-1pt]$\mathrm{Beta}(b,b)$};
+  \draw[udrin,udrlimit] (inbeta.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.75cm]hub.west); % BetaNormal
+  \node[udrnode,box] (inbinomial) at (-5,2.1)
+    {\distref{binomial}{二项分布}\\[-1pt]$\mathrm{Bin}(n,p)$};
+  \draw[udrin,udrlimit] (inbinomial.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.45cm]hub.west); % BinomialNormal
+  \node[udrnode,box] (ingamma) at (-5,0.7)
+    {\distref{gamma}{伽马分布}\\[-1pt]$G(\beta,\alpha)$};
+  \draw[udrin,udrlimit] (ingamma.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.15cm]hub.west); % GammaNormal1
+  \node[udrnode,box] (inpascal) at (-5,-0.7)
+    {\distref{pascal}{帕斯卡分布}\\[-1pt]$\mathrm{Pascal}(n,p)$};
+  \draw[udrin,udrlimit] (inpascal.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.15cm]hub.west); % PascalNormal
+  \node[udrnode,box] (inpoisson) at (-5,-2.1)
+    {\distref{poisson}{泊松分布}\\[-1pt]$\mathrm{Pois}(\lambda)$};
+  \draw[udrin,udrlimit] (inpoisson.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.45cm]hub.west); % PoissonNormal
+  \node[udrnode,box] (instandardnormal) at (-5,-3.5)
+    {\distref{standard_normal}{标准正态分布}\\[-1pt]$N(0,1)$};
+  \draw[udrin,udrtrans] (instandardnormal.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.75cm]hub.west); % StandardnormalNormal
+  \node[udrnode,box] (outchisquare) at (5,2.8)
+    {\distref{chi_square}{卡方分布}\\[-1pt]$\chi^2(n)$};
+  \draw[udrout,udrtrans] ([yshift=0.75cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outchisquare.west); % NormalChisquare
+  \node[udrnode,box] (outgammanormal) at (5,1.4)
+    {\distref{gamma_normal}{伽马–正态分布}\\[-1pt]$(\Theta,\Lambda)$};
+  \draw[udrout,udrbayes] ([yshift=0.45cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outgammanormal.west); % NormalGammanormal
+  \node[udrnode,box] (outlognormal) at (5,0)
+    {\distref{log_normal}{对数正态分布}\\[-1pt]$\mathrm{LN}(\alpha,\beta)$};
+  \draw[udrout,udrtrans] ([yshift=0.15cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outlognormal.west); % NormalLognormal
+  \node[udrnode,box] (outnoncentralchisquare) at (5,-1.4)
+    {\distref{noncentral_chi_square}{非中心卡方分布}\\[-1pt]$\chi^2_n(\delta)$};
+  \draw[udrout,udrtrans] ([yshift=-0.15cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outnoncentralchisquare.west); % NormalNoncentralchisquare
+  \node[udrnode,box] (outstandardnormal) at (5,-2.8)
+    {\distref{standard_normal}{标准正态分布}\\[-1pt]$N(0,1)$};
+  \draw[udrout,udrtrans] ([yshift=-0.45cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.15cm]outstandardnormal.west); % NormalStandardnormalB
+  \draw[udrout,udrspecial] ([yshift=-0.75cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.15cm]outstandardnormal.west); % NormalStandardnormalT
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+1 & \shortstack[l]{\distref{beta}{贝塔分布}\\$\mathrm{Beta}(b,b)$}
+  & \edgeref{BetaNormal}{\texttt{BetaNormal}}
+  & 极限 & $X\sim\mathrm{Beta}(b,b)$，$b\to\infty$，$2\sqrt{2b+1}(X-1/2)\Rightarrow Z$. \\
+2 & \shortstack[l]{\distref{binomial}{二项分布}\\$\mathrm{Bin}(n,p)$}
+  & \edgeref{BinomialNormal}{\texttt{BinomialNormal}}
+  & 极限 & 固定 $0<p<1$，$n\to\infty$，$(X-np)/\sqrt{np(1-p)}\Rightarrow Z$. \\
+3 & \shortstack[l]{\distref{gamma}{伽马分布}\\$G(\beta,\alpha)$}
+  & \edgeref{GammaNormal1}{\texttt{GammaNormal1}}
+  & 极限 & 尺度 $\alpha$、形状 $\beta\to\infty$，$(X-\alpha\beta)/(\alpha\sqrt\beta)\Rightarrow Z$. \\
+4 & \shortstack[l]{\distref{pascal}{帕斯卡分布}\\$\mathrm{Pascal}(n,p)$}
+  & \edgeref{PascalNormal}{\texttt{PascalNormal}}
+  & 极限 & 固定 $p$，失败次数以 $n(1-p)/p$ 为中心，除以 $\sqrt{n(1-p)}/p$，$n\to\infty$ 时趋于 $Z$. \\
+5 & \shortstack[l]{\distref{poisson}{泊松分布}\\$\mathrm{Pois}(\lambda)$}
+  & \edgeref{PoissonNormal}{\texttt{PoissonNormal}}
+  & 极限 & $\lambda\to\infty$，$(X-\lambda)/\sqrt\lambda\Rightarrow Z$. \\
+6 & \shortstack[l]{\distref{standard_normal}{标准正态分布}\\$N(0,1)$}
+  & \edgeref{StandardnormalNormal}{\texttt{StandardnormalNormal}}
+  & 变换 & $\mu+\sigma Z\sim N(\mu,\sigma^2)$，$\sigma>0$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+表中 $Z\sim N(0,1)$. （译注：帕斯卡关系讲义用达到第 $n$ 次成功所需的总试验数，均值为 $n/p$. 分布讲义从零计失败次数，须减去 $n$，原站说明页也指出此差别.）
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+1 & \shortstack[l]{\distref{chi_square}{卡方分布}\\$\chi^2(n)$}
+  & \edgeref{NormalChisquare}{\texttt{NormalChisquare}}
+  & 变换 & 独立 $X_i\sim N(\mu,\sigma^2)$，则 $\sum_{i=1}^n (X_i-\mu)^2/\sigma^2\sim\chi^2(n)$. \\
+2 & \shortstack[l]{\distref{gamma_normal}{伽马–正态分布}\\$(\Theta,\Lambda)$}
+  & \edgeref{NormalGammanormal}{\texttt{NormalGammanormal}}
+  & 贝叶斯 & 若 $\Lambda\sim\mathrm{Ga}(a,b)$，$\Theta\mid\Lambda\sim N(h,1/(\kappa\Lambda))$，则用正态样本更新后仍属此族. \\
+3 & \shortstack[l]{\distref{log_normal}{对数正态分布}\\$\mathrm{LN}(\alpha,\beta)$}
+  & \edgeref{NormalLognormal}{\texttt{NormalLognormal}}
+  & 变换 & $X\sim N(\mu,\sigma^2)$，则 $e^X\sim\mathrm{LN}(e^\mu,\sigma)$. \\
+4 & \shortstack[l]{\distref{noncentral_chi_square}{非中心卡方分布}\\$\chi^2_n(\delta)$}
+  & \edgeref{NormalNoncentralchisquare}{\texttt{NormalNoncentralchisquare}}
+  & 变换 & 独立 $Y_i\sim N(d_i,1)$，则 $\sum_{i=1}^nY_i^2$ 服从自由度为 $n$、非中心参数为 $\sum_i d_i^2$ 的非中心卡方分布. \\
+5 & \shortstack[l]{\distref{standard_normal}{标准正态分布}\\$N(0,1)$}
+  & \edgeref{NormalStandardnormalB}{\texttt{NormalStandardnormalB}}
+  & 变换 & $X\sim N(\mu,\sigma^2)$，则 $(X-\mu)/\sigma\sim N(0,1)$. \\
+6 & \shortstack[l]{\distref{standard_normal}{标准正态分布}\\$N(0,1)$}
+  & \edgeref{NormalStandardnormalT}{\texttt{NormalStandardnormalT}}
+  & 特例 & 固定 $\mu=0$、$\sigma^2=1$ 即得 $N(0,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[出边 1：已知中心的平方和]
+\refstepcounter{udredge}\label{edge:NormalChisquare}
+若 $X_i$ 独立同服从 $N(\mu,\sigma^2)$，则 $\sum_{i=1}^n (X_i-\mu)^2/\sigma^2\sim\chi^2(n)$.
+\end{proposition}
+\begin{proof}
+令 $Z_i=(X_i-\mu)/\sigma$. 逆变换 $x_i=\mu+\sigma z_i$ 的导数为 $\sigma$，因此
+\begin{align*}
+  f_{Z_i}(z)&=\sigma f_{X_i}(\mu+\sigma z)=\phi(z),\\
+  f_{Z_1,\ldots,Z_n}(z_1,\ldots,z_n)&=\prod_{i=1}^n\sigma f_{X_i}(\mu+\sigma z_i)
+                                  =\prod_{i=1}^n\phi(z_i).
+\end{align*}
+各 $Z_i$ 仍然独立. 令 $S=\sum_i Z_i^2$，对 $s<1/2$ 作换元 $t=\sqrt{1-2s}\,z$，便有
+\begin{align*}
+  M_{Z_i^2}(s)&=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-(1-2s)z^2/2}\,dz
+               =\frac1{\sqrt{1-2s}}\int_{-\infty}^\infty\phi(t)\,dt,\\
+  M_S(s)&=\prod_{i=1}^n M_{Z_i^2}(s)=(1-2s)^{-n/2}=M_{\chi^2(n)}(s).
+\end{align*}
+由矩母函数的唯一性，$S\sim\chi^2(n)$.
+（译注：\texttt{NormalChisquare.pdf} 第 1--2 页已定义 $V_i=Y_i^2$，后文却将 $V_i$ 再次平方. 应为 $V_i\sim\chi^2(1)$，故求和的是 $\sum_i V_i$.）
+\end{proof}
+
+\begin{proposition}[出边 2：正态似然与伽马–正态共轭更新]
+\refstepcounter{udredge}\label{edge:NormalGammanormal}
+设未知均值为 $\Theta$，未知精度为 $\Lambda=1/\sigma^2$. 先取 $\Lambda\sim\mathrm{Ga}(a,b)$（形状 $a>0$、率 $b>0$），再取 $\Theta\mid\Lambda=\lambda\sim N(h,1/(\kappa\lambda))$，其中 $h\in\mathbb R$、$\kappa>0$.
+若给定参数后 $X_i$ 独立同服从 $N(\Theta,1/\Lambda)$，则后验仍为同一联合族.
+\end{proposition}
+\begin{proof}
+按条件分解定理~\ref{thm:ch01-compound}，先将精度的密度乘以给定精度时均值的条件密度. 忽略与 $(\theta,\lambda)$ 无关的因子，先验和似然分别为
+\begin{align*}
+  p(\theta,\lambda)&\propto
+    \lambda^{a-1}e^{-b\lambda}\sqrt{\lambda}\,
+    e^{-\kappa\lambda(\theta-h)^2/2},\\
+  L(\theta,\lambda)&\propto\lambda^{m/2}
+    \exp\!\left(-\tfrac{\lambda}{2}\sum_{i=1}^m(x_i-\theta)^2\right).
+\end{align*}
+相乘后，所有含 $\theta$ 的项都在指数的平方和中. 记 $\kappa'=\kappa+m$、$h'=(\kappa h+m\bar x)/\kappa'$、$A=\sum_i(x_i-\bar x)^2$. 用 $\bar x$ 展开样本平方和，再对 $\theta$ 配方：
+\begin{align*}
+  \sum_i(x_i-\theta)^2&=A+m(\theta-\bar x)^2,\\
+  \kappa(\theta-h)^2+m(\theta-\bar x)^2
+    &=\kappa'(\theta-h')^2+\frac{\kappa m}{\kappa'}(\bar x-h)^2,\\
+  a'&=a+m/2,\qquad b'=b+\frac A2+\frac{\kappa m}{2\kappa'}(\bar x-h)^2.
+\end{align*}
+于是联合后验又分成一个伽马因子和一个条件正态因子：
+\begin{align*}
+  p(\theta,\lambda\mid x)&\propto
+    \lambda^{a'-1}e^{-b'\lambda}\sqrt{\lambda}\,
+    e^{-\kappa'\lambda(\theta-h')^2/2},\\
+  \Lambda\mid x&\sim\mathrm{Ga}(a',b'),\qquad
+  \Theta\mid\Lambda=\lambda,x\sim N\!\left(h',1/(\kappa'\lambda)\right).
+\end{align*}
+最后可将精度积掉. 记 $d=b'+\kappa'(\theta-h')^2/2$，还原两个密度的归一化常数，得到
+\begin{align*}
+  \int_0^\infty\lambda^{a'-1/2}e^{-d\lambda}\,d\lambda
+    &=d^{-a'-1/2}\Gamma(a'+1/2),\\
+  p(\theta\mid x)&=\frac{\Gamma(a'+1/2)}{\Gamma(a')}
+    \sqrt{\frac{\kappa'}{2\pi b'}}
+    \left(1+\frac{\kappa'(\theta-h')^2}{2b'}\right)^{-a'-1/2},\\
+  \frac{\Theta-h'}{\sqrt{b'/(\kappa'a')}}\ \bigg|\ x&\sim t(2a').
+\end{align*}
+原站此边标为未完成，所引手册第 112 页实际给的是 $(\mu,\sigma)$ 的联合先验. 两套坐标的雅可比见\distref{gamma_normal}{伽马–正态分布}一节.\cite{ch08forbes2011}
+\end{proof}
+
+\begin{proposition}[出边 3：取指数]
+\refstepcounter{udredge}\label{edge:NormalLognormal}
+$X\sim N(\mu,\sigma^2)$ 时，$Y=e^X$ 服从原站参数为 $(e^\mu,\sigma)$ 的对数正态分布.
+\end{proposition}
+\begin{proof}
+指数函数严格递增. 当 $y\le0$ 时，$F_Y(y)=0$. 当 $y>0$ 时，取对数再求导，与定理~\ref{thm:ch01-monotone} 的换元公式一致：
+\begin{align*}
+  F_Y(y)&=\Pr(X\le\log y)=\Phi\!\left(\frac{\log y-\mu}{\sigma}\right),\\
+  f_Y(y)&=\frac{1}{y\sigma}\phi\!\left(\frac{\log y-\mu}{\sigma}\right)\\
+        &=\frac{1}{y\beta}\phi\!\left(\frac{\log(y/\alpha)}{\beta}\right),
+          \qquad \alpha=e^\mu,\quad \beta=\sigma.
+\end{align*}
+这正是原站参数 $(\alpha,\beta)$ 下的对数正态密度.
+\end{proof}
+
+\begin{proposition}[出边 4：偏离零点的平方和与泊松混合]
+\refstepcounter{udredge}\label{edge:NormalNoncentralchisquare}
+若 $Y_i\sim N(d_i,1)$ 独立，令 $\delta=\sum_{i=1}^n d_i^2$，则 $Q=\sum_iY_i^2$ 遵从原站记为 $\mathrm{noncentral\ chisquare}(\delta,n)$ 的分布. 原站同分布情形 $X_i\sim N(\mu,\sigma^2)$ 取 $Y_i=X_i/\sigma$，故 $\delta=n\mu^2/\sigma^2$.
+\end{proposition}
+\begin{proof}
+先求一个分量的平方的矩母函数. 取 $s<1/2$，写 $c=1-2s$，在指数中配方：
+\begin{align*}
+  sy^2-\tfrac12(y-d_i)^2&=-\tfrac c2(y-d_i/c)^2+sd_i^2/c,\\
+  M_{Y_i^2}(s)&=\frac{e^{sd_i^2/c}}{\sqrt{2\pi}}
+        \int_{-\infty}^\infty e^{-c(y-d_i/c)^2/2}\,dy
+        =c^{-1/2}e^{sd_i^2/c}.
+\end{align*}
+独立性允许将各分量的矩母函数相乘. 利用 $s/c=(1/c-1)/2$，把非中心参数所在的指数展开：
+\begin{align*}
+  M_Q(s)&=\prod_i M_{Y_i^2}(s)=c^{-n/2}e^{s\delta/c}\\
+        &=c^{-n/2}e^{-\delta/2}\exp[\delta/(2c)]\\
+        &=\sum_{k=0}^\infty w_k\,c^{-n/2-k},\qquad
+          w_k=e^{-\delta/2}\frac{(\delta/2)^k}{k!}.
+\end{align*}
+$w_k$ 是均值为 $\delta/2$ 的泊松概率，而 $c^{-n/2-k}$ 是 $\chi^2(n+2k)$ 的矩母函数. 非负项可逐项积分，且 $\sum_k w_k=1$，故相应混合密度积分为一，其矩母函数在零点附近等于 $M_Q$. 由唯一性，
+\begin{align*}
+  f_Q(q)&=\sum_{k=0}^\infty w_k f_{\chi^2(n+2k)}(q)\\
+        &=\sum_{k=0}^\infty w_k\,
+          \frac{q^{n/2+k-1}e^{-q/2}}{2^{n/2+k}\Gamma(n/2+k)},\qquad q>0.
+\end{align*}
+这就是非中心卡方密度. $\delta=0$ 时权重全集中在 $k=0$，还原为中心卡方密度. 注意泊松混合均值中的 $1/2$ 不包含在非中心参数 $\delta$ 内.
+\end{proof}
+
+\begin{proposition}[出边 5：B 边的仿射标准化]
+\refstepcounter{udredge}\label{edge:NormalStandardnormalB}
+对任意 $\mu\in\mathbb R,\sigma>0$，若 $X\sim N(\mu,\sigma^2)$，则 $(X-\mu)/\sigma\sim N(0,1)$.
+\end{proposition}
+\begin{proof}
+令 $Y=(X-\mu)/\sigma$. 因为 $\sigma>0$，解不等式 $Y\le z$ 时方向保持不变：
+\begin{align*}
+  F_Y(z)&=\Pr(X\le\mu+\sigma z)=F_X(\mu+\sigma z)\\
+        &=\Phi\!\left(\frac{\mu+\sigma z-\mu}{\sigma}\right)=\Phi(z),
+          \qquad z\in\mathbb R,\\
+  f_Y(z)&=\Phi'(z)=\phi(z).
+\end{align*}
+（译注：\texttt{NormalStandardnormalB.pdf} 第 1 页将像域误印为 $y>0$. 当 $x$ 遍历实轴时，$y=(x-\mu)/\sigma$ 也遍历整个实轴.）
+\end{proof}
+
+\begin{proposition}[出边 6：T 边的固定参数]
+\refstepcounter{udredge}\label{edge:NormalStandardnormalT}
+正态族中取 $\mu=0,\sigma^2=1$ 的成员就是标准正态分布.
+\end{proposition}
+\begin{proof}
+保持随机变量 $X$ 不变，在密度中指定参数. 由 $\sigma^2=1$ 和 $\sigma>0$ 得 $\sigma=1$，于是
+\begin{align*}
+  f_X(x)&=\frac1{\sigma}\phi\!\left(\frac{x-\mu}{\sigma}\right)
+          =\phi\!\left(\frac{x-0}{1}\right)=\phi(x),\\
+  F_X(x)&=\int_{-\infty}^x f_X(t)\,dt=\int_{-\infty}^x\phi(t)\,dt=\Phi(x).
+  \qedhere
+\end{align*}
+\end{proof}
+
+\clearpage
+\subsection{卡方分布}\label{dist:chi_square}
+设自由度 $n>0$，记 $a=n/2$. 若随机变量 $Q$ 在正半轴上有密度
+\[
+  f_Q(q)=\frac{q^{a-1}e^{-q/2}}{2^a\Gamma(a)},\qquad q>0,
+\]
+且在负半轴上的密度为零，则称 $Q$ 服从\newterm{ch08chisquare}{卡方分布}{chi-square distribution}，记作 $Q\sim\chi^2(n)$ 或 $\chi_n^2$. 它的支撑为 $[0,\infty)$. 当 $n$ 为正整数时，$Q$ 可由 $n$ 个独立标准正态变量的平方相加得到. 图~\ref{fig:ch08-chisquare-pdf} 中，二自由度的密度从原点起递减；对图中其余三个自由度，密度先增后减，峰顶依次落在 $q=2,4,6$.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.55cm,y=7.5cm,font=\small]
+  \draw[->] (0,0) -- (18.8,0) node[right] {$q$};
+  \draw[->] (0,0) -- (0,0.56) node[above] {$f_Q(q)$};
+  \foreach \k in {0,2,4,6,8,10,12,14,16,18}
+    \draw (\k,0) -- ++(0,-0.012) node[below] {$\k$};
+  \draw[semithick] plot[domain=0:18, samples=120] (\x,{0.5*exp(-\x/2)});
+  \draw[semithick,dashed] plot[domain=0:18, samples=120] (\x,{0.25*\x*exp(-\x/2)});
+  \draw[semithick,densely dotted] plot[domain=0:18, samples=120] (\x,{\x*\x*exp(-\x/2)/16});
+  \draw[semithick,dash dot] plot[domain=0:18, samples=120] (\x,{\x*\x*\x*exp(-\x/2)/96});
+  \draw[semithick] (12,0.48) -- ++(1.5,0) node[right] {$n=2$};
+  \draw[semithick,dashed] (12,0.42) -- ++(1.5,0) node[right] {$n=4$};
+  \draw[semithick,densely dotted] (12,0.36) -- ++(1.5,0) node[right] {$n=6$};
+  \draw[semithick,dash dot] (12,0.30) -- ++(1.5,0) node[right] {$n=8$};
+\end{tikzpicture}
+\caption{四个自由度下的卡方密度}\label{fig:ch08-chisquare-pdf}
+\end{figure}
+
+赫尔默特在 1876 年从观测误差的幂和研究离散程度及其抽样波动. 皮尔逊于 1900 年将各格观测频数与期望频数之差平方，除以期望频数后求和，用这个统计量判断偏差是否与随机抽样相容. 今天两者共用 $\chi^2$ 这一记号. 正态残差给出精确分布，频数拟合检验通常使用极限分布.\cite{ch08helmert1876,ch08pearson1900}
+
+令 $t=q/2$，密度中的尺度因子恰好消去. 记 $P(a,z)=\Gamma(a)^{-1}\int_0^z t^{a-1}e^{-t}\,dt$ 为下侧正则不完全伽马函数. 于是总面积和 $q$ 左侧的面积分别为
+\begin{align*}
+  f_Q(q)\,dq&=\frac{(2t)^{a-1}e^{-t}}{2^a\Gamma(a)}\,2\,dt
+             =\frac{t^{a-1}e^{-t}}{\Gamma(a)}\,dt,\\
+  \int_0^\infty f_Q(q)\,dq&=\frac{\Gamma(a)}{\Gamma(a)}=1,\\
+  F_Q(q)&=\frac1{\Gamma(a)}\int_0^{q/2}t^{a-1}e^{-t}\,dt=P(a,q/2),\qquad q>0.
+\end{align*}
+当 $q\le0$ 时，$F_Q(q)=0$. 求矩母函数时，乘上 $e^{sq}$ 后，指数中的衰减率变为 $c=1/2-s$. 若 $s<1/2$，在积分中令 $t=cq$ 得
+\begin{align*}
+  M_Q(s)&=\frac{1}{2^a\Gamma(a)}\int_0^\infty q^{a-1}e^{-cq}\,dq\\
+        &=\frac{c^{-a}}{2^a\Gamma(a)}\int_0^\infty t^{a-1}e^{-t}\,dt
+          =(1-2s)^{-a}.
+\end{align*}
+当 $s\ge1/2$ 时，尾积分发散. 对复数 $z$，积分在半平面 $\operatorname{Re}z<1/2$ 的紧子集上一致绝对收敛. 因而实轴上的恒等式延拓到这个半平面，取主支便有
+\begin{align*}
+  \mathbb E e^{zQ}&=\exp[-a\log(1-2z)],\\
+  \varphi_Q(u)&=\mathbb E e^{iuQ}=(1-2iu)^{-a},\qquad u\in\mathbb R.
+\end{align*}
+（译注：原卡把矩母函数的限制也印在特征函数后. 实轴上 $|e^{iuX}|=1$，没有这项限制.）
+
+将对数矩母函数按 $s$ 展开，比较 $s^j/j!$ 的系数，得到
+\begin{align*}
+  K_Q(s)&=-a\log(1-2s)=a\sum_{j=1}^\infty\frac{(2s)^j}{j},\qquad |s|<1/2,\\
+  \kappa_j&=a\,2^j(j-1)!,\qquad j\ge1,\\
+  \kappa_1&=n,\qquad \kappa_2=2n,\qquad \kappa_3=8n,\qquad \kappa_4=48n.
+\end{align*}
+均值是 $n$，方差是 $2n$. 将中心化矩母函数展开到四次，可见四阶中心矩中还有一个来自方差平方的项：
+\begin{align*}
+  e^{K_Q(s)-ns}
+    &=1+\frac{\kappa_2}{2!}s^2+\frac{\kappa_3}{3!}s^3
+      +\frac{\kappa_4+3\kappa_2^2}{4!}s^4+O(s^5),\\
+  \mu_3&=8n,\qquad \mu_4=48n+3(2n)^2,\\
+  g_1&=\frac{8n}{(2n)^{3/2}}=\sqrt{8/n},\qquad
+  \beta_2=\frac{\mu_4}{(2n)^2}=3+\frac{12}{n},\qquad \gamma_2=\frac{12}{n}.
+\end{align*}
+
+自由度通常由试验设计给定. 若 $m$ 个独立观测 $q_i>0$ 来自同一未知自由度的卡方分布，则一阶矩给出无偏的矩估计：
+\begin{align*}
+  \mathbb E Q&=n,\qquad \widehat n_{\rm MM}=\bar q,\\
+  \mathbb E\bar Q&=\frac1m\sum_{i=1}^m\mathbb E Q_i=n.
+\end{align*}
+要利用全部似然信息，记 $T=\sum_{i=1}^m\log q_i$. 把样本密度相乘，再取对数，得
+\begin{align*}
+  L(a)&=\frac{\exp(-\sum_i q_i/2)}{2^{ma}\Gamma(a)^m}\exp[(a-1)T],\\
+  \ell(a)&=(a-1)T-ma\log2-m\log\Gamma(a)-\tfrac12\sum_i q_i.
+\end{align*}
+由因子分解定理，$T$ 对 $a$ 充分，因而也对 $n=2a$ 充分. 记 $\psi=(\log\Gamma)'$，$\psi_1=\psi'$，则
+\begin{align*}
+  \ell'(a)&=T-m\log2-m\psi(a),\\
+  \ell''(a)&=-m\psi_1(a)=-m\sum_{j=0}^\infty(a+j)^{-2}<0,\\
+  \psi(\widehat a)&=T/m-\log2,\qquad \widehat n_{\rm ML}=2\widehat a.
+\end{align*}
+当 $a$ 从零增至无穷时，$\psi(a)$ 从 $-\infty$ 增至 $+\infty$. 因此得分方程有唯一根，可用二分法求得，这个根就是似然的全局最大点. 若自由度限于正整数，只须比较连续解两侧相邻的可行整数；连续解小于 $1$ 时取 $1$.
+
+UDR 用 \badgeref{ChisquareC}{\badgetag{C}} 标出独立卡方变量相加时自由度相加的性质.
+
+\begin{proposition}[性质 C：不同自由度的卷积]
+\refstepcounter{udrbadge}\label{badge:ChisquareC}
+独立 $Q_i\sim\chi^2(n_i)$ 的和服从 $\chi^2(\sum_i n_i)$，其中各 $n_i>0$.
+\end{proposition}
+\begin{proof}
+记 $S=\sum_iQ_i$、$\nu=\sum_i n_i$. 对任意 $s<1/2$，独立性给出
+\begin{align*}
+  M_S(s)&=\mathbb E\prod_i e^{sQ_i}=\prod_i\mathbb E e^{sQ_i}\\
+        &=\prod_i(1-2s)^{-n_i/2}
+          =(1-2s)^{-\nu/2}=M_{\chi^2(\nu)}(s).
+\end{align*}
+此等式在零点邻域成立，故 $S\sim\chi^2(\nu)$.
+\end{proof}
+
+\par\medskip\Needspace{12.6cm}
+\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.7cm,align=center,minimum height=1.1cm}]
+  \node[udrcenter,box,minimum height=3.4cm] (hub) at (0,0) {卡方分布\\[-1pt]$\chi^2(n)$};
+  \node[udrnode,box] (inerlang) at (-5,4.9)
+    {\distref{erlang}{埃尔朗分布}\\[-1pt]$\mathrm{Erlang}(\alpha,m)$};
+  \draw[udrin,udrtrans] ([yshift=0.15cm]inerlang.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=1.5cm]hub.west); % ErlangChisquareB
+  \draw[udrin,udrspecial] ([yshift=-0.15cm]inerlang.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=1.2cm]hub.west); % ErlangChisquareT
+  \node[udrnode,box] (inexponential) at (-5,3.5)
+    {\distref{exponential}{指数分布}\\[-1pt]$\mathrm{Exp}(\alpha)$};
+  \draw[udrin,udrtrans] ([yshift=0.15cm]inexponential.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.9cm]hub.west); % ExponentialChisquareB
+  \draw[udrin,udrspecial] ([yshift=-0.15cm]inexponential.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.6cm]hub.west); % ExponentialChisquareT
+  \node[udrnode,box] (inf) at (-5,2.1)
+    {\distref{f}{$F$ 分布}\\[-1pt]$F(n_1,n_2)$};
+  \draw[udrin,udrlimit] (inf.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.3cm]hub.west); % FChisquare
+  \node[udrnode,box] (ingamma) at (-5,0.7)
+    {\distref{gamma}{伽马分布}\\[-1pt]$G(\beta,\alpha)$};
+  \draw[udrin,udrtrans] ([yshift=0.15cm]ingamma.east) .. controls +(.75,0) and +(-.75,0) .. (hub.west); % GammaChisquareB
+  \draw[udrin,udrspecial] ([yshift=-0.15cm]ingamma.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.3cm]hub.west); % GammaChisquareT
+  \node[udrnode,box] (ininversegaussian) at (-5,-0.7)
+    {\distref{inverse_gaussian}{逆高斯分布}\\[-1pt]$\mathrm{IG}(\mu,\lambda)$};
+  \draw[udrin,udrtrans] (ininversegaussian.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.6cm]hub.west); % InversegaussianChisquare
+  \node[udrnode,box] (innoncentralchisquare) at (-5,-2.1)
+    {\distref{noncentral_chi_square}{非中心卡方分布}\\[-1pt]$\chi^2_n(\delta)$};
+  \draw[udrin,udrspecial] (innoncentralchisquare.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.9cm]hub.west); % NoncentralchisquareChisquare
+  \node[udrnode,box] (innormal) at (-5,-3.5)
+    {\distref{normal}{正态分布}\\[-1pt]$N(\mu,\sigma^2)$};
+  \draw[udrin,udrtrans] (innormal.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-1.2cm]hub.west); % NormalChisquare
+  \node[udrnode,box] (instandardnormal) at (-5,-4.9)
+    {\distref{standard_normal}{标准正态分布}\\[-1pt]$N(0,1)$};
+  \draw[udrin,udrtrans] (instandardnormal.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-1.5cm]hub.west); % StandardnormalChisquare
+  \node[udrnode,box] (outchi) at (5,2.1)
+    {\distref{chi}{卡分布}\\[-1pt]$\chi(n)$};
+  \draw[udrout,udrtrans] ([yshift=0.75cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outchi.west); % ChisquareChi
+  \node[udrnode,box] (outerlang) at (5,0.7)
+    {\distref{erlang}{埃尔朗分布}\\[-1pt]$\mathrm{Erlang}(\alpha,m)$};
+  \draw[udrout,udrspecial] ([yshift=0.25cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outerlang.west); % ChisquareErlang
+  \node[udrnode,box] (outexponential) at (5,-0.7)
+    {\distref{exponential}{指数分布}\\[-1pt]$\mathrm{Exp}(\alpha)$};
+  \draw[udrout,udrspecial] ([yshift=-0.25cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outexponential.west); % ChisquareExponential
+  \node[udrnode,box] (outf) at (5,-2.1)
+    {\distref{f}{$F$ 分布}\\[-1pt]$F(n_1,n_2)$};
+  \draw[udrout,udrtrans] ([yshift=-0.75cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outf.west); % ChisquareF
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+1 & \shortstack[l]{\distref{erlang}{埃尔朗分布}\\$\mathrm{Erlang}(\alpha,m)$}
+  & \edgeref{ErlangChisquareB}{\texttt{ErlangChisquareB}}
+  & 变换 & 若 $X\sim\mathrm{Erlang}(\alpha,m)$，则 $2X/\alpha\sim\chi^2(2m)$. \\
+2 & \shortstack[l]{\distref{erlang}{埃尔朗分布}\\$\mathrm{Erlang}(\alpha,m)$}
+  & \edgeref{ErlangChisquareT}{\texttt{ErlangChisquareT}}
+  & 特例 & 尺度 $\alpha=2$，整数形状 $m$ 给出 $\chi^2(2m)$. \\
+3 & \shortstack[l]{\distref{exponential}{指数分布}\\$\mathrm{Exp}(\alpha)$}
+  & \edgeref{ExponentialChisquareB}{\texttt{ExponentialChisquareB}}
+  & 变换 & 独立同均值 $\alpha$，$(2/\alpha)\sum_{i=1}^mX_i\sim\chi^2(2m)$. \\
+4 & \shortstack[l]{\distref{exponential}{指数分布}\\$\mathrm{Exp}(\alpha)$}
+  & \edgeref{ExponentialChisquareT}{\texttt{ExponentialChisquareT}}
+  & 特例 & 均值 $\alpha=2$，$X\sim\chi^2(2)$（尺度二特例）. \\
+5 & \shortstack[l]{\distref{f}{$F$分布}\\$F(n_1,n_2)$}
+  & \edgeref{FChisquare}{\texttt{FChisquare}}
+  & 极限 & $X\sim F(n_1,n_2)$，固定 $n_1$，$n_2\to\infty$ 时 $n_1X\Rightarrow\chi^2(n_1)$. \\
+6 & \shortstack[l]{\distref{gamma}{伽马分布}\\$G(\beta,\alpha)$}
+  & \edgeref{GammaChisquareB}{\texttt{GammaChisquareB}}
+  & 变换 & 形状 $\beta$、尺度 $\alpha$，$2X/\alpha\sim\chi^2(2\beta)$. \\
+7 & \shortstack[l]{\distref{gamma}{伽马分布}\\$G(\beta,\alpha)$}
+  & \edgeref{GammaChisquareT}{\texttt{GammaChisquareT}}
+  & 特例 & $\alpha=2$，$\beta=n/2$ 时即 $\chi^2(n)$. \\
+8 & \shortstack[l]{\distref{inverse_gaussian}{逆高斯分布}\\$\mathrm{IG}(\mu,\lambda)$}
+  & \edgeref{InversegaussianChisquare}{\texttt{InversegaussianChisquare}}
+  & 变换 & $X\sim\mathrm{IG}(\mu,\lambda)$，$\lambda(X-\mu)^2/(\mu^2X)\sim\chi^2(1)$. \\
+9 & \shortstack[l]{\distref{noncentral_chi_square}{非中心卡方分布}\\$\chi^2_n(\delta)$}
+  & \edgeref{NoncentralchisquareChisquare}{\texttt{NoncentralchisquareChisquare}}
+  & 特例 & 非中心参数 $\delta=0$，自由度 $n$ 保留. \\
+10 & \shortstack[l]{\distref{normal}{正态分布}\\$N(\mu,\sigma^2)$}
+  & \edgeref{NormalChisquare}{\texttt{NormalChisquare}}
+  & 变换 & 独立同分布，已知 $\mu,\sigma$，$\sum_{i=1}^n (X_i-\mu)^2/\sigma^2\sim\chi^2(n)$. \\
+11 & \shortstack[l]{\distref{standard_normal}{标准正态分布}\\$N(0,1)$}
+  & \edgeref{StandardnormalChisquare}{\texttt{StandardnormalChisquare}}
+  & 变换 & 独立 $Z_i\sim N(0,1)$，$\sum_{i=1}^n Z_i^2\sim\chi^2(n)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+每组并行箭头给出两个陈述. 实线允许任取尺度后缩放，指数样本还可以先求和再缩放. 点线直接指定尺度. 指数特例也可直接用\edgeref{ChisquareExponential}{二自由度的卡方密度}核验.
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+1 & \shortstack[l]{\distref{chi}{卡分布}\\$\chi(n)$}
+  & \edgeref{ChisquareChi}{\texttt{ChisquareChi}}
+  & 变换 & $Q\sim\chi^2(n)$，则 $\sqrt Q\sim\chi(n)$. \\
+2 & \shortstack[l]{\distref{erlang}{埃尔朗分布}\\$\mathrm{Erlang}(\alpha,m)$}
+  & \edgeref{ChisquareErlang}{\texttt{ChisquareErlang}}
+  & 特例 & 正整数 $m$ 给出 $\chi^2(2m)$，即尺度为 $2$、形状为 $m$ 的埃尔朗分布. \\
+3 & \shortstack[l]{\distref{exponential}{指数分布}\\$\mathrm{Exp}(\alpha)$}
+  & \edgeref{ChisquareExponential}{\texttt{ChisquareExponential}}
+  & 特例 & $\chi^2(2)$ 即均值为 $2$ 的指数分布. \\
+4 & \shortstack[l]{\distref{f}{$F$分布}\\$F(n_1,n_2)$}
+  & \edgeref{ChisquareF}{\texttt{ChisquareF}}
+  & 变换 & 独立 $Q_j\sim\chi^2(n_j)$，则 $(Q_1/n_1)/(Q_2/n_2)\sim F(n_1,n_2)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[出边 1：由平方长度还原长度]
+\refstepcounter{udredge}\label{edge:ChisquareChi}
+$Q\sim\chi^2(n)$ 时，$\sqrt Q$ 具有 $\chi(n)$ 密度.
+\end{proposition}
+\begin{proof}
+写 $R=\sqrt Q$，记 $a=n/2$. 因为 $Q$ 在原点没有概率质量，$F_R(0)=0$. 在 $r>0$ 处，平方函数严格递增，故
+\begin{align*}
+  F_R(r)&=\Pr(Q\le r^2)=F_Q(r^2),\\
+  f_R(r)&=2r f_Q(r^2)
+         =2r\,\frac{(r^2)^{a-1}e^{-r^2/2}}{2^a\Gamma(a)}\\
+        &=\frac{2^{1-a}r^{n-1}e^{-r^2/2}}{\Gamma(a)}
+         =f_{\chi(n)}(r).
+  \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[出边 2：偶数自由度]
+\refstepcounter{udredge}\label{edge:ChisquareErlang}
+$\chi^2(2m)$ 与原站的 $\mathrm{Erlang}(2,m)$ 相同，$m$ 为正整数.
+\end{proposition}
+\begin{proof}
+取 $n=2m$，则 $a=m$ 为正整数. 反复应用伽马函数的递推式，代入密度即得
+\begin{align*}
+  \Gamma(m)&=(m-1)!\,\Gamma(1)=(m-1)!,\\
+  f_{\chi^2(2m)}(x)&=\frac{x^{m-1}e^{-x/2}}{2^m\Gamma(m)}
+     =\frac{(x/2)^{m-1}e^{-x/2}}{2(m-1)!},\qquad x>0.
+\end{align*}
+这是形状为 $m$、尺度为 $2$ 的\distref{erlang}{埃尔朗分布}的密度，相应速率为 $1/2$.
+\end{proof}
+
+\begin{proposition}[出边 3：二自由度]
+\refstepcounter{udredge}\label{edge:ChisquareExponential}
+$\chi^2(2)$ 与均值参数 $\alpha=2$ 的\distref{exponential}{指数分布}相同.
+\end{proposition}
+\begin{proof}
+令 $n=2$，则 $a=1$ 且 $\Gamma(1)=1$. 对 $x>0$，密度及其右尾积分分别为
+\begin{align*}
+  f_Q(x)&=\frac{x^0e^{-x/2}}{2\Gamma(1)}=\tfrac12 e^{-x/2},\\
+  \Pr(Q>x)&=\int_x^\infty\tfrac12 e^{-t/2}\,dt
+             =[-e^{-t/2}]_x^\infty=e^{-x/2},\\
+  \mathbb E Q&=\int_0^\infty e^{-x/2}\,dx=2.
+\end{align*}
+这给出速率 $1/2$，也给出原站使用的均值参数 $2$.
+\end{proof}
+
+\begin{proposition}[出边 4：独立卡方的归一化之比]
+\refstepcounter{udredge}\label{edge:ChisquareF}
+设 $U\sim\chi^2(n_1)$ 与 $V\sim\chi^2(n_2)$ 相互独立. 将两者分别除以各自的自由度，则
+\begin{align*}
+ R=\frac{U/n_1}{V/n_2}&\sim F(n_1,n_2).
+\end{align*}
+\end{proposition}
+\begin{proof}
+令 $a=n_1/2$、$b=n_2/2$、$c=n_1/n_2$. 保留分母变量 $V$，在正象限把 $(U,V)$ 换成 $(R,V)$. 逆变换及其雅可比行列式为
+\begin{align*}
+  (u,v)&=(crv,v),\\
+  \left|\frac{\partial(u,v)}{\partial(r,v)}\right|
+    &=\left|\det\begin{pmatrix}cv&cr\\0&1\end{pmatrix}\right|=cv.
+\end{align*}
+由独立性，将两个边缘密度相乘，再乘雅可比因子：
+\begin{align*}
+  f_{R,V}(r,v)&=f_U(crv)f_V(v)\,cv\\
+    &=\frac{c^ar^{a-1}}{2^{a+b}\Gamma(a)\Gamma(b)}
+       v^{a+b-1}e^{-(1+cr)v/2}.
+\end{align*}
+固定 $r>0$，在关于 $v$ 的积分中令 $t=(1+cr)v/2$，用贝塔函数 $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$ 表示结果，得
+\begin{align*}
+  f_R(r)&=\int_0^\infty f_{R,V}(r,v)\,dv\\
+    &=\frac{c^ar^{a-1}}{\Gamma(a)\Gamma(b)(1+cr)^{a+b}}
+       \int_0^\infty t^{a+b-1}e^{-t}\,dt\\
+    &=\frac{c^ar^{a-1}}{B(a,b)(1+cr)^{a+b}}=f_{F(n_1,n_2)}(r).
+  \qedhere
+\end{align*}
+\end{proof}
+
+\clearpage
+\subsection{\texorpdfstring{$t$ 分布}{t 分布}}\label{dist:t}
+设 $Z\sim N(0,1)$，$Q\sim\chi^2(n)$，且二者独立. 若用随机尺度 $\sqrt{Q/n}$ 度量 $Z$，所得比值 $T=Z/\sqrt{Q/n}$ 服从\hspace{0.25em}\newterm{ch08studentt}{$t$ 分布}{Student's t distribution}，记作 $t(n)$ 或 $t_n$. 写 $a=n/2$，其密度为
+\[
+  f_T(x)=c_n(1+x^2/n)^{-(n+1)/2},\qquad
+  c_n=\frac{\Gamma(a+1/2)}{\sqrt{n\pi}\,\Gamma(a)},\qquad x\in\mathbb R,\ n>0.
+\]
+当 $Q/n$ 偶尔很小时，一个普通大小的 $Z$ 也会给出很大的 $|T|$. 图~\ref{fig:ch08-t-pdf} 比较两个自由度下的密度与标准正态密度.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.2cm,y=7.8cm,font=\small]
+  \draw[->] (-4.5,0) -- (4.5,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,0.47) node[above] {$f(x)$};
+  \foreach \k in {-4,-2,0,2,4}
+    \draw (\k,0) -- ++(0,-0.065cm) node[below] {$\k$};
+  \draw[semithick,densely dotted] plot[domain=-4.2:4.2, samples=120] (\x,{1/(pi*(1+\x*\x))});
+  \draw[semithick,dashed] plot[domain=-4.2:4.2, samples=120] (\x,{2/(pi*sqrt(3)*(1+\x*\x/3)^2)});
+  \draw[semithick] plot[domain=-4.2:4.2, samples=120] (\x,{exp(-\x*\x/2)/sqrt(2*pi)});
+  \draw[semithick,densely dotted] (2,0.41) -- ++(0.45cm,0) node[right] {$t(1)$};
+  \draw[semithick,dashed] (2,0.34) -- ++(0.45cm,0) node[right] {$t(3)$};
+  \draw[semithick] (2,0.27) -- ++(0.45cm,0) node[right] {$N(0,1)$};
+\end{tikzpicture}
+\caption{自由度为 $1$ 和 $3$ 的 $t$ 密度与标准正态密度}\label{fig:ch08-t-pdf}
+\end{figure}
+
+在吉尼斯啤酒厂工作的戈塞特关心少量重复试验能把总体均值定得多准. 1908 年他以 Student 为笔名发表《均值的或然误差》，把估计标准差的随机性也计入误差分析. 原文的比值记作 $z$，所用样本方差分母与现代约定不同. 后来的 $t$ 记法和小样本推断由费希尔推广. 自由度 $m-1$ 来源于用 $m$ 个观测估计了一个共同均值.\cite{ch08student1908,ch08fisher1925}
+
+给定 $Q=q$ 时，$T$ 的方差为 $n/q$. 对 $q$ 积分，就能看出两种密度如何合成：
+\begin{align*}
+ f_T(x)&=\int_0^\infty \sqrt{q/n}\,\phi(x\sqrt{q/n})\,f_Q(q)\,dq\\
+ &=\frac{1}{\sqrt{2\pi n}\,2^a\Gamma(a)}
+   \int_0^\infty q^{a-1/2} e^{-(1+x^2/n)q/2}\,dq\\
+ &=\frac{\Gamma(a+1/2)}{\sqrt{2\pi n}\,2^a\Gamma(a)}
+   \left(\frac{2}{1+x^2/n}\right)^{a+1/2}
+   =c_n(1+x^2/n)^{-a-1/2}.
+\end{align*}
+要直接核对面积，在正半轴令 $y=x^2/n$，再令 $v=1/(1+y)$. 由对称性，
+\begin{align*}
+ \int_{\mathbb R} f_T(x)\,dx
+ &=c_n\sqrt n\int_0^\infty y^{-1/2}(1+y)^{-a-1/2}\,dy\\
+ &=c_n\sqrt n\int_0^1 v^{a-1}(1-v)^{-1/2}\,dv
+ =c_n\sqrt n\,B(a,1/2)=1.
+\end{align*}
+只求一部分面积时，用下侧正则不完全贝塔函数
+$I_z(a,b)=B(a,b)^{-1}\int_0^z v^{a-1}(1-v)^{b-1}\,dv$，其中 $a,b>0,\ 0\le z\le1$. 写 $w(x)=n/(n+x^2)$. 当 $x\ge0$ 时，同一换元把右尾送到区间 $[0,w(x)]$，故
+\begin{align*}
+ \Pr(T>x)&=\frac{1}{2B(a,1/2)}\int_0^{w(x)}v^{a-1}(1-v)^{-1/2}\,dv
+          =\tfrac12 I_{w(x)}(a,1/2),\\
+ F_T(x)&=\begin{cases}
+    \tfrac12 I_{w(x)}(a,1/2),&x<0,\\
+    1-\tfrac12 I_{w(x)}(a,1/2),&x\ge0 .
+ \end{cases}
+\end{align*}
+（译注：\texttt{T.pdf} 第 1 页在分布函数和生存函数的积分中均误印了因子 $(n+t^2)^{(n-1)/2}$. 由上式的密度，正确的因子是 $(n+t^2)^{-(n+1)/2}$.）
+
+密度的两尾以相同的幂次衰减. 令 $C=c_n n^{(n+1)/2}$，则对 $s\ne0$，
+\begin{align*}
+ f_T(x)&\sim C|x|^{-n-1}\qquad (|x|\to\infty),\\
+ M_T(s)&=M_T(|s|)\ \ge\int_1^\infty e^{|s|x}f_T(x)\,dx=\infty,\qquad M_T(0)=1 .
+\end{align*}
+特征函数可先在给定 $Q$ 的条件下计算. 令 $t=q/2$，得到
+\begin{align*}
+ \varphi_T(u)&=\mathbb E\!\left[\mathbb E(e^{iuT}\mid Q)\right]
+ =\int_0^\infty e^{-nu^2/(2q)}f_Q(q)\,dq\\
+ &=\frac1{\Gamma(a)}\int_0^\infty t^{a-1}\exp[-t-nu^2/(4t)]\,dt .
+\end{align*}
+积分受伽马密度控制，对每个实数 $u$ 都收敛.
+
+在密度中乘上 $|x|^p$，原点附近要求 $p>-1$，尾部要求 $p<n$. 在此范围内仍令 $y=x^2/n$，可得
+\begin{align*}
+ \mathbb E|T|^p&=c_n n^{(p+1)/2}
+ \int_0^\infty y^{(p-1)/2}(1+y)^{-(n+1)/2}\,dy\\
+ &=n^{p/2}\frac{B((p+1)/2,(n-p)/2)}{B(1/2,n/2)} .
+\end{align*}
+在两个端点，相应积分均呈对数发散. 存在的奇数阶矩由对称性为零. 依次取 $p=2,4$，用伽马递推消去公共因子，得
+\begin{align*}
+ \mathbb ET&=0\quad(n>1),&
+ m_2=\operatorname{Var}T&=\frac{n}{n-2}\quad(n>2),\\
+ g_1&=0\quad(n>3),&
+ m_4&=\frac{3n^2}{(n-2)(n-4)}\quad(n>4),\\
+ \beta_2&=\frac{m_4}{m_2^2}=\frac{3(n-2)}{n-4},&
+ \gamma_2&=\beta_2-3=\frac6{n-4}\quad(n>4).
+\end{align*}
+
+自由度通常由抽样设计给定. 若只观察到 $m$ 个独立的 $t$ 变量，想由数据估计 $n$，则当 $n>2$ 时可匹配二阶矩：
+\begin{align*}
+ D&=\tfrac1m\sum_i x_i^2,\qquad D=\frac{\widehat n}{\widehat n-2},\\
+ (D-1)\widehat n&=2D,\qquad \widehat n_{\rm MM}=\frac{2D}{D-1}\quad(D>1).
+\end{align*}
+即使二阶矩不存在，仍可使用对数矩. 绝对矩在 $p=0$ 两侧均有限，因而可在零点求导. 连续模型下观测值几乎必然非零，于是
+\begin{align*}
+ 2\mathbb E\log|T|&=2\left.\frac{d}{dp}\log\mathbb E|T|^p\right|_{p=0}
+ =\log n+\psi(1/2)-\psi(n/2),\\
+ 2\,\overline{\log|x|}&=\log\widehat n+\psi(1/2)-\psi(\widehat n/2).
+\end{align*}
+右端关于自由度严格递减，因为 $\psi_1(a)=\sum_{j\ge0}(a+j)^{-2}>\int_0^\infty(a+t)^{-2}\,dt=1/a$. 有内点解时可二分求根.
+
+令 $d_i=x_i^2$. 从联合密度取对数，再对 $n$ 求导，得到
+\begin{align*}
+ \ell(n)&=m\log c_n-\tfrac{n+1}{2}\sum_i\log(1+d_i/n),\\
+ 2(\log c_n)'&=\psi((n+1)/2)-\psi(n/2)-1/n,\\
+ 2\ell'(n)&=2m(\log c_n)'-\sum_i\log(1+d_i/n)
+             +\frac{n+1}{n}\sum_i\frac{d_i}{n+d_i}.
+\end{align*}
+无序平方值对 $n$ 充分. 极大似然估计须将得分为零的各点与 $n\downarrow0$、$n\to\infty$ 的边界按原似然比较. 若上确界仅在正态极限处取得，便没有有限的极大似然估计.
+
+自由度未知时，$t$ 族没有有限维指数族表示. 若有这样的表示，固定 $n_0>0$ 后，各对数密度差 $g_n=\log f_n-\log f_{n_0}$ 必落在常数函数与有限个统计量张成的空间中. 然而
+\begin{align*}
+ \frac{d}{dx}\log f_n(x)&=-\frac{(n+1)x}{n+x^2}.
+\end{align*}
+任取彼此互异且都不同于 $n_0$ 的 $n_1,\ldots,n_k$. 若 $\sum_j d_j g_{n_j}=0$，求导并通分，就得到复数域上的有理函数恒等式. 固定 $r$，在 $z_r=i\sqrt{n_r}$ 处，只有 $g_{n_r}'$ 有极点：
+\begin{align*}
+ 0&=\lim_{x\to z_r}(x-z_r)\sum_{j=1}^k d_j g_{n_j}'(x)\\
+  &=-d_r(n_r+1)\lim_{x\to z_r}\frac{x}{x+z_r}=-d_r(n_r+1)/2 .
+\end{align*}
+因此每个系数都为零，对数密度差不能全落在同一有限维空间中.
+
+UDR 未给 $t$ 分布标注性质徽章. 它的三条出边分别取平方、固定一个自由度或让自由度趋于无穷.
+
+\par\medskip\Needspace{12\baselineskip}
+\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.7cm,align=center,minimum height=1.1cm}]
+  \node[udrcenter,box] (hub) at (0,0)
+    {$t$ 分布\\[-1pt]$t(n)$};
+  \node[udrnode,box] (innoncentralt) at (-5,0)
+    {\distref{noncentral_t}{非中心 $t$ 分布}\\[-1pt]$t(n,\delta)$};
+  \node[udrnode,box] (outf) at (5,1.4)
+    {\distref{f}{$F$ 分布}\\[-1pt]$F(1,n)$};
+  \node[udrnode,box] (outstandardcauchy) at (5,0)
+    {\distref{standard_cauchy}{标准柯西分布}\\[-1pt]$C(0,1)$};
+  \node[udrnode,box] (outstandardnormal) at (5,-1.4)
+    {\distref{standard_normal}{标准正态分布}\\[-1pt]$N(0,1)$};
+  \draw[udrin,udrspecial] (innoncentralt.east) -- (hub.west); % NoncentraltT
+  \draw[udrout,udrtrans] ([yshift=0.17cm]hub.east) -- (outf.west); % TF
+  \draw[udrout,udrspecial] (hub.east) -- (outstandardcauchy.west); % TStandardcauchy
+  \draw[udrout,udrlimit] ([yshift=-0.17cm]hub.east) -- (outstandardnormal.west); % TStandardnormal
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+1 & \shortstack[l]{\distref{noncentral_t}{非中心 $t$ 分布}\\$t(n,\delta)$}
+  & \edgeref{NoncentraltT}{\texttt{NoncentraltT}} & 特例 & 非中心 $t(n,\delta)$ 取 $\delta=0$，得到 $t(n)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+1 & \shortstack[l]{\distref{f}{$F$ 分布}\\$F(1,n)$}
+  & \edgeref{TF}{\texttt{TF}} & 变换 & $T\sim t(n)$，则 $T^2\sim F(1,n)$. \\
+2 & \shortstack[l]{\distref{standard_cauchy}{标准柯西分布}\\$C(0,1)$}
+  & \edgeref{TStandardcauchy}{\texttt{TStandardcauchy}} & 特例 & $n=1$ 时 $t(n)$ 即标准柯西分布. \\
+3 & \shortstack[l]{\distref{standard_normal}{标准正态分布}\\$N(0,1)$}
+  & \edgeref{TStandardnormal}{\texttt{TStandardnormal}} & 极限 & $n\to\infty$ 时 $t(n)\Rightarrow N(0,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[出边 1：平方消去符号]
+\refstepcounter{udredge}\label{edge:TF}
+若 $T\sim t(n)$，则 $T^2\sim F(1,n)$.
+\end{proposition}
+\begin{proof}
+正的平方值 $y$ 有两个原像. 分别计入两支的雅可比，再利用对称性：
+\begin{align*}
+ f_{T^2}(y)&=\frac{f_T(\sqrt y)+f_T(-\sqrt y)}{2\sqrt y}\\
+ &=c_n y^{-1/2}(1+y/n)^{-(n+1)/2}\\
+ &=\frac{n^{-1/2}y^{-1/2}}{B(1/2,n/2)(1+y/n)^{(n+1)/2}}
+ =f_{F(1,n)}(y),\qquad y>0 .
+\end{align*}
+（译注：原边讲义称平方为一一变换. 在全实轴必须同时计入正、负两支，否则密度积分仅为 $1/2$.）
+\end{proof}
+
+\begin{proposition}[出边 2：一自由度的标准柯西分布]
+\refstepcounter{udredge}\label{edge:TStandardcauchy}
+$t(1)$ 就是标准柯西分布.
+\end{proposition}
+\begin{proof}
+把 $n=1$ 代入归一化常数和密度，得
+\begin{align*}
+ c_1&=\frac{\Gamma(1)}{\sqrt\pi\,\Gamma(1/2)}=\frac1\pi,\\
+ f_{t(1)}(x)&=c_1(1+x^2)^{-1}
+ =\frac1{\pi(1+x^2)},\qquad x\in\mathbb R .
+\end{align*}
+这正是标准柯西密度.
+\end{proof}
+
+\begin{proposition}[出边 3：自由度增大的正态极限]
+\refstepcounter{udredge}\label{edge:TStandardnormal}
+$n\to\infty$ 时 $t(n)$ 收敛到标准正态分布.
+\end{proposition}
+\begin{proof}
+写 $a=n/2$，固定 $x\in\mathbb R$. 由斯特林公式和 $\log(1+v)/v\to1$（$v\to0$），得
+\begin{align*}
+ c_n&=\frac{\Gamma(a+1/2)}{\sqrt{2\pi a}\,\Gamma(a)}
+       \longrightarrow\frac1{\sqrt{2\pi}},\\
+ \frac{n+1}{2}\log(1+x^2/n)&\longrightarrow x^2/2,\\
+ f_{t(n)}(x)&=c_n\exp[-(n+1)\log(1+x^2/n)/2]\longrightarrow\phi(x).
+\end{align*}
+两条密度下的公共面积趋于一，因为逐点较小者受 $\phi$ 控制. 因而
+\begin{align*}
+ \int_{\mathbb R}\min(f_{t(n)},\phi)\,dx&\longrightarrow \int_{\mathbb R}\phi(x)\,dx=1,\\
+ \int_{\mathbb R}|f_{t(n)}-\phi|\,dx
+ &=2-2\int_{\mathbb R}\min(f_{t(n)},\phi)\,dx\longrightarrow0 .
+\end{align*}
+由引理~\ref{thm:ch01-scheffe} 即得分布收敛. 两个特征函数之差的模也受这个 $L^1$ 距离控制，故亦可应用定理~\ref{thm:ch01-levy}.
+\end{proof}
+
+\clearpage
+\subsection{\texorpdfstring{$F$ 分布}{F 分布}}\label{dist:f}
+设 $Q_1,Q_2$ 是独立的卡方变量，自由度分别为 $n_1,n_2$. 将各平方和除以各自的自由度，再取比值 $X=(Q_1/n_1)/(Q_2/n_2)$，便得到\hspace{0.25em}\newterm{ch08fdist}{$F$ 分布}{$F$ distribution}，记作 $F(n_1,n_2)$. 写 $a=n_1/2,\ b=n_2/2,\ c=a/b$. 由\edgeref{ChisquareF}{独立卡方变量的比值公式}，其密度为
+\[
+  f_X(x)=\frac{c^a x^{a-1}}{B(a,b)(1+cx)^{a+b}},\qquad x>0.
+\]
+在两组独立正态样本中，无偏样本方差 $S_j^2$ 除以总体方差 $\sigma_j^2$，就给出这样的标准化平方和，自由度为样本容量减一. UDR 使用正整数自由度，密度公式则适用于任意 $n_1,n_2>0$. 图~\ref{fig:ch08-f-pdf} 中，两组自由度一同增大时，比值逐渐集中在 $1$ 附近.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2cm,y=4cm,font=\small]
+  \draw[->] (0,0) -- (4.8,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.12) node[above] {$f_X(x)$};
+  \foreach \k in {0,1,2,3,4}
+    \draw (\k,0) -- ++(0,-0.065cm) node[below] {$\k$};
+  \draw[semithick,densely dotted] plot[domain=0:4.5, samples=120] (\x,{1/(1+\x)^2});
+  \draw[semithick,dashed] plot[domain=0:4.5, samples=120] (\x,{6*\x/(1+\x)^4});
+  \draw[semithick] plot[domain=0:4.5, samples=120] (\x,{30*(\x/(1+\x)^3)^2});
+  \draw[semithick,densely dotted] (2.7,0.96) -- ++(0.45cm,0) node[right] {$F(2,2)$};
+  \draw[semithick,dashed] (2.7,0.82) -- ++(0.45cm,0) node[right] {$F(4,4)$};
+  \draw[semithick] (2.7,0.68) -- ++(0.45cm,0) node[right] {$F(6,6)$};
+\end{tikzpicture}
+\caption{分子与分母自由度相等时的三条 $F$ 密度}\label{fig:ch08-f-pdf}
+\end{figure}
+
+费希尔在 1924 年多伦多国际数学家大会上用方差比的半对数统一若干抽样分布，1925 年又在《研究工作者的统计方法》中把这套方法用于方差分析. 例如，比较处理间与处理内均方，要给随机误差本身的起伏留出余地. 斯内德科尔在 1934 年用 $F$ 命名方差比以纪念费希尔，并提供便于应用的表. 故也称费希尔–斯内德科尔分布.\cite{ch08fisher1924,ch08fisher1925,ch08snedecor1934}
+
+在正半轴令 $y=cx$，再令 $w=y/(1+y)$. 后一个换元把方差比的整个取值范围压到单位区间：
+\begin{align*}
+ f_X(x)\,dx&=\frac{y^{a-1}}{B(a,b)(1+y)^{a+b}}\,dy,\qquad
+ y=\frac{w}{1-w},\quad dy=\frac{dw}{(1-w)^2},\\
+ \int_0^\infty f_X(x)\,dx&=\frac1{B(a,b)}\int_0^1 w^{a-1}(1-w)^{b-1}\,dw=1,\\
+ F_X(x)&=\frac1{B(a,b)}\int_0^{cx/(1+cx)} w^{a-1}(1-w)^{b-1}\,dw
+        =I_{cx/(1+cx)}(a,b),\qquad x>0 .
+\end{align*}
+当 $x\le0$ 时，$F_X(x)=0$. 在第一步换元处保留指数因子，就能直接读出两种变换的存在域：
+\begin{align*}
+ \varphi_X(u)&=\frac1{B(a,b)}\int_0^\infty e^{iuy/c}\frac{y^{a-1}}{(1+y)^{a+b}}\,dy,\qquad u\in\mathbb R,\\
+ f_X(x)&\sim \frac{c^{-b}}{B(a,b)}x^{-b-1}\qquad(x\to\infty),\\
+ M_X(s)&=\int_0^\infty e^{sx} f_X(x)\,dx\le1\qquad(s\le0),\\
+ M_X(s)&\ge\int_1^\infty e^{sx} f_X(x)\,dx=\infty\qquad(s>0).
+\end{align*}
+特征函数的积分绝对收敛，矩母函数在零点的任何开邻域都不能处处有限.
+
+在贝塔积分中乘以 $x^p=c^{-p}w^p/(1-w)^p$，得到
+\begin{align*}
+ m_p=\mathbb EX^p&=\frac{c^{-p}}{B(a,b)}\int_0^1 w^{a+p-1}(1-w)^{b-p-1}\,dw\\
+ &=c^{-p}\frac{B(a+p,b-p)}{B(a,b)},\qquad -a<p<b .
+\end{align*}
+两个界限分别来自积分的左、右端点. 当 $j$ 为正整数且 $j<b$ 时，用伽马递推，得
+\begin{align*}
+ m_j&=(b/a)^j\prod_{k=0}^{j-1}\frac{a+k}{b-1-k},
+ &h=m_1&=\frac b{b-1}\quad(b>1).
+\end{align*}
+为求中心矩，用均值作单位，记 $R_j=m_j/h^j$，则
+\begin{align*}
+ R_2&=\frac{(a+1)(b-1)}{a(b-2)},&
+ R_3&=R_2\frac{(a+2)(b-1)}{a(b-3)},&
+ R_4&=R_3\frac{(a+3)(b-1)}{a(b-4)} .
+\end{align*}
+把 $(X-h)^j$ 展开，写 $D=a(a+b-1)$，就有
+\begin{align*}
+ V&=R_2-1=\frac{a+b-1}{a(b-2)},\qquad \operatorname{Var}X=h^2V\quad(b>2),\\
+ g_1&=\frac{R_3-3R_2+2}{V^{3/2}}
+     =\frac{2(2a+b-1)\sqrt{b-2}}{(b-3)\sqrt D}\quad(b>3),\\
+ \beta_2&=\frac{R_4-4R_3+6R_2-3}{V^2},\\
+ \gamma_2&=\beta_2-3
+ =\frac{6[D(5b-11)+(b-1)^2(b-2)]}{D(b-3)(b-4)}\quad(b>4).
+\end{align*}
+因此均值、方差、偏度和峰度分别要求分母自由度 $n_2$ 大于 $2,4,6,8$.
+
+要由独立的方差比观测值估计两个自由度，可在 $b>2$ 时把均值、方差与样本矩配对. 令 $v_m=m^{-1}\sum_i(x_i-\bar x)^2$，逐个解方程：
+\begin{align*}
+ \bar x&=\frac{\widehat b}{\widehat b-1},&
+ \widehat b&=\frac{\bar x}{\bar x-1},\\
+ \frac{v_m}{\bar x^2}&=\frac{1+(\widehat b-1)/\widehat a}{\widehat b-2},&
+ \widehat a&=\frac{\widehat b-1}{(\widehat b-2)v_m/\bar x^2-1}.
+\end{align*}
+须有 $\widehat b>2,\ \widehat a>0$ 才得到可行解. 自由度的估计为 $2\widehat a,2\widehat b$. 即使尾部很重，对数矩仍有限. 由 $K(p)=\log m_p$ 可见
+\begin{align*}
+ K(p)&=-p\log c+\log B(a+p,b-p)-\log B(a,b),\\
+ \mathbb E\log X&=K'(0)=-\log c+\psi(a)-\psi(b),\\
+ \operatorname{Var}(\log X)&=K''(0)=\psi_1(a)+\psi_1(b).
+\end{align*}
+将末两式左边换成对数样本的均值和方差，又得到一组矩方程.
+
+求极大似然解时，令 $L_i=\log(1+cx_i),\ w_i=cx_i/(1+cx_i)$，横线表示样本平均. 单个观测平均贡献的对数似然及其导数为
+\begin{align*}
+ \ell/m&=a\log c-\log B(a,b)+(a-1)\overline{\log x}-(a+b)\bar L,\\
+ \partial_a L_i&=w_i/a,\qquad \partial_b L_i=-w_i/b,\\
+ \partial_a\ell/m&=\log c+1-\psi(a)+\psi(a+b)+\overline{\log x}-\bar L-(a+b)\bar w/a,\\
+ \partial_b\ell/m&=-a/b-\psi(b)+\psi(a+b)-\bar L+(a+b)\bar w/b .
+\end{align*}
+内点解使两个得分同时为零. 可用 $\log a,\log b$ 作坐标，比较驻点与边界极限. 无序样本充分，而 $\sum_i\log(1+cx_i)$ 随未知的 $c$ 改变，单凭样本均值和方差不能重建似然. 若只允许整数自由度，应在可行整数对上比较似然，并检查一个或两个自由度趋于无穷时的上确界. 若两个自由度由样本量给定，通常要估计的是两个总体的方差比，见第~\ref{sec:ch08-synthesis} 节的双样本推导.
+
+若两个自由度均未知，固定 $b>0$ 的子族已排除有限维指数族表示. 固定基准 $a_0>0$，记 $g_a=\log f_{a,b}-\log f_{a_0,b}$. 由密度得
+\begin{align*}
+ \frac{d}{dx}\log f_{a,b}(x)&=\frac{a-1}{x}-\frac{a+b}{x+b/a},\qquad x>0 .
+\end{align*}
+任取彼此互异且都不同于 $a_0$ 的 $a_1,\ldots,a_k$. 若 $\sum_j d_jg_{a_j}=0$，求导、通分后得到有理函数恒等式. 在 $x_r=-b/a_r$ 处，只有 $g_{a_r}'$ 有极点，于是
+\begin{align*}
+ 0&=\lim_{x\to x_r}(x-x_r)\sum_{j=1}^k d_jg_{a_j}'(x)\\
+  &=-d_r(a_r+b),\qquad r=1,\ldots,k .
+\end{align*}
+所有系数均为零，故任意多个这样的对数密度差都线性无关.
+
+比较两组样本时，交换次序就会把方差比取倒数. 这给出 UDR 的\badgeref{FI}{\badgetag{I}} 性质.
+
+\begin{proposition}[倒数互换自由度]
+\refstepcounter{udrbadge}\label{badge:FI}
+$X\sim F(n_1,n_2)$ 时，$1/X\sim F(n_2,n_1)$.
+\end{proposition}
+\begin{proof}
+对于 $y>0$，从倒数变回原变量时，雅可比为 $y^{-2}$. 逐项整理幂次，得
+\begin{align*}
+ f_{1/X}(y)&=y^{-2}f_X(1/y)
+ =\frac{c^a y^{-a-1}}{B(a,b)(1+c/y)^{a+b}}\\
+ &=\frac{c^a y^{b-1}}{B(a,b)(y+c)^{a+b}}\\
+ &=\frac{(1/c)^b y^{b-1}}{B(b,a)(1+y/c)^{a+b}}
+ =f_{F(n_2,n_1)}(y).
+ \qedhere
+\end{align*}
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}
+\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.7cm,align=center,minimum height=1.1cm}]
+  \node[udrcenter,box] (hub) at (0,0)
+    {$F$ 分布\\[-1pt]$F(n_1,n_2)$};
+  \node[udrnode,box] (inchisquare) at (-5,2.1)
+    {\distref{chi_square}{卡方分布}\\[-1pt]$\chi^2(n)$};
+  \node[udrnode,box] (inexponential) at (-5,0.7)
+    {\distref{exponential}{指数分布}\\[-1pt]$\mathrm{Exp}(1)$};
+  \node[udrnode,box] (innoncentralf) at (-5,-0.7)
+    {\distref{noncentral_f}{非中心 $F$ 分布}\\[-1pt]$F(n_1,n_2,\delta)$};
+  \node[udrnode,box] (int) at (-5,-2.1)
+    {\distref{t}{$t$ 分布}\\[-1pt]$t(n)$};
+  \node[udrnode,box] (outchisquare) at (5,0)
+    {\distref{chi_square}{卡方分布}\\[-1pt]$\chi^2(n)$};
+  \draw[udrin,udrtrans] (inchisquare.east) -- ([yshift=0.255cm]hub.west); % ChisquareF
+  \draw[udrin,udrtrans] (inexponential.east) -- ([yshift=0.085cm]hub.west); % ExponentialF
+  \draw[udrin,udrlimit] (innoncentralf.east) -- ([yshift=-0.085cm]hub.west); % NoncentralfF
+  \draw[udrin,udrtrans] (int.east) -- ([yshift=-0.255cm]hub.west); % TF
+  \draw[udrout,udrlimit] (hub.east) -- (outchisquare.west); % FChisquare
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+1 & \shortstack[l]{\distref{chi_square}{卡方分布}\\$\chi^2(n)$}
+  & \edgeref{ChisquareF}{\texttt{ChisquareF}} & 变换 & 独立 $Q_j\sim\chi^2(n_j)$，$(Q_1/n_1)/(Q_2/n_2)\sim F(n_1,n_2)$. \\
+2 & \shortstack[l]{\distref{exponential}{指数分布}\\$\mathrm{Exp}(1)$}
+  & \edgeref{ExponentialF}{\texttt{ExponentialF}} & 变换 & 独立 $X_1,X_2\sim\mathrm{Exp}(1)$，$X_1/X_2\sim F(2,2)$. \\
+3 & \shortstack[l]{\distref{noncentral_f}{非中心 $F$ 分布}\\$F(n_1,n_2,\delta)$}
+  & \edgeref{NoncentralfF}{\texttt{NoncentralfF}} & 极限 & 固定 $n_1,n_2$，非中心参数 $\delta\downarrow0$，趋于 $F(n_1,n_2)$. \\
+4 & \shortstack[l]{\distref{t}{$t$ 分布}\\$t(n)$}
+  & \edgeref{TF}{\texttt{TF}} & 变换 & $T\sim t(n)$，$T^2\sim F(1,n)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+1 & \shortstack[l]{\distref{chi_square}{卡方分布}\\$\chi^2(n)$}
+  & \edgeref{FChisquare}{\texttt{FChisquare}} & 极限 & 固定 $n_1$，$X_k\sim F(n_1,k)$，则 $k\to\infty$ 时 $n_1X_k\Rightarrow\chi^2(n_1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[出边 1：固定分子自由度的卡方极限]
+\refstepcounter{udredge}\label{edge:FChisquare}
+固定 $n_1$，若 $X_k\sim F(n_1,k)$，则 $n_1X_k\Rightarrow\chi^2(n_1)$.
+\end{proposition}
+\begingroup
+\setlength{\emergencystretch}{2em}
+\begin{proof}
+UDR 讲义 \texttt{FChisquare.pdf} 中用强大数定律处理分母的证明由 Rubén Becerril Borja 于 2014 年 12 月 25 日提供.
+取 $U\sim\chi^2(n_1)$，再取独立于 $U$ 的一列独立标准正态变量 $Z_j$. 对整数 $k$，将所有分母构造在同一概率空间上，得
+\begin{align*}
+ V_k&=\sum_{j=1}^kZ_j^2\sim\chi^2(k),&
+ n_1X_k&\ \stackrel{d}{=}\ \frac{U}{V_k/k},\\
+ V_k/k&\xrightarrow{\rm a.s.}\mathbb E Z_1^2=1,&
+ \frac{U}{V_k/k}&\xrightarrow{\rm a.s.}U .
+\end{align*}
+故 $n_1X_k\Rightarrow\chi^2(n_1)$. 对实数自由度 $k>0$，取 $V_k\sim\chi^2(k)$ 独立于 $U$，也可直接用切比雪夫不等式：
+\begin{align*}
+ \mathbb E(V_k/k)&=1,\qquad \operatorname{Var}(V_k/k)=2/k,\\
+ \Pr(|V_k/k-1|>\varepsilon)&\le\frac{2}{k\varepsilon^2}\longrightarrow0
+ \qquad(\varepsilon>0).
+\end{align*}
+Slutsky 定理给出同一结论. 若省去因子 $n_1$，极限为 $U/n_1$.
+\end{proof}
+\endgroup
+
+\clearpage
+\subsection{对数正态分布}\label{dist:log_normal}
+设 $Z\sim N(0,1)$，$X=\alpha e^{\beta Z}$，其中 $\alpha,\beta>0$. 此时 $\log X=\log\alpha+\beta Z$ 服从正态分布，称 $X$ 服从\newterm{ch08lognormal}{对数正态分布}{lognormal distribution}，记作 $\mathrm{LN}(\alpha,\beta)$. 从 $x$ 回到标准正态坐标 $z=\log(x/\alpha)/\beta$，雅可比为 $dz/dx=1/(\beta x)$，故密度为
+\[
+  f_X(x)=\frac{1}{\beta x\sqrt{2\pi}}
+  \exp\!\left[-\frac{\log^2(x/\alpha)}{2\beta^2}\right],\qquad x>0.
+\]
+参数 $\alpha$ 是中位数，$\beta$ 是对数标准差. 图~\ref{fig:ch08-lognormal-pdf} 中各条曲线在 $1$ 的两侧各有一半面积，峰的位置却随 $\beta$ 而变.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2cm,y=4.5cm,font=\small]
+  \draw[->] (0,0) -- (4.8,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.05) node[above] {$f_X(x)$};
+  \foreach \k in {0,1,2,3,4}
+    \draw (\k,0) -- ++(0,-0.065cm) node[below] {$\k$};
+  % 按对数坐标等距取点，保留靠近零点的上升段.
+  \pgfmathsetmacro{\logmax}{ln(4.5)}
+  \foreach \shapeparam/\pattern in {0.5/solid,1.0/dashed,1.5/densely dotted} {
+    \draw[semithick,\pattern] (0,0) -- plot[domain=-9:\logmax, samples=211]
+      ({exp(\x)},{exp(-\x-(\x/\shapeparam)^2/2)/(\shapeparam*sqrt(2*pi))});
+  }
+  \draw[semithick] (2.7,0.91) -- ++(0.45cm,0) node[right] {$\beta=0.5$};
+  \draw[semithick,dashed] (2.7,0.78) -- ++(0.45cm,0) node[right] {$\beta=1.0$};
+  \draw[semithick,densely dotted] (2.7,0.65) -- ++(0.45cm,0) node[right] {$\beta=1.5$};
+\end{tikzpicture}
+\caption{中位数 $\alpha=1$、对数标准差不同的对数正态密度}\label{fig:ch08-lognormal-pdf}
+\end{figure}
+
+1879 年，盖尔顿指出生命与社会统计中的正量常有按比例衡量的偏差. 把身高加倍与减半看作同样大的相对偏离，比把它们看作相等的长度差更合乎某些问题. 麦卡利斯特在紧接其后的论文中研究几何平均数的误差律. 在对数刻度上，比例偏差转为加性偏差，这就是现代名称「对数正态」的由来.\cite{ch08galton1879,ch08mcalister1879}
+
+从正态曲线读取面积时，把上限 $x$ 也换到对数刻度：
+\begin{align*}
+ \int_0^\infty f_X(t)\,dt
+ &=\int_{-\infty}^{\infty}\phi(v)\,dv=1,\qquad v=\log(t/\alpha)/\beta,\\
+ F_X(x)&=\int_{-\infty}^{\log(x/\alpha)/\beta}\phi(v)\,dv
+ =\Phi\bigl(\log(x/\alpha)/\beta\bigr)\quad(x>0),\\
+ F_X(\alpha)&=\Phi(0)=1/2 .
+\end{align*}
+当 $x\le0$ 时，$F_X(x)=0$. （译注：原分布讲义的密度和中位数均使用 $\alpha$ 作尺度，但其分布函数写作 $\log x-\alpha$. 按同页密度此处须为 $\log x-\log\alpha$.）
+
+正态的指数矩给出 $X$ 的所有实数阶幂矩. 写 $q=e^{\beta^2}$，则
+\begin{align*}
+ m_p&=\alpha^p\mathbb E e^{p\beta Z}=\alpha^p e^{p^2\beta^2/2}
+ =\alpha^p q^{p^2/2},\qquad p\in\mathbb R,\\
+ h&=m_1=\alpha\sqrt q,\qquad
+ m_2/h^2=q,\quad m_3/h^3=q^3,\quad m_4/h^4=q^6 .
+\end{align*}
+把原点矩换成中心矩，公因子 $q-1$ 便显出来：
+\begin{align*}
+ v&=m_2-h^2=h^2(q-1),\\
+ \mu_3/h^3&=q^3-3q+2=(q-1)^2(q+2),\\
+ \mu_4/h^4&=q^6-4q^3+6q-3=(q-1)^2(q^4+2q^3+3q^2-3),\\
+ g_1&=\mu_3/v^{3/2}=(q+2)\sqrt{q-1},\\
+ \beta_2&=\mu_4/v^2=q^4+2q^3+3q^2-3,\qquad \gamma_2=\beta_2-3 .
+\end{align*}
+这些矩都有限，正向指数矩却会发散. 回到标准正态坐标看被积函数，在 $s>0$ 时，
+\begin{align*}
+ M_X(s)&=\frac1{\sqrt{2\pi}}\int_{\mathbb R}
+           \exp\bigl(s\alpha e^{\beta z}-z^2/2\bigr)\,dz,\\
+ s\alpha e^{\beta z}-z^2/2&\longrightarrow+\infty\qquad (z\to+\infty).
+\end{align*}
+因此右尾的被积函数最终大于一个正常数. 对 $s\le0$ 及纯虚指数则有
+\begin{align*}
+ M_X(s)&=\mathbb E e^{sX}\le1\qquad(s\le0),\\
+ \varphi_X(u)&=\mathbb E e^{iu\alpha e^{\beta Z}}
+ =\int_{\mathbb R}e^{iu\alpha e^{\beta z}}\phi(z)\,dz,\qquad u\in\mathbb R .
+\end{align*}
+后一积分绝对收敛，因为复指数的模恒为一.
+
+在原刻度上，$m_2/h^2=e^{\beta^2}$ 决定形状，随后 $h=\alpha e^{\beta^2/2}$ 决定尺度. 对 $m$ 个独立正值观测，用样本矩代入，依次得到
+\begin{align*}
+ \frac{m_2}{h^2}&=q
+   &&\Longrightarrow\quad \widehat q=\frac{\overline{x^2}}{\bar x^2},\\
+ \beta^2&=\log q
+   &&\Longrightarrow\quad \widehat\beta_{\rm MM}^2=\log\widehat q,\\
+ \alpha&=h/\sqrt q
+   &&\Longrightarrow\quad \widehat\alpha_{\rm MM}=\bar x/\sqrt{\widehat q}.
+\end{align*}
+观测不全相等时，$\overline{x^2}>\bar x^2$，矩估计在参数域内唯一. 全相等时，矩方程只给出边界 $\beta=0$.
+
+在对数刻度令 $y_i=\log x_i,\ H=\log\alpha,\ B=\beta^2$. 雅可比对参数没有贡献，因而 $\sum_i y_i,\sum_i y_i^2$ 是该指数族的充分统计量. 将两个得分依次置零，得
+\begin{align*}
+ \ell(H,B)&=-\sum_i\log x_i-\tfrac m2\log(2\pi B)-\tfrac1{2B}\sum_i(y_i-H)^2,\\
+ \partial_H\ell&=m(\bar y-H)/B,\qquad \widehat H=\bar y,\\
+ \partial_B\ell(\bar y,B)&=\frac{\sum_i(y_i-\bar y)^2-mB}{2B^2},\\
+ \widehat\alpha_{\rm ML}&=e^{\bar y},\qquad
+ \widehat\beta_{\rm ML}^2=m^{-1}\sum_i(y_i-\bar y)^2 .
+\end{align*}
+对数观测不全相等时，最后一个得分从正变负，给出极大点. 全相等时，似然随 $B\downarrow0$ 无界. 当 $m>1$ 时，将方差估计的分母改为 $m-1$ 即得无偏估计. 几何均值则是 $\alpha$ 的中位无偏估计，因为
+\begin{align*}
+ \bar Y&\sim N(H,B/m),\qquad \Pr(e^{\bar Y}\le\alpha)=\Phi(0)=1/2,\\
+ \mathbb E e^{\bar Y}&=e^{H+B/(2m)}=\alpha e^{B/(2m)} .
+\end{align*}
+
+对数将独立正量的乘积化为独立变量的和，这给出 UDR 的\badgeref{LognormalP}{\badgetag{P}} 性质.
+
+\begin{proposition}[乘积闭合性]
+\refstepcounter{udrbadge}\label{badge:LognormalP}
+设 $X_i\sim\mathrm{LN}(\alpha_i,\beta_i)$ 相互独立，$i=1,\ldots,k$. 按原站的尺度记法，其乘积满足
+\begin{align*}
+ \prod_{i=1}^k X_i&\sim\mathrm{LN}\!\left(\prod_{i=1}^k\alpha_i,\sqrt{\sum_{i=1}^k\beta_i^2}\right).
+\end{align*}
+\end{proposition}
+\begin{proof}
+令 $Y_i=\log X_i$，各 $Y_i$ 仍相互独立. 记 $A=\prod_i\alpha_i,\ B^2=\sum_i\beta_i^2$，取 $B>0$. 逐个变回对数坐标并将特征函数相乘，得
+\begin{align*}
+ f_{Y_i}(v)&=e^v f_{X_i}(e^v)=\beta_i^{-1}\phi((v-\log\alpha_i)/\beta_i),\\
+ \varphi_{\sum_i Y_i}(u)&=\prod_i\exp(iu\log\alpha_i-u^2\beta_i^2/2)
+ =\exp(iu\log A-u^2 B^2/2).
+\end{align*}
+故 $\sum_iY_i\sim N(\log A,B^2)$. 对任意 $y>0$，
+\begin{align*}
+ \Pr\!\left(\prod_i X_i\le y\right)&=\Pr\!\left(\sum_iY_i\le\log y\right)
+ =\Phi\!\left(\frac{\log(y/A)}B\right).
+\end{align*}
+两个因子的情形也可直接求乘积密度. 令 $t=X_2$，反变换 $(y,t)\mapsto(y/t,t)$ 的雅可比为 $1/t$. 写 $z=\log(y/A),\ v=\log(t/\alpha_2)$，得
+\begin{align*}
+ f_{X_1X_2}(y)&=\int_0^\infty f_{X_1}(y/t)f_{X_2}(t)\,\frac{dt}{t}\\
+ &=\frac1{2\pi y\beta_1\beta_2}\int_{\mathbb R}
+ \exp\!\left[-\frac{(z-v)^2}{2\beta_1^2}-\frac{v^2}{2\beta_2^2}\right]\,dv .
+\end{align*}
+对 $v$ 配方，积分就只剩一个平移过的高斯积分：
+\begin{align*}
+ \frac{(z-v)^2}{\beta_1^2}+\frac{v^2}{\beta_2^2}
+ &=\frac{B^2}{\beta_1^2\beta_2^2}\left(v-\frac{\beta_2^2 z}{B^2}\right)^2+\frac{z^2}{B^2},\\
+ f_{X_1X_2}(y)&=\frac{e^{-z^2/(2B^2)}}{2\pi y\beta_1\beta_2}
+                 \frac{\sqrt{2\pi}\,\beta_1\beta_2}{B}
+ =\frac{\phi(z/B)}{yB}.
+\end{align*}
+由上式直接可见对数正态族对独立乘积封闭.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}
+\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.7cm,align=center,minimum height=1.1cm}]
+  \node[udrcenter,box] (hub) at (2.5,0)
+    {对数正态分布\\[-1pt]$\mathrm{LN}(\alpha,\beta)$};
+  \node[udrnode,box] (ingeneralizedgamma) at (-2.5,0.7)
+    {\distref{generalized_gamma}{广义伽马分布}\\[-1pt]$\mathrm{GG}(\alpha,\beta,\gamma)$};
+  \node[udrnode,box] (innormal) at (-2.5,-0.7)
+    {\distref{normal}{正态分布}\\[-1pt]$N(\mu,\sigma^2)$};
+  \draw[udrin,udrlimit] (ingeneralizedgamma.east) -- ([yshift=0.085cm]hub.west); % GeneralizedgammaLognormal
+  \draw[udrin,udrtrans] (innormal.east) -- ([yshift=-0.085cm]hub.west); % NormalLognormal
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+1 & \shortstack[l]{\distref{generalized_gamma}{广义伽马分布}\\$\mathrm{GG}(\alpha,\beta,\gamma)$}
+  & \edgeref{GeneralizedgammaLognormal}{\texttt{GeneralizedgammaLognormal}} & 极限 & 形状 $\beta\to\infty,\ \gamma\downarrow0$，$\gamma^2\beta\to1/s^2$，$\alpha\beta^{1/\gamma}\to m>0$，极限为 $\mathrm{LN}(m,s)$. \\
+2 & \shortstack[l]{\distref{normal}{正态分布}\\$N(\mu,\sigma^2)$}
+  & \edgeref{NormalLognormal}{\texttt{NormalLognormal}} & 变换 & $Y=e^X$，中位数 $e^\mu$，对数标准差 $\sigma$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+（译注：广义伽马边的未完讲义还写有 $\alpha\to\infty$，这与其余条件矛盾. 若 $G=(X/\alpha)^\gamma\sim\mathrm{Ga}(\beta,1)$，则 $\sqrt\beta\log(G/\beta)\Rightarrow N(0,1)$，因 $(G-\beta)/\sqrt\beta\Rightarrow N(0,1)$ 且 $\log(1+v)/v\to1$. 将 $\log X$ 写作 $\log(\alpha\beta^{1/\gamma})+\log(G/\beta)/\gamma$，即得表中极限. 这要求 $\alpha\to0$.）
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+\multicolumn{5}{@{}l}{原图未列直接出边.}\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\paragraph{逆向对数变换}
+反过来，若 $X\sim\mathrm{LN}(\alpha,\beta)$，则 $\log X\sim N(\log\alpha,\beta^2)$，换元所用的雅可比 $e^y$ 也见于\badgeref{LognormalP}{乘积闭合性的证明}. 主图仅单向绘制从正态取指数的方向.
+
+\clearpage
+\subsection{卡分布}\label{dist:chi}
+取 $n$ 个相互独立的标准正态变量 $Z_1,\ldots,Z_n$. 向量 $(Z_1,\ldots,Z_n)$ 到原点的距离 $R=(\sum_{i=1}^n Z_i^2)^{1/2}$ 服从\newterm{ch08chi}{卡分布}{chi distribution}，记作 $R\sim\chi(n)$. 写 $a=n/2$，它的密度为
+\[
+  f_R(r)=\frac{2^{1-a}}{\Gamma(a)}r^{n-1}e^{-r^2/2},\qquad r>0.
+\]
+UDR 取 $n=1,2,\ldots$. 这个密度公式对所有实数 $n>0$ 都有意义，支撑为 $[0,\infty)$. 在一维，长度就是标准正态变量的绝对值，密度从原点起递减. 图~\ref{fig:ch08-chi-pdf} 中的另外两条曲线分别在 $r=1$ 和 $r=\sqrt3$ 处达到峰值.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.9cm,y=4.8cm,font=\small]
+  \draw[->] (0,0) -- (4.8,0) node[right] {$r$};
+  \draw[->] (0,0) -- (0,0.9) node[above] {$f_R(r)$};
+  \foreach \k in {0,1,2,3,4}
+    \draw (\k,0) -- ++(0,-0.018) node[below] {$\k$};
+  \draw[semithick] plot[domain=0:4.5, samples=120] (\x,{sqrt(2/pi)*exp(-\x*\x/2)});
+  \draw[semithick,dashed] plot[domain=0:4.5, samples=120] (\x,{\x*exp(-\x*\x/2)});
+  \draw[semithick,densely dotted] plot[domain=0:4.5, samples=120] (\x,{0.5*\x*\x*\x*exp(-\x*\x/2)});
+  \draw[semithick] (3.1,0.78) -- ++(0.42,0) node[right] {$n=1$};
+  \draw[semithick,dashed] (3.1,0.68) -- ++(0.42,0) node[right] {$n=2$};
+  \draw[semithick,densely dotted] (3.1,0.58) -- ++(0.42,0) node[right] {$n=4$};
+\end{tikzpicture}
+\caption{一维、二维和四维标准正态向量的长度密度}\label{fig:ch08-chi-pdf}
+\end{figure}
+
+麦克斯韦在 1860 年讨论气体中弹性粒子的速度. 三个相互独立、具有相同正态误差律的速度分量，合成为一个非负速率. 若分量标准差为 $\sigma$，速率除以 $\sigma$ 即服从 $\chi(3)$. 因而三维情形称麦克斯韦速率分布. 一般维数的名称「卡」对应长度与平方长度 $\chi^2$ 的关系.\cite{ch08maxwell1860}
+
+在密度积分中令 $t=r^2/2$. 因 $dt=r\,dr$，长度的幂就化为伽马积分中的幂：
+\begin{align*}
+  r^{n-1}\,dr&=(2t)^{a-1}\,dt,\\
+  \int_0^\infty f_R(r)\,dr&=\frac1{\Gamma(a)}\int_0^\infty t^{a-1}e^{-t}\,dt=1,\\
+  F_R(r)&=\frac1{\Gamma(a)}\int_0^{r^2/2}t^{a-1}e^{-t}\,dt=P(a,r^2/2),\qquad r>0.
+\end{align*}
+当 $r\le0$ 时，$F_R(r)=0$. 为求 $p$ 阶矩，在同一积分中乘上 $r^p=(2t)^{p/2}$，便有
+\begin{align*}
+  m_p=\mathbb E R^p
+    &=\frac{2^{p/2}}{\Gamma(a)}\int_0^\infty t^{a+p/2-1}e^{-t}\,dt
+      =2^{p/2}\frac{\Gamma(a+p/2)}{\Gamma(a)},\qquad p>-n.
+\end{align*}
+当 $p\le-n$ 时，积分在原点发散. 利用 $\Gamma(x+1)=x\Gamma(x)$ 可少算一半的伽马函数值：
+\begin{align*}
+  m_{p+2}&=2(a+p/2)m_p=(n+p)m_p,\\
+  m_1&=\sqrt2\,\frac{\Gamma(a+1/2)}{\Gamma(a)}=:h,\qquad m_2=nm_0=n,\\
+  m_3&=(n+1)h,\qquad m_4=(n+2)n.
+\end{align*}
+将 $R-h$ 的幂展开，方差、偏度和两种峰度便都可用 $h$ 和 $n$ 表示：
+\begin{align*}
+  v&=m_2-h^2=n-h^2,\\
+  \mu_3&=m_3-3hm_2+2h^3=h(1-2v),\\
+  \mu_4&=m_4-4hm_3+6h^2m_2-3h^4=n(n+2)+(2n-4)h^2-3h^4,\\
+  g_1&=\frac{h(1-2v)}{v^{3/2}},\qquad
+  \beta_2=\frac{n(n+2)+(2n-4)h^2-3h^4}{v^2},\qquad \gamma_2=\beta_2-3.
+\end{align*}
+对中心化矩母函数取对数，二次项的平方也会贡献四次项. 比较系数可得
+\begin{align*}
+  \log\mathbb E e^{s(R-h)}
+    &=\frac{v}{2}s^2+\frac{\mu_3}{6}s^3
+      +\frac{\mu_4-3v^2}{24}s^4+O(s^5),\\
+  \kappa_1&=h,\qquad \kappa_2=v,\qquad
+  \kappa_3=\mu_3,\qquad \kappa_4=\mu_4-3v^2.
+\end{align*}
+
+把各阶矩除以阶乘，就可写出矩母函数的幂级数. 为说明级数可逐项积分，对任意复数 $w$ 注意到
+\begin{align*}
+  |w|r&\le r^2/4+|w|^2,\\
+  e^{|w|r}f_R(r)&\le\frac{2^{1-a}e^{|w|^2}}{\Gamma(a)}\,r^{n-1}e^{-r^2/4}.
+\end{align*}
+右侧在零点附近及无穷远处均可积. 因而下列级数处处绝对收敛，同一个整函数在实轴和虚轴上给出两种变换：
+\begin{align*}
+  H(w)&=\mathbb E e^{wR}=\sum_{j=0}^\infty\frac{m_jw^j}{j!}
+       =\sum_{j=0}^\infty\frac{2^{j/2}\Gamma(a+j/2)}{j!\,\Gamma(a)}\,w^j,\\
+  M_R(s)&=H(s),\qquad \varphi_R(u)=H(iu),\qquad s,u\in\mathbb R.
+\end{align*}
+
+若只观察到 $m$ 个独立同分布的长度 $r_i>0$，怎样估计维数？由二阶矩 $m_2=n$ 便有
+\begin{align*}
+  \widehat n_{\rm MM}&=\frac1m\sum_{i=1}^m r_i^2,\qquad
+  \mathbb E\!\left[\frac1m\sum_{i=1}^m R_i^2\right]=\frac1m\sum_{i=1}^m n=n.
+\end{align*}
+这是无偏的矩估计，其值可以是非整数. 若须按整数报告，取整方式取决于所用的损失函数.
+再记 $T=\sum_i\log r_i$，将联合密度按参数分解，得到
+\begin{align*}
+  L(n)&=\left(\frac{2^{1-n/2}}{\Gamma(n/2)}\right)^m
+        \exp[(n-1)T]\exp\!\left(-\tfrac12\sum_i r_i^2\right),\\
+  \ell(n)&=m(1-n/2)\log2-m\log\Gamma(n/2)+(n-1)T-\tfrac12\sum_i r_i^2.
+\end{align*}
+因子分解给出充分统计量 $T$. 在连续参数域 $n>0$ 中，取对数似然的前两阶导数：
+\begin{align*}
+  \ell'(n)&=T-\tfrac m2[\log2+\psi(n/2)],\\
+  \ell''(n)&=-\tfrac m4\psi_1(n/2)<0,\qquad
+  \psi(\widehat n_{\rm ML}/2)=2T/m-\log2.
+\end{align*}
+由于 $\psi$ 从 $-\infty$ 严格增至 $+\infty$，连续模型有唯一的极大似然解. 在 UDR 的整数模型中，比较连续解两侧相邻正整数的似然即可；连续解小于 $1$ 时取 $1$.
+
+UDR 图中卡分布没有性质徽章. 对\edgeref{ChisquareChi}{卡方变量开平方}，得到自由度相同的卡分布. 在一维情形，直接对\edgeref{StandardnormalChi}{标准正态变量取绝对值}也能得到这一分布.
+
+\par\medskip\Needspace{12\baselineskip}
+\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.7cm,align=center,minimum height=1.1cm}]
+  \node[udrcenter,box] (hub) at (2.5,0) {卡分布\\[-1pt]$\chi(n)$};
+  \node[udrnode,box] (inchisquare) at (-2.5,0.7)
+    {\distref{chi_square}{卡方分布}\\[-1pt]$\chi^2(n)$};
+  \draw[udrin,udrtrans] (inchisquare.east) -- ([yshift=0.085cm]hub.west); % ChisquareChi
+  \node[udrnode,box] (instandardnormal) at (-2.5,-0.7)
+    {\distref{standard_normal}{标准正态分布}\\[-1pt]$N(0,1)$};
+  \draw[udrin,udrtrans] (instandardnormal.east) -- ([yshift=-0.085cm]hub.west); % StandardnormalChi
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+1 & \shortstack[l]{\distref{chi_square}{卡方分布}\\$\chi^2(n)$}
+  & \edgeref{ChisquareChi}{\texttt{ChisquareChi}}
+  & 变换 & $Q\sim\chi^2(n)$，$\sqrt Q\sim\chi(n)$. \\
+2 & \shortstack[l]{\distref{standard_normal}{标准正态分布}\\$N(0,1)$}
+  & \edgeref{StandardnormalChi}{\texttt{StandardnormalChi}}
+  & 变换 & $|Z|\sim\chi(1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+\paragraph{逆向平方变换}
+反过来，若 $R\sim\chi(n)$，则对 $Q=R^2$ 和 $q>0$ 有
+\begin{align*}
+  f_Q(q)&=\frac{f_R(\sqrt q)}{2\sqrt q}
+          =\frac{q^{n/2-1}e^{-q/2}}{2^{n/2}\Gamma(n/2)}=f_{\chi^2(n)}(q).
+\end{align*}
+这是开平方的逆变换，原图未列为直接出边.
+
+\clearpage
+\subsection{伽马–正态分布}\label{dist:gamma_normal}
+把总体均值 $\Theta$ 与精度 $\Lambda$ 一起看作随机变量. 设 $\Lambda\sim\mathrm{Ga}(a,b)$，其中 $a,b>0$ 分别为形状和率，给定 $\Lambda=\lambda$ 时，$\Theta\sim N(h,1/(\kappa\lambda))$，其中 $h\in\mathbb R,\ \kappa>0$. 称 $(\Theta,\Lambda)$ 服从\newterm{ch08gammanormal}{伽马–正态分布}{normal-gamma distribution}. 将条件密度乘以精度的边缘密度，得到联合密度
+\[
+ p(y,\lambda)=\sqrt{\kappa\lambda}\,\phi\bigl((y-h)\sqrt{\kappa\lambda}\bigr)\,
+ \frac{b^a}{\Gamma(a)}\lambda^{a-1}e^{-b\lambda},\qquad y\in\mathbb R,\quad\lambda>0.
+\]
+固定 $\lambda$ 来看 $\Theta$，各条条件密度的中心都在 $h$. 精度变为原来的四倍，标准差便减半，如图~\ref{fig:ch08-gammanormal-slices} 所示.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.2cm,y=4.8cm,font=\small]
+  \draw[->] (-4.5,0) -- (4.5,0) node[right] {$\theta$};
+  \draw[->] (0,0) -- (0,0.9) node[above] {$f_{\Theta\mid\Lambda}(\theta\mid\lambda)$};
+  \foreach \k in {-4,-2,0,2,4}
+    \draw (\k,0) -- ++(0,-0.065cm) node[below] {$\k$};
+  \draw[semithick,densely dotted] plot[domain=-4.2:4.2, samples=120] (\x,{sqrt(0.5/(2*pi))*exp(-0.5*\x*\x/2)});
+  \draw[semithick,dashed] plot[domain=-4.2:4.2, samples=120] (\x,{sqrt(1.5/(2*pi))*exp(-1.5*\x*\x/2)});
+  \draw[semithick] plot[domain=-4.2:4.2, samples=120] (\x,{sqrt(4/(2*pi))*exp(-4*\x*\x/2)});
+  \draw[semithick,densely dotted] (2,0.77) -- ++(0.45cm,0) node[right] {$\lambda=0.5$};
+  \draw[semithick,dashed] (2,0.65) -- ++(0.45cm,0) node[right] {$\lambda=1.5$};
+  \draw[semithick] (2,0.53) -- ++(0.45cm,0) node[right] {$\lambda=4$};
+\end{tikzpicture}
+\caption{取 $h=0,\ \kappa=1$ 时，给定精度的三条条件正态密度}\label{fig:ch08-gammanormal-slices}
+\end{figure}
+
+赖法与施莱弗在 1961 年的《应用统计决策理论》中研究了均值和过程精度同时未知时的正态共轭分析. 把两种不确定性分别写成条件正态与边缘伽马，就能在新观测到来后只更新四个数. 文献也称此族为正态–伽马，其二元联合结构详见 Forbes 等第四版第 112 页.\cite{ch08raiffa1961,ch08forbes2011}
+
+手册以均值和标准差 $(\mu,\sigma)$ 为变量，精度为 $\Lambda=\sigma^{-2}$. 其参数 $(\mu_0,\tau,\nu,s^2)$ 对应 $h=\mu_0,\ \kappa=\tau,\ a=\nu/2,\ b=\nu s^2/2$. 这里形状、率为 $(a,b)$ 的伽马分布，按原站的尺度、形状记法为 $(1/b,a)$. 记精度密度为 $g(\lambda)=b^a\lambda^{a-1}e^{-b\lambda}/\Gamma(a)$. 若改以标准差为纵坐标，雅可比给出
+\begin{align*}
+ \left|\frac{d\lambda}{d\sigma}\right|&=2\sigma^{-3},\\
+ p_{\Theta,\sigma}(y,\sigma)&=p(y,\sigma^{-2})\,2\sigma^{-3}\\
+ &=\frac{\sqrt\kappa}{\sqrt{2\pi}\sigma}e^{-\kappa(y-h)^2/(2\sigma^2)}
+   \frac{2b^a}{\Gamma(a)}\sigma^{-2a-1}e^{-b/\sigma^2},\qquad \sigma>0 .
+\end{align*}
+具有逆伽马边缘的是方差 $\sigma^2$，取平方根才得到标准差. （译注：原边讲义把联合核写成单变量 $f(x)$，幂上又出现未定义的 $\omega$. 由雅可比，$b$ 的幂须为 $a=\nu/2$.）
+
+在精度坐标中，固定 $\lambda$ 对均值积分，每条条件正态曲线下的面积都为一. 先令 $z=(y-h)\sqrt{\kappa\lambda}$，再令 $t=b\lambda$，得
+\begin{align*}
+ \int_{\mathbb R}p(y,\lambda)\,dy&=g(\lambda)\int_{\mathbb R}\phi(z)\,dz=g(\lambda),\\
+ \int_0^\infty g(\lambda)\,d\lambda
+ &=\frac1{\Gamma(a)}\int_0^\infty t^{a-1}e^{-t}\,dt=1 .
+\end{align*}
+若内层积分只到 $y$，外层积分只到 $l>0$，所得矩形的概率为
+\begin{align*}
+ F(y,l)&=\int_0^l\int_{-\infty}^y p(v,\lambda)\,dv\,d\lambda\\
+ &=\int_0^l g(\lambda)\Phi\bigl((y-h)\sqrt{\kappa\lambda}\bigr)\,d\lambda .
+\end{align*}
+当 $l\le0$ 时，$F(y,l)=0$.
+
+两个坐标有各自的边缘矩. 在精度密度中乘以 $\lambda^p$，得到
+\begin{align*}
+ \mathbb E\Lambda^p&=\frac{b^{-p}}{\Gamma(a)}\int_0^\infty t^{a+p-1}e^{-t}\,dt
+ =b^{-p}\frac{\Gamma(a+p)}{\Gamma(a)},\qquad p>-a,\\
+ \log\mathbb E e^{t\Lambda}&=-a\log(1-t/b),\qquad t<b,\\
+ K_j&=\left.\frac{d^j}{dt^j}\log\mathbb E e^{t\Lambda}\right|_{t=0}
+ =\frac{a(j-1)!}{b^j}\qquad (j\ge1).
+\end{align*}
+从这些累积量可读出精度的均值、方差和标准化形状：
+\begin{align*}
+ \mathbb E\Lambda&=K_1=a/b,\qquad v_\Lambda=K_2=a/b^2,\\
+ g_1&=K_3/K_2^{3/2}=2/\sqrt a,\qquad
+ \beta_2=(K_4+3K_2^2)/K_2^2=3+6/a,\qquad \gamma_2=6/a .
+\end{align*}
+再取与 $\Lambda$ 独立的 $Z\sim N(0,1)$，写成 $\Theta=h+Z/\sqrt{\kappa\Lambda}$. 这里应当用精度的负阶矩：
+\begin{align*}
+ \mathbb E|\Theta-h|^p&=\kappa^{-p/2}\mathbb E|Z|^p\,\mathbb E\Lambda^{-p/2}\\
+ &=\left(\frac b\kappa\right)^{p/2}\mathbb E|Z|^p\,
+   \frac{\Gamma(a-p/2)}{\Gamma(a)},\qquad 0<p<2a .
+\end{align*}
+当 $p\ge2a$ 时，积分在精度的零端发散. 利用关于 $h$ 的对称性及 $\mathbb EZ^2=1,\ \mathbb EZ^4=3$，得到
+\begin{align*}
+ \mathbb E\Theta&=h\quad(a>1/2),&
+ v_\Theta&=\frac{b}{\kappa(a-1)}\quad(a>1),\\
+ g_1&=0\quad(a>3/2),&
+ \mu_4&=\frac{3b^2}{\kappa^2(a-1)(a-2)}\quad(a>2),\\
+ \beta_2&=\mu_4/v_\Theta^2=\frac{3(a-1)}{a-2},&
+ \gamma_2&=\beta_2-3=\frac3{a-2}\quad(a>2).
+\end{align*}
+这些偏度与峰度分别描述一个坐标. 当 $a>1$ 时，$\mathbb E(\Theta-h\mid\Lambda)=0$ 给出 $\operatorname{Cov}(\Theta,\Lambda)=0$，而条件方差 $1/(\kappa\Lambda)$ 随精度改变，两坐标仍然相依.
+
+把条件正态的特征函数对精度取平均，复指数的模至多为一，得到
+\begin{align*}
+ \varphi(u,v)&=\mathbb E\bigl[e^{iv\Lambda}\mathbb E(e^{iu\Theta}\mid\Lambda)\bigr]\\
+ &=e^{iuh}\int_0^\infty e^{ivl-u^2/(2\kappa l)}g(l)\,dl .
+\end{align*}
+换成实指数，精度接近零的部分便决定矩母函数能否存在：
+\begin{align*}
+ M(s,t)&=\mathbb E\bigl[e^{t\Lambda}\mathbb E(e^{s\Theta}\mid\Lambda)\bigr]\\
+ &=\frac{b^ae^{sh}}{\Gamma(a)}\int_0^\infty l^{a-1}
+   \exp\!\left[-(b-t)l+\frac{s^2}{2\kappa l}\right]\,dl,\\
+ M(0,t)&=(1-t/b)^{-a}\quad(t<b).
+\end{align*}
+当 $s\ne0$ 时，令 $r=1/l$，零端的积分变成在无穷远按 $e^{s^2r/(2\kappa)}r^{-a-1}$ 增长的积分. 当 $s=0,\ t\ge b$ 时，积分在无穷远发散. 因而联合矩母函数只在上述半条直线上有限.
+
+可估计哪些参数，取决于记录了哪些量. 若记录正态样本 $x_1,\ldots,x_m$，令 $A=\sum_i(x_i-\bar x)^2>0$，则待估参数为总体均值与精度：
+\begin{align*}
+ \ell(\mu,\lambda)&=\tfrac m2\log\lambda-\tfrac\lambda2[A+m(\mu-\bar x)^2]+\text{常数},\\
+ \widehat\mu&=\bar x,\qquad \partial_\lambda\ell(\bar x,\lambda)=m/(2\lambda)-A/2,\qquad
+ \widehat\lambda=m/A .
+\end{align*}
+贝叶斯更新见\edgeref{NormalGammanormal}{伽马–正态共轭构造}. 若要拟合联合分布的四个超参数，以下假设记录了 $m$ 对独立完整的 $(y_i,l_i)$，其中 $l_i>0$.
+
+先用精度的样本均值 $L=\bar l$ 和样本方差 $V=m^{-1}\sum_i(l_i-L)^2$ 匹配头两个矩，再用条件矩估计 $h,\kappa$：
+\begin{align*}
+ L&=\widetilde a/\widetilde b,\qquad V=\widetilde a/\widetilde b^2,
+ &\widetilde a&=L^2/V,\qquad \widetilde b=L/V\quad(V>0),\\
+ \mathbb E(\Lambda\Theta)&=h\,\mathbb E\Lambda,
+ &\widetilde h&=h_w=\frac{\sum_i l_i y_i}{\sum_i l_i},\\
+ \mathbb E[\Lambda(\Theta-h)^2]&=1/\kappa,
+ &\widetilde\kappa&=m/D_w,\qquad D_w=\sum_i l_i(y_i-h_w)^2>0 .
+\end{align*}
+这些加权矩对每个 $a>0$ 均存在，包括 $\Theta$ 的边缘方差发散的情形.
+
+将各对观测的密度相乘并取对数，略去与参数无关的常数，得
+\begin{align*}
+ \ell={}&m[a\log b-\log\Gamma(a)]+(a-1)\sum_i\log l_i-b\sum_i l_i\\
+ &+\tfrac m2\log\kappa+\tfrac12\sum_i\log l_i-\tfrac\kappa2\sum_i l_i(y_i-h)^2 .
+\end{align*}
+展开平方可见 $\sum_i\log l_i,\sum_i l_i,\sum_i l_i y_i,\sum_i l_i y_i^2$ 充分. 它们的自然系数依次为 $a-1/2,-b-\kappa h^2/2,\kappa h,-\kappa/2$. 条件正态部分的两个得分依次给出
+\begin{align*}
+ \partial_h\ell&=\kappa\sum_i l_i(y_i-h),&\widehat h&=h_w,\\
+ \partial_\kappa\ell(h_w,\kappa)&=\frac m{2\kappa}-\frac{D_w}{2},
+ &\widehat\kappa&=m/D_w .
+\end{align*}
+加权平方和在 $h_w$ 唯一取到最小值. 当 $D_w>0$ 时，关于 $\kappa$ 的二阶导数 $-m/(2\kappa^2)$ 为负，故条件极大点唯一. 对伽马部分先解率，再解形状：
+\begin{align*}
+ \partial_b\ell&=ma/b-mL,\qquad b(a)=a/L,\\
+ \partial_a\ell&=m\log b-m\psi(a)+\sum_i\log l_i,\\
+ \log\widehat a-\psi(\widehat a)&=\log L-\overline{\log l},\qquad
+ \widehat b=\widehat a/L .
+\end{align*}
+精度观测不全相等时，由对数的严格凹性，右端为正. 令 $H(a)=\log a-\psi(a)$，检查形状方程的两个端点：
+\begin{align*}
+ H'(a)&=1/a-\psi_1(a)<0,\\
+ H(a)&=\log a-\psi(1+a)+1/a\longrightarrow+\infty\quad(a\downarrow0),\\
+ H(a)&=1/(2a)+O(a^{-2})\longrightarrow0\quad(a\to\infty).
+\end{align*}
+剖面得分只从正到负变号一次，二分法即可求出唯一根. 已知 $a$ 时，其余三项均有闭式估计. 若 $l_i$ 全相同，伽马边缘可向该点集中而无有限峰. 若 $D_w=0$，条件正态似然随 $\kappa\to\infty$ 无界.
+
+UDR 将此二元分布列在连续分布一栏，未标注性质徽章. 指入它的箭头给出均值与精度的共轭先验.
+
+\par\medskip\Needspace{12\baselineskip}
+\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.7cm,align=center,minimum height=1.1cm}]
+  \node[udrcenter,box] (hub) at (2.5,0)
+    {伽马–正态分布\\[-1pt]$(\Theta,\Lambda)$};
+  \node[udrnode,box] (innormal) at (-2.5,0)
+    {\distref{normal}{正态分布}\\[-1pt]$N(\mu,\sigma^2)$};
+  \draw[udrin,udrbayes] (innormal.east) -- (hub.west); % NormalGammanormal
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+1 & \shortstack[l]{\distref{normal}{正态分布}\\$N(\mu,\sigma^2)$}
+  & \edgeref{NormalGammanormal}{\texttt{NormalGammanormal}} & 贝叶斯 & 精度服从伽马分布，给定精度时均值服从正态分布，二者组成共轭先验. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 关系讲义 & 类型 & 条件与结论 \\ \midrule
+\multicolumn{5}{@{}l}{原图未列直接出边.}\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\paragraph{边缘化与原图的范围}
+联合分布消去 $\Lambda$ 后得到的 $t(2a)$ 是标准化变量 $(\Theta-h)\sqrt{a\kappa/b}$ 的分布，消去 $\Theta$ 后留下的是精度的伽马边缘. 读图时应始终说明积分掉了哪个随机参数.
+
+\clearpage
+\subsection{本章知识网络综合与抽样分布大统一}\label{sec:ch08-synthesis}
+
+设两位实验者分别保留了同一批测量值的均值与残差. 在正态模型下，这两部分信息相互独立. 在样本空间里，均值由一个固定方向的投影给出，另外 $m-1$ 个彼此正交的坐标恰好容纳全部残差.
+
+\begin{theorem}[正态样本的正交分解]\label{thm:ch08-sampling}
+设 $m\ge2$，$X_1,\ldots,X_m$ 独立同服从 $N(\mu,\sigma^2)$，并置 $S^2=\sum_i(X_i-\bar X)^2/(m-1)$. 则
+\begin{align*}
+ \bar X&\sim N(\mu,\sigma^2/m),&
+ Q=\frac{(m-1)S^2}{\sigma^2}&\sim\chi^2(m-1),&
+ \bar X&\ \text{与}\ Q\ \text{独立}.
+\end{align*}
+特别地，$\sqrt{m-1}\,S/\sigma\sim\chi(m-1)$，且 $\sqrt m(\bar X-\mu)/S\sim t(m-1)$.
+\end{theorem}
+\begingroup
+\setlength{\emergencystretch}{2em}
+\begin{proof}
+令 $Z_i=(X_i-\mu)/\sigma$. 在 $\mathbb R^m$ 取第一行向量 $e_0=(1,\ldots,1)/\sqrt m$，其余各行取赫尔默特对比
+\begin{align*}
+ e_j&=(\underbrace{1,\ldots,1}_{j},-j,0,\ldots,0)/\sqrt{j(j+1)},\qquad 1\le j<m .
+\end{align*}
+各 $e_j$ 的分量和为零（$j\ge1$），范数平方为 $(j+j^2)/[j(j+1)]=1$. 若 $0<j<k$，$e_k$ 在 $e_j$ 的支撑上为常数，故内积为零. 这些行构成正交矩阵 $H$. 置 $W=HZ$，则 $|\det H|=1$，$\|H^{\mathsf T}w\|^2=\|w\|^2$. 雅可比公式给出
+\begin{align*}
+ f_W(w)=(2\pi)^{-m/2}\exp(-\|w\|^2/2)=\prod_{j=0}^{m-1}\phi(w_j).
+\end{align*}
+因此所有 $W_j$ 独立标准正态. 第一坐标是 $W_0=\sqrt m(\bar X-\mu)/\sigma$. 平方范数之差为
+\begin{align*}
+ \sum_{j=1}^{m-1}W_j^2
+ &=\sum_i(X_i-\mu)^2/\sigma^2-m(\bar X-\mu)^2/\sigma^2\\
+ &=\sum_i(X_i-\bar X)^2/\sigma^2=Q .
+\end{align*}
+所以 $Q$ 是独立于 $W_0$ 的 $m-1$ 个标准正态的平方和. 对 $Q$ 开平方得卡分布. 取 $W_0/\sqrt{Q/(m-1)}$ 得所述 $t$ 比值. 由于 $Q>0$ 几乎处处，分母有定义.
+\end{proof}
+\endgroup
+
+这是\newterm{ch08cochran}{科克伦定理}{Cochran's theorem}在秩为 $1$ 和 $m-1$ 的两个投影上的情形. 更一般地，把正交坐标分成互不相交、大小分别为 $r_j$ 的若干组，各组平方和独立且分别为 $\chi^2(r_j)$. 取各正交子空间的一组标准正交基，上述密度分解原封适用. 方差分析用的就是这种按子空间分配自由度的方法.\cite{ch08cochran1934}
+
+现在另取两组独立正态样本，容量为 $m_1,m_2\ge2$，方差为 $\sigma_1^2,\sigma_2^2$. 各自作上面的正交变换，两个残差平方和仍独立，故
+\begin{align*}
+ \frac{S_1^2/S_2^2}{\sigma_1^2/\sigma_2^2}
+ =\frac{Q_1/(m_1-1)}{Q_2/(m_2-1)}\sim F(m_1-1,m_2-1).
+\end{align*}
+例如，四次独立读数为 $9,10,10,11$ 时，$\bar x=10$、残差平方和为 $2$. 方差的极大似然估计是 $2/4$，均值推断所用的无偏方差估计是 $2/3$. 检验 $\mu=9$ 时得到观测值 $2(10-9)/\sqrt{2/3}=\sqrt6$，应与 $t(3)$ 比较. 少掉的那一个自由度正是存储均值的坐标.
+
+\paragraph{沿图选择运算}
+从正态样本向下看，左边把样本均值标准化，右边把残差平方和标准化. 汇入 $t$ 的两根箭头表示共同构造一个比值. 构造 $F$ 比值只需两个独立的卡方变量，各除以自身自由度后再相除. 比较两个总体的方差时，独立性来自两组样本. 同一正态样本也能给出独立的正交分量：$m\ge3$ 时，两个残差坐标给出 $W_1^2/W_2^2\sim F(1,1)$. 将均值坐标与残差均方构成的 $t$ 统计量平方，则得到 $F(1,m-1)$ 分布. 从正态样本向两侧看，向左引入未知参数的先验，向右用指数变换改变观测刻度.
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.7cm,align=center,minimum height=1.1cm},
+              op/.style={font=\scriptsize,inner sep=2pt}]
+  \node[udrcenter,box] (normal) at (0,4.2)
+    {\distref{normal}{正态样本}\\[-1pt]$X_i\sim N(\mu,\sigma^2)$};
+  \node[udrnode,box] (gamma) at (-5.1,4.2)
+    {\distref{gamma_normal}{伽马–正态分布}\\[-1pt]$(\Theta,\Lambda)$};
+  \node[udrnode,box] (logn) at (5.1,4.2)
+    {\distref{log_normal}{对数正态分布}\\[-1pt]$\mathrm{LN}(e^\mu,\sigma)$};
+  \node[udrnode,box] (std) at (-3.1,0.8)
+    {\distref{standard_normal}{标准正态分布}\\[-1pt]$Z\sim N(0,1)$};
+  \node[udrnode,box] (sq) at (3.1,0.8)
+    {\distref{chi_square}{卡方分布}\\[-1pt]$Q\sim\chi^2(m-1)$};
+  \node[udrnode,box] (student) at (-3.1,-1.8)
+    {\distref{t}{$t$ 分布}\\[-1pt]$t(m-1)$};
+  \node[udrnode,box] (chi) at (5.1,-1.8)
+    {\distref{chi}{卡分布}\\[-1pt]$\chi(m-1)$};
+  \node[udrnode,box] (fr) at (0,-4.4)
+    {\distref{f}{$F$ 分布}\\[-1pt]$F(n_1,n_2)$};
+  \draw[udrout,udrbayes] (normal) -- node[op,above]{共轭先验} (gamma);
+  \draw[udrout,udrtrans] (normal) -- node[op,above]{取指数} (logn);
+  \draw[udrout,udrtrans] (normal) -- node[op,sloped,above,pos=.56]{标准化样本均值} (std);
+  \draw[udrout,udrtrans] (normal) -- node[op,sloped,above,pos=.56]{标准化残差平方和} (sq);
+  \draw[udrout,udrtrans] (std) -- node[op,left]{分子} (student);
+  \draw[udrout,udrtrans] ([xshift=-.9cm]sq.south) -- node[op,sloped,above]{独立分母} ([xshift=.9cm]student.north);
+  \draw[udrout,udrtrans] (sq) -- node[op,sloped,above]{开平方} (chi);
+  \draw[udrout,udrtrans] (sq) -- node[op,sloped,below]{独立均方之比} (fr);
+  \draw[udrout,udrtrans] (student) -- node[op,sloped,below]{平方} (fr);
+\end{scope}
+\end{udrgraph}

@@ -1,0 +1,1183 @@
+\section{有限抽样、贝叶斯离散混合与幂级数族}
+\label{ch:ch03_discrete_sampling_mixture}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      box/.style={rounded corners=3pt, minimum width=3cm, minimum height=1.1cm,
+        inner sep=3pt, align=center, font=\small},
+      core/.style={box, draw=blue!72!black, line width=1.1pt, fill=blue!8},
+      ext/.style={box, draw=black!62, line width=.8pt, fill=black!4},
+      outbound/.style={draw=blue!76!black, line width=.95pt, -{Stealth[length=2.2mm]}},
+      inbound/.style={draw=black!55, line width=.8pt, -{Stealth[length=2mm]}},
+      btag/.style={solid, draw=blue!65!black, text=blue!65!black, line width=.55pt,
+        fill=white, rounded corners=2pt, inner sep=2pt, font=\scriptsize\bfseries},
+      gtag/.style={solid, draw=black!50, text=black!80, line width=.55pt,
+        fill=white, rounded corners=2pt, inner sep=2pt, font=\scriptsize}]
+      \hypersetup{hidelinks}
+      \node[core] (hypergeometric) at (0,9.6)
+        {\distref{hypergeometric}{\shortstack[c]{\textbf{超几何}\\[-1pt]$\mathrm{HG}(K,n,N)$}}};
+      \node[ext] (binomial) at (5.5,9.6)
+        {\distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+      \node[core] (beta_binomial) at (11,9.6)
+        {\distref{beta_binomial}{\shortstack[c]{\textbf{贝塔二项}\\[-1pt]$\mathrm{BB}(n,a,b)$}}};
+      \node[core] (polya) at (0,6.6)
+        {\distref{polya}{\shortstack[c]{\textbf{波利亚}\\[-1pt]$\mathrm{Polya}(n,p,\delta)$}}};
+      \node[core] (negative_hypergeometric) at (5.5,6.6)
+        {\distref{negative_hypergeometric}{\shortstack[c]{\textbf{负超几何}\\[-1pt]$\mathrm{NH}(r,n,s)$}}};
+      \node[ext] (rectangular) at (11,6.6)
+        {\distref{rectangular}{\shortstack[c]{矩形\\[-1pt]$\mathrm{Rect}(n)$}}};
+      \node[core] (power_series) at (0,3)
+        {\distref{power_series}{\shortstack[c]{\textbf{幂级数}\\[-1pt]$\mathrm{PS}(c_{\mathrm{PS}},A)$}}};
+      \node[ext] (poisson) at (5.5,3)
+        {\distref{poisson}{\shortstack[c]{泊松\\[-1pt]$\mathrm{Pois}(\lambda)$}}};
+      \node[core] (gamma_poisson) at (11,3)
+        {\distref{gamma_poisson}{\shortstack[c]{\textbf{伽马泊松}\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}}};
+      \node[core] (logarithm) at (0,0)
+        {\distref{logarithm}{\shortstack[c]{\textbf{对数}\\[-1pt]$\mathrm{Log}(1-c_{\mathrm{PS}})$}}};
+      \node[ext] (pascal) at (5.5,0)
+        {\distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}}};
+      \node[core] (beta_pascal) at (11,0)
+        {\distref{beta_pascal}{\shortstack[c]{\textbf{贝塔帕斯卡}\\[-1pt]$\mathrm{BP}(r,a,b)$}}};
+
+      \draw[outbound, dashed] (hypergeometric.east) -- (binomial.west)
+        node[btag,midway] {\edgeref{HypergeometricBinomial}{10.1-1}};
+      \draw[outbound, densely dotted] (beta_binomial) -- (negative_hypergeometric)
+        node[btag,midway] {\edgeref{BetabinomialNegativehypergeometric}{10.2-1}};
+      \draw[outbound, densely dotted] (beta_binomial.south) -- (rectangular.north)
+        node[btag,midway] {\edgeref{BetabinomialRectangular}{10.2-2}};
+      \draw[outbound, densely dotted] (gamma_poisson) -- (pascal)
+        node[btag,midway] {\edgeref{GammapoissonPascal}{10.3-1}};
+      \draw[outbound, dashed] (negative_hypergeometric.north) -- (binomial.south)
+        node[btag,midway] {\edgeref{NegativehypergeometricBinomial}{10.4-1}};
+      \draw[outbound, densely dotted] (polya) -- (binomial)
+        node[btag,midway] {\edgeref{PolyaBinomial}{10.5-1}};
+      \draw[outbound, densely dotted] (power_series.south) -- (logarithm.north)
+        node[btag,midway] {\edgeref{PowerseriesLogarithm}{10.7-1}};
+      \draw[outbound, densely dotted] (power_series) -- (pascal)
+        node[btag,midway] {\edgeref{PowerseriesPascal}{10.7-2}};
+      \draw[outbound, densely dotted] (power_series.east) -- (poisson.west)
+        node[btag,midway] {\edgeref{PowerseriesPoisson}{10.7-3}};
+      \draw[inbound, dash dot] (binomial.east) -- (beta_binomial.west)
+        node[gtag,midway] {\edgeref{BinomialBetabinomial}{I1}};
+      \draw[inbound, dash dot] (pascal.east) -- (beta_pascal.west)
+        node[gtag,midway] {\edgeref{PascalBetapascal}{I2}};
+      \draw[inbound, dash dot] (poisson.east) -- (gamma_poisson.west)
+        node[gtag,midway] {\edgeref{PoissonGammapoisson}{I3}};
+
+      \begin{scope}[font=\footnotesize]
+        \draw[rounded corners=3pt, draw=black!30, fill=black!2]
+          (-1.5,-2.65) rectangle (12.5,-1.1);
+        \draw[draw=blue!72!black, line width=1.1pt, fill=blue!8, rounded corners=1pt]
+          (-1.05,-1.68) rectangle (-.25,-1.32);
+        \node[anchor=west] at (0,-1.5) {本章分布};
+        \draw[draw=black!62, line width=.8pt, fill=black!4, rounded corners=1pt]
+          (2.45,-1.68) rectangle (3.25,-1.32);
+        \node[anchor=west] at (3.5,-1.5) {外章分布};
+        \node[btag] at (6.35,-1.5) {10.$x$-$k$};
+        \node[anchor=west] at (7,-1.5) {本章出边};
+        \node[gtag] at (9.85,-1.5) {I$j$};
+        \node[anchor=west] at (10.5,-1.5) {外章入边};
+        \foreach \x/\pattern/\word in {-.65/solid/变换,2.85/densely dotted/特例,
+                                       6.35/dashed/极限,9.85/dash dot/贝叶斯}{
+          \draw[black!75,\pattern,thick] ([xshift=-.45cm]\x,-2.25) -- ++(.9,0);
+          \node[anchor=west] at ([xshift=.65cm]\x,-2.25) {\word};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{第 10 章分布关系图. 蓝色编号标明小节号和出边序号，灰色编号指向第~\ref{ch:ch02_discrete_core}~章的混合证明. 本章八种分布均无 UDR 性质徽章.}
+  \label{fig:ch03-map}
+\end{figure}
+
+\clearpage
+\subsection{超几何分布}
+\label{dist:hypergeometric}
+从 $N$ 件产品中等概率地取出 $n$ 件检验，其中究竟有多少件次品？若全批恰有 $K$ 件次品，答案服从\newterm{ch03hyper}{超几何分布}{hypergeometric distribution}.
+把含次品数 $K$、抽取数 $n$、批量 $N$ 依次代入 UDR 的 $(n_1,n_2,n_3)$，其中 $0\le K,n\le N$ 均为整数. 采用总体大小在前的记法时，参数次序为 $(N,K,n)$. 记 $l=\max(0,n+K-N)$，$h=\min(n,K)$. 等可能的子集中，恰含 $x$ 件次品的比例为
+\begin{align*}
+ f_x=\Pr(X=x)&=\frac{\binom Kx\binom{N-K}{n-x}}{\binom Nn},
+       \qquad x=l,l+1,\ldots,h .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.82cm,y=6.50cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (8.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.468) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.1,0.2,0.3,0.4} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{3/8398},1/{40/4199},2/{315/4199},3/{1008/4199},4/{1470/4199},5/{1008/4199},6/{315/4199},7/{40/4199},8/{3/8398}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{超几何抽样的计数集中在四件附近（$N=20,K=10,n=8$）.}
+\end{figure}
+
+在这个抽检实验中，批次组成事先固定，随机的是被取出的子集. 图~\ref{fig:ch03-map} 中的分布关系取自 Leemis 与 McQueston 的论文\cite{leemis-mcqueston-2008}及其在线图谱\cite{leemis-mcqueston-udr}. 超几何抽样预先规定抽取次数，\distref{negative_hypergeometric}{负超几何抽样}则在抽到指定数目的白球时停止. 两条极限边都指向第~\ref{ch:ch02_discrete_core}~章的\distref{binomial}{二项分布}.
+
+de Moivre 在 1738 年考察八十张票中有两张奖票的抽彩问题. 购买二十张而全部落空的概率为 $\binom{78}{20}/\binom{80}{20}=177/316$，是本节公式在 $x=0$ 的情形\cite{ch08moivre1738}. Fisher 在 1935 年以辨别先加奶还是先加茶为例，规定八杯中每种各四杯，受试者也必须选出四杯. 在完全猜测下，所选四杯全对的概率是 $1/\binom84$. 这是精确随机化检验中的超几何计数\cite{ch03fisher1935}. 质量的相邻项之比是指标的有理函数，与超几何级数的系数递推一致，“超几何”一名由此便于理解.
+
+对所有可能的 $x$ 分类，便把 $\binom Nn$ 个子集恰好数了一遍. 在下面的和式中，支撑外的质量均取零，空和为零. 对实数 $y$，有
+\begin{align*}
+ \sum_{x=l}^h\binom Kx\binom{N-K}{n-x}&=\binom Nn,\\
+ F(y)&=\sum_{x=l}^{\min(h,\lfloor y\rfloor)} f_x,\\
+ G(z)=\mathbb E z^X&=\sum_{x=l}^h f_xz^x .
+\end{align*}
+这是有限多项式，矩母函数 $M(t)=G(e^t)$ 与特征函数 $\varphi(t)=G(e^{it})$ 对一切实数 $t$ 都有定义，所有正阶矩均有限.
+
+\textbf{译注.} \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/Hypergeometric.pdf}{UDR 超几何分布页第 1 页}的矩母函数公式在 $N=4,\ K=n=3$ 时，前因子为 $\binom13/\binom43=0$，而 \({}_2F_1(-3,-3;-1;e^t)\) 的二次项分母含 $(-1)\cdot0$，级数无定义. 此时支撑只有 $2,3$，由有限和直接得到
+\begin{align*}
+ M(t)&=\frac{\binom32\binom11 e^{2t}+\binom33\binom10 e^{3t}}{\binom43}
+      =\frac{3e^{2t}+e^{3t}}{4} .
+\end{align*}
+
+本章用下降阶乘 $u^{\underline j}=\prod_{i=0}^{j-1}(u-i)$ 计有序选取的方式，用上升阶乘 $u^{\overline j}=\prod_{i=0}^{j-1}(u+i)$ 记录补球或混合的效应，空积为一. 将抽到的 $n$ 件产品按位置编号. $X^{\underline j}$ 正好计数全部为次品的有序 $j$ 元位置组. 当 $1\le j\le h$ 时，每组的概率相同，因此
+\begin{align*}
+ \Pr(\text{指定的 $j$ 个位置全为次品})&=\frac{K^{\underline j}}{N^{\underline j}},\\
+ d_j:=\mathbb E X^{\underline j}&=n^{\underline j}\frac{K^{\underline j}}{N^{\underline j}} .
+\end{align*}
+取 $d_0=1$，$j>h$ 时 $d_j=0$. 为反复使用这项计算，写 $m_j=\mathbb E X^j$. 将 $X^j$ 展成下降阶乘，再展开中心矩，得到
+\begin{align}
+ m_1&=d_1,\qquad m_2=d_2+d_1,\nonumber\\
+ m_3&=d_3+3d_2+d_1,\nonumber\\
+ m_4&=d_4+6d_3+7d_2+d_1,\nonumber\\
+ \mu&=m_1,\qquad v=m_2-\mu^2,\nonumber\\
+ S(d)&=\frac{m_3-3\mu m_2+2\mu^3}{v^{3/2}},\nonumber\\
+ K_4(d)&=\frac{m_4-4\mu m_3+6\mu^2m_2-3\mu^4}{v^2}. \label{eq:ch03-shape}
+\end{align}
+后两式分别给出偏度与原峰度，超额峰度为 $K_4(d)-3$. 它们都要求 $v>0$ 及相应阶矩有限. 在超几何情形，令 $p=K/N$，当 $N>1$ 时前两阶化为
+\begin{align*}
+ \mu&=np,\\
+ v&=d_2+d_1-d_1^2\\
+  &=\frac{n(n-1)K(K-1)}{N(N-1)}+np-n^2p^2\\
+  &=np(1-p)\frac{N-n}{N-1}.
+\end{align*}
+最后一个因子反映抽去一件后剩余批次组成的改变. 当 $N\le1$ 时计数为点质量，特别是 $N=0$ 时 $X=0$. 用同样的阶乘矩还可以直接读出不对称性的来源. 当 $N>2$ 且 $v>0$ 时，
+\begin{align*}
+ \mathbb E[(X-\mu)^3]
+ &=d_3+3d_2+d_1-3\mu(d_2+d_1)+2\mu^3\\
+ &=v(1-2p)\frac{N-2n}{N-2},\\
+ S(d)&=\frac{(1-2p)(N-2n)}{(N-2)\sqrt v}.
+\end{align*}
+因此无论是总体中两类产品各占一半，还是恰好抽取半个总体，偏度都为零. 前者可交换产品类别，后者可交换样本与其补集. $N=2$ 的唯一非退化情形是 $K=n=1$，同样对称.
+
+\paragraph{从重复抽检推断批次组成}
+本章的样本 $x_1,\ldots,x_m$ 指 $m$ 次独立重复的计数. 这里每次抽样前恢复全批. 记 $\bar x=m^{-1}\sum_i x_i$，$v_m=m^{-1}\sum_i(x_i-\bar x)^2$，$H_j=\#\{i:x_i=j\}$. 已知 $N,n$ 且 $n>0$，由 $\bar x=nK/N$ 得矩解 $N\bar x/n$. 若不为整数，整数参数空间内没有精确矩解. 对似然，支撑条件给出 $\max_i x_i\le K\le N-n+\min_i x_i$. 在这个整数区间，
+\begin{align*}
+L(K)&=\binom Nn^{-m}\prod_i\binom K{x_i}\binom{N-K}{n-x_i},\\
+\frac{L(K+1)}{L(K)}
+ &=\prod_i\frac{K+1}{K+1-x_i}\frac{N-K-n+x_i}{N-K}.
+\end{align*}
+相邻可行点间的比值随 $K$ 非增. 从左端起，首个满足 $L(K+1)/L(K)\le1$ 的 $K$ 是极大点，等号表示 $K+1$ 也取到极大值. 若直到右端都未遇到这样的比值，则取最大的可行值 $K=N-n+\min_i x_i$. 也可直接比较全区间. $n=N$ 时一次观测就确定 $K$. $n=0$ 时似然恒定. $K$ 未知且 $n>0$ 时不同 $K$ 的支撑可变，不能作为共同支撑上的正则自然指数族处理. 由乘积分解，频数 $(H_j)$ 充分. 若 $N,K,n$ 都由设计给定，分布已知，无参数待估.
+
+在标记重捕中，$K>0$ 也可表示第一次放回的标记数，$n>0$ 是第二次捕获量，待估的是 $N$. 假定种群封闭，标记不脱落，捕获子集等可能. 对一次重捕观察 $X=x$，可行整数为 $N\ge K+n-x$. 当 $x>0$ 时，矩方程 $x=Kn/N$ 的解为 $Kn/x$. 由于 $Kn/x-(K+n-x)=(K-x)(n-x)/x\ge0$，精确整数矩解存在当且仅当 $x\mid Kn$. 当 $x=0$ 时，每个有限 $N$ 都有 $Kn/N>0$，故矩方程无有限解. 固定 $K,n,x$ 比较相邻总体大小，得到
+\begin{align*}
+\frac{L(N+1)}{L(N)}
+  &=\frac{(N+1-K)(N+1-n)}{(N+1)(N+1-K-n+x)}.
+\end{align*}
+从分子中减去分母，交叉乘积之差化为
+\begin{align*}
+ &(N+1-K)(N+1-n)-(N+1)(N+1-K-n+x)\\
+ &\qquad=Kn-(N+1)x .
+\end{align*}
+故比值大于一当且仅当 $Kn>(N+1)x$. 当 $x>0$ 时，$\lfloor Kn/x\rfloor$ 是一个极大点. 若 $Kn/x$ 为整数且前一个整数可行，两点并列. 例如 $K=n=3,\ x=2$ 时，矩方程的解为 $9/2$，而整数极大似然估计为 $4$. 当 $x=0$ 时比值始终大于一，零次重捕只给出随 $N\to\infty$ 接近的似然上确界.
+
+\begin{example*}[恢复全批的三次抽检]
+一批 $20$ 件产品中有 $K$ 件次品，每次抽 $5$ 件，检验后恢复全批. 三次独立抽样分别得到 $0,2,3$ 件次品，故 $3\le K\le15$. 矩方程给出 $20(5/3)/5=20/3$，没有整数解. 在均值附近用上式比较相邻似然，
+\begin{align*}
+ L(7)/L(6)&=297/280>1,\\
+ L(8)/L(7)&=5632/6591<1 .
+\end{align*}
+比值非增，故唯一的极大点为 $7$. 若一次抽取 $15$ 件并观察到 $5$ 件次品，似然为
+\begin{align*}
+ L&=\frac{\binom{K}{5}\binom{20-K}{10}}{\binom{20}{15}} .
+\end{align*}
+原实验允许同一件产品在不同次抽样中被检验，两种似然对应不同的样本空间.
+\end{example*}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{hypergeometric}{\shortstack[c]{超几何\\[-1pt]$\mathrm{HG}(K,n,N)$}}};
+  \node[udrnode] (r0) at (1,0) {\distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+  \draw[udrout,udrlimit] (c.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型 & 条件、结果与证明 \\
+\midrule
+1 & \distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}} & 极限 & 固定 $n$，$N\to\infty$，$K/N\to p\in[0,1]$，计数趋于 $\mathrm{Bin}(n,p)$. \edgeref{HypergeometricBinomial}{证明} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[出边 1：固定抽取次数的二项极限]
+\refstepcounter{udredge}\label{edge:HypergeometricBinomial}
+固定 $n$，令 $N\to\infty$，$K/N\to p\in[0,1]$. 不放回抽样的次品数依分布收敛于 $\mathrm{Bin}(n,p)$.
+\end{proposition*}
+\begin{proof}
+有序地抽出 $n$ 件，指定一条恰含 $x$ 件次品的标记序列. 因为不放回，历次抽取并不独立，逐次相乘的是条件概率. 同样的分子因子在每条这样的序列中各出现一次，故
+\begin{align*}
+ f_x&=\binom nx\frac{K^{\underline x}(N-K)^{\underline{n-x}}}{N^{\underline n}}\\
+ &=\binom nx\frac{\prod_{i=0}^{x-1}(K/N-i/N)
+                 \prod_{j=0}^{n-x-1}(1-K/N-j/N)}
+                 {\prod_{k=0}^{n-1}(1-k/N)}\\
+ &\longrightarrow\binom nx p^x(1-p)^{n-x},\qquad 0\le x\le n .
+\end{align*}
+极限质量等于 $n$ 个独立伯努利变量之和的质量，包括 $p=0,1$ 的点质量（零次幂取一）. 在共同有限集合上，质量逐点收敛也给出总变差收敛.
+\end{proof}
+
+\clearpage
+\subsection{贝塔二项分布}
+\label{dist:beta_binomial}
+若每一组试验先抽取一个 $P$，组内 $n$ 次伯努利试验给定 $P$ 后独立且成功概率均为 $P$，取 $P\sim\mathrm{Beta}(a,b)$ 得到\newterm{ch03betabin}{贝塔二项分布}{beta-binomial distribution}.
+UDR 将两个形状参数放在前面，写成 $(a,b,n)$，按试验数在前的约定则为 $(n,a,b)$. 以下 $n\ge1$ 是整数，$a,b>0$，记 $s=a+b$、$p=a/s$. 对组内的成功概率求平均，得到
+\begin{align*}
+ f_x&=\binom nx\frac{B(a+x,b+n-x)}{B(a,b)},\qquad x=0,1,\ldots,n .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.82cm,y=13.00cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (8.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.234) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.05,0.1,0.15,0.2} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{1/11},1/{8/55},2/{28/165},3/{28/165},4/{5/33},5/{4/33},6/{14/165},7/{8/165},8/{1/55}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{贝塔二项律（$n=8,a=2,b=3$）与第~\ref{dist:negative_hypergeometric}~节的示例逐点吻合.}
+\end{figure}
+
+Skellam 于 1948 年提出让不同试验组有不同的成功概率，从而解释组间的计数变异，并讨论染色体资料\cite{ch03skellam1948}. “贝塔二项”依次指出混合律和条件计数律. 早先的 Eggenberger--Pólya 模型已通过补球产生同一质量函数\cite{ch03eggenberger1923}.
+
+记 $B(a,b)=\int_0^1 u^{a-1}(1-u)^{b-1}\,du$. 对于随机抽来的一组，可先给定其成功概率，再把条件质量对贝塔密度积分，
+\begin{align*}
+ f_x&=\int_0^1\Pr(X=x\mid P=u)\frac{u^{a-1}(1-u)^{b-1}}{B(a,b)}\,du\\
+ &=\frac{\binom nx}{B(a,b)}\int_0^1u^{a+x-1}(1-u)^{b+n-x-1}\,du\\
+ &=\binom nx\frac{B(a+x,b+n-x)}{B(a,b)} .
+\end{align*}
+分布函数为 $F(y)=\sum_{0\le x\le\min(n,\lfloor y\rfloor)}f_x$. 对条件二项母函数求平均，则一次计算就能给出所有阶乘矩，
+\begin{align*}
+ G(z)&=\mathbb E\bigl[(1+(z-1)P)^n\bigr]\\
+ &=\sum_{j=0}^n\binom nj(z-1)^j\frac{B(a+j,b)}{B(a,b)},\\
+ d_j=G^{(j)}(1)&=n^{\underline j}\frac{a^{\overline j}}{s^{\overline j}}\qquad (0\le j\le n).
+\end{align*}
+贝塔函数的递推给出最后一个比值，$j>n$ 时导数为零. $G(1)=1$ 验证归一化，而 $M(t)=G(e^t)$ 与 $\varphi(t)=G(e^{it})$ 在整个实轴上有限. 正阶矩均存在，偏度和原峰度按式~\eqref{eq:ch03-shape} 用 $S(d),K_4(d)$ 计算.
+
+两个不同位置的成功指标给定 $P$ 时独立，边缘协方差却等于 $\operatorname{Var}P$. 因而两指标的相关系数为 $\rho=1/(s+1)$. 由全期望与全方差公式，
+\begin{align*}
+ \mu&=n\mathbb EP=np,\\
+ v&=n\mathbb E[P(1-P)]+n^2\operatorname{Var}P\\
+  &=np(1-p)+n(n-1)\frac{p(1-p)}{s+1}\\
+  &=np(1-p)\frac{s+n}{s+1}.
+\end{align*}
+这就是 $np(1-p)[1+(n-1)\rho]$. 若每次试验都独立重抽 $P$，则所有边缘成功指标独立，总数服从普通二项律. 对共享 $P$ 的情形，把前三个阶乘矩代入中心矩，得到
+\begin{align*}
+ \mathbb E[(X-\mu)^3]
+ &=d_3+3d_2+d_1-3np(d_2+d_1)+2(np)^3\\
+ &=v(1-2p)\frac{s+2n}{s+2},\\
+ S(d)&=\frac{(1-2p)(s+2n)}{(s+2)\sqrt v}.
+\end{align*}
+偏度的符号由 $b-a$ 决定. 特别地，$a=b$ 时，将成功与失败对换，整个质量函数关于 $n/2$ 对称.
+
+\paragraph{形状参数的推断}
+各组独立，每组抽取一个成功概率 $P_i$，试验次数均为 $n$. 当 $n>1$ 时，由样本均值得 $\hat p=\bar x/n$，再由方差方程 $v_m=n\hat p(1-\hat p)[1+(n-1)\hat\rho]$ 解出 $\hat\rho$. 相应的形状参数估计为
+\begin{align*}
+ \hat s&=1/\hat\rho-1,\\
+ \hat a&=\hat p\hat s,\qquad \hat b=(1-\hat p)\hat s .
+\end{align*}
+有限内点解存在当且仅当 $\hat p$ 和 $\hat\rho$ 都在 $(0,1)$ 内. $n=1$ 时只可估 $p$.
+
+记 $D_k(u)=\sum_{j=0}^{k-1}1/(u+j)$，$D_0(u)=0$. 它是 $\log u^{\overline k}$ 的导数. 由 $B(a+x,b+n-x)/B(a,b)=a^{\overline x}b^{\overline{n-x}}/s^{\overline n}$，去掉常数后的对数似然及其导数为
+\begin{align}
+\ell&=\sum_i\{\log a^{\overline{x_i}}+\log b^{\overline{n-x_i}}-\log s^{\overline n}\},\nonumber\\
+U_a&=\sum_i D_{x_i}(a)-mD_n(s),\nonumber\\
+U_b&=\sum_i D_{n-x_i}(b)-mD_n(s). \label{eq:ch03-bb-score}
+\end{align}
+在 $a,b>0$ 求同时为零的解并比较似然. 还须比较 $s\to\infty$ 时的二项似然及 $s\downarrow0$ 时的两端点似然. 固定 $p$ 并令 $s$ 趋于零，质量在 $0,n$ 分别趋于 $1-p,p$，可由上升阶乘约去一个 $s$ 看出. $p\to0,1$ 给点质量. 若上确界仅在这些极限达到，就没有有限内点极大似然估计.
+
+例如 $n>1$ 且样本只含两个端点，$H_0,H_n>0$，$m=H_0+H_n$. 因中间各格质量为正，$u=f_0+f_n<1$. 令 $t=f_n/u$，则 $0<t<1$. 函数 $H_0\log(1-t)+H_n\log t$ 的导数为 $(H_n-mt)/[t(1-t)]$，故在 $t=H_n/m$ 处取最大值. 于是
+\begin{align*}
+ L&=f_0^{H_0}f_n^{H_n}=u^m(1-t)^{H_0}t^{H_n}\\
+  &<(1-t)^{H_0}t^{H_n}
+   \le \left(\frac{H_0}{m}\right)^{H_0}\left(\frac{H_n}{m}\right)^{H_n}.
+\end{align*}
+固定 $p=H_n/m$，令 $s\downarrow0$，则 $f_0\to H_0/m$、$f_n\to H_n/m$，所以 $L$ 趋于上式右端. 这就是似然的上确界，任何正的 $a,b$ 都无法取到它.
+
+频数充分，因为似然等于 $\prod_{j=0}^n f_j^{H_j}$. 更精确地，正质量的 $n+1$ 格分类模型以 $n$ 个相邻对数质量比作为自然坐标的一组线性变换. 本族的比值是
+\begin{align*}
+\frac{f_{j+1}}{f_j}=\frac{n-j}{j+1}\frac{a+j}{b+n-j-1},\qquad 0\le j<n.
+\end{align*}
+固定 $b$ 对 $a$ 求对数导数得到 $1/(a+j)$. 这些函数的极点不同，任何恒等于零的线性组合都只能有零系数. 因此自然坐标的仿射包有 $n$ 维. $n>2$ 时这是饱和指数族中的二维曲指数族. $n=2$ 时均值与组内相关给出可逆参数化，参数像为二维开子集. $n=1$ 时退为伯努利族.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{beta_binomial}{\shortstack[c]{贝塔二项\\[-1pt]$\mathrm{BB}(n,a,b)$}}};
+  \node[udrnode] (l0) at (-1,0) {\distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+  \draw[udrin,udrbayes] (l0.east) -- (c.west);
+  \node[udrnode] (r0) at (1,0.76) {\distref{negative_hypergeometric}{\shortstack[c]{负超几何\\[-1pt]$\mathrm{NH}(r,n,s)$}}};
+  \draw[udrout,udrspecial] ([yshift=2mm]c.east) -- (r0.west);
+  \node[udrnode] (r1) at (1,-0.76) {\distref{rectangular}{\shortstack[c]{矩形\\[-1pt]$\mathrm{Rect}(n)$}}};
+  \draw[udrout,udrspecial] ([yshift=-2mm]c.east) -- (r1.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{直接入边}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源分布 & 类型 & 条件、结果与证明 \\
+\midrule
+1 & \distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}} & 贝叶斯 & 每组抽 $P\sim\mathrm{Beta}(a,b)$，$a,b>0$，给定 $P$ 独立试验 $n$ 次，组内成功数服从贝塔二项律. \edgeref{BinomialBetabinomial}{证明} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型 & 条件、结果与证明 \\
+\midrule
+1 & \distref{negative_hypergeometric}{\shortstack[c]{负超几何\\[-1pt]$\mathrm{NH}(r,n,s)$}} & 特例 & 正整数 $r<s$、$n\ge1$，取 $a=r,\ b=s-r$，计数即负超几何 $(r,n,s)$. \edgeref{BetabinomialNegativehypergeometric}{证明} \\
+2 & \distref{rectangular}{\shortstack[c]{矩形\\[-1pt]$\mathrm{Rect}(n)$}} & 特例 & 固定整数 $n\ge1$，取 $a=b=1$，各整数 $0,\ldots,n$ 的质量均为 $1/(n+1)$. \edgeref{BetabinomialRectangular}{证明} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[出边 1：整数形状与停止抽样]
+\refstepcounter{udredge}\label{edge:BetabinomialNegativehypergeometric}
+设 $1\le n_1<n_3$，$n_2\ge1$，均为整数. 在贝塔二项分布取
+\begin{align*}
+(a,b,n)=(n_1,n_3-n_1,n_2).
+\end{align*}
+则其计数与 UDR 负超几何 $(n_1,n_2,n_3)$ 同分布.
+\end{proposition*}
+\begin{proof}
+写 $r=n_1,\ s=n_3,\ n=n_2$. 两种计数的支撑都是 $0,\ldots,n$，且 $r,s-r$ 均为正整数. 把贝塔函数比依次改成上升阶乘与普通阶乘，
+\begin{align*}
+ f_x&=\binom nx\frac{r^{\overline x}(s-r)^{\overline{n-x}}}{s^{\overline n}}\\
+ &=\frac{n!}{x!(n-x)!}\frac{(r+x-1)!}{(r-1)!}
+   \frac{(s-r+n-x-1)!}{(s-r-1)!}\frac{(s-1)!}{(s+n-1)!}\\
+ &=\frac{\binom{r+x-1}{x}\binom{s-r+n-x-1}{n-x}}{\binom{s+n-1}{n}} .
+\end{align*}
+最后一式是均匀排列中第 $r$ 个白球之前的黑球数的质量. 混合实验使用给定同一个 $P$ 后独立的试验，随机排列使用不放回抽取，所得计数逐点同律.
+\end{proof}
+\textbf{译注.} 原图这条边的参数标注有误，Jean Peyhardi 于 2017 年指出，站方勘误及关系证明采用上式的 $b=n_3-n_1$ 与 $n=n_2$\cite{ch08about}. 停止时的总抽取数还须加 $n_1$.
+
+\begin{proposition*}[出边 2：均匀混合的二项计数]
+\refstepcounter{udredge}\label{edge:BetabinomialRectangular}
+固定 $n\ge1$，取 $a=b=1$，贝塔二项计数服从 $\{0,\ldots,n\}$ 上的矩形分布.
+\end{proposition*}
+\begin{proof}
+$a=b=1$ 时 $P$ 在单位区间上均匀. 给定 $P$，$n$ 次试验条件独立. 对 $x=0,\ldots,n$，贝塔积分在整数处化为阶乘，
+\begin{align*}
+ f_x&=\binom nx B(1+x,1+n-x)\\
+    &=\binom nx\frac{x!(n-x)!}{(n+1)!}\\
+    &=\frac1{n+1}.
+\end{align*}
+恰有 $n+1$ 个这样的整数值，支撑与 UDR 的 $\mathrm{rectangular}(n)$ 一致.
+\end{proof}
+
+\clearpage
+\subsection{伽马泊松分布}
+\label{dist:gamma_poisson}
+设各观测期长度相同，但期与期之间的事件强度不同. 给定强度 $\Lambda$，一期内的次数服从泊松律. 若 $\Lambda$ 服从伽马律，边缘次数就服从\newterm{ch03gammapois}{伽马泊松分布}{gamma-Poisson distribution}.
+UDR 按尺度、形状给出 $(\alpha,\beta)$，且 $\alpha,\beta>0$. 以形状、率为参数时应写成 $(\beta,1/\alpha)$. 令 $p=1/(1+\alpha)$，$q=1-p$，则一期的计数具有质量
+\begin{align*}
+ f_x&=\frac{\Gamma(x+\beta)\alpha^x}{x!\,\Gamma(\beta)(1+\alpha)^{x+\beta}}
+     =\frac{\beta^{\overline x}}{x!}\,p^\beta q^x,\qquad x=0,1,\ldots .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.67cm,y=8.67cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (10.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.351) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.1,0.2,0.3} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{1/4},1/{1/4},2/{3/16},3/{1/8},4/{5/64},5/{3/64},6/{7/256},7/{1/64},8/{9/1024},9/{5/1024},10/{11/4096}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{伽马泊松分布的前十一项，支撑向右无界（$\alpha=1,\beta=2$）.}
+\end{figure}
+
+Greenwood 和 Yule 在 1920 年研究同一个体多次患病或遇到事故的次数，考虑个体间事件倾向不同对频数曲线的影响\cite{ch03greenwood1920}. 用现代参数写，他们的经典异质性模型是对泊松均值作伽马混合. “伽马泊松”指出生成机制，“负二项”描述由此导出的边缘质量.
+
+把条件泊松质量乘以第~\ref{ch:ch07_gamma_family}~章的\distref{gamma}{伽马密度}，在正半轴上积分. 置 $u=(1+1/\alpha)\lambda$，则
+\begin{align*}
+ f_x&=\frac1{x!\Gamma(\beta)\alpha^\beta}
+        \int_0^\infty \lambda^{x+\beta-1}e^{-(1+1/\alpha)\lambda}\,d\lambda\\
+    &=\frac{(1+1/\alpha)^{-x-\beta}}{x!\Gamma(\beta)\alpha^\beta}
+        \int_0^\infty u^{x+\beta-1}e^{-u}\,du\\
+    &=\frac{\Gamma(x+\beta)\alpha^x}{x!\Gamma(\beta)(1+\alpha)^{x+\beta}} .
+\end{align*}
+因此 $F(y)=\sum_{0\le x\le\lfloor y\rfloor}f_x$. 对条件母函数作同一积分，得到
+\begin{align*}
+ G(z)&=\mathbb E\bigl[\exp\{\Lambda(z-1)\}\bigr]\\
+     &=[1+\alpha(1-z)]^{-\beta},\qquad |z|<1+1/\alpha,\\
+ G(1)&=1 .
+\end{align*}
+最后一式验证归一. 在 $z=e^t$ 处，积分收敛恰需 $z-1<1/\alpha$，等号处在无穷远已不可积. 故 $M(t)=G(e^t)$ 的有限域为 $t<\log(1+1/\alpha)$，各正阶矩均有限. $\varphi(t)=G(e^{it})$ 对所有实数成立，复幂取从 $z=1$ 连续的分支.
+
+写 $C(t)=\log M(t)$，在零的邻域置 $w=\alpha(e^t-1)$. 展开 $\log(1-w)$ 后按 $t^j/j!$ 取系数，得到
+\begin{align*}
+ C(t)&=-\beta\log(1-w)\\
+     &=\beta(w+w^2/2+w^3/3+w^4/4)+O(t^5),\\
+ \kappa_1&=\beta\alpha=\mu,\\
+ \kappa_2&=\beta\alpha(1+\alpha)=v,\\
+ \kappa_3&=v(1+2\alpha),\\
+ \kappa_4&=v(1+6\alpha+6\alpha^2).
+\end{align*}
+偏度为 $(1+2\alpha)/\sqrt v$，原峰度为 $3+(1+6\alpha+6\alpha^2)/v$. 方差 $v=\mathbb E\Lambda+\operatorname{Var}\Lambda$ 中的两项分别来自给定强度时的计数波动以及期间强度的差异.
+
+\textbf{译注.} 原站分布页将矩母函数的实数域写得过宽. 正端点由伽马积分中的指数衰减决定. 特征函数则对每个实频率都存在.
+
+\paragraph{观测期间的异质性}
+各期独立抽取强度，已知形状时，$\eta=\log q<0$ 是自然参数，$f_x=(\beta^{\overline x}/x!)\exp[x\eta+\beta\log(1-e^\eta)]$. 这是正则一参数指数族，总数 $T=\sum_i x_i$ 充分. 当 $\bar x>0$ 时，对数似然在 $\hat\alpha=\bar x/\beta$ 处取得最大值，与均值矩解相同. 若 $m$ 个观测全为零，则 $L(\alpha)=(1+\alpha)^{-m\beta}$ 在 $\alpha>0$ 上严格递减，仅在 $\alpha\downarrow0$ 时趋于上确界 $1$. 此时极大似然估计不存在，均值方程 $\beta\alpha=0$ 在参数空间中也无解.
+
+若形状 $\beta$ 也未知，$m=1$ 时 $T=X_1$ 就是整个样本，仍然充分. 当 $m\ge2$ 时，比较前两项分别为 $(0,2)$ 和 $(1,1)$、其余各项均为零的两组样本. 两者的总数都是 $2$，似然比却为
+\begin{align*}
+ \frac{f_0 f_2}{f_1^2}
+ &=\frac{\beta(\beta+1)}{2\beta^2}=\frac{\beta+1}{2\beta}.
+\end{align*}
+若 $T$ 充分，因子分解定理要求同一总数下的似然比与参数无关. 上式随 $\beta$ 变化，故 $T$ 不充分. 频数充分. 对相邻质量比 $q(x+\beta)/(x+1)$ 的对数关于 $\beta$ 求导得到 $1/(x+\beta)$，不同 $x$ 的极点不同，故全族不属于固定有限维自然指数族.
+
+两参数的矩解由 $v/\mu=1+\alpha$ 得
+\begin{align*}
+\hat\alpha&=v_m/\bar x-1,\\
+\hat\beta&=\bar x/\hat\alpha .
+\end{align*}
+它要求 $v_m>\bar x>0$. 当 $v_m=\bar x>0$ 时为固定均值的泊松边界. $v_m<\bar x$ 时没有内点矩解. 对正均值样本，去掉常数的对数似然为
+\begin{align*}
+\ell&=\sum_i\log\beta^{\overline{x_i}}+T\log\alpha-(m\beta+T)\log(1+\alpha).
+\end{align*}
+固定 $\beta$ 时，从尺度得分的符号变化得到唯一的条件极大点. 再对形状求剖面得分，得到
+\begin{align*}
+ \partial_\alpha\ell&=\frac{T-m\beta\alpha}{\alpha(1+\alpha)},\\
+ \hat\alpha(\beta)&=\bar x/\beta,\\
+ \frac{d}{d\beta}\ell(\hat\alpha(\beta),\beta)
+   &=\sum_i D_{x_i}(\beta)-m\log(1+\bar x/\beta).
+\end{align*}
+令最后一式为零即得剖面得分方程.
+比较其正根的剖面似然与 $\beta\to\infty$ 时的泊松似然，后者由 $G(z)\to\exp[\bar x(z-1)]$ 得到. $\beta\downarrow0$ 时剖面质量在零处趋一，任何正观测的似然趋零. 若最大值仅在泊松边界达到，则无有限形状估计. 若全零，则 $\alpha\downarrow0$ 已使似然趋一，形状不能由这个边界拟合确定.
+
+\begin{example*}[同一期望，不同的联合计数]
+已知形状 $\beta=2$、$\bar x>0$ 时，独立各期给出 $\hat\alpha=\bar x/2$，对应帕斯卡参数 $r=2,\ \hat p=2/(2+\bar x)$. 若各期共享一个 $\Lambda$ 而仅在给定它时独立，单期质量相同，联合质量却须把各期条件质量相乘后再积分. 写 $T=\sum_i x_i$，则
+\begin{align*}
+ \Pr(X_1=x_1,\ldots,X_m=x_m)
+ &=\frac{\int_0^\infty\lambda^{T+\beta-1}e^{-(m+1/\alpha)\lambda}\,d\lambda}
+        {\Gamma(\beta)\alpha^\beta\prod_i x_i!}\\
+ &=\frac{\Gamma(T+\beta)\alpha^T}
+        {\Gamma(\beta)(1+m\alpha)^{T+\beta}\prod_i x_i!},\\
+ \operatorname{Cov}(X_i,X_j)&=\operatorname{Var}\Lambda=\beta\alpha^2,\qquad i\ne j .
+\end{align*}
+共享强度所带来的正协方差说明，独立边缘质量的乘积已不适用.
+\end{example*}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{gamma_poisson}{\shortstack[c]{伽马泊松\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}}};
+  \node[udrnode] (l0) at (-1,0) {\distref{poisson}{\shortstack[c]{泊松\\[-1pt]$\mathrm{Pois}(\lambda)$}}};
+  \draw[udrin,udrbayes] (l0.east) -- (c.west);
+  \node[udrnode] (r0) at (1,0) {\distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}}};
+  \draw[udrout,udrspecial] (c.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{直接入边}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源分布 & 类型 & 条件、结果与证明 \\
+\midrule
+1 & \distref{poisson}{\shortstack[c]{泊松\\[-1pt]$\mathrm{Pois}(\lambda)$}} & 贝叶斯 & $\Lambda$ 的伽马形状为 $\beta>0$、尺度为 $\alpha>0$，给定 $\Lambda$ 的泊松计数边缘化为伽马泊松律. \edgeref{PoissonGammapoisson}{证明} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型 & 条件、结果与证明 \\
+\midrule
+1 & \distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}} & 特例 & $\beta=r$ 为正整数，$\alpha=(1-p)/p$，$0<p<1$，得到第 $r$ 次成功前的失败数分布. \edgeref{GammapoissonPascal}{证明} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[出边 1：整数形状的伽马泊松混合]
+\refstepcounter{udredge}\label{edge:GammapoissonPascal}
+取整数 $\beta=r\ge1$，令 $\alpha=(1-p)/p$，$0<p<1$. 则伽马泊松次数服从 UDR 帕斯卡 $(r,p)$.
+\end{proposition*}
+\begin{proof}
+代入 $\alpha=(1-p)/p$ 得 $1/(1+\alpha)=p$，$\alpha/(1+\alpha)=1-p$. 由于 $r$ 是正整数，逐点有
+\begin{align*}
+ f_x&=\frac{\Gamma(x+r)}{\Gamma(r)x!}
+       \left(\frac1{1+\alpha}\right)^r
+       \left(\frac{\alpha}{1+\alpha}\right)^x\\
+ &=\frac{(r+x-1)!}{(r-1)!x!}p^r(1-p)^x\\
+ &=\binom{r+x-1}{x}p^r(1-p)^x,\qquad x=0,1,\ldots .
+\end{align*}
+在成功概率固定为 $p$ 的独立试验中，第 $r$ 次成功前有 $x$ 次失败，恰需前 $r+x-1$ 次含 $x$ 次失败且末次成功，概率正是上式. 两种构造的计数均从零起，若记录总试验数才须加 $r$. 特别地，$\alpha=\beta=1$ 给出从零起的几何质量 $2^{-x-1}$.
+\end{proof}
+
+\clearpage
+\subsection{负超几何分布}
+\label{dist:negative_hypergeometric}
+将 $s-1$ 个白球与 $n$ 个黑球随机排列，数出第 $r$ 个白球之前的黑球数 $X$. 这是\newterm{ch03neghyper}{负超几何分布}{negative hypergeometric distribution}. 实际抽取次数为 $T=r+X$.
+UDR 的 $(n_1,n_2,n_3)=(r,n,s)$ 均为整数，$1\le r<s$ 且 $n\ge1$. 若依总体大小、总体成功数、停止成功数排序，则是 $(n+s-1,s-1,r)$. 把第 $r+x$ 个位置留给白球，分别选取此前和此后的黑球位置，便得
+\begin{align*}
+ f_x&=\frac{\binom{r+x-1}{x}\binom{s-r+n-x-1}{n-x}}{\binom{s+n-1}{n}},
+        \qquad x=0,1,\ldots,n .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.82cm,y=13.00cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (8.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.234) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.05,0.1,0.15,0.2} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{1/11},1/{8/55},2/{28/165},3/{28/165},4/{5/33},5/{4/33},6/{14/165},7/{8/165},8/{1/55}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{负超几何抽样中停止前的黑球数（$r=2,n=8,s=5$）.}
+\end{figure}
+
+Gumbel 与 von Schelling 于 1950 年研究超过既有样本观测值的新观测数\cite{ch03gumbel1950}. 从同一连续分布独立取两组样本，合并后降序排列. 把旧样本标白、新样本标黑，超过旧样本第 $r$ 大值的新观测数就是 $X$. Guenther 于 1975 年用“逆超几何”研究有限总体的停止抽样，并给出它同普通超几何分布的关系\cite{ch03guenther1975}. “逆”或“负”反映了停止规则，即给定成功数，求达到这个数所需的抽取次数. 文献若报告停止位置，与本节计数相差常数 $r$.
+
+每一种颜色序列由 $n$ 个黑球的位置唯一确定，概率相同. 按第 $r$ 个白球的位置分类，得到互斥且穷尽的各类，也就验证了质量归一. 例如要在 $r+k$ 次内停止，只须在前 $r+k$ 次中抽到至少 $r$ 个白球. 对 $0\le k\le n$ 为整数，记 $Y_{r+k}$ 为该固定长度样本的白球数，则
+\begin{align*}
+ F(k)&=\sum_{x=0}^k f_x\\
+     &=\Pr(Y_{r+k}\ge r)\\
+     &=\sum_{j=r}^{\min(s-1,r+k)}
+       \frac{\binom{s-1}{j}\binom n{r+k-j}}{\binom{n+s-1}{r+k}} .
+\end{align*}
+不可行的二项系数取零. 对任意实数 $y$，$F(y)=\sum_{0\le x\le\min(n,\lfloor y\rfloor)}f_x$. 有限和 $G(z)=\sum_{x=0}^n f_xz^x$ 给出 $M(t)=G(e^t)$ 与 $\varphi(t)=G(e^{it})$，两者的实参数域都是 $\mathbb R$.
+
+给 $j$ 个不同的黑球作标记，$1\le j\le n$. 删除其余黑球后，被标记的球相对于 $s-1$ 个白球的位置仍然均匀. 标记球全在第 $r$ 个白球之前，恰好要求这 $j$ 个球全落在前 $r+j-1$ 个位置. 于是
+\begin{align*}
+ \Pr(\text{所有标记球都在停止前})&=\binom{r+j-1}{j}\bigg/\binom{s+j-1}{j}\\
+  &=r^{\overline j}/s^{\overline j},\\
+ d_j&=n^{\underline j}r^{\overline j}/s^{\overline j}.
+\end{align*}
+$j>n$ 时 $d_j=0$. 置 $p=r/s$，分别代入前两阶，得到
+\begin{align*}
+ \mu&=np,\\
+ v&=\frac{n(n-1)r(r+1)}{s(s+1)}+np-(np)^2\\
+  &=np(1-p)\frac{s+n}{s+1}.
+\end{align*}
+所有正阶矩均存在. 偏度为 $S(d)$，原峰度为 $K_4(d)$，其中各 $d_j$ 由上面的有序标记计数给定，见式~\eqref{eq:ch03-shape}.
+
+\textbf{译注.} 原站分布页的参数限制与其质量式不合. 停止次序必须满足 $r\le s-1$，与黑球数 $n$ 没有大小约束. 例如 $r=3,n=1,s=4$ 就是合法的停止实验. 若在贝塔二项质量的连续延拓中令 $r=s$，则得 $X=n$ 的点质量，原来的坛中却没有第 $s$ 个白球.
+
+\paragraph{未知白球数}
+固定设计量 $r,n$，以 $s-1$ 为未知总体成分. 当 $\bar x>0$ 时，均值方程给出 $s=nr/\bar x$，须为大于 $r$ 的整数才有精确矩解. $\bar x=0$ 对应 $s\to\infty$. 将相邻两个总体大小对应的二项系数相除，
+\begin{align*}
+L(s)&=\prod_{i=1}^m\left[\binom n{x_i}
+ \frac{r^{\overline{x_i}}(s-r)^{\overline{n-x_i}}}{s^{\overline n}}\right],\\
+\frac{L(s+1)}{L(s)}
+ &=\left(\frac{s}{s+n}\right)^m
+   \prod_{i=1}^m\frac{s-r+n-x_i}{s-r},\qquad s\ge r+1.
+\end{align*}
+以整数似然比较各候选点与起点. 只要有一个正观测，$L(s)\to0$（正计数概率至多为 $\mathbb EX=nr/s$），故最大值必在有限点取得. 逐点比较时，一旦 $nr/s$ 小于已得的最大似然值，即可停止搜索. 全零时 $f_0=(s-r)^{\overline n}/s^{\overline n}$ 单调增至一，只有边界上确界. 似然依赖数据仅经频数，故频数充分. 整数参数族嵌在 $n+1$ 格的多项模型中，参数空间离散，不是正则开参数指数族.
+
+\begin{example*}[五次之内停止的概率]
+将七个白球与五个黑球随机排列，等到第三个白球出现. 这里 $r=3,n=5,s=8$，停止位置 $T=3+X$. 既可数前五位中有多少白球，也可数停止前有多少黑球，
+\begin{align*}
+ \Pr(T\le5)&=\sum_{j=3}^5\binom7j\binom5{5-j}\bigg/\binom{12}{5}\\
+ &=\sum_{x=0}^2\binom{2+x}{x}\binom{9-x}{5-x}\bigg/\binom{12}{5}\\
+ &=91/132 .
+\end{align*}
+计数 $X$ 也服从 UDR 参数 $(a,b,n)=(3,5,5)$ 的贝塔二项律；表示 $T$ 时须加三.
+\end{example*}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{negative_hypergeometric}{\shortstack[c]{负超几何\\[-1pt]$\mathrm{NH}(r,n,s)$}}};
+  \node[udrnode] (l0) at (-1,0) {\distref{beta_binomial}{\shortstack[c]{贝塔二项\\[-1pt]$\mathrm{BB}(n,a,b)$}}};
+  \draw[udrin,udrspecial] (l0.east) -- (c.west);
+  \node[udrnode] (r0) at (1,0) {\distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+  \draw[udrout,udrlimit] (c.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{直接入边}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源分布 & 类型 & 条件、结果与证明 \\
+\midrule
+1 & \distref{beta_binomial}{\shortstack[c]{贝塔二项\\[-1pt]$\mathrm{BB}(n,a,b)$}} & 特例 & 正整数 $r<s$、$n\ge1$，取 $a=r,\ b=s-r$，计数即负超几何 $(r,n,s)$. \edgeref{BetabinomialNegativehypergeometric}{证明} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型 & 条件、结果与证明 \\
+\midrule
+1 & \distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}} & 极限 & 固定黑球数 $n$，$s\to\infty$，$1\le r<s$，$r/s\to p\in[0,1]$，停止前的黑球数趋于 $\mathrm{Bin}(n,p)$. \edgeref{NegativehypergeometricBinomial}{证明} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[出边 1：固定黑球总数的二项极限]
+\refstepcounter{udredge}\label{edge:NegativehypergeometricBinomial}
+固定 $n$，沿整数列取 $s\to\infty$，$1\le r<s$，$r/s\to p\in[0,1]$. 则 $X$ 趋于 $\mathrm{Bin}(n,p)$.
+\end{proposition*}
+\begin{proof}
+把质量中的二项系数写成上升阶乘. 对于每个 $x=0,\ldots,n$，分子分母同除以 $s^n$，便有
+\begin{align*}
+ f_x&=\binom nx\frac{r^{\overline x}(s-r)^{\overline{n-x}}}{s^{\overline n}}\\
+ &=\binom nx\frac{\prod_{i=0}^{x-1}(r/s+i/s)
+               \prod_{j=0}^{n-x-1}(1-r/s+j/s)}
+              {\prod_{k=0}^{n-1}(1+k/s)}\\
+ &\longrightarrow \binom nx p^x(1-p)^{n-x}.
+\end{align*}
+$n$ 固定，故每一个因子都可取极限，此论证也包括两个端点. 给黑球分别作标记时，第一行除去 $\binom nx$ 就是指定标记模式的概率，即哪些黑球在停止位置之前. 极限分解为独立伯努利模式的概率，有限个质量收敛即证.
+\end{proof}
+
+\clearpage
+\subsection{波利亚分布}
+\label{dist:polya}
+把坛中红、白两色的初始权重定为 $p,q=1-p$. 每次按权重比例抽色，放回并给抽中的颜色增加 $\delta$ 单位权重. 前 $n$ 次中的红色次数服从\newterm{ch03polya}{波利亚分布}{Pólya urn distribution}.
+UDR 的 $(n,p,\beta)$ 在这里写作 $(n,p,\delta)$，其中 $n$ 为正整数，$0<p<1$，$\delta>0$. 若初始有 $R,W$ 个红球、白球，每次补 $c$ 个同色球，则 $p=R/(R+W)$，$\delta=c/(R+W)$. 令 $a=p/\delta,\ b=q/\delta,\ s=a+b=1/\delta$. 用上升阶乘表示，红球次数的质量为
+\begin{align*}
+ f_x&=\binom nx\frac{a^{\overline x}b^{\overline{n-x}}}{s^{\overline n}},
+       \qquad x=0,1,\ldots,n .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.82cm,y=6.50cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (8.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.468) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.1,0.2,0.3,0.4} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{34/3105},1/{32/621},2/{77/621},3/{616/3105},4/{143/621},5/{616/3105},6/{77/621},7/{32/621},8/{34/3105}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{补球使全红或全白的概率增大（$n=8,p=1/2,\delta=1/20$）.}
+\end{figure}
+
+Eggenberger 与 Pólya 在 1923 年研究相继事件之间的依赖，用一次出现会改变以后出现概率的抽球机制刻画这种联系\cite{ch03eggenberger1923}. 此处的波利亚分布指这个坛模型在固定抽取次数下的计数律，因而也常连用两位作者的姓氏.
+
+考察一条含 $x$ 次红色的指定路径. 对红色第 $j+1$ 次出现，分子中的权重必为 $p+j\delta$；白色也有同样的规律. 将历次条件概率相乘，得到
+\begin{align*}
+ w_x&=\frac{\prod_{j=0}^{x-1}(p+j\delta)\prod_{k=0}^{n-x-1}(q+k\delta)}
+                 {\prod_{i=0}^{n-1}(1+i\delta)}\\
+    &=\frac{a^{\overline x}b^{\overline{n-x}}}{s^{\overline n}},\\
+ f_x&=\binom nx w_x .
+\end{align*}
+路径概率只依赖颜色次数，故抽取可交换. 每个节点的两种后继概率和为一，从末次抽取逐层相加得 $\sum_{x=0}^n f_x=1$. 分布函数为 $F(y)=\sum_{0\le x\le\min(n,\lfloor y\rfloor)}f_x$.
+
+令 $I_i$ 指示第 $i$ 次抽红. 可交换性把任何 $j$ 个不同位置都抽红的概率化为前 $j$ 次全红的概率. 因而对 $j\le n$，
+\begin{align*}
+ d_j&=n^{\underline j}\Pr(I_1=\cdots=I_j=1)\\
+    &=n^{\underline j}a^{\overline j}/s^{\overline j},\\
+ G(z)&=\mathbb E\bigl[(1+(z-1))^X\bigr]\\
+     &=\sum_{j=0}^n d_j(z-1)^j/j! .
+\end{align*}
+这里 $d_0=1$，$j>n$ 时 $d_j=0$. 由此 $M(t)=G(e^t)$ 与 $\varphi(t)=G(e^{it})$ 对所有实数成立，各正阶矩有限. 用 $S(d),K_4(d)$ 即得偏度与原峰度. 均值与方差还有直接的抽球解释. 由于 $\mathbb E I_i=p$，对两个不同位置（$n\ge2$）有
+\begin{align*}
+ \operatorname{Cov}(I_i,I_j)&=p\frac{p+\delta}{1+\delta}-p^2\\
+  &=\frac{pq\delta}{1+\delta},\\
+ \mathbb EX&=np,\\
+ \operatorname{Var}X&=npq+n(n-1)\frac{pq\delta}{1+\delta}\\
+  &=npq\frac{1+n\delta}{1+\delta}.
+\end{align*}
+第二项把同色补球造成的依赖直接计入总数的方差.
+
+\textbf{译注.} 原站分布页以三角函数表示均值，在某些合法参数处出现零除零. 由单次边缘概率直接得到的 $np$ 适用于全部参数.
+
+\paragraph{从多个坛估计补球强度}
+每个独立的坛从同一初始组成重新开始，观测 $n$ 次的总数. 令 $\rho=\delta/(1+\delta)$，则 $v=npq[1+(n-1)\rho]$. 在 $n>1$ 时解前两矩得
+\begin{align*}
+\hat p&=\bar x/n,\\
+\hat\rho&=\frac{v_m/[n\hat p(1-\hat p)]-1}{n-1},\\
+\hat\delta&=\hat\rho/(1-\hat\rho).
+\end{align*}
+须有 $0<\hat p,\hat\rho<1$. 零相关对应无补球，$\rho\uparrow1$ 时质量聚集于 $0,n$. $\hat\rho<0$ 没有正补球量矩解. $n=1$ 时 $\delta$ 不可识别.
+
+独立坛的似然为 $\prod_i\binom n{x_i}w_{x_i}$，故频数充分. 对 $\delta>0$，变换 $(p,\delta)\leftrightarrow(a,b)$ 为双射. 若 $U_a,U_b$ 是式~\eqref{eq:ch03-bb-score} 的得分，链式法则给出
+\begin{align*}
+U_p&=(U_a-U_b)/\delta,\\
+U_\delta&=-(pU_a+qU_b)/\delta^2.
+\end{align*}
+故可解同一组得分方程，比较内点与边界似然后用 $p=a/(a+b),\ \delta=1/(a+b)$ 换回. 两参数的指数族分类亦由此双射继承，详见\distref{beta_binomial}{贝塔二项分布}.
+
+\begin{example*}[由前六次颜色预报第七次]
+初始红白权重为 $2,3$，每次补一单位同色权重. 若指定的前六次路径有 $x$ 次红色，记这条历史为 $\mathcal H$. 把同一路径的概率延长一次得到
+\begin{align*}
+ \Pr(I_7=1\mid\mathcal H)&=\frac{2^{\overline{x+1}}3^{\overline{6-x}}/5^{\overline7}}
+                                    {2^{\overline{x}}3^{\overline{6-x}}/5^{\overline6}}\\
+ &=\frac{2+x}{11}.
+\end{align*}
+另一种实验先取 $P\sim\mathrm{Beta}(2,3)$ 再条件独立抽色. 用该路径的似然 $P^x(1-P)^{6-x}$ 乘先验，得到后验 $\mathrm{Beta}(2+x,9-x)$，其均值也为 $(2+x)/11$. 对两不同位置，$\operatorname{Cov}(I_i,I_j)=(2/5)(3/5)/6=1/25$；六次总数方差为 $6(2/5)(3/5)+30/25=66/25$.
+\end{example*}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{polya}{\shortstack[c]{波利亚\\[-1pt]$\mathrm{Polya}(n,p,\delta)$}}};
+  \node[udrnode] (r0) at (1,0) {\distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+  \draw[udrout,udrspecial] (c.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型 & 条件、结果与证明 \\
+\midrule
+1 & \distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}} & 特例 & 固定 $n,p$，将补球量延拓至 $\delta=0$，红球数服从 $\mathrm{Bin}(n,p)$. \edgeref{PolyaBinomial}{证明} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[出边 1：无补球边界]
+\refstepcounter{udredge}\label{edge:PolyaBinomial}
+固定 $n,p$，将补球规则延至 $\delta=0$，则 $X\sim\mathrm{Bin}(n,p)$. 这也是 $\delta\downarrow0$ 时的极限.
+\end{proposition*}
+\begin{proof}
+规定 $\delta=0$ 后，任何历史之后抽红的条件概率都等于 $p$，所以路径概率分解成独立试验概率. 对 $x=0,\ldots,n$，
+\begin{align*}
+ w_x(0)&=\frac{\prod_{j=0}^{x-1}p\prod_{k=0}^{n-x-1}q}{\prod_{i=0}^{n-1}1}\\
+       &=p^xq^{n-x},\\
+ f_x(0)&=\binom nx p^x(1-p)^{n-x}.
+\end{align*}
+总权重的乘积在 $\delta=0$ 时等于一，故正 $\delta$ 时的路径式连续延拓到该点，各个质量均趋于上式.
+\end{proof}
+\textbf{译注.} 图中的“特例”使用 $\beta=0$，分布页给定 $\beta>0$. 等号属于扩展后的参数空间，在开参数空间内应读作极限.
+
+\clearpage
+\subsection{贝塔帕斯卡分布}
+\label{dist:beta_pascal}
+给每组停止试验抽一个成功概率 $P$，并在该组一直使用它. 到第 $r$ 次成功时记录累计失败数. $P$ 取贝塔律时，这个数服从\newterm{ch03betapascal}{贝塔帕斯卡分布}{beta-Pascal distribution}.
+沿用 UDR 的参数次序 $(n,a,b)=(r,a,b)$，其中 $r$ 为正整数，$a,b>0$ 分别是贝塔密度中成功、失败概率的形状参数. 给定 $P$ 后，各次试验独立. 若按总试验数报告，须给失败数加上 $r$. 失败数本身的质量为
+\begin{align*}
+ f_x&=\binom{r+x-1}{x}\frac{B(a+r,b+x)}{B(a,b)},\qquad x=0,1,\ldots .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.67cm,y=5.20cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (10.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.585) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.1,0.2,0.3,0.4,0.5} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{2/5},1/{8/35},2/{9/70},3/{8/105},4/{1/21},5/{12/385},6/{7/330},7/{32/2145},8/{54/5005},9/{8/1001},10/{11/1820}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{贝塔帕斯卡分布的前十一项，支撑向右无界（$r=2,a=3,b=2$）.}
+\end{figure}
+
+Irwin 在 1968 年用广义 Waring 分布分析重复事故的次数，区分随机波动与不同来源的个体差异\cite{ch03irwin1968}. 其质量可写为常数乘 $r^{\overline x}b^{\overline x}/[x!(a+b+r)^{\overline x}]$. 这里 $r$ 取整数就有本节的停止试验解释. “贝塔负二项”与“贝塔帕斯卡”都强调混合表示，后一个名称采用 UDR 的整数停止参数约定\cite{leemis-mcqueston-udr}.
+
+给定 $P=u$，第 $r+x$ 次试验必须成功，其前有 $x$ 次失败. 乘以第~\ref{ch:ch05_uniform_bounded}~章的\distref{beta}{贝塔密度}并积分，
+\begin{align*}
+ \Pr(X=x\mid P=u)&=\binom{r+x-1}{x}u^r(1-u)^x,\\
+ f_x&=\frac{\binom{r+x-1}{x}}{B(a,b)}
+             \int_0^1u^{a+r-1}(1-u)^{b+x-1}\,du\\
+    &=\binom{r+x-1}{x}\frac{B(a+r,b+x)}{B(a,b)} .
+\end{align*}
+累加至 $\lfloor y\rfloor$ 就得到 $F(y)=\sum_{0\le x\le\lfloor y\rfloor}f_x$. 在 $|z|\le1$ 上，负二项级数给出条件母函数，再对 $P$ 求平均，
+\begin{align*}
+ \mathbb E[z^X\mid P=u]&=\left(\frac{u}{1-(1-u)z}\right)^r,\\
+ G(z)&=\frac1{B(a,b)}\int_0^1
+       \frac{u^{a+r-1}(1-u)^{b-1}}{[1-(1-u)z]^r}\,du,\\
+ G(1)&=B(a,b)/B(a,b)=1 .
+\end{align*}
+被积函数的绝对值以 $z=1$ 时的贝塔密度为界，故 $\varphi(t)=G(e^{it})$ 对一切实数 $t$ 存在. 对实数 $0<z<1$ 求阶乘矩时，先在条件母函数中求导，再令 $z\uparrow1$. 各系数非负，单调收敛给出
+\begin{align*}
+ d_j&=r^{\overline j}\mathbb E[(1-P)^j/P^j]\\
+    &=r^{\overline j}\frac{B(a-j,b+j)}{B(a,b)}\\
+    &=\frac{r^{\overline j}b^{\overline j}}{(a-1)^{\underline j}},\qquad 1\le j<a .
+\end{align*}
+$a\le j$ 时积分在零端发散. 由 $d_1$ 及 $d_2$ 得
+\begin{align*}
+ \mu&=\frac{rb}{a-1}\qquad(a>1),\\
+ v&=\frac{r(r+1)b(b+1)}{(a-1)(a-2)}+\mu-\mu^2\\
+  &=\frac{rb(a+r-1)(a+b-1)}{(a-1)^2(a-2)}\qquad(a>2).
+\end{align*}
+偏度 $S(d)$ 需 $a>3$，原峰度 $K_4(d)$ 需 $a>4$. 为判别任意正实数阶 $h$，用 $\Gamma(x+c)/\Gamma(x+d)\sim x^{c-d}$ 化简质量中的两个伽马比，
+\begin{align*}
+ f_x&=\frac{\Gamma(a+r)}{\Gamma(r)B(a,b)}
+     \frac{\Gamma(x+r)}{\Gamma(x+1)}\frac{\Gamma(x+b)}{\Gamma(x+a+b+r)}\\
+ &\sim \frac{\Gamma(a+r)}{\Gamma(r)B(a,b)}\,x^{-a-1}.
+\end{align*}
+于是 $\sum x^hf_x$ 恰在 $h<a$ 时收敛，等号处按调和级数发散. 对 $t>0$，$e^{tx}f_x$ 甚至不趋于零，所以 $M(t)=G(e^t)$ 只在 $t\le0$ 有限，原点没有矩母函数存在的开邻域. 很小的 $P$ 虽不常见，却能产生很大的失败数.
+
+\textbf{译注.} 原站分布页将矩与变换列为难以求解. 上面的条件积分给出特征函数、单侧拉普拉斯变换以及每一阶矩的存在条件.
+
+\paragraph{停止目标已知时的估计}
+设每个独立组都抽取新的 $P_i$，固定 $r$. 若模型假设 $a>2$，令 $u=\bar x/r$，$w=m^{-1}\sum_i x_i(x_i-1)/[r(r+1)]$. 前两阶乘矩方程化为
+\begin{align*}
+u&=b/(a-1),\\
+ w&=\frac{b(b+1)}{(a-1)(a-2)}\\
+  &=u^2+(u^2+u)/(a-2).
+\end{align*}
+于是 $\hat a=2+(u^2+u)/(w-u^2)$，$\hat b=u(\hat a-1)$，要求 $u>0,w>u^2$. 若 $a\le2$，二阶矩法缺少有限总体矩. 这时仍可使用似然. 写 $s=a+b$，$\psi=(\log\Gamma)'$. 对 $\sum_i[\log B(a+r,b+x_i)-\log B(a,b)]$ 求导得内点方程
+\begin{align*}
+0&=m[\psi(a+r)-\psi(a)+\psi(s)]-\sum_i\psi(s+r+x_i),\\
+0&=\sum_i[\psi(b+x_i)-\psi(s+r+x_i)]+m[\psi(s)-\psi(b)].
+\end{align*}
+数值求解后按原质量比较似然，同时检查 $s\to\infty,\ a/s\to p$ 的普通帕斯卡极限（混合概率方差趋零）及概率退到端点的情形. 在 $s\downarrow0$ 的边界，固定 $0<p<1$，令 $a=ps,\ b=(1-p)s$. 由质量函数的上升阶乘形式，
+\begin{align*}
+ f_0&=\frac{a^{\overline r}}{s^{\overline r}}
+     =p\prod_{j=1}^{r-1}\frac{ps+j}{s+j}\longrightarrow p,\\
+ f_x&=f_0\binom{r+x-1}{x}\frac{b^{\overline x}}{(s+r)^{\overline x}}
+       =O(s)\longrightarrow0\qquad (x\ge1\text{ 固定}).
+\end{align*}
+后一式中 $b^{\overline x}\sim(1-p)s(x-1)!$，分母趋于 $r^{\overline x}>0$. 因此只要样本中有正计数，似然就沿此边界趋于零. 对任意固定整数 $k\ge0$，$\Pr(X>k)=1-\sum_{x=0}^k f_x\to1-p$，即余下的概率 $1-p$ 逸向无穷远.
+
+全零时 $L=[a^{\overline r}/s^{\overline r}]^m<1$，$b\downarrow0$ 时趋于一，正参数空间没有最大点.
+
+因子分解给出充分统计量 $(H_j)_{j\ge0}$，实际只有有限项非零. 为判别指数族的维数，固定 $s$. 此时相邻质量比为 $(r+x)(b+x)/[(x+1)(s+r+x)]$，对 $b$ 求对数导数给出 $1/(b+x)$. 任取有限个这样的函数都线性无关（极点各异），故对数质量比的仿射包维数无上界，这个族没有固定有限维的指数族表示. 若 $r$ 也当作未知量，质量对 $r,b$ 的上升阶乘因子对称. 其余常数也有相同的对称性，因为
+\begin{align*}
+ f_x&=\frac{\Gamma(a+r)\Gamma(a+b)}{\Gamma(a)\Gamma(a+b+r)}
+       \frac{r^{\overline x}b^{\overline x}}{x!(a+b+r)^{\overline x}} .
+\end{align*}
+当两者都是整数时，单靠失败计数无法区分交换后的二者.
+
+\begin{example*}[事故次数的尾概率]
+取 $r=2,b=3$. 对质量的渐近等价式求尾和，用递减函数 $x^{-a-1}$ 的积分比较得到
+\begin{align*}
+ \Pr(X\ge k)&\sim\frac{\Gamma(a+2)}{\Gamma(2)B(a,3)}\sum_{x=k}^\infty x^{-a-1}\\
+ &\sim\frac{\Gamma(a+2)}{a\,B(a,3)}k^{-a}.
+\end{align*}
+$a=2$ 时有均值而无有限方差；$a=5/2$ 时均值和方差均有限. 两种情况下都没有有限的偏度. 有限样本的经验方差只含有限个有限观测值，不能判定总体二阶矩的收敛性.
+\end{example*}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{beta_pascal}{\shortstack[c]{贝塔帕斯卡\\[-1pt]$\mathrm{BP}(r,a,b)$}}};
+  \node[udrnode] (l0) at (-1,0) {\distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}}};
+  \draw[udrin,udrbayes] (l0.east) -- (c.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{直接入边}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源分布 & 类型 & 条件、结果与证明 \\
+\midrule
+1 & \distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}} & 贝叶斯 & $P\sim\mathrm{Beta}(a,b)$，$a,b>0$，组内给定 $P$ 独立试验，至第 $r$ 次成功前的失败数服从贝塔帕斯卡律. \edgeref{PascalBetapascal}{证明} \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\subsection{幂级数分布}
+\label{dist:power_series}
+先指定每个计数的非负权重 $a_x$，再用 $c^x$ 改变大数与小数的相对权重. 归一化便得到\newterm{ch03powerseries}{幂级数分布}{power series distribution}. 系数序列规定是哪一个族，标量 $c$ 决定族中的成员.
+沿用 UDR 的参数 $(c,A)$，其中 $A(c)=\sum_{x\ge0}a_xc^x$，系数固定且非负，$c>0$ 必须使 $0<A(c)<\infty$. 自然参数为 $\eta=\log c$. 只保留系数为正的非负整数，便得到精确的支撑
+\begin{align*}
+ J&=\{x\in\mathbb Z_{\ge0}:a_x>0\}\ne\varnothing,\\
+ f_x&=\frac{a_xc^x}{A(c)},\qquad x\in J .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=1.48cm,y=4.33cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (4.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.702) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.2,0.4,0.6} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{16/31},1/{8/31},2/{4/31},3/{2/31},4/{1/31}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{概率逐项减半（$a_0=\cdots=a_4=1$，其余系数为零，$c=1/2$）.}
+\end{figure}
+
+Noack 在 1950 年把若干离散分布用同一类幂级数表示，研究怎样由级数统一处理它们的性质\cite{ch03noack1950}. “幂级数”所指的是归一化级数 $A$. 选择不同的系数，比逐个记忆矩公式更能看清这些计数律的共同结构.
+
+归一化常数包含所有支撑点的权重. 若只在 $x\le y$ 的部分求和，给出分布函数；若把每项权重再乘 $z^x$，给出概率母函数. 于是
+\begin{align*}
+ F(y)&=\frac{1}{A(c)}\sum_{\substack{x\in J\\x\le y}} a_xc^x,\\
+ G(z)&=\frac{1}{A(c)}\sum_{x\in J}a_x(cz)^x\\
+     &=A(cz)/A(c),\\
+ G(1)&=1 .
+\end{align*}
+在单位圆上，由 $|a_x(cz)^x|=a_xc^x$ 可知级数绝对收敛，故 $\varphi(t)=A(ce^{it})/A(c)$ 对一切实数 $t$ 成立. 对实指数权重，判据是
+\begin{align*}
+ M(t)&=A(ce^t)/A(c),\qquad t\in\{u:A(ce^u)<\infty\}.
+\end{align*}
+设级数的收敛半径为 $R$. 当 $ce^t<R$ 时上式有限，$ce^t>R$ 时发散，$ce^t=R<\infty$ 时取决于 $A(R)$. 若 $0<c<R$，任取 $c<c'<R$，则 $x^hc^x=O((c')^x)$，所以各正阶矩有限. 当 $c=R$ 且可归一化时，所有 $t>0$ 均不可取. 此时 $h$ 阶矩有限当且仅当 $\sum_{x\in J}x^ha_xR^x<\infty$.
+
+在内点，令 $D=c\,d/dc$，则对 $\eta=\log c$ 微分就是施行 $D$. 从对数矩母函数得到
+\begin{align*}
+ C(t)&=\log A(e^{\eta+t})-\log A(e^\eta),\\
+ \kappa_j&=C^{(j)}(0)=D^j\log A(c),\\
+ \mu&=D\log A(c),\qquad v=D^2\log A(c),\\
+ S&=\kappa_3/v^{3/2},\qquad K_4=3+\kappa_4/v^2 .
+\end{align*}
+最后一行要求 $v>0$. 从概率母函数在一处的导数也可直接核算，
+\begin{align*}
+ \mathbb E X^{\underline j}&=\frac{c^j A^{(j)}(c)}{A(c)},\\
+ v&=\frac{c^2A''(c)+cA'(c)}{A(c)}
+          -\left(\frac{cA'(c)}{A(c)}\right)^2 .
+\end{align*}
+在可取的有限右端点，非负的阶乘矩分子可逐项取左极限. 每一阶只要所得矩有限，便可用式~\eqref{eq:ch03-shape} 还原相应的矩特征.
+
+\textbf{译注.} 原站分布页写 $a_x>0$ 并把矩母函数标作 $t>0$. 为包含对数级数这条出边，必须允许 $a_0=0$. 只要求支撑上的系数为正. 实变换的判据是 $ce^t$ 处收敛，所有负 $t$ 总可取.
+
+\paragraph{系数已知时的推断}
+在收敛域内部，质量是 $a_x\exp[\eta x-\log A(e^\eta)]$，属于一参数自然指数族. 独立样本的对数似然除常数外为 $\ell(\eta)=\eta T-m\log A(e^\eta)$，$T=\sum_i x_i$ 充分. 两组数据的似然比随 $\eta$ 变化当且仅当总数不同，所以在非退化开族中 $T$ 也是最小充分统计量.
+\begin{align*}
+\ell'(\eta)&=T-mD\log A(c)=m[\bar x-\mu(c)],\\
+\frac{d\mu}{d\eta}&=D^2\log A(c)=v(c),\\
+\ell''(\eta)&=-m v(c).
+\end{align*}
+当 $J$ 至少含两点时方差严格为正，故 $\mu(c)=\bar x$ 同时是矩方程和极大似然方程. $\bar x$ 在均值函数的开值域内时有唯一内点解. 若 $\bar x=\min J$，则 $c\downarrow0$ 才趋于下端点的点质量. 若 $\bar x$ 达到或超过均值的上极限，似然沿参数增大的方向趋于上确界. 若有限的 $R$ 满足 $A(R)<\infty$ 且模型纳入 $R$，就在 $R$ 取最大值，否则只有极限. 有限支撑且全为最大观测时亦按此规则取 $c\to\infty$. 单点支撑时参数不可识别. 若系数序列本身任意未知，则 $(a_x,c)$ 与 $(a_x h^{-x},hc)$ 对任意 $h>0$ 有同一质量，不能分别估计.
+
+\begin{example*}[可取的收敛端点]
+取 $a_0=0$、$a_x=x^{-3}$（$x\ge1$）. 半径为一而 $A(1)$ 有限，故 $0<c\le1$. 实变换的条件 $ce^t\le1$ 给出 $t\le-\log c$，内点时包含零的邻域，端点时仅含非正半轴. 在 $c=1$，
+\begin{align*}
+ \mu(1)&=\frac{\sum_{x\ge1}x^{-2}}{\sum_{x\ge1}x^{-3}},\\
+ \mathbb E_{c=1}X^2&=\frac{\sum_{x\ge1}x^{-1}}{\sum_{x\ge1}x^{-3}}=\infty .
+\end{align*}
+若 $\bar x>\mu(1)$，内点得分 $m[\bar x-\mu(c)]$ 始终为正，似然在纳入模型的右端点取得最大值. \distref{logarithm}{对数分布}的归一化级数在右端点发散，当级数参数趋近该端点时，均值趋于无穷.
+\end{example*}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{power_series}{\shortstack[c]{幂级数\\[-1pt]$\mathrm{PS}(c_{\mathrm{PS}},A)$}}};
+  \node[udrnode] (r0) at (1,1.52) {\distref{logarithm}{\shortstack[c]{对数\\[-1pt]$\mathrm{Log}(1-c_{\mathrm{PS}})$}}};
+  \draw[udrout,udrspecial] ([yshift=3mm]c.east) -- (r0.west);
+  \node[udrnode] (r1) at (1,0) {\distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}}};
+  \draw[udrout,udrspecial] (c.east) -- (r1.west);
+  \node[udrnode] (r2) at (1,-1.52) {\distref{poisson}{\shortstack[c]{泊松\\[-1pt]$\mathrm{Pois}(\lambda)$}}};
+  \draw[udrout,udrspecial] ([yshift=-3mm]c.east) -- (r2.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{直接出边}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 目标分布 & 类型 & 条件、结果与证明 \\
+\midrule
+1 & \distref{logarithm}{\shortstack[c]{对数\\[-1pt]$\mathrm{Log}(1-c_{\mathrm{PS}})$}} & 特例 & $a_0=0,\ a_x=1/x$（$x\ge1$），级数参数 $c_{\mathrm{PS}}=c\in(0,1)$ 对应的 UDR 对数参数为 $1-c_{\mathrm{PS}}$. \edgeref{PowerseriesLogarithm}{证明} \\
+2 & \distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}} & 特例 & 正整数 $r$，$a_x=\binom{r+x-1}{x}$，$c_{\mathrm{PS}}=1-p\in(0,1)$，归一化后为帕斯卡 $(r,p)$. \edgeref{PowerseriesPascal}{证明} \\
+3 & \distref{poisson}{\shortstack[c]{泊松\\[-1pt]$\mathrm{Pois}(\lambda)$}} & 特例 & $a_x=1/x!$，$c_{\mathrm{PS}}=\lambda>0$，归一化后为均值 $\lambda$ 的泊松分布. \edgeref{PowerseriesPoisson}{证明} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[出边 1：取对数级数]
+\refstepcounter{udredge}\label{edge:PowerseriesLogarithm}
+令 $a_0=0$，$a_x=1/x$（$x\ge1$），$0<c<1$. 得到的对数分布在 UDR 中的参数为 $c_{\rm UDR}=1-c$.
+\end{proposition*}
+\begin{proof}
+几何级数在 $[0,c]$ 一致收敛，逐项积分可确定归一化常数. 记 $c_{\rm UDR}=1-c$，则
+\begin{align*}
+ A(c)&=\sum_{x=1}^\infty c^x/x\\
+     &=\int_0^c(1-u)^{-1}\,du=-\log(1-c),\\
+ f_x&=\frac{c^x}{x[-\log(1-c)]}\\
+    &=-\frac{(1-c_{\rm UDR})^x}{x\log c_{\rm UDR}},\qquad x=1,2,\ldots .
+\end{align*}
+零次系数为零，因此换参后的支撑由一开始. 这里仅选择系数，并未引入额外的随机变量.
+\end{proof}
+
+\begin{proposition*}[出边 2：取负二项级数]
+\refstepcounter{udredge}\label{edge:PowerseriesPascal}
+固定整数 $r\ge1$，令 $a_x=\binom{r+x-1}{x}$，$c=1-p$，$0<p<1$. 该幂级数律为帕斯卡 $(r,p)$.
+\end{proposition*}
+\begin{proof}
+在 $|c|<1$，将 $r$ 份几何级数相乘. 乘积中 $c^x$ 的系数是把 $x$ 写成 $r$ 个非负整数之和的方案数，故
+\begin{align*}
+ A(c)&=\left(\sum_{j\ge0}c^j\right)^r\\
+     &=(1-c)^{-r}=p^{-r},\\
+ f_x&=\frac{\binom{r+x-1}{x}(1-p)^x}{p^{-r}}\\
+    &=\binom{r+x-1}{x}p^r(1-p)^x,\qquad x=0,1,\ldots .
+\end{align*}
+上式计数独立伯努利试验中第 $r$ 个成功前的失败数.
+\end{proof}
+
+\begin{proposition*}[出边 3：取指数级数]
+\refstepcounter{udredge}\label{edge:PowerseriesPoisson}
+取 $a_x=1/x!$ 与 $c=\lambda>0$，幂级数律为泊松 $(\lambda)$.
+\end{proposition*}
+\begin{proof}
+指数函数的泰勒级数收敛半径无穷，任意 $\lambda>0$ 均可取作级数参数. 逐项归一化得
+\begin{align*}
+ A(c)&=\sum_{x=0}^\infty c^x/x!=e^c,\\
+ f_x&=\frac{c^x}{x!A(c)}\\
+    &=e^{-\lambda}\frac{\lambda^x}{x!},\qquad x=0,1,\ldots .
+\end{align*}
+这正是泊松质量. 推导仅用系数特化，无需独立试验假设或取极限.
+\end{proof}
+
+\clearpage
+\subsection{对数分布}
+\label{dist:logarithm}
+在一份物种调查中，只能从已记录的物种里抽取一个物种. 若记录到 $x$ 个个体的物种的相对频率正比于 $\theta^x/x$，这个正计数就服从\newterm{ch03logseries}{对数分布}{logarithmic series distribution}.
+常用的级数参数 $\theta$ 与 UDR 参数 $c$ 互补，即 $\theta=1-c$，其中 $0<c<1$. 记 $L=-\log c$. 只对已经出现过的物种计数，故第一个可能值是一，其质量函数为
+\begin{align*}
+ f_x&=\frac{\theta^x}{xL}=-\frac{(1-c)^x}{x\log c},\qquad x=1,2,\ldots .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.82cm,y=3.25cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (8.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.936) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.2,0.4,0.6,0.8} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {1/{1/(2*1*ln(2))},2/{1/(4*2*ln(2))},3/{1/(8*3*ln(2))},4/{1/(16*4*ln(2))},5/{1/(32*5*ln(2))},6/{1/(64*6*ln(2))},7/{1/(128*7*ln(2))},8/{1/(256*8*ln(2))}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{对数分布的前八项，支撑由一向右延伸（$c=1/2$，$\theta=1/2$）.}
+\end{figure}
+
+Fisher、Corbet 与 Williams 在 1943 年研究动物样本的物种数与个体数，分析了马来亚蝴蝶等昆虫记录. 对于恰好出现 $x$ 次的物种，用 $\alpha\theta^x/x$ 表示预期种数. 按所有已出现物种的预期总数归一后，常数 $\alpha$ 消去，得到本节的质量\cite{ch03fisher1943}. 名称中的“对数”来自求和所得的对数级数.
+
+从几何级数出发，在 $0$ 至 $\theta$ 间逐项积分，得到
+\begin{align*}
+ \sum_{x=1}^\infty\theta^x/x&=\int_0^\theta \frac{du}{1-u}\\
+      &=-\log(1-\theta)=L,\\
+ F(y)&=\frac{1}{L}\sum_{1\le x\le\lfloor y\rfloor}\frac{\theta^x}{x}.
+\end{align*}
+第一式验证质量之和为一. 将分子级数的自变量改为 $\theta z$，得到
+\begin{align*}
+ G(z)&=-\log(1-\theta z)/L,\qquad |\theta z|<1,\\
+ M(t)&=G(e^t),\qquad t<-\log\theta,\\
+ \varphi(t)&=G(e^{it}),\qquad t\in\mathbb R .
+\end{align*}
+在 $\theta e^t=1$ 处实变换的级数为常数乘调和级数，其右侧各项不趋于零. 在单位圆上，$1-\theta e^{it}$ 的实部严格为正，故可取主值对数. 矩母函数在原点邻域有限，各正阶矩均存在. 对 $j\ge1$ 求导，逐阶得到
+\begin{align*}
+ G^{(j)}(z)&=\frac{(j-1)!\theta^j}{L(1-\theta z)^j},\\
+ d_j&=\frac{(j-1)!}{L}\left(\frac{\theta}{c}\right)^j,\\
+ \mu&=d_1=\theta/(cL),\\
+ m_2&=d_2+d_1=\theta/(c^2L),\\
+ v&=\theta/(c^2L)-\mu^2 .
+\end{align*}
+将 $d_1,\ldots,d_4$ 代入式~\eqref{eq:ch03-shape} 的 $S(d)$ 与 $K_4(d)$，即得对数分布的偏度与原峰度.
+
+\textbf{译注.} 原站的实矩母函数少了右端点限制. 对数表达式来自级数，必须同时保留 $\theta e^t<1$. 支撑则应保留 $x\ge1$，在零处公式无法取值.
+
+\paragraph{由已记录物种估计参数}
+设所用数据可视为 $m$ 个独立同分布的对数计数. 取 $\eta=\log\theta<0$，对数似然为
+\begin{align*}
+\ell(\eta)&=\eta\sum_i x_i-m\log[-\log(1-e^\eta)]-\sum_i\log x_i .
+\end{align*}
+这是以 $T=\sum_i x_i$ 为最小充分统计量的一参数正则自然指数族. 由幂级数族的得分公式，
+\begin{align*}
+ \ell'(\eta)&=m(\bar x-\mu),\\
+ \ell''(\eta)&=-m v<0 .
+\end{align*}
+因此矩法与极大似然法要求解同一个方程
+\begin{align*}
+ \bar x&=\frac{\theta}{(1-\theta)[-\log(1-\theta)]}.
+\end{align*}
+右端严格递增，在 $\theta\downarrow0$ 时趋于一，在 $\theta\uparrow1$ 时趋于无穷. 当 $\bar x>1$ 时可在 $(0,1)$ 二分求唯一根，报告 UDR 参数时取 $\hat c=1-\hat\theta$. 若全部观测等于一，似然上确界对应 $\theta\downarrow0$ 的点质量，开参数空间中无最大点.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{logarithm}{\shortstack[c]{对数\\[-1pt]$\mathrm{Log}(1-c_{\mathrm{PS}})$}}};
+  \node[udrnode] (l0) at (-1,0) {\distref{power_series}{\shortstack[c]{幂级数\\[-1pt]$\mathrm{PS}(c_{\mathrm{PS}},A)$}}};
+  \draw[udrin,udrspecial] (l0.east) -- (c.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{直接入边}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源分布 & 类型 & 条件、结果与证明 \\
+\midrule
+1 & \distref{power_series}{\shortstack[c]{幂级数\\[-1pt]$\mathrm{PS}(c_{\mathrm{PS}},A)$}} & 特例 & $a_0=0,\ a_x=1/x$（$x\ge1$），级数参数 $c_{\mathrm{PS}}=c\in(0,1)$ 对应的 UDR 对数参数为 $1-c_{\mathrm{PS}}$. \edgeref{PowerseriesLogarithm}{证明} \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\subsection{族间综合与计数机制的辨别}
+
+设 $X$ 是八次试验中的红色次数，单次抽红的边缘概率都等于 $1/2$. 要预报 $X$，还须知道一次抽红会怎样改变另一次抽红的机会. 在含十个红球和十个白球的坛中不放回抽取时，抽红一次后下一次抽红的概率降为 $9/19$. 若每次只放回，则仍为 $1/2$. 放回并补一个同色球时，这个概率升为 $11/21$.
+
+记 $I_j$ 为第 $j$ 次抽红的指标. 在三种实验中，指标都是可交换的. 设 $u=\Pr(I_2=1\mid I_1=1)$，则
+\begin{align*}
+ \operatorname{Cov}(I_1,I_2)&=\tfrac12 u-\tfrac14,\\
+ \mathbb EX&=8\mathbb EI_1=4,\\
+ \operatorname{Var}X&=8\operatorname{Var} I_1+8\cdot7\operatorname{Cov}(I_1,I_2)\\
+ &=2+28(u-1/2).
+\end{align*}
+于是三种方差依次为
+\begin{align*}
+ v_{\text{不放回}}&=2\cdot12/19,\\
+ v_{\text{只放回}}&=2,\\
+ v_{\text{补一球}}&=2\cdot28/21 .
+\end{align*}
+要得到与补球实验相同的计数律，也可在每组开始时抽一个 $P\sim\mathrm{Beta}(10,10)$，再给定 $P$ 独立试验八次. 若指定路径有 $x$ 次红色，两种机制赋予它的概率分别为
+\begin{align*}
+ w_{\text{补球}}&=\frac{10^{\overline x}10^{\overline{8-x}}}{20^{\overline8}},\\
+ w_{\text{混合}}&=\frac{B(10+x,18-x)}{B(10,10)}=w_{\text{补球}} .
+\end{align*}
+因而即使逐组记录完整的颜色序列，仅凭这些数据也无法区分补球与组内共享概率.
+
+对于无上界的计数，混合的位置还决定尾部有多重. 把强度随机化与把停止试验的成功概率随机化，在相邻质量上留下了不同的极限，
+\begin{align*}
+ \frac{f_{x+1}^{\text{伽马泊松}}}{f_x^{\text{伽马泊松}}}
+   &=q\frac{x+\beta}{x+1}\longrightarrow q<1,\\
+ \frac{f_{x+1}^{\text{贝塔帕斯卡}}}{f_x^{\text{贝塔帕斯卡}}}
+   &=\frac{(r+x)(b+x)}{(x+1)(a+b+r+x)}\longrightarrow1 .
+\end{align*}
+前者的尾部有指数衰减，后者的质量为 $x^{-a-1}$ 量级. 对固定系数的幂级数族，改变 $c$ 只按 $c^x$ 调节计数 $x$ 的权重. 独立样本中这些因子相乘便成为 $c^{\sum_i x_i}$，所以总数保留了关于 $c$ 的全部似然信息.
+
+\Needspace{.92\linewidth}
+\refstepcounter{figure}\label{fig:ch03-synthesis}
+\noindent\textbf{图~\thefigure\quad 从计数机制读取参数条件}\par\nobreak
+上半图的两条虚线表示固定 $n$ 时两种不放回抽样的二项极限，点线标出零补球和整数形状等特例. 下半图从三种归一化级数读出三种计数律. 两部分的点划线都标明了混合所用的参数分布.
+\begin{udrgraph}
+\begin{scope}[
+  box/.style={rounded corners=2pt,draw,align=center,minimum width=2.7cm,
+    minimum height=1cm,font=\footnotesize},
+  op/.style={midway,fill=white,inner sep=1.5pt,font=\scriptsize}]
+  \hypersetup{hidelinks}
+  \node[box,fill=blue!6] (hypergeometric) at (0,8.55) {\distref{hypergeometric}{\shortstack[c]{超几何\\[-1pt]$\mathrm{HG}(K,n,N)$}}};
+  \node[box] (binomial) at (5.5,8.55) {\distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+  \node[box,fill=blue!6] (beta_binomial) at (11,8.55) {\distref{beta_binomial}{\shortstack[c]{贝塔二项\\[-1pt]$\mathrm{BB}(n,a,b)$}}};
+  \node[box,fill=blue!6] (polya) at (0,5.85) {\distref{polya}{\shortstack[c]{波利亚\\[-1pt]$\mathrm{Polya}(n,p,\delta)$}}};
+  \node[box,fill=blue!6] (negative_hypergeometric) at (5.5,5.85) {\distref{negative_hypergeometric}{\shortstack[c]{负超几何\\[-1pt]$\mathrm{NH}(r,n,s)$}}};
+  \node[box] (rectangular) at (11,5.85) {\distref{rectangular}{\shortstack[c]{矩形\\[-1pt]$\mathrm{Rect}(n)$}}};
+  \node[box,fill=blue!6] (power_series) at (0,2.7) {\distref{power_series}{\shortstack[c]{幂级数\\[-1pt]$\mathrm{PS}(c_{\mathrm{PS}},A)$}}};
+  \node[box] (poisson) at (5.5,2.7) {\distref{poisson}{\shortstack[c]{泊松\\[-1pt]$\mathrm{Pois}(\lambda)$}}};
+  \node[box,fill=blue!6] (gamma_poisson) at (11,2.7) {\distref{gamma_poisson}{\shortstack[c]{伽马泊松\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}}};
+  \node[box,fill=blue!6] (logarithm) at (0,0) {\distref{logarithm}{\shortstack[c]{对数\\[-1pt]$\mathrm{Log}(1-c_{\mathrm{PS}})$}}};
+  \node[box] (pascal) at (5.5,0) {\distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}}};
+  \node[box,fill=blue!6] (beta_pascal) at (11,0) {\distref{beta_pascal}{\shortstack[c]{贝塔帕斯卡\\[-1pt]$\mathrm{BP}(r,a,b)$}}};
+
+  \draw[udrout,udrlimit] (hypergeometric.east) -- node[op,above] {\shortstack{固定 $n$，$N\to\infty$\\$K/N\to p$}} (binomial.west);
+  \draw[udrout,udrspecial] (beta_binomial) -- node[op] {$a=r,\ b=s-r$} (negative_hypergeometric);
+  \draw[udrout,udrspecial] (beta_binomial.south) -- node[op] {$a=b=1$} (rectangular.north);
+  \draw[udrout,udrspecial] (gamma_poisson) -- node[op] {\shortstack{$\beta=r$\\$p=1/(1+\alpha)$}} (pascal);
+  \draw[udrout,udrlimit] (negative_hypergeometric.north) -- node[op] {\shortstack{固定 $n$，$s\to\infty$\\$r/s\to p$}} (binomial.south);
+  \draw[udrout,udrspecial] (polya) -- node[op] {$\delta=0$} (binomial);
+  \draw[udrout,udrspecial] (power_series.south) -- node[op] {$-\log(1-c_{\mathrm{PS}})$} (logarithm.north);
+  \draw[udrout,udrspecial] (power_series) -- node[op] {\shortstack{$(1-c_{\mathrm{PS}})^{-r}$\\$p=1-c_{\mathrm{PS}}$}} (pascal);
+  \draw[udrout,udrspecial] (power_series.east) -- node[op,above] {\shortstack{$e^{c_{\mathrm{PS}}}$\\$\lambda=c_{\mathrm{PS}}$}} (poisson.west);
+  \draw[udrin,udrbayes] (binomial.east) -- node[op,above] {$P\sim\mathrm{Beta}(a,b)$} (beta_binomial.west);
+  \draw[udrin,udrbayes] (pascal.east) -- node[op,above] {贝塔混合} (beta_pascal.west);
+  \draw[udrin,udrbayes] (poisson.east) -- node[op,above] {伽马混合} (gamma_poisson.west);
+\end{scope}
+\end{udrgraph}

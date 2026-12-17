@@ -1,0 +1,32 @@
+# 编译与构建产物
+manuscript/generated/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# 成品大文件请通过 GitHub Releases 分发，勿直接提交至 main 分支
+*.pdf
+!manuscript/graphics/**/*.pdf
+!manuscript/graphics/*.pdf
+*.zip
+
+# 本地系统与编辑器临时文件
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+__pycache__/
+*.pyc

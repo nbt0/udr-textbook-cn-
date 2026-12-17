@@ -1,0 +1,1391 @@
+\section{指数分布枢纽、无记忆性与相型/拉普拉斯族}
+\label{ch:ch06_exponential_phase}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      core/.style={draw=blue!72!black, line width=1.1pt, fill=blue!8},
+      ext/.style={draw=black!62, line width=.8pt, fill=black!4},
+      box/.style={minimum width=2.86cm, minimum height=1.14cm, inner sep=0pt,
+        outer sep=0pt, rounded corners=2pt, font=\footnotesize, align=center},
+      outbound/.style={draw=blue!76!black, line width=.9pt, -{Stealth[length=2mm]}},
+      inbound/.style={draw=black!58, line width=.75pt, -{Stealth[length=1.8mm]}},
+      btag/.style={solid, draw=blue!65!black, fill=white, rounded corners=1.6pt,
+        minimum width=.86cm, minimum height=.36cm, inner sep=1.2pt,
+        font=\scriptsize\bfseries, text=blue!72!black},
+      gtag/.style={solid, draw=black!48, fill=white, rounded corners=1.6pt,
+        minimum width=.54cm, minimum height=.36cm, inner sep=1.2pt,
+        font=\scriptsize, text=black!75}]
+      \hypersetup{hidelinks}
+      \setlength{\XeTeXLinkMargin}{0pt}
+      \newcommand{\atlaslinkbox}[1]{%
+        \XeTeXLinkBox{\parbox[c][\pgfkeysvalueof{/pgf/minimum height}][c]%
+          {\pgfkeysvalueof{/pgf/minimum width}}{\centering#1}}}
+      \node[core,box,minimum width=4.6cm,minimum height=2.7cm,font=\small] (exponential) at (0,0)
+        {\distref{exponential}{\atlaslinkbox{\shortstack[c]{\textbf{指数}\\[2pt]$\mathrm{Exp}(\alpha)$\\[2pt]{\scriptsize[F M S V]}}}}};
+      \node[core,box,minimum height=1.66cm] (erlang) at (1.95,5.4)
+        {\distref{erlang}{\atlaslinkbox{\shortstack[c]{\textbf{埃尔朗}\\[-1pt]$\mathrm{Erlang}(\alpha,k)$~{\scriptsize[S]}}}}};
+      \node[core,box] (laplace) at (0,-4.8)
+        {\distref{laplace}{\atlaslinkbox{\shortstack[c]{\textbf{拉普拉斯}\\[-1pt]$\mathrm{Lap}(a,b)$~{\scriptsize[V]}}}}};
+      \node[core,box] (hypoexponential) at (6.65,5.4)
+        {\distref{hypoexponential}{\atlaslinkbox{\shortstack[c]{\textbf{低指数}\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$~{\scriptsize[C]}}}}};
+      \node[core,box] (hyperexponential) at (6.65,2.6)
+        {\distref{hyperexponential}{\atlaslinkbox{\shortstack[c]{\textbf{超指数}\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}}}};
+      \node[core,box] (error) at (0,-7.2)
+        {\distref{error}{\atlaslinkbox{\shortstack[c]{\textbf{广义误差}\\[-1pt]$\mathrm{Error}(a,b,c)$~{\scriptsize[S]}}}}};
+      \node[ext,box] (standarduniform) at (-6.65,5.4)
+        {\distref{standard_uniform}{\atlaslinkbox{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}}};
+      \node[ext,box] (pareto) at (-6.65,2.6)
+        {\distref{pareto}{\atlaslinkbox{\shortstack[c]{帕累托\\[-1pt]$\mathrm{Par}(\lambda,\kappa)$}}}};
+      \node[ext,box] (muth) at (-6.65,0)
+        {\distref{muth}{\atlaslinkbox{\shortstack[c]{穆特\\[-1pt]$\mathrm{Muth}(\kappa)$}}}};
+      \node[ext,box] (logisticexponential) at (-6.65,-2.4)
+        {\distref{logistic_exponential}{\atlaslinkbox{\shortstack[c]{逻辑斯蒂–指数\\[-1pt]$\mathrm{LE}(\alpha,\beta)$}}}};
+      \node[ext,box] (idb) at (-6.65,-4.8)
+        {\distref{idb}{\atlaslinkbox{\shortstack[c]{IDB\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}}}};
+      \node[ext,box,minimum height=1.66cm] (chisquare) at (-2.75,5.4)
+        {\distref{chi_square}{\atlaslinkbox{\shortstack[c]{卡方\\[-1pt]$\chi^2_\nu$}}}};
+      \node[ext,box] (gamma) at (1.95,7.9)
+        {\distref{gamma}{\atlaslinkbox{\shortstack[c]{伽马\\[-1pt]$\mathrm{Gamma}(\alpha,\beta)$}}}};
+      \node[ext,box] (rayleigh) at (6.65,0)
+        {\distref{rayleigh}{\atlaslinkbox{\shortstack[c]{瑞利\\[-1pt]$\mathrm{Ray}(\alpha)$}}}};
+      \node[ext,box] (weibull) at (6.65,-2.4)
+        {\distref{weibull}{\atlaslinkbox{\shortstack[c]{威布尔\\[-1pt]$\mathrm{Wei}(\alpha,\beta)$}}}};
+      \node[ext,box] (f) at (6.65,-4.8)
+        {\distref{f}{\atlaslinkbox{\shortstack[c]{$F$ 分布\\[-1pt]$F_{\nu_1,\nu_2}$}}}};
+
+      \draw[outbound, solid] ([xshift=-1.06cm]exponential.north) -- (chisquare.south)
+        node[btag,pos=.53] {\edgeref{ExponentialChisquareB}{4.1-1}};
+      \draw[outbound, densely dotted] ([xshift=-.12cm]exponential.north) -- ([xshift=1.14cm]chisquare.south)
+        node[btag,pos=.53] {\edgeref{ExponentialChisquareT}{4.1-2}};
+      \draw[outbound, solid] ([xshift=1.35cm]exponential.north) -- ([xshift=.65cm]erlang.south)
+        node[btag,pos=.5] {\edgeref{ExponentialErlang}{4.1-3}};
+      \draw[outbound, solid] ([xshift=1.23cm]exponential.south) -- ([xshift=-.55cm]f.north)
+        node[btag,pos=.5] {\edgeref{ExponentialF}{4.1-4}};
+      \draw[outbound, solid] ([yshift=.56cm]exponential.east) -- ([yshift=-.38cm]hyperexponential.west)
+        node[btag,pos=.46] {\edgeref{ExponentialHyperexponential}{4.1-5}};
+      \draw[outbound, solid] ([xshift=2.02cm]exponential.north) -- ([xshift=-.72cm]hypoexponential.south)
+        node[btag,pos=.5] {\edgeref{ExponentialHypoexponential}{4.1-6}};
+      \draw[outbound, solid] ([xshift=-.62cm]exponential.south) -- ([xshift=-.62cm]laplace.north)
+        node[btag,pos=.5] {\edgeref{ExponentialLaplace}{4.1-7}};
+      \draw[outbound, solid] ([yshift=-.38cm]exponential.east) -- ([yshift=-.3cm]rayleigh.west)
+        node[btag,pos=.5] {\edgeref{ExponentialRayleigh}{4.1-8}};
+      \draw[outbound, solid] ([xshift=2.02cm]exponential.south) -- ([yshift=-.3cm]weibull.west)
+        node[btag,pos=.68] {\edgeref{ExponentialWeibull}{4.1-9}};
+      \draw[outbound, solid] ([yshift=.55cm]erlang.west) -- ([yshift=.55cm]chisquare.east)
+        node[btag,pos=.46] {\edgeref{ErlangChisquareB}{4.2-1}};
+      \draw[outbound, densely dotted] (erlang.west) -- (chisquare.east)
+        node[btag,pos=.46] {\edgeref{ErlangChisquareT}{4.2-2}};
+      \draw[outbound, densely dotted] ([xshift=-.65cm]erlang.south) -- ([xshift=.59cm]exponential.north)
+        node[btag,pos=.5] {\edgeref{ErlangExponential}{4.2-3}};
+      \draw[outbound, densely dotted] ([xshift=-.62cm]laplace.south) -- ([xshift=-.62cm]error.north)
+        node[btag,pos=.5] {\edgeref{LaplaceError}{4.3-1}};
+      \draw[outbound, solid] ([xshift=.62cm]laplace.north) -- ([xshift=.62cm]exponential.south)
+        node[btag,pos=.5] {\edgeref{LaplaceExponential}{4.3-2}};
+      \draw[outbound, dashed] (hypoexponential.west) -- (erlang.east)
+        node[btag,pos=.46] {\edgeref{HypoexponentialErlang}{4.4-1}};
+      \draw[outbound, densely dotted] ([yshift=.38cm]hyperexponential.west) -- ([yshift=1.17cm]exponential.east)
+        node[btag,pos=.46] {\edgeref{HyperexponentialExponential}{4.5-1}};
+      \draw[outbound, densely dotted] ([xshift=.62cm]error.north) -- ([xshift=.62cm]laplace.south)
+        node[btag,pos=.5] {\edgeref{ErrorLaplace}{4.6-1}};
+      \draw[inbound, densely dotted] ([xshift=-1.14cm]chisquare.south) -- ([xshift=-2cm]exponential.north)
+        node[gtag,pos=.47] {\edgeref{ChisquareExponential}{I1}};
+      \draw[inbound, densely dotted] ([xshift=.55cm]idb.north) -- ([xshift=-1.72cm]exponential.south)
+        node[gtag,pos=.5] {\edgeref{IDBExponential}{I2}};
+      \draw[inbound, densely dotted] (logisticexponential.east) -- ([yshift=-1.06cm]exponential.west)
+        node[gtag,pos=.5] {\edgeref{LogisticexponentialExponential}{I3}};
+      \draw[inbound, dashed] (muth.east) -- ([yshift=-.44cm]exponential.west)
+        node[gtag,pos=.5] {\edgeref{MuthExponential}{I4}};
+      \draw[inbound, solid] (pareto.east) -- ([yshift=.07cm]exponential.west)
+        node[gtag,pos=.5] {\edgeref{ParetoExponential}{I5}};
+      \draw[inbound, solid] ([yshift=.3cm]rayleigh.west) -- ([yshift=.18cm]exponential.east)
+        node[gtag,pos=.5] {\edgeref{RayleighExponential}{I6}};
+      \draw[inbound, solid] ([xshift=1.12cm]standarduniform.south) -- ([yshift=1.12cm]exponential.west)
+        node[gtag,pos=.44] {\edgeref{StandarduniformExponentialB}{I7}};
+      \draw[inbound, dashed] ([xshift=.12cm]standarduniform.south) -- ([yshift=.62cm]exponential.west)
+        node[gtag,pos=.52] {\edgeref{StandarduniformExponentialT}{I8}};
+      \draw[inbound, densely dotted] ([yshift=.3cm]weibull.west) -- ([yshift=-1.02cm]exponential.east)
+        node[gtag,pos=.64] {\edgeref{WeibullExponential}{I9}};
+      \draw[inbound, densely dotted] ([yshift=-.55cm]chisquare.east) -- ([yshift=-.55cm]erlang.west)
+        node[gtag,pos=.46] {\edgeref{ChisquareErlang}{I10}};
+      \draw[inbound, densely dotted] (gamma.south) -- (erlang.north)
+        node[gtag,pos=.45] {\edgeref{GammaErlang}{I11}};
+
+      \begin{scope}[font=\footnotesize]
+        \draw[rounded corners=2pt,fill=black!2,draw=black!30] (-8.1,-9.78) rectangle (8.1,-8.16);
+        \node[core,rounded corners=2pt] at (-6,-8.60) {本章分布};
+        \node[ext,rounded corners=2pt] at (-2,-8.60) {外章分布};
+        \draw[outbound,solid] (.45,-8.60) -- (2.25,-8.60) node[btag,pos=.45] {4.x-k};
+        \node[right] at (2.3,-8.60) {本章出边};
+        \draw[inbound,solid] (4.45,-8.60) -- (6.25,-8.60) node[gtag,pos=.45] {I\,k};
+        \node[right] at (6.3,-8.60) {外章入边};
+        \foreach \xx/\pattern/\words in {-7.1/solid/变换,-3.1/densely dotted/特例,
+            .9/dashed/极限,4.9/dash dot/贝叶斯}{
+          \draw[black!78,line width=.9pt,\pattern,-{Stealth[length=1.8mm]}]
+            (\xx,-9.35) -- ++(1.24,0) node[right] {\words};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{第 4 章指数分布关系图. 蓝色编号 \texttt{4.x-k} 对应第~\texttt{4.x} 节直接出边表的第~$k$ 行，灰色编号指向外章入边的证明.}
+  \label{fig:ch06-map}
+\end{figure}
+
+\clearpage
+\subsection{指数分布}
+\label{dist:exponential}
+比较两个完好部件，一个刚投入使用，一个已工作一小时. 我们关心的是它们在接下来十分钟内失效的概率是否相同. \newterm{ch06exp}{指数分布}{exponential distribution}给出剩余寿命与已用时间无关的连续模型. 取 $\operatorname{Exp}(\alpha)$ 的参数为平均等待时间.
+以时长为单位给出 UDR 尺度 $\alpha>0$，改以单位时间内的发生次数计量时，速率为 $\lambda=1/\alpha$. 支撑为 $[0,\infty)$，密度为
+\begin{align*}
+ f(x)&=\begin{cases}\alpha^{-1}e^{-x/\alpha}=\lambda e^{-\lambda x},&x>0,\\0,&x\le0.\end{cases}
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.600cm,y=2.45cm,font=\footnotesize]
+  \draw[->] (-0.187,0) -- (5.188,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.13) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \k in {1,2,3,4,5} \draw (\k,0) -- ++(0,-1.8pt) node[below] {$\k$};
+  \foreach \h in {0.5,1} \draw (0,\h) -- ++(-1.8pt,0) node[left] {$\h$};
+  \draw[semithick] plot[domain=0:5,samples=101,smooth] (\x,{exp(-\x)});
+  \draw[fill=white] (0,1) circle[radius=1.2pt];
+  \fill (0,0) circle[radius=1pt];
+\end{tikzpicture}
+\caption{均值为一的指数等待时间. $\alpha=\lambda=1$，密度从右极限 $1$ 开始递减.}
+\end{figure}
+
+图~\ref{fig:ch06-map} 中，指数分布有十二条直接入边和九条直接出边. 实线表示变换，点线表示特例，虚线表示极限\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}. 本章先从指数等待时间出发，研究独立同尺度时长的和（\distref{erlang}{埃尔朗分布}）与两个独立时长的差（\distref{laplace}{拉普拉斯分布}），再把串联推广到速率互异的阶段（\distref{hypoexponential}{低指数分布}），与随机选取一类服务的情形（\distref{hyperexponential}{超指数分布}）作比较，最后说明对称拉普拉斯律与\distref{error}{广义误差分布}的关系.
+
+沿入边回查，可从\distref{standard_uniform}{标准均匀分布}用反演法生成指数等待时间. 沿出边看，单个时长的平方根服从\distref{rayleigh}{瑞利分布}，一般的正幂服从\distref{weibull}{威布尔分布}. 两个独立同尺度指数时长之比服从\distref{f}{$F_{2,2}$ 分布}. 将 $k$ 个独立同尺度的指数时长相加，所得的埃尔朗分布是\distref{gamma}{伽马分布}的整数形状特例. 总时长乘以 $2/\alpha$ 后服从自由度为 $2k$ 的\distref{chi_square}{卡方分布}.
+
+以下统一记 $S=1-F$，$\varphi(u)=E e^{iuX}$（$u\in\mathbb R$），$\gamma_1$ 为偏度，$\beta_2$ 为普通峰度，即四阶标准中心矩，$\beta_2-3$ 为超额峰度. 正半轴模型在 $x\le0$ 取 $f=F=0$. 估计均以 $N$ 个独立同分布的完整观测为前提，写 $\bar x=N^{-1}\sum_i x_i$，$v=N^{-1}\sum_i(x_i-\bar x)^2$.
+
+埃尔朗在 1909 年以电话局在指定时段内接到多少来电为问题，研究了随机来话的计数\cite{ch06erlang1909}. 在速率为 $\lambda$ 的齐次泊松模型中，到 $x$ 时仍未等到第一通电话的概率正是零次来话的概率 $e^{-\lambda x}$. “指数”描述这条生存曲线的函数形式. 话务研究给出了它的一个早期应用.
+
+设部件在时刻 $x$ 仍完好，在随后 $h$ 个时间单位内失效的条件概率为 $\lambda h+o(h)$，其中 $\lambda$ 与 $x$ 无关. 寿命有密度时，生存函数绝对连续. 由风险率恢复生存函数，再核对总质量，有
+\begin{align*}
+ -S'(x)/S(x)&=\lambda \quad\text{（几乎处处）},\\
+ -\log S(x)&=\int_0^x\lambda\,dv=\lambda x,\qquad S(0)=1,\\
+ F(x)&=1-e^{-\lambda x},\qquad x>0,\\
+ \int_0^\infty f(x)\,dx&=S(0)-S(\infty)=1.
+\end{align*}
+中位数为 $\alpha\log 2$. 计算实阶矩时令 $y=x/\alpha$，得到
+\begin{align*}
+ E X^r&=\alpha^r\int_0^\infty y^r e^{-y}\,dy\\
+ &=\alpha^r\Gamma(1+r),\qquad r>-1.
+\end{align*}
+零点附近的 $y^r$ 给出必要条件，正无穷端的指数衰减保证充分性. 再以复参数 $z$ 同时计算两种变换：
+\begin{align*}
+ E e^{zX}&=\int_0^\infty \lambda e^{-(\lambda-z)x}\,dx\\
+ &=(1-\alpha z)^{-1},\qquad \Re z<1/\alpha,\\
+ M(t)&=(1-\alpha t)^{-1},\qquad t<1/\alpha,\\
+ \varphi(u)&=(1-i\alpha u)^{-1},\qquad u\in\mathbb R.
+\end{align*}
+在实端点 $t=1/\alpha$，被积函数为常数，端点及其右侧积分均发散. 记 $\kappa_j$ 为第 $j$ 阶累积量，在零点附近比较幂级数系数：
+\begin{align*}
+ \log M(t)&=\sum_{j\ge1}\frac{(\alpha t)^j}{j},\\
+ \kappa_j&=(j-1)!\alpha^j,\qquad j\ge1,\\
+ E X&=\alpha,\qquad \operatorname{Var}X=\alpha^2,\\
+ \gamma_1&=\kappa_3/\kappa_2^{3/2}=2,\\
+ \beta_2&=3+\kappa_4/\kappa_2^2=9.
+\end{align*}
+普通峰度为 $9$，超额峰度为 $6$.
+\textbf{译注}\quad 原分布页给特征函数附上的实参数上界只适用于矩母函数.
+
+\paragraph{样本总等待时间}
+自然参数 $\eta=-\lambda<0$ 在开区间内变化，单次观测的对数密度为 $\eta x+\log(-\eta)$. 这是满的一参数正则指数族，因子分解给出充分统计量 $T=\sum_i X_i$. 令总体均值等于 $\bar x$ 得矩估计 $\widehat\alpha=\bar x$. 另一方面，
+\begin{align*}
+\ell(\lambda)&=N\log\lambda-\lambda T,\\
+\ell'(\lambda)&=N/\lambda-T,\\
+\ell''(\lambda)&=-N/\lambda^2<0.
+\end{align*}
+对正样本唯一极大点为 $N/T$，故尺度的极大似然估计也为 $\bar x$. 若尺度预先指定，则这条固定律没有待估参数.
+在竞争风险问题中，下文的\badgeref{ExponentialM}{\badgetag{M} 最小值性质}能把多个时钟合为一个. 单个时钟的剩余寿命由\badgeref{ExponentialForgetfulness}{\badgetag{F} 无记忆性}刻画，改变单位用\badgeref{ExponentialS}{\badgetag{S} 缩放性质}，模拟等待时间可用\badgeref{ExponentialV}{\badgetag{V} 反演公式}.
+
+\Needspace{6\baselineskip}
+\begin{proposition*}[剩余寿命与计时起点]
+\refstepcounter{udrbadge}\label{badge:ExponentialForgetfulness}
+指数等待具有\newterm{ch06memory}{无记忆性}{memorylessness}，即对 $s,t\ge0$，有 $P(X>t+s\mid X>t)=S(s)$. 在取值严格为正且几乎处处有限的等待时间中，此性质刻画指数律.
+\end{proposition*}
+\begin{proof}
+对任意 $s,t\ge0$，以已存活到 $t$ 的部件为条件，有
+\begin{align*}
+ P(X>t+s\mid X>t)&=\frac{S(t+s)}{S(t)}\\
+ &=\frac{e^{-\lambda(t+s)}}{e^{-\lambda t}}=S(s).
+\end{align*}
+反过来，若满足这一条件，则 $S(0)=1$ 和右连续性保证零点附近 $S>0$. 对任意 $x>0$，取足够大的 $n$，逐段使用条件等式得 $S(x)=S(x/n)^n>0$. 令 $g=-\log S$，则
+\begin{align*}
+ g(t+s)&=g(t)+g(s),\\
+ g(1/n)&=g(1)/n,\\
+ g(m/n)&=(m/n)g(1),\qquad m\ge0,\ n\ge1\ \text{为整数}.
+\end{align*}
+用有理数从上下夹住任一实数 $x\ge0$，由单调性得 $g(x)=xg(1)$. 寿命几乎处处有限给出 $S(\infty)=0$，所以 $g(1)>0$，正是所求速率.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[独立时钟的首响]
+\refstepcounter{udrbadge}\label{badge:ExponentialM}
+若各时钟的等待时间相互独立且服从指数律，速率为 $\lambda_j>0$，则最短等待时间也服从指数律，速率为 $\sum_j\lambda_j$.
+\end{proposition*}
+\begin{proof}
+令 $T=\min_{1\le j\le k}X_j$. 对 $x\ge0$，独立性给出
+\begin{align*}
+ P(T>x)&=P(X_1>x,\ldots,X_k>x)\\
+ &=\prod_{j=1}^k e^{-\lambda_jx}\\
+ &=\exp\!\left(-x\sum_{j=1}^k\lambda_j\right).
+\end{align*}
+特别地，$k$ 个同尺度 $\alpha$ 的时钟给出尺度 $\alpha/k$.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[时间单位的改变]
+\refstepcounter{udrbadge}\label{badge:ExponentialS}
+若 $X\sim\operatorname{Exp}(\alpha)$ 且 $c>0$，则 $cX\sim\operatorname{Exp}(c\alpha)$.
+\end{proposition*}
+\begin{proof}
+正的尺度因子保持正半轴及不等号的方向. 当 $x\ge0$ 时，
+\begin{align*}
+ P(cX>x)&=P(X>x/c)\\
+ &=\exp[-x/(c\alpha)].
+\end{align*}
+新速率为 $\lambda/c$.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[均匀反演]
+\refstepcounter{udrbadge}\label{badge:ExponentialV}
+用一次 $U\sim U(0,1)$ 抽样可生成尺度为 $\alpha$ 的指数变量.
+\end{proposition*}
+\begin{proof}
+在 $0<u<1$ 上解分位数，再考察其分布：
+\begin{align*}
+ e^{-Q(u)/\alpha}&=1-u,\\
+ Q(u)&=-\alpha\log(1-u),\\
+ P(Q(U)\le x)&=P(U\le F(x))\\
+ &=F(x),\qquad x\ge0.
+\end{align*}
+所得时长几乎必然严格为正.
+\end{proof}
+\par\medskip\Needspace{13cm}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[flow/.style={out=0,in=180,distance=.043\linewidth}]
+\node[udrcenter,text width=.20\linewidth,minimum height=3.32cm,font=\footnotesize] (hub) at (0,0) {\distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l0) at (-.36\linewidth,5.40cm) {\distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l1) at (-.36\linewidth,4.32cm) {\distref{erlang}{\shortstack[c]{埃尔朗分布\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l2) at (-.36\linewidth,3.24cm) {\distref{hyperexponential}{\shortstack[c]{超指数分布\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l3) at (-.36\linewidth,2.16cm) {\distref{idb}{\shortstack[c]{IDB分布\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l4) at (-.36\linewidth,1.08cm) {\distref{laplace}{\shortstack[c]{拉普拉斯分布\\[-1pt]$\mathrm{Lap}(a,b)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l5) at (-.36\linewidth,0.00cm) {\distref{logistic_exponential}{\shortstack[c]{逻辑斯蒂–指数分布\\[-1pt]$\mathrm{LE}(\alpha,\beta)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l6) at (-.36\linewidth,-1.08cm) {\distref{muth}{\shortstack[c]{穆特分布\\[-1pt]$\mathrm{Muth}(\kappa)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l7) at (-.36\linewidth,-2.16cm) {\distref{pareto}{\shortstack[c]{帕累托分布\\[-1pt]$\mathrm{Par}(\lambda,\kappa)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l8) at (-.36\linewidth,-3.24cm) {\distref{rayleigh}{\shortstack[c]{瑞利分布\\[-1pt]$\mathrm{Ray}(\alpha)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l9) at (-.36\linewidth,-4.32cm) {\distref{standard_uniform}{\shortstack[c]{标准均匀分布\\[-1pt]$U(0,1)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l10) at (-.36\linewidth,-5.40cm) {\distref{weibull}{\shortstack[c]{威布尔分布\\[-1pt]$\mathrm{Wei}(\alpha,\beta)$}}};
+\draw[udrin,udrspecial] (l0.east) to[flow] ([yshift=1.43cm]hub.west);
+\draw[udrin,udrspecial] (l1.east) to[flow] ([yshift=1.17cm]hub.west);
+\draw[udrin,udrspecial] (l2.east) to[flow] ([yshift=0.91cm]hub.west);
+\draw[udrin,udrspecial] (l3.east) to[flow] ([yshift=0.65cm]hub.west);
+\draw[udrin,udrtrans] (l4.east) to[flow] ([yshift=0.39cm]hub.west);
+\draw[udrin,udrspecial] (l5.east) to[flow] ([yshift=0.13cm]hub.west);
+\draw[udrin,udrlimit] (l6.east) to[flow] ([yshift=-0.13cm]hub.west);
+\draw[udrin,udrtrans] (l7.east) to[flow] ([yshift=-0.39cm]hub.west);
+\draw[udrin,udrtrans] (l8.east) to[flow] ([yshift=-0.65cm]hub.west);
+\draw[udrin,udrtrans] ([yshift=0.27cm]l9.east) to[flow] ([yshift=-0.91cm]hub.west);
+\draw[udrin,udrlimit] ([yshift=-0.27cm]l9.east) to[flow] ([yshift=-1.17cm]hub.west);
+\draw[udrin,udrspecial] (l10.east) to[flow] ([yshift=-1.43cm]hub.west);
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r0) at (.36\linewidth,3.78cm) {\distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r1) at (.36\linewidth,2.70cm) {\distref{erlang}{\shortstack[c]{埃尔朗分布\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r2) at (.36\linewidth,1.62cm) {\distref{f}{\shortstack[c]{$F$ 分布\\[-1pt]$F_{\nu_1,\nu_2}$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r3) at (.36\linewidth,0.54cm) {\distref{hyperexponential}{\shortstack[c]{超指数分布\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r4) at (.36\linewidth,-0.54cm) {\distref{hypoexponential}{\shortstack[c]{低指数分布\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r5) at (.36\linewidth,-1.62cm) {\distref{laplace}{\shortstack[c]{拉普拉斯分布\\[-1pt]$\mathrm{Lap}(a,b)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r6) at (.36\linewidth,-2.70cm) {\distref{rayleigh}{\shortstack[c]{瑞利分布\\[-1pt]$\mathrm{Ray}(\alpha)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r7) at (.36\linewidth,-3.78cm) {\distref{weibull}{\shortstack[c]{威布尔分布\\[-1pt]$\mathrm{Wei}(\alpha,\beta)$}}};
+\draw[udrout,udrtrans] ([yshift=1.44cm]hub.east) to[flow] ([yshift=0.215cm]r0.west);
+\draw[udrout,udrspecial] ([yshift=1.08cm]hub.east) to[flow] ([yshift=-0.215cm]r0.west);
+\draw[udrout,udrtrans] ([yshift=0.72cm]hub.east) to[flow] (r1.west);
+\draw[udrout,udrtrans] ([yshift=0.36cm]hub.east) to[flow] (r2.west);
+\draw[udrout,udrtrans] (hub.east) to[flow] (r3.west);
+\draw[udrout,udrtrans] ([yshift=-0.36cm]hub.east) to[flow] (r4.west);
+\draw[udrout,udrtrans] ([yshift=-0.72cm]hub.east) to[flow] (r5.west);
+\draw[udrout,udrtrans] ([yshift=-1.08cm]hub.east) to[flow] (r6.west);
+\draw[udrout,udrtrans] ([yshift=-1.44cm]hub.east) to[flow] (r7.west);
+\end{scope}
+\end{udrgraph}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{直接入边}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}} & \edgeref{ChisquareExponential}{特例} & $\nu=2$ 时，$X\sim\chi^2_2$ 的指数尺度为 $2$. \\
+2 & \distref{erlang}{\shortstack[c]{埃尔朗分布\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}} & \edgeref{ErlangExponential}{特例} & $\alpha>0$，$k=1$ 时，$X\sim\mathrm{Exp}(\alpha)$. \\
+3 & \distref{hyperexponential}{\shortstack[c]{超指数分布\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}} & \edgeref{HyperexponentialExponential}{特例} & 所有正权重分量的尺度同为 $\alpha$，故 $X\sim\mathrm{Exp}(\alpha)$. \\
+4 & \distref{idb}{\shortstack[c]{IDB分布\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}} & \edgeref{IDBExponential}{特例} & 取边界延拓 $\delta=\kappa=0$、$\gamma>0$，风险率恒为 $\gamma$，尺度为 $1/\gamma$. \\
+5 & \distref{laplace}{\shortstack[c]{拉普拉斯分布\\[-1pt]$\mathrm{Lap}(a,b)$}} & \edgeref{LaplaceExponential}{变换} & 零结点，两侧尺度同为 $\alpha$，则 $|X|\sim\mathrm{Exp}(\alpha)$. \\
+6 & \distref{logistic_exponential}{\shortstack[c]{逻辑斯蒂–指数分布\\[-1pt]$\mathrm{LE}(\alpha,\beta)$}} & \edgeref{LogisticexponentialExponential}{特例} & $\beta=1$、$\alpha>0$ 时风险率为 $\alpha$，指数尺度为 $1/\alpha$. \\
+7 & \distref{muth}{\shortstack[c]{穆特分布\\[-1pt]$\mathrm{Muth}(\kappa)$}} & \edgeref{MuthExponential}{极限} & $\kappa\downarrow0$ 时，$X_\kappa\Rightarrow\mathrm{Exp}(1)$. \\
+8 & \distref{pareto}{\shortstack[c]{帕累托分布\\[-1pt]$\mathrm{Par}(\lambda,\kappa)$}} & \edgeref{ParetoExponential}{变换} & 下端点 $\lambda>0$、形状 $\kappa>0$ 时，$\log(X/\lambda)\sim\mathrm{Exp}(1/\kappa)$. \\
+9 & \distref{rayleigh}{\shortstack[c]{瑞利分布\\[-1pt]$\mathrm{Ray}(\alpha)$}} & \edgeref{RayleighExponential}{变换} & 以 UDR 参数 $\alpha=2\sigma^2$ 表示瑞利尺度，$X^2\sim\mathrm{Exp}(\alpha)$. \\
+10 & \distref{standard_uniform}{\shortstack[c]{标准均匀分布\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformExponentialB}{变换} & $U\sim U(0,1)$、$\alpha>0$ 时，$-\alpha\log U\sim\mathrm{Exp}(\alpha)$. \\
+11 & \distref{standard_uniform}{\shortstack[c]{标准均匀分布\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformExponentialT}{极限} & $n$ 个独立标准均匀变量的最大值满足 $n(1-U_{(n)})\Rightarrow\mathrm{Exp}(1)$，$n\to\infty$. \\
+12 & \distref{weibull}{\shortstack[c]{威布尔分布\\[-1pt]$\mathrm{Wei}(\alpha,\beta)$}} & \edgeref{WeibullExponential}{特例} & UDR 参数 $(\alpha,\beta)$ 中令 $\beta=1$，所得指数尺度为 $\alpha$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{直接出边}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 去向 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}} & \edgeref{ExponentialChisquareB}{变换} & $k$ 个独立同尺度 $\alpha$ 的时长满足 $2\sum_jX_j/\alpha\sim\chi^2_{2k}$. \\
+2 & \distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}} & \edgeref{ExponentialChisquareT}{特例} & 单个时长的尺度 $\alpha=2$ 时，$X\sim\chi^2_2$. \\
+3 & \distref{erlang}{\shortstack[c]{埃尔朗分布\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}} & \edgeref{ExponentialErlang}{变换} & $k$ 个独立同尺度 $\alpha$ 的时长之和服从 $\mathrm{Erlang}(\alpha,k)$. \\
+4 & \distref{f}{\shortstack[c]{$F$ 分布\\[-1pt]$F_{\nu_1,\nu_2}$}} & \edgeref{ExponentialF}{变换} & 两个独立同尺度时长之比 $X_1/X_2\sim F_{2,2}$. \\
+5 & \distref{hyperexponential}{\shortstack[c]{超指数分布\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}} & \edgeref{ExponentialHyperexponential}{变换} & $J$ 独立于时长向量，$P(J=j)=p_j$，$x\ge0$ 时 $P(X_J>x)=\sum_jp_j e^{-x/\alpha_j}$，$x<0$ 时 $P(X_J>x)=1$. \\
+6 & \distref{hypoexponential}{\shortstack[c]{低指数分布\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$}} & \edgeref{ExponentialHypoexponential}{变换} & 独立指数阶段的尺度 $\alpha_j$ 互异，总时长服从 $\mathrm{Hypo}(\boldsymbol\alpha)$. \\
+7 & \distref{laplace}{\shortstack[c]{拉普拉斯分布\\[-1pt]$\mathrm{Lap}(a,b)$}} & \edgeref{ExponentialLaplace}{变换} & 独立的 $X_1,X_2$ 尺度为 $\alpha_1,\alpha_2$，则差 $X_1-X_2$ 的左右尺度为 $\alpha_2,\alpha_1$. \\
+8 & \distref{rayleigh}{\shortstack[c]{瑞利分布\\[-1pt]$\mathrm{Ray}(\alpha)$}} & \edgeref{ExponentialRayleigh}{变换} & $X\sim\mathrm{Exp}(\alpha)$，则 $\sqrt X$ 的瑞利尺度为 $\sqrt{\alpha/2}$. \\
+9 & \distref{weibull}{\shortstack[c]{威布尔分布\\[-1pt]$\mathrm{Wei}(\alpha,\beta)$}} & \edgeref{ExponentialWeibull}{变换} & $\beta>0$ 时 $X^{1/\beta}$ 的威布尔形状为 $\beta$，通常尺度为 $\alpha^{1/\beta}$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 1：总时长与卡方律]
+\refstepcounter{udredge}\label{edge:ExponentialChisquareB}
+取 $k\ge1$ 个独立的 $\operatorname{Exp}(\alpha)$ 变量 $X_1,\dots,X_k$，则
+\begin{align*}
+ (2/\alpha)\sum_{j=1}^k X_j\sim\chi^2_{2k}.
+\end{align*}
+\end{proposition*}
+\begin{proof}
+令 $Y=(2/\alpha)\sum_jX_j$. $Y$ 取正值；对 $t<1/2$，由独立性得
+\begin{align*}
+ M_Y(t)&=E\prod_{j=1}^ke^{(2t/\alpha)X_j}\\
+ &=\prod_{j=1}^k M_{X_j}(2t/\alpha)\\
+ &=\prod_{j=1}^k(1-2t)^{-1}\\
+ &=(1-2t)^{-k}=M_{\chi^2_{2k}}(t).
+\end{align*}
+两个矩母函数在原点的邻域相同，由唯一性得到同律\cite{curtiss-1942}.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 2：尺度二的交点]
+\refstepcounter{udredge}\label{edge:ExponentialChisquareT}
+单个 $\operatorname{Exp}(2)$ 变量本身就服从 $\chi^2_2$.
+\end{proposition*}
+\begin{proof}
+在 $x>0$，置自由度 $\nu=2$ 并用 $\Gamma(1)=1$ 得
+\begin{align*}
+ f_{\chi^2_2}(x)&=\frac{x^{1-1}e^{-x/2}}{2\Gamma(1)}\\
+ &=\tfrac12 e^{-x/2}=f_{\mathrm{Exp}(2)}(x).
+\end{align*}
+两者在非正半轴均无质量.
+\textbf{译注}\quad 此边的原证明链接缺失，图中 $\alpha=2$ 给出恒等变换. 上一条边则允许任意正尺度并对独立样本求和.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 3：第 \texorpdfstring{$k$}{k} 次到达]
+\refstepcounter{udredge}\label{edge:ExponentialErlang}
+独立同尺度 $\alpha$ 的 $k$ 个指数阶段的总时长服从 UDR 的 $\operatorname{Erlang}(\alpha,k)$.
+\end{proposition*}
+\begin{proof}
+记 $f_k$ 为 $k$ 个独立阶段的和密度，起点是一阶段指数密度. 假设结论对 $k$ 成立，再加一段. 当 $x>0$ 时，卷积给出
+\begin{align*}
+ f_{k+1}(x)&=\int_0^x f_k(y)\,\alpha^{-1}e^{-(x-y)/\alpha}\,dy\\
+ &=\frac{e^{-x/\alpha}}{\alpha^{k+1}(k-1)!}\int_0^x y^{k-1}\,dy\\
+ &=\frac{x^ke^{-x/\alpha}}{\alpha^{k+1}k!}.
+\end{align*}
+在 $x\le0$ 卷积没有质量，归纳证明完成.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 4：两个等待时间之比]
+\refstepcounter{udredge}\label{edge:ExponentialF}
+独立的 $X_1,X_2\sim\operatorname{Exp}(\alpha)$ 满足 $X_1/X_2\sim F_{2,2}$.
+\end{proposition*}
+\begin{proof}
+分母几乎必然为正. 对 $y\ge0$，在 $X_2=x$ 下计算尾概率：
+\begin{align*}
+ P(X_1/X_2>y)&=\int_0^\infty P(X_1>yx)\,e^{-x/\alpha}\,\frac{dx}{\alpha}\\
+ &=\int_0^\infty e^{-(1+y)x/\alpha}\,\frac{dx}{\alpha}\\
+ &=(1+y)^{-1},\\
+ f_{X_1/X_2}(y)&=(1+y)^{-2},\qquad y>0.
+\end{align*}
+两个 $2X_j/\alpha$ 是独立的 $\chi^2_2$ 变量，各除以其自由度再相除，公共因子抵消，故两个自由度均为 $2$. 若两尺度分别为 $\alpha_1,\alpha_2$，须将观测之比再除以 $\alpha_1/\alpha_2$.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 5：随机选择阶段]
+\refstepcounter{udredge}\label{edge:ExponentialHyperexponential}
+设 $P(J=j)=p_j>0$，$\sum_{j=1}^k p_j=1$. 令 $J$ 独立于指数向量 $(X_j)$，各 $X_j$ 的尺度为 $\alpha_j$. 则 $X_J$ 为超指数变量.
+\end{proposition*}
+\begin{proof}
+对 $x>0$ 按所选分支分解事件，再对尾概率取负导数：
+\begin{align*}
+ P(X_J>x)&=\sum_j P(J=j)P(X_j>x\mid J=j)\\
+ &=\sum_j p_j e^{-x/\alpha_j},\\
+ f_{X_J}(x)&=\sum_j(p_j/\alpha_j)e^{-x/\alpha_j}.
+\end{align*}
+可取各 $X_j$ 相互独立. 计算只用到各分量在 $J=j$ 下的边际律.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 6：不同速率的串联]
+\refstepcounter{udredge}\label{edge:ExponentialHypoexponential}
+取独立指数时长 $X_j$，速率 $\lambda_j=1/\alpha_j>0$ 两两不同. 令 $T=\sum_{j=1}^kX_j$，其密度为
+\begin{align*}
+f_T(x)&=\sum_{j=1}^k C_j\lambda_j e^{-\lambda_j x},\quad x>0,
+& C_j&=\prod_{\ell\ne j}\frac{\lambda_\ell}{\lambda_\ell-\lambda_j}.
+\end{align*}
+\end{proposition*}
+\begin{proof}
+设 $L_T(s)=Ee^{-sT}$，$s\ge0$. 利用独立性和不同的简单极点作部分分式展开：
+\begin{align*}
+ L_T(s)&=\prod_{j=1}^k\frac{\lambda_j}{s+\lambda_j}\\
+ &=\sum_{j=1}^k\frac{C_j\lambda_j}{s+\lambda_j},\\
+ C_j\lambda_j&=\left.(s+\lambda_j)L_T(s)\right|_{s=-\lambda_j}\\
+ &=\lambda_j\prod_{\ell\ne j}\frac{\lambda_\ell}{\lambda_\ell-\lambda_j}.
+\end{align*}
+第三行在约去共同因子后对有理式求值. 逐项逆变换得到所列密度. 个别系数可以为负，但整个密度来自独立阶段的卷积，必非负. 乘积对阶段次序对称，交换次序不改变总时长的律.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 7：哪一个时钟走得更久]
+\refstepcounter{udredge}\label{edge:ExponentialLaplace}
+设指数变量 $X_1,X_2$ 独立，尺度分别为 $\alpha_1,\alpha_2$. 差 $D=X_1-X_2$ 取值于 $\mathbb R$，其 UDR 拉普拉斯左、右尺度依次为 $(\alpha_2,\alpha_1)$.
+\end{proposition*}
+\begin{proof}
+令 $z=X_2$ 则 $X_1=d+z$，雅可比为一，积分下限须同时保证两个时间为正. 因而
+\begin{align*}
+f_D(d)&=\int_{\max(0,-d)}^\infty
+\frac{e^{-(d+z)/\alpha_1-z/\alpha_2}}{\alpha_1\alpha_2}\,dz\\
+&=\frac{1}{\alpha_1+\alpha_2}
+\begin{cases}e^{d/\alpha_2},&d<0,\\ e^{-d/\alpha_1},&d\ge0.\end{cases}
+\end{align*}
+\textbf{译注}\quad 原边按被减数、减数排列参数，而分布页按左尾、右尾排列. 右尾由被减数决定，故转入分布页的记法时须交换两尺度.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 8：平方根与瑞利尺度]
+\refstepcounter{udredge}\label{edge:ExponentialRayleigh}
+若 $X\sim\operatorname{Exp}(\alpha)$，则 $\sqrt X$ 服从 UDR 参数为 $\alpha$ 的瑞利律，通常的瑞利尺度为 $\sigma=\sqrt{\alpha/2}$.
+\end{proposition*}
+\begin{proof}
+置 $Y=\sqrt X$. 对 $y>0$ 利用单调性，再对尾概率取负导数：
+\begin{align*}
+ P(Y>y)&=P(X>y^2)\\
+ &=e^{-y^2/\alpha}=e^{-y^2/(2\sigma^2)},\\
+ f_Y(y)&=(2y/\alpha)e^{-y^2/\alpha}.
+\end{align*}
+新变量仍取正值，比较指数得 $\sigma^2=\alpha/2$.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 9：幂根改变风险曲线]
+\refstepcounter{udredge}\label{edge:ExponentialWeibull}
+若 $X\sim\operatorname{Exp}(\alpha)$ 且 $\beta>0$，则 $X^{1/\beta}$ 服从 UDR 的威布尔律 $(\alpha,\beta)$，通常的形状为 $\beta$，尺度为 $\alpha^{1/\beta}$.
+\end{proposition*}
+\begin{proof}
+置 $Y=X^{1/\beta}$，逆变换 $x=y^\beta$ 在正半轴严格递增. 因而
+\begin{align*}
+ P(Y>y)&=P(X>y^\beta)\\
+ &=\exp(-y^\beta/\alpha)\\
+ &=\exp[-(y/\alpha^{1/\beta})^\beta],\\
+ f_Y(y)&=(\beta/\alpha)y^{\beta-1}e^{-y^\beta/\alpha},\qquad y>0.
+\end{align*}
+形状是幂 $\beta$，尺度是使累计风险等于一的时长 $\alpha^{1/\beta}$.
+\end{proof}
+
+\clearpage
+\subsection{埃尔朗分布}
+\label{dist:erlang}
+从计时起点到第 $k$ 通来话要经历 $k$ 个间隔. 若这 $k$ 个间隔相互独立，且均服从 $\operatorname{Exp}(\alpha)$，总时长服从\newterm{ch06erlang}{埃尔朗分布}{Erlang distribution}. 单个间隔的尺度是总时长均值的 $1/k$.
+UDR 将单段尺度写在前面，记作 $\mathrm{Erlang}(\alpha,k)$，其中 $\alpha>0$，$k=1,2,\ldots$. 用第~\ref{ch:ch07_gamma_family} 章的形状与尺度记号，同一分布写作 $G(k,\alpha)$. 若改用形状与速率，参数为 $(k,1/\alpha)$. 支撑为 $[0,\infty)$，密度为
+\begin{align*}
+ f(x)&=\begin{cases}x^{k-1}e^{-x/\alpha}/\bigl(\alpha^k\Gamma(k)\bigr),&x>0,\\0,&x\le0.\end{cases}
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.000cm,y=7cm,font=\footnotesize]
+  \draw[->] (-0.300,0) -- (8.300,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,0.34) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \k in {2,4,6,8} \draw (\k,0) -- ++(0,-1.8pt) node[below] {$\k$};
+  \foreach \h in {0.1,0.2,0.3} \draw (0,\h) -- ++(-1.8pt,0) node[left] {$\h$};
+  \draw[semithick] plot[domain=0:8,samples=101,smooth] (\x,{.5*\x*\x*exp(-\x)});
+\end{tikzpicture}
+\caption{埃尔朗密度，$k=3$，$\alpha=1$. 三段总时长的众数为 $2$.}
+\end{figure}
+
+分布名纪念丹麦话务研究者 A.~K.~Erlang. 其 1909 年的原文从电话流量出发，联系了概率计算与交换局的实际问题\cite{ch06erlang1909}. 若来话服从泊松过程，则“第 $k$ 通尚未到达”等价于“已到达至多 $k-1$ 通”. 今天以他命名的整数阶段律可以直接从这种计数观点读出.
+
+令 $y=x/\alpha$，记 $I_k(y)$ 为从 $y$ 积到无穷的伽马尾积分，除以 $\Gamma(k)$. 分部积分每次降低一个幂次，故
+\begin{align*}
+ \int_0^\infty f(x)\,dx&=\Gamma(k)^{-1}\int_0^\infty z^{k-1}e^{-z}\,dz=1,\\
+ I_1(y)&=e^{-y},\\
+ I_k(y)&=\frac{y^{k-1}e^{-y}}{(k-1)!}+I_{k-1}(y),\qquad k\ge2,\\
+ S(x)&=I_k(y)=e^{-y}\sum_{j=0}^{k-1}\frac{y^j}{j!},\\
+ F(x)&=1-S(x),\qquad x>0.
+\end{align*}
+和式的每一项也是到 $x$ 时恰有 $j$ 次泊松到达的概率. 同一换元给出实阶矩和复变换：
+\begin{align*}
+ E X^r&=\frac{\alpha^r}{\Gamma(k)}\int_0^\infty y^{k+r-1}e^{-y}\,dy\\
+ &=\alpha^r\frac{\Gamma(k+r)}{\Gamma(k)},\qquad r>-k,\\
+ E e^{zX}&=\frac{1}{\Gamma(k)}\int_0^\infty y^{k-1}e^{-(1-\alpha z)y}\,dy\\
+ &=(1-\alpha z)^{-k},\qquad \Re z<1/\alpha.
+\end{align*}
+矩的范围由零点的幂次决定，矩母函数在实端点及其右侧发散. 展开对数可得
+\begin{align*}
+ M(t)&=(1-\alpha t)^{-k},\qquad t<1/\alpha,\\
+ \varphi(u)&=(1-i\alpha u)^{-k},\qquad u\in\mathbb R,\\
+ \log M(t)&=-k\log(1-\alpha t),\\
+ \kappa_j&=k(j-1)!\alpha^j,\\
+ E X&=k\alpha,\qquad \operatorname{Var}X=k\alpha^2,\\
+ \gamma_1&=2/\sqrt{k},\qquad \beta_2=3+6/k.
+\end{align*}
+\textbf{译注}\quad 原页生存函数求和项的幂次和阶乘应随求和指标 $j$ 改变，累计风险可直接写成 $y-\log\sum_{j=0}^{k-1}y^j/j!$. $6/k$ 是超额峰度. 特征函数对一切实数 $u$ 有定义.
+
+\paragraph{阶段数已知与未知}
+设 $T=\sum_i x_i$，$H=\sum_i\log x_i$. 忽略与参数无关的项，
+\begin{align*}
+\ell(k,\lambda)&=Nk\log\lambda-N\log\Gamma(k)+(k-1)H-\lambda T .
+\end{align*}
+固定 $k$ 时是自然参数 $-\lambda<0$ 的满正则指数族，$T$ 充分. 对速率求导，并换回尺度，得
+\begin{align*}
+ \partial_\lambda\ell&=Nk/\lambda-T,\qquad \partial_\lambda^2\ell=-Nk/\lambda^2<0,\\
+ \widehat\lambda&=Nk/T,\\
+ \widehat\alpha&=\bar x/k.
+\end{align*}
+最后一式也由一阶矩给出. 若 $k$ 未知，$(H,T)$ 充分，自然参数 $(k-1,-\lambda)$ 限于平行直线的并，故是伽马指数族的离散形状子族. 匹配前两矩时先消去尺度：
+\begin{align*}
+ k\alpha&=\bar x,\qquad k\alpha^2=v,\\
+ \alpha&=v/\bar x,\qquad k=\bar x^2/v.
+\end{align*} 只有 $v>0$ 且这个比值是正整数才有精确的两矩解.
+
+对每个整数 $k$ 代回 $\alpha=\bar x/k$，剖面对数似然为
+\begin{align*}
+\ell_p(k)/N
+ &= k\log(k/\bar x)-\log\Gamma(k)+(k-1)H/N-k.
+\end{align*}
+可直接在整数上比较. 非常数样本有 $H/N<\log\bar x$，由斯特林公式，
+\begin{align*}
+ \log\Gamma(k)&=(k-\tfrac12)\log k-k+O(1),\\
+ \ell_p(k)/N&=k(H/N-\log\bar x)+\tfrac12\log k+O(1).
+\end{align*}
+线性项为负，故有限处必取到最大值（并列则保留全部）. 全部观测相同且为正时，线性项消失，余项为 $\tfrac12\log k+O(1)$. 让 $k$ 增大、$\alpha=\bar x/k$ 缩小会使密度集中到该点，因而没有有限的联合极大似然估计.
+在四条入边与三条出边中，标准化总时长要用到\badgeref{ErlangS}{\badgetag{S} 缩放性质}.
+
+\Needspace{6\baselineskip}
+\begin{proposition*}[缩放不改阶数]
+\refstepcounter{udrbadge}\label{badge:ErlangS}
+对 $c>0$，若 $X\sim\operatorname{Erlang}(\alpha,k)$，则 $cX\sim\operatorname{Erlang}(c\alpha,k)$.
+\end{proposition*}
+\begin{proof}
+把 $X$ 写成 $k$ 个独立阶段的和. 每段乘 $c$ 后仍相互独立，且
+\begin{align*}
+ cX&=\sum_{j=1}^k cX_j,\\
+ P(cX_j>x)&=\exp[-x/(c\alpha)],\qquad x\ge0,\\
+ M_{cX}(t)&=(1-c\alpha t)^{-k},\qquad t<1/(c\alpha).
+\end{align*}
+相加得到同样阶段数的埃尔朗律.
+\end{proof}
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[every node/.append style={font=\footnotesize}]
+\node[udrcenter,text width=.24\linewidth,minimum height=1.10cm,font=\footnotesize] (hub) at (0,0) {\distref{erlang}{\shortstack[c]{埃尔朗分布\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l0) at (-.36\linewidth,1.62cm) {\distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l1) at (-.36\linewidth,0.54cm) {\distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l2) at (-.36\linewidth,-0.54cm) {\distref{gamma}{\shortstack[c]{伽马分布\\[-1pt]$\mathrm{Gamma}(\alpha,\beta)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l3) at (-.36\linewidth,-1.62cm) {\distref{hypoexponential}{\shortstack[c]{低指数分布\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$}}};
+\draw[udrin,udrspecial] (l0.east) -- ([yshift=0.429cm]hub.west);
+\draw[udrin,udrtrans] (l1.east) -- ([yshift=0.143cm]hub.west);
+\draw[udrin,udrspecial] (l2.east) -- ([yshift=-0.143cm]hub.west);
+\draw[udrin,udrlimit] (l3.east) -- ([yshift=-0.429cm]hub.west);
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r0) at (.36\linewidth,0.54cm) {\distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r1) at (.36\linewidth,-0.54cm) {\distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\draw[udrout,udrtrans] ([yshift=0.429cm]hub.east) -- ([yshift=0.215cm]r0.west);
+\draw[udrout,udrspecial] (hub.east) -- ([yshift=-0.215cm]r0.west);
+\draw[udrout,udrspecial] ([yshift=-0.429cm]hub.east) -- (r1.west);
+\end{scope}
+\end{udrgraph}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{直接入边}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}} & \edgeref{ChisquareErlang}{特例} & $\nu=2k$ 为正偶数，则 $\chi^2_{2k}=\mathrm{Erlang}(2,k)$（同律）. \\
+2 & \distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ExponentialErlang}{变换} & $k$ 个独立同尺度 $\alpha$ 的时长之和服从 $\mathrm{Erlang}(\alpha,k)$. \\
+3 & \distref{gamma}{\shortstack[c]{伽马分布\\[-1pt]$\mathrm{Gamma}(\alpha,\beta)$}} & \edgeref{GammaErlang}{特例} & 尺度 $\alpha>0$、形状 $\beta=k$ 为正整数，即 $\mathrm{Erlang}(\alpha,k)$. \\
+4 & \distref{hypoexponential}{\shortstack[c]{低指数分布\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$}} & \edgeref{HypoexponentialErlang}{极限} & 固定 $k$，互异尺度均趋于 $\alpha>0$，阶段和弱收敛到 $\mathrm{Erlang}(\alpha,k)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{直接出边}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 去向 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}} & \edgeref{ErlangChisquareB}{变换} & $X\sim\mathrm{Erlang}(\alpha,k)$ 时，$2X/\alpha\sim\chi^2_{2k}$. \\
+2 & \distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_\nu$}} & \edgeref{ErlangChisquareT}{特例} & $\alpha=2$、$k\ge1$ 为整数时，$X$ 本身服从 $\chi^2_{2k}$. \\
+3 & \distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ErlangExponential}{特例} & $\alpha>0$，$k=1$ 时，$X\sim\mathrm{Exp}(\alpha)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 1：总时长的标准化]
+\refstepcounter{udredge}\label{edge:ErlangChisquareB}
+若 $X\sim\operatorname{Erlang}(\alpha,k)$，则 $Y=2X/\alpha\sim\chi^2_{2k}$.
+\end{proposition*}
+\begin{proof}
+对 $y>0$，反变换为 $x=\alpha y/2$，故
+\begin{align*}
+ f_Y(y)&=f_X(\alpha y/2)\,\frac{\alpha}{2}\\
+ &=\frac{(\alpha y/2)^{k-1}e^{-y/2}}{\alpha^k\Gamma(k)}\,\frac{\alpha}{2}\\
+ &=\frac{y^{k-1}e^{-y/2}}{2^k\Gamma(k)}=f_{\chi^2_{2k}}(y).
+\end{align*}
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 2：偶数自由度的恒等特例]
+\refstepcounter{udredge}\label{edge:ErlangChisquareT}
+固定 $\alpha=2$，则 $\operatorname{Erlang}(2,k)$ 与 $\chi^2_\nu$ 在 $\nu=2k$ 时同律.
+\end{proposition*}
+\begin{proof}
+取 $x>0$，把 $\alpha=2$ 与 $k=\nu/2$ 代入：
+\begin{align*}
+ f_X(x)&=\frac{x^{k-1}e^{-x/2}}{2^k\Gamma(k)}\\
+ &=\frac{x^{\nu/2-1}e^{-x/2}}{2^{\nu/2}\Gamma(\nu/2)}.
+\end{align*}
+正整数阶段数要求 $\nu$ 为正偶数.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 3：单阶段]
+\refstepcounter{udredge}\label{edge:ErlangExponential}
+$\operatorname{Erlang}(\alpha,1)=\operatorname{Exp}(\alpha)$（依分布）.
+\end{proposition*}
+\begin{proof}
+当 $k=1$ 时，幂因子成为一. 在共同的正半轴上，
+\begin{align*}
+ f_X(x)&=\frac{x^{1-1}e^{-x/\alpha}}{\alpha\Gamma(1)}\\
+ &=\alpha^{-1}e^{-x/\alpha}.
+\end{align*}
+\end{proof}
+
+\clearpage
+\subsection{拉普拉斯分布}
+\label{dist:laplace}
+比较预定时刻与实际时刻时，提前和推迟可以按不同尺度衰减. UDR 的\newterm{ch06laplace}{拉普拉斯分布}{Laplace distribution}把两段指数密度在零点接合，结点的位置固定，左右尺度可以不同.
+记 UDR 的左、右尺度为 $(\alpha_1,\alpha_2)=(a,b)$，$a,b>0$，相应的衰减速率为 $1/a,1/b$. 置 $d=a+b$，$q=a/d$. 支撑是整条实轴，密度在结点连续：
+\begin{align*}
+ f(x)&=\frac1d\begin{cases}e^{x/a},&x<0,\\e^{-x/b},&x\ge0.\end{cases}
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.727cm,y=6cm,font=\footnotesize]
+  \draw[->] (-4.6,0) -- (7.4,0) node[right] {$x$};
+  \draw[->] (-4.6,0) -- (-4.6,0.39) node[above] {$f(x)$};
+  \foreach \k in {-4,-2,0,2,4,6} \draw (\k,0) -- ++(0,-1.8pt) node[below] {$\k$};
+  \foreach \h in {0.15,0.3} \draw (-4.6,\h) -- ++(-1.8pt,0) node[left] {$\h$};
+  \draw[semithick] plot[domain=-4:0,samples=55,smooth] (\x,{exp(\x)/3});
+  \draw[semithick] plot[domain=0:7,samples=85,smooth] (\x,{exp(-\x/2)/3});
+\end{tikzpicture}
+\caption{拉普拉斯密度，左尺度 $a=1$，右尺度 $b=2$. 右侧衰减较慢.}
+\end{figure}
+
+Laplace 在 1774 年研究如何从有误差的观测反推未知真值，讨论了误差密度按误差绝对值指数衰减的假设\cite{ch06laplace1774}. 以他命名的对称双指数律解释了用绝对偏差衡量观测误差的做法. 对未知位置和给定尺度，最大化独立样本的似然恰好要求最小化绝对偏差和. UDR 把左右尺度推广为两个参数. 历史上的对称模型对应 $a=b$.
+
+先分别计算结点两侧的概率：
+\begin{align*}
+ P(X<0)&=d^{-1}\int_{-\infty}^0e^{v/a}\,dv=a/d=q,\\
+ P(X\ge0)&=d^{-1}\int_0^\infty e^{-v/b}\,dv=b/d=1-q,\\
+ F(x)&=\begin{cases}q e^{x/a},&x<0,\\1-(1-q)e^{-x/b},&x\ge0.\end{cases}
+\end{align*}
+总质量为一，两支在零点的极限都是 $q$. 若用分位数回归中的不对称拉普拉斯记法，损失函数取 $\rho_q(x)=x(q-\mathbf1_{\{x<0\}})$，位置取零. 比较两支的指数和归一化常数可得
+\begin{align*}
+ s&=ab/(a+b),\qquad a=s/(1-q),\quad b=s/q,\\
+ f(x)&=\frac{q(1-q)}s\exp[-\rho_q(x)/s].
+\end{align*}
+在 $a=b$ 时，这就是通常的位置为零、尺度为 $a$ 的对称拉普拉斯律. 两侧分别积分，得到
+\begin{align*}
+ E|X|^r&=\frac{\Gamma(1+r)}{d}(a^{r+1}+b^{r+1}),\qquad r>-1,\\
+ Ee^{zX}&=\frac1d\left(\frac{a}{1+az}+\frac{b}{1-bz}\right)\\
+ &=\frac{1}{(1+az)(1-bz)},\qquad -1/a<\Re z<1/b.
+\end{align*}
+零点附近的正密度决定绝对矩的下限，左右尾分别决定实矩母函数的两个端点，等号时相应积分发散. 因而
+\begin{align*}
+ M(t)&=[(1+at)(1-bt)]^{-1},\qquad -1/a<t<1/b,\\
+ \varphi(u)&=[(1+iau)(1-ibu)]^{-1},\qquad u\in\mathbb R,\\
+ \log M(t)&=-\log(1+at)-\log(1-bt),\\
+ \kappa_j&=(j-1)![(-a)^j+b^j],\\
+ E X&=b-a,\qquad V=\operatorname{Var}X=a^2+b^2,\\
+ \gamma_1&=2(b^3-a^3)/V^{3/2},\qquad \beta_2=3+6(a^4+b^4)/V^2.
+\end{align*}
+两种尺度相等时偏度消失，普通峰度为 $6$，超额峰度为 $3$.
+\textbf{译注}\quad 原页将两个变换列为难解，其实两段积分都是初等积分. 左半轴的生存函数是 $1-qe^{x/a}$，故风险率为 $e^{x/a}/(d-ae^{x/a})$，分母中的符号须为减号.
+
+\paragraph{正偏差与负偏差}
+记 $x^+=\max(x,0)$，$x^-=\max(-x,0)$，令 $A=\sum_i x_i^-$，$B=\sum_i x_i^+$. 样本似然的参数依赖集中在两个总量中：
+\begin{align*}
+ L(a,b)&=(a+b)^{-N}\exp(-A/a-B/b),\\
+ \ell(a,b)&=-N\log(a+b)-A/a-B/b.
+\end{align*} 自然参数 $(-1/a,-1/b)$ 遍历负象限，故固定结点的模型为满二参数正则指数族，$(A,B)$ 充分.
+\begin{enumerate}
+\item 令 $b-a=\bar x$、$a^2+b^2=v$，由 $(a+b)^2=2v-\bar x^2$ 得
+\begin{align*}
+\widehat a_{\rm MM}&=(\sqrt{2v-\bar x^2}-\bar x)/2,&
+\widehat b_{\rm MM}&=(\sqrt{2v-\bar x^2}+\bar x)/2 .
+\end{align*}
+精确正尺度解存在当且仅当 $v>\bar x^2$. 等号且 $\bar x\ne0$ 给出单侧边界.
+\item 写 $a=qd,b=(1-q)d$，则对数似然化为 $-N\log d-C(q)/d$，其中 $C(q)=A/q+B/(1-q)$. 当 $A,B>0$ 时，固定 $q$ 后求导，再对 $q$ 作剖面比较：
+\begin{align*}
+ \partial_d\ell&=-N/d+C(q)/d^2,\\
+ d(q)&=C(q)/N,\\
+ \ell(q,d(q))&=-N\log(C(q)/N)-N,\\
+ C'(q)&=-A/q^2+B/(1-q)^2.
+\end{align*}
+$C$ 严格凸，在两端趋于无穷，唯一最小点为 $q=\sqrt A/(\sqrt A+\sqrt B)$. 将 $d(q)$ 分给左右两侧，便得
+\begin{align*}
+\widehat a&=(A+\sqrt{AB})/N,& \widehat b&=(B+\sqrt{AB})/N .
+\end{align*}
+若只有正偏差，则最优极限为 $a\downarrow0$、$b\to B/N$. 只有负偏差时对调两侧. 这两种样本在开放参数空间没有极大点. 全零样本可令 $d\downarrow0$ 使似然无界. 若事先限制 $a=b=\alpha$，对数似然简化为 $-N\log(2\alpha)-(A+B)/\alpha$. 当 $A+B>0$ 时，极大似然估计为 $\widehat\alpha=(A+B)/N$，这也是由 $E|X|=\alpha$ 得到的矩估计. 若样本全为零，则似然 $(2\alpha)^{-N}$ 在 $\alpha\downarrow0$ 时趋于无穷，矩方程又要求 $\alpha=0$，故在 $\alpha>0$ 内既无极大似然估计，也无矩估计.
+\end{enumerate}
+拉普拉斯分布有两条入边和两条出边. 当左右尺度相等时，取绝对值可回到\distref{exponential}{指数分布}，原分布也属于本章的\distref{error}{广义误差族}. \badgeref{LaplaceV}{\badgetag{V} 分段反演}在不对称时仍然可用.
+
+\Needspace{6\baselineskip}
+\begin{proposition*}[穿过结点的分位数]
+\refstepcounter{udrbadge}\label{badge:LaplaceV}
+对 $0<u<1$，UDR 两尺度律的反演公式为
+\begin{align*}
+Q(u)&=\begin{cases}
+a\log(u/q),&0<u<q,\\
+-b\log((1-u)/(1-q)),&q\le u<1.
+\end{cases}
+\end{align*}
+\end{proposition*}
+\begin{proof}
+因 $F(0)=q$，从均匀抽样值 $u$ 便可决定使用哪一支. 分别解指数方程得
+\begin{align*}
+ q e^{x/a}=u &\ \Longrightarrow\ x=a\log(u/q), &&0<u<q,\\
+ (1-q)e^{-x/b}=1-u &\ \Longrightarrow\ x=-b\log[(1-u)/(1-q)], &&q\le u<1.
+\end{align*}
+两支在 $u=q$ 处衔接于零. 对 $U\sim U(0,1)$，
+\begin{align*}
+ P(Q(U)\le x)&=P(U\le F(x))\\
+ &=F(x),\qquad x\in\mathbb R.
+\end{align*}
+\textbf{译注}\quad 原徽记算法说明中的生成对象应为双侧拉普拉斯变量.
+\end{proof}
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[every node/.append style={font=\footnotesize}]
+\node[udrcenter,text width=.24\linewidth,minimum height=1.42cm,font=\footnotesize] (hub) at (0,0) {\distref{laplace}{\shortstack[c]{拉普拉斯分布\\[-1pt]$\mathrm{Lap}(a,b)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l0) at (-.36\linewidth,0.54cm) {\distref{error}{\shortstack[c]{广义误差分布\\[-1pt]$\mathrm{Error}(a,b,c)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l1) at (-.36\linewidth,-0.54cm) {\distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\draw[udrin,udrspecial] (l0.east) -- ([yshift=0.54cm]hub.west);
+\draw[udrin,udrtrans] (l1.east) -- ([yshift=-0.54cm]hub.west);
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r0) at (.36\linewidth,0.54cm) {\distref{error}{\shortstack[c]{广义误差分布\\[-1pt]$\mathrm{Error}(a,b,c)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r1) at (.36\linewidth,-0.54cm) {\distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\draw[udrout,udrspecial] ([yshift=0.54cm]hub.east) -- (r0.west);
+\draw[udrout,udrtrans] ([yshift=-0.54cm]hub.east) -- (r1.west);
+\end{scope}
+\end{udrgraph}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{直接入边}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{error}{\shortstack[c]{广义误差分布\\[-1pt]$\mathrm{Error}(a,b,c)$}} & \edgeref{ErrorLaplace}{特例} & $a=0,c=2,b>0$ 时，两侧均为尺度 $2b$ 的拉普拉斯尾. \\
+2 & \distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ExponentialLaplace}{变换} & 独立的 $X_1,X_2$ 尺度为 $\alpha_1,\alpha_2$，则差 $X_1-X_2$ 的左右尺度为 $\alpha_2,\alpha_1$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{直接出边}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 去向 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{error}{\shortstack[c]{广义误差分布\\[-1pt]$\mathrm{Error}(a,b,c)$}} & \edgeref{LaplaceError}{特例} & 零结点，$a=b=\alpha$ 时同于 $\mathrm{Error}(0,\alpha/2,2)$. \\
+2 & \distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{LaplaceExponential}{变换} & 零结点，两侧尺度同为 $\alpha$，则 $|X|\sim\mathrm{Exp}(\alpha)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 1：双侧误差律的交集]
+\refstepcounter{udredge}\label{edge:LaplaceError}
+当左、右尺度均为 $\alpha>0$ 时，零结点拉普拉斯律服从 UDR 的 $\operatorname{Error}(0,\alpha/2,2)$.
+\end{proposition*}
+\begin{proof}
+在实轴上，两段密度合并为 $(2\alpha)^{-1}e^{-|x|/\alpha}$. 在误差律中取 $a=0,b=\alpha/2,c=2$，得到
+\begin{align*}
+ 2/c&=1,\\
+ b\,2^{1+c/2}\Gamma(1+c/2)&=(\alpha/2)2^2\Gamma(2)=2\alpha,\\
+ f_{\mathrm{Error}}(x)&=(2\alpha)^{-1}\exp[-\tfrac12 |x|/(\alpha/2)]\\
+ &=(2\alpha)^{-1}e^{-|x|/\alpha}.
+\end{align*}
+\textbf{译注}\quad 原定理的表述应限于两族共有的对称子族. 零结点拉普拉斯律的左右尺度同为 $\alpha>0$ 时，所得恰为 $\operatorname{Error}(0,\alpha/2,2)$. 此恒等式不涵盖一般的三参数误差族.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 2：折叠对称误差]
+\refstepcounter{udredge}\label{edge:LaplaceExponential}
+若 $X$ 为零结点、两侧同尺度 $\alpha$ 的拉普拉斯变量，则 $|X|\sim\operatorname{Exp}(\alpha)$.
+\end{proposition*}
+\begin{proof}
+对 $y\ge0$，两尾不交且在对称情形概率相等，故
+\begin{align*}
+ P(|X|>y)&=P(X<-y)+P(X>y)\\
+ &=\tfrac12e^{-y/\alpha}+\tfrac12e^{-y/\alpha}\\
+ &=e^{-y/\alpha}.
+\end{align*}
+折叠后取值非负，零点无原子. 两侧尺度不同时，两尾之和是权重 $q,1-q$ 的指数混合.
+\end{proof}
+
+\clearpage
+\subsection{低指数分布}
+\label{dist:hypoexponential}
+若服务依次经过接单、加工和复核，三个阶段可以有不同的速率. \newterm{ch06hypo}{低指数分布}{hypoexponential distribution}描述各阶段独立时总共用去的时间. 约定只观测总时长，阶段数 $k\ge1$ 已知.
+设各段的 UDR 尺度 $\alpha_j>0$ 两两不同，速率为 $\lambda_j=1/\alpha_j$. 总时长的支撑为 $[0,\infty)$. 对\edgeref{ExponentialHypoexponential}{串联的变换}作部分分式展开，便能将卷积写成显式密度：
+\begin{align*}
+ C_j&=\prod_{\ell\ne j}\frac{\lambda_\ell}{\lambda_\ell-\lambda_j}
+      =\prod_{\ell\ne j}\frac{\alpha_j}{\alpha_j-\alpha_\ell},\\
+ f(x)&=\begin{cases}\displaystyle\sum_{j=1}^k C_j\lambda_j e^{-\lambda_jx},&x>0,\\0,&x\le0.\end{cases}
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.600cm,y=4.2cm,font=\footnotesize]
+  \draw[->] (-0.187,0) -- (5.188,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,0.57) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \k in {1,2,3,4,5} \draw (\k,0) -- ++(0,-1.8pt) node[below] {$\k$};
+  \foreach \h in {0.25,0.5} \draw (0,\h) -- ++(-1.8pt,0) node[left] {$\h$};
+  \draw[semithick] plot[domain=0:5,samples=101,smooth] (\x,{2*(exp(-\x)-exp(-2*\x))});
+\end{tikzpicture}
+\caption{两段独立串联，速率为 $1$ 和 $2$. 密度在 $x=\log 2$ 处达到 $1/2$.}
+\end{figure}
+
+Bateman 于 1910 年分析物质依次衰变为后继产物的问题，用拉普拉斯变换把阶段方程化为分母的一串一次因子\cite{ch06bateman1910}. 若追踪单个粒子并把各段寿命取为独立指数变量，其总寿命就有同样的极点结构. 多阶段模型的变异系数解释了现代名称中的“低”. 有两个或更多独立阶段时，$\sqrt{\sum_j\alpha_j^2}/\sum_j\alpha_j<1$，低于单个指数阶段的值. Bateman 研究的是各级产物的存量，这里沿用 UDR 的现代分布名.
+
+允许某些速率相同时，阶段和仍有意义，以下称之为扩展的串联族. 先在互异速率下计算. 由\edgeref{ExponentialHypoexponential}{部分分式恒等式}在 $s=0$ 处取值，并逐项积分，可得
+\begin{align*}
+ \int_0^\infty f(x)\,dx&=\sum_j C_j=1,\\
+ S(x)&=\int_x^\infty f(y)\,dy=\sum_jC_je^{-\lambda_jx},\\
+ F(x)&=1-\sum_j C_je^{-\lambda_jx},\qquad x>0.
+\end{align*}
+卷积可直接说明密度为正. 令 $y_k=x-\sum_{j<k}y_j$，记 $D_x=\{(y_1,\ldots,y_{k-1}):y_j>0,\ \sum_{j<k}y_j<x\}$. 正的被积函数给出
+\begin{align*}
+ f(x)&=\Big(\prod_j\lambda_j\Big)\int_{D_x}\exp\Big(-\sum_{j=1}^k\lambda_jy_j\Big)\,dy_1\cdots dy_{k-1},\\
+ |D_x|&=\frac{x^{k-1}}{(k-1)!},\\
+ e^{-x\max_j\lambda_j}&\le\exp\Big(-\sum_j\lambda_jy_j\Big)\le e^{-x\min_j\lambda_j},\\
+ f(x)&\sim\frac{\prod_j\lambda_j}{(k-1)!}\,x^{k-1},\qquad x\downarrow0.
+\end{align*}
+单纯形体积由逐次积分得到，$k=1$ 时体积因子取一. 尾部至多为多项式乘指数衰减，故 $E X^r$ 恰在 $r>-k$ 时有限. 记 $A_r=\sum_j\alpha_j^r$. 独立性将每段的变换相乘：
+\begin{align*}
+ E e^{zX}&=\prod_j(1-\alpha_j z)^{-1},\qquad \Re z<\min_j\lambda_j,\\
+ M(t)&=\prod_j(1-\alpha_j t)^{-1},\qquad t<\min_j\lambda_j,\\
+ \varphi(u)&=\prod_j(1-i\alpha_j u)^{-1},\qquad u\in\mathbb R,\\
+ \log M(t)&=-\sum_j\log(1-\alpha_j t),\\
+ \kappa_r&=(r-1)!A_r,\qquad r=1,2,\ldots,\\
+ E X&=A_1,\qquad \operatorname{Var}X=A_2,\\
+ \gamma_1&=2A_3/A_2^{3/2},\qquad \beta_2=3+6A_4/A_2^2.
+\end{align*}
+任一因子的实矩母积分发散，总时长的矩母积分也发散. 普通峰度中的第二项正是超额峰度.
+
+\noindent\textbf{译注}\quad 原页把分布函数和两种变换列为难以求出. 上述有限和与乘积适用于任意有限个阶段. 两阶段时 $S(x)=(\alpha_1e^{-x/\alpha_1}-\alpha_2e^{-x/\alpha_2})/(\alpha_1-\alpha_2)$，在零点恰为一.
+
+\paragraph{从总时长反推阶段尺度}
+阶段的次序从总时长不可辨识. 在两两不同的情形，变换的极点则唯一给出无序尺度集. 若每个阶段时长均可见，联合模型是 $k$ 个一参数指数族的乘积，各阶段样本总和充分. 仅见总时长时，排序样本仍充分（联合密度是边际密度的对称乘积）. 对 $k\ge2$，边际模型不属于固定有限维指数族. 为看出这一点，取等差速率 $\lambda_j=b+(j-1)d$，$b,d>0$. 部分分式的系数按二项式展开排列，密度正比于 $e^{-bx}(1-e^{-dx})^{k-1}$. 事实上，以 $w=e^{-dx}$ 换元并用贝塔积分，得
+\begin{align*}
+ I(s)&=\int_0^\infty e^{-(s+b)x}(1-e^{-dx})^{k-1}\,dx\\
+ &=d^{-1}B((s+b)/d,k),\\
+ \frac{I(s)}{I(0)}&=\prod_{j=0}^{k-1}\frac{b+jd}{s+b+jd}.
+\end{align*}
+右端正是独立阶段和的变换. 固定 $b$ 改变 $d$，对数密度含有 $\log(1-e^{-dx})$. 对任意多个不同的 $d$，这些函数线性无关，因为在无穷远最慢衰减的首项 $-e^{-dx}$ 必须先有零系数，依次类推. 故对数密度不能落在固定有限维的仿射空间内.
+
+\begin{enumerate}
+\item \textbf{矩估计.} 由经验矩母函数 $N^{-1}\sum_i e^{t x_i}$ 的对数在零点取前 $k$ 阶导数，记为 $\widehat\kappa_r$，令 $\widehat A_r=\widehat\kappa_r/(r-1)!$. 牛顿恒等式从 $\widehat e_0=1$ 递推
+\begin{align*}
+j\widehat e_j&=\sum_{r=1}^j(-1)^{r-1}\widehat e_{j-r}\widehat A_r .
+\end{align*}
+这是把幂和转成初等对称多项式. 方程 $z^k-\widehat e_1z^{k-1}+\cdots+(-1)^k\widehat e_k=0$ 的根必须全部为正实数且互异，才是原参数空间内的精确矩解. 以 $k=2$ 为例，前两个幂和等于 $\bar x,v$，因而
+\begin{align*}
+ 2\widehat e_2&=\bar x^2-v,\\
+ z_\pm&=(\bar x\pm\sqrt{2v-\bar x^2})/2.
+\end{align*}
+两根互异且为正当且仅当 $\bar x^2/2<v<\bar x^2$.
+\item \textbf{极大似然.} 用单纯形积分计算 $f_{\boldsymbol\lambda}(x_i)$，最大化 $\ell=\sum_i\log f_{\boldsymbol\lambda}(x_i)$. 记 $m_{ij}=E_{\boldsymbol\lambda}(Y_{ij}\mid X_i=x_i)$ 为第 $i$ 次观测中第 $j$ 段的条件均值，可把上式积分的被积函数乘 $y_j$ 后除以原积分求得. 对参数微分移入有界单纯形后，
+\begin{align*}
+\partial_{\lambda_j}\log f_{\boldsymbol\lambda}(x_i)&=1/\lambda_j-m_{ij},\\
+\partial_{\lambda_j}\ell&=N/\lambda_j-\sum_i m_{ij}.
+\end{align*}
+内点解满足 $\lambda_j=N/\sum_i m_{ij}$，右端也依赖当前参数. 可交替求条件均值、更新速率，再比较所得似然和边界上确界. 速率重合给出重率串联，速率趋于无穷则相应阶段消失. 对正样本，若某尺度趋于无穷，则整个卷积密度不超过该阶段密度的上界 $1/\alpha_j$，似然趋于零. 若最优值只能由速率重合或阶段消失逼近，严格互异正尺度模型内没有极大点. $k=1$ 的估计退回指数情形.
+\end{enumerate}
+低指数分布的入边表示\edgeref{ExponentialHypoexponential}{异速阶段串联}，出边表示各速率趋同时的\edgeref{HypoexponentialErlang}{埃尔朗极限}. \badgeref{HypoexponentialC}{\badgetag{C} 卷积性质}说明，拼接两个阶段序列时，须检查不同序列中是否有相同的速率.
+
+\Needspace{6\baselineskip}
+\begin{proposition*}[独立串联块的卷积]
+\refstepcounter{udrbadge}\label{badge:HypoexponentialC}
+独立的若干串联块相加，所得总时长的阶段尺度向量为各块向量的拼接. 若坚持 UDR 的互异条件，须要求拼接后的尺度全体两两不同.
+\end{proposition*}
+\begin{proof}
+以 $\lambda_{ij}$ 表示第 $i$ 块第 $j$ 段的速率，$k_i$ 为该块阶段数. 对 $s\ge0$，独立性给出
+\begin{align*}
+ L_{\sum_i X_i}(s)&=\prod_i L_{X_i}(s)\\
+ &=\prod_i\prod_{j=1}^{k_i}\frac{\lambda_{ij}}{s+\lambda_{ij}}.
+\end{align*}
+拼接向量中的每个阶段恰贡献一个因子，变换唯一性给出同律.
+\textbf{译注}\quad 单块内部互异不能排除跨块重合. 例如两个同速单阶段相加产生二重极点，互异速率的和只有简单极点. 无条件封闭的是允许重复速率的串联族.
+\end{proof}
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[every node/.append style={font=\footnotesize}]
+\node[udrcenter,text width=.24\linewidth,minimum height=1.10cm,font=\footnotesize] (hub) at (0,0) {\distref{hypoexponential}{\shortstack[c]{低指数分布\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l0) at (-.36\linewidth,0.00cm) {\distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\draw[udrin,udrtrans] (l0.east) -- (hub.west);
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r0) at (.36\linewidth,0.00cm) {\distref{erlang}{\shortstack[c]{埃尔朗分布\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}}};
+\draw[udrout,udrlimit] (hub.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{直接入边}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ExponentialHypoexponential}{变换} & 独立指数阶段的尺度 $\alpha_j$ 互异，总时长服从 $\mathrm{Hypo}(\boldsymbol\alpha)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{直接出边}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 去向 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{erlang}{\shortstack[c]{埃尔朗分布\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}} & \edgeref{HypoexponentialErlang}{极限} & 固定 $k$，互异尺度均趋于 $\alpha>0$，阶段和弱收敛到 $\mathrm{Erlang}(\alpha,k)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\Needspace{12.5cm}
+\begin{proposition*}[出边 1：重合速率的可去奇点]
+\refstepcounter{udredge}\label{edge:HypoexponentialErlang}
+固定 $k$，令第 $m$ 个模型的互异尺度 $\alpha_{jm}$ 对每个 $j$ 都趋于同一 $\alpha>0$. 总时长弱收敛到 $\operatorname{Erlang}(\alpha,k)$. 扩展族在等尺度点恰为该律.
+\end{proposition*}
+\begin{proof}
+取独立单位均值指数变量 $Z_j$，在所有 $m$ 中共用. 对固定 $k$，这一构造给出
+\begin{align*}
+ T_m&=\sum_{j=1}^k\alpha_{jm} Z_j\\
+ &\longrightarrow \alpha\sum_{j=1}^k Z_j\qquad\text{几乎必然}.
+\end{align*}
+右端由同尺度卷积定理识别，故亦有弱收敛. 更直接地，对固定 $x>0$，记 $\lambda_{jm}=1/\alpha_{jm}$，$D_x$ 为前述单纯形. 指数因子以一为上界，支配收敛给出
+\begin{align*}
+ \lim_{m\to\infty} f_m(x)
+ &=\alpha^{-k}\int_{D_x} e^{-(\sum_j y_j)/\alpha}\,dy_1\cdots dy_{k-1}\\
+ &=\alpha^{-k} e^{-x/\alpha}|D_x|\\
+ &=\frac{x^{k-1}e^{-x/\alpha}}{\alpha^k(k-1)!}.
+\end{align*}
+原关系页列出了等尺度结论，未给出完整证明. 在允许重率的扩展族中，这是等尺度特例；从互异参数空间出发，图中虚线表示上述极限.
+\textbf{译注}\quad 原页把相等尺度直接代入部分分式会出现零分母. 奇点在整个和中可去，不能对每个系数单独代入.
+\end{proof}
+
+\clearpage
+\subsection{超指数分布}
+\label{dist:hyperexponential}
+一次呼叫只占用一种服务，但不同种类的呼叫平均时长不同. \newterm{ch06hyper}{超指数分布}{hyperexponential distribution}把类别视为不可见变量，所观测的是选中的一个时长. 设类别数 $k$ 固定.
+给定选中了第 $j$ 类，时长为指数变量，UDR 尺度 $\alpha_j>0$ 与速率满足 $\lambda_j=1/\alpha_j$. 类别概率 $p_j>0$，$\sum_{j=1}^k p_j=1$. 同速的类别可以合并. 支撑为 $[0,\infty)$，对所选类别取平均得密度
+\begin{align*}
+ f(x)&=\begin{cases}\displaystyle\sum_{j=1}^kp_j\lambda_j e^{-\lambda_jx},&x>0,\\0,&x\le0.\end{cases}
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.600cm,y=1.52cm,font=\footnotesize]
+  \draw[->] (-0.187,0) -- (5.188,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.65) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \k in {1,2,3,4,5} \draw (\k,0) -- ++(0,-1.8pt) node[below] {$\k$};
+  \foreach \h in {0.5,1,1.5} \draw (0,\h) -- ++(-1.8pt,0) node[left] {$\h$};
+  \draw[semithick] plot[domain=0:5,samples=101,smooth] (\x,{.5*exp(-\x)+exp(-2*\x)});
+  \draw[fill=white] (0,1.5) circle[radius=1.2pt];
+  \fill (0,0) circle[radius=1pt];
+\end{tikzpicture}
+\caption{等概率选取速率为 $1$ 或 $2$ 的阶段. 密度从右极限 $3/2$ 递减.}
+\end{figure}
+
+Gastwirth 在 1964 年研究电话交换局，允许一次呼叫属于若干种具有不同指数保持时间的类别\cite{ch06gastwirth1964}. 在这个模型中，持续较久的通话更可能来自慢速类，因而通话已持续多久会影响剩余时长的判断. “超指数”中的“超”可用变异系数超过一来理解. 这里引用的是一个明确的早期模型，确切的首命名时间仍需与模型史区分.
+
+在每个类别中先做指数积分，再对类别取平均：
+\begin{align*}
+ \int_0^\infty f(x)\,dx&=\sum_jp_j=1,\\
+ S(x)&=\sum_j p_j e^{-\lambda_j x},\qquad x>0,\\
+ F(x)&=1-S(x),\\
+ E X^r&=\Gamma(1+r)\sum_jp_j\alpha_j^r,\qquad r>-1,\\
+ Ee^{zX}&=\sum_j\frac{p_j}{1-\alpha_j z},\qquad \Re z<\min_j\lambda_j .
+\end{align*}
+正的右极限 $f(0+)=\sum_jp_j\lambda_j$ 排除了 $r\le-1$. 在最慢分量的速率处，该分量的矩母积分发散，其权重为正，故实有限域恰为 $t<\min_j\lambda_j$. 取 $z=t$ 得 $M(t)$，取 $z=iu$ 得 $\varphi(u)=\sum_jp_j/(1-i\alpha_j u)$，$u\in\mathbb R$.
+
+令随机尺度 $A$ 以概率 $p_j$ 取 $\alpha_j$，记 $\mu=E A$. 展开中心矩得
+\begin{align*}
+ m_r&=E X^r=r!\sum_jp_j\alpha_j^r,\qquad r=0,1,2,\ldots,\\
+ E X&=m_1=\mu,\\
+ V&=m_2-\mu^2=2E A^2-(E A)^2\\
+  &=\mu^2+2\operatorname{Var}(A),\\
+ \gamma_1&=(m_3-3\mu m_2+2\mu^3)/V^{3/2},\\
+ \beta_2&=(m_4-4\mu m_3+6\mu^2m_2-3\mu^4)/V^2.
+\end{align*}
+超额峰度为 $\beta_2-3$. 异尺度时标准差严格超过均值，同尺度时等号成立.
+\textbf{译注}\quad 原页生存函数的事件应为 $X>x$. 矩母函数应取所有活动分量收敛域的交集，左侧无界. 特征函数及两个标准化高阶矩都有上述有限和表示.
+
+\paragraph{类别不可见时的推断}
+若类别可见，每项的联合密度为 $p_j\lambda_j e^{-\lambda_jx}$，按类计数及各类总时间充分. 仅见时长时似然是密度和的乘积，排序样本充分. 即使两个不同速率已知而仅混合权重未知，亦非固定有限维指数族. 提出共同指数因子后，对数密度关于 $x$ 的可变项为 $\log(1+q e^{-dx})$，其中 $d>0$ 为速率差，权重变化使 $q$ 遍历正半轴. 假定有限个不同 $q_j$ 所给的函数线性相关. 令 $z=e^{-dx}$ 并求导：
+\begin{align*}
+ \sum_j a_j\log(1+q_j z)&=0,\qquad 0<z<1,\\
+ \sum_j\frac{a_jq_j}{1+q_j z}&=0.
+\end{align*}
+有理函数在一个区间恒为零，其分子多项式便恒为零. 各不同极点的留数迫使所有 $a_j=0$. 故二分量子族已不在任何这类指数族内，多分量模型亦然（可先合并同速分量）. 单分量例外.
+
+\begin{enumerate}
+\item \textbf{由矩恢复原子与权重.} 设有效尺度恰有 $k$ 个且互异，令 $b_r=m_r/r!=\sum_jp_j\alpha_j^r$，$b_0=1$. 设 $P(z)=\prod_j(z-\alpha_j)=z^k+\sum_{h=0}^{k-1}c_h z^h$. 将 $P(\alpha_j)=0$ 乘 $p_j\alpha_j^\ell$ 后求和，得
+\begin{align*}
+0&=\sum_jp_j\alpha_j^\ell P(\alpha_j)\\
+ &=b_{\ell+k}+\sum_{h=0}^{k-1}b_{\ell+h}c_h,\qquad 0\le\ell<k.
+\end{align*}
+总体矩阵 $(b_{\ell+h})$ 正定，因为它的二次型是次数小于 $k$ 的多项式在 $k$ 个不同原子上取值的平方加权和. 矩估计用 $\widehat b_r=\sum_i x_i^r/(N r!)$ 代入，解方程并取根，再由前 $k$ 个 $b_r$ 解范德蒙德方程组求权重. 这解释了为何需要直到 $2k-1$ 阶的矩. 只有恢复出互异正根和正权重才有这样的精确矩解. 秩降低时应检查较少活动分量，样本矩也可能根本不可行.
+\item \textbf{极大似然与类别后验概率.} 记 $\ell=\sum_i\log\sum_j p_j\lambda_j e^{-\lambda_j x_i}$，求每个分量在观测 $x_i$ 后的条件权重
+\begin{align*}
+w_{ij}&=\frac{p_j\lambda_j e^{-\lambda_jx_i}}{\sum_h p_h\lambda_h e^{-\lambda_hx_i}} .
+\end{align*}
+对 $\sum_jp_j=1$ 引入乘子 $\xi$，把权重得分乘以 $p_j$ 再对类别求和：
+\begin{align*}
+ \partial_{p_j}\ell&=p_j^{-1}\sum_i w_{ij}=\xi,\\
+ \xi&=\sum_{i,j}w_{ij}=N,\\
+ \partial_{\lambda_j}\ell&=\sum_iw_{ij}(1/\lambda_j-x_i).
+\end{align*}
+令速率得分为零，内点须满足
+\begin{align*}
+p_j&=N^{-1}\sum_iw_{ij},\\
+\alpha_j&=\frac{\sum_i w_{ij}x_i}{\sum_iw_{ij}}.
+\end{align*}
+以旧值计算 $w$ 再更新参数，是期望最大化迭代. 驻点仍须比较似然. 设所有 $x_i>0$，记 $L=1/\max_i x_i$，$U=1/\min_i x_i$. 单个分量对第 $i$ 个观测的密度满足
+\begin{align*}
+ g_i(\lambda)&=\lambda e^{-\lambda x_i},\\
+ g_i'(\lambda)&=e^{-\lambda x_i}-\lambda x_i e^{-\lambda x_i}
+               =e^{-\lambda x_i}(1-\lambda x_i).
+\end{align*}
+导数在 $1/x_i$ 左侧为正，在右侧为负. 由于 $L\le 1/x_i\le U$，将 $\lambda<L$ 提高到 $L$ 时，$g_i$ 递增；将 $\lambda>U$ 降到 $U$ 时，沿 $g_i$ 的递减支向左移动，函数值同样增大. 区间内的速率保持原值，故
+\begin{align*}
+ \lambda_{\rm clipped}&=\min\{U,\max\{L,\lambda\}\},\\
+ g_i(\lambda_{\rm clipped})&\ge g_i(\lambda),\qquad i=1,\ldots,N.
+\end{align*}
+逐个截取分量速率，再以非负权重 $p_j$ 求和，每个观测的混合密度都不会降低. 因而只需在 $[L,U]^k$ 与闭概率单纯形的直积上最大化似然. 此集合紧，连续似然在其上取到最大值. 零权重可删除. 允许同速时可拆分正权重来恢复名义类别数，分量标签和拆分比例不可辨识. 若强制恰有 $k$ 个互异的活动速率，较低阶模型上的最优值可能仅是上确界.
+\end{enumerate}
+超指数节点没有性质徽章. 它的入边表示\edgeref{ExponentialHyperexponential}{随机选类}，出边则说明\edgeref{HyperexponentialExponential}{混合何时仍服从指数律}.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[every node/.append style={font=\footnotesize}]
+\node[udrcenter,text width=.24\linewidth,minimum height=1.10cm,font=\footnotesize] (hub) at (0,0) {\distref{hyperexponential}{\shortstack[c]{超指数分布\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l0) at (-.36\linewidth,0.00cm) {\distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\draw[udrin,udrtrans] (l0.east) -- (hub.west);
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r0) at (.36\linewidth,0.00cm) {\distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\draw[udrout,udrspecial] (hub.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{直接入边}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ExponentialHyperexponential}{变换} & $J$ 独立于时长向量，$P(J=j)=p_j$，$x\ge0$ 时 $P(X_J>x)=\sum_jp_j e^{-x/\alpha_j}$，$x<0$ 时 $P(X_J>x)=1$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{直接出边}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 去向 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{HyperexponentialExponential}{特例} & 所有正权重分量的尺度同为 $\alpha$，故 $X\sim\mathrm{Exp}(\alpha)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 1：混合何时消失]
+\refstepcounter{udredge}\label{edge:HyperexponentialExponential}
+若所有活动分量的尺度均为 $\alpha$，则混合变量在正半轴服从 $\operatorname{Exp}(\alpha)$.
+\end{proposition*}
+\begin{proof}
+在正半轴上按类求和：
+\begin{align*}
+ S(x)&=\sum_j p_j e^{-x/\alpha}\\
+ &=e^{-x/\alpha}\sum_jp_j=e^{-x/\alpha}.
+\end{align*}
+反之，若混合为指数律，则 $V=\mu^2$. 由方差分解，
+\begin{align*}
+ 2\operatorname{Var}(A)&=V-\mu^2\\
+ &=0.
+\end{align*}
+所以所有正权重分量必同尺度.
+\end{proof}
+
+\clearpage
+\subsection{误差分布}
+\label{dist:error}
+一次测量的误差可以左右对称，但其尾部并不一定像正态尾那样衰减. 这里的\newterm{ch06error}{广义误差分布}{generalized error distribution}用一个正幂 $p$ 控制衰减程度. UDR 将此节点简称为 Error.
+UDR 用 $a\in\mathbb R$ 表示位置，用 $b,c>0$ 表示尺度与形状. 把绝对误差的幂记为 $p$，把指数中相应的尺度记为 $s$，则 $p=2/c$，$s=2^{1/p}b$，反算为 $c=2/p$，$b=2^{-1/p}s$. 密度在整个实轴上为正：
+\begin{align*}
+ f(x)&=\frac{\exp[-\tfrac12(|x-a|/b)^{2/c}]}{b\,2^{1+c/2}\Gamma(1+c/2)}\\
+ &=\frac{p}{2s\Gamma(1/p)}\exp\!\left[-\left(\frac{|x-a|}{s}\right)^p\right],\qquad x\in\mathbb R.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.000cm,y=3.9cm,font=\footnotesize]
+  \draw[->] (-2.20,0) -- (2.15,0) node[right] {$x$};
+  \draw[->] (-2.20,0) -- (-2.20,0.65) node[above] {$f(x)$};
+  \foreach \k in {-2,-1,0,1,2} \draw (\k,0) -- ++(0,-1.8pt) node[below] {$\k$};
+  \foreach \h in {0.25,0.5} \draw (-2.20,\h) -- ++(-1.8pt,0) node[left] {$\h$};
+  \draw[semithick] plot[domain=-2:2,samples=101,smooth] (\x,{.551631*exp(-(\x*\x)*(\x*\x))});
+\end{tikzpicture}
+\caption{四次幂的对称误差密度. $a=0$，$p=4$，$s=1$，即 $c=1/2$，$b=2^{-1/4}$.}
+\end{figure}
+
+Subbotin 于 1923 年研究观测误差出现的频率，把指数中的绝对误差推广为绝对误差的幂，讨论了比高斯律更一般的误差模型\cite{ch06subbotin1923}. 因此这一族也称 Subbotin 分布. “广义误差”在此指整族. 高斯与 Laplace 的对称误差律各对应其中一个幂次.
+
+把径向变量写成 $R=|X-a|/s$，再令 $W=R^p$. 由 $\Gamma(1+1/p)=\Gamma(1/p)/p$ 得到两种密度表示的常数相同. 在半轴上换元 $w=r^p$，可同时求出归一化常数与绝对矩：
+\begin{align*}
+ \int_0^\infty e^{-r^p}\,dr&=\frac1p\int_0^\infty w^{1/p-1}e^{-w}\,dw=\frac{\Gamma(1/p)}p,\\
+ f_W(w)&=\frac{w^{1/p-1}e^{-w}}{\Gamma(1/p)},\qquad w>0,\\
+ E|X-a|^h&=s^h E W^{h/p}\\
+ &=s^h\frac{\Gamma((h+1)/p)}{\Gamma(1/p)},\qquad h>-1.
+\end{align*}
+$W$ 服从形状 $1/p$、速率 $1$ 的伽马律. 密度关于 $a$ 对称，符号 $\varepsilon=\operatorname{sgn}(X-a)$ 独立于 $W$，以相同概率取 $\pm1$. 写 $z=|x-a|/s$，以 $P$ 表示正则化下不完全伽马函数，则
+\begin{align*}
+ P(h,y)&=\frac1{\Gamma(h)}\int_0^y w^{h-1}e^{-w}\,dw,\qquad h>0,\\
+ F(x)&=\tfrac12\bigl[1+\operatorname{sgn}(x-a)P(1/p,z^p)\bigr].
+\end{align*}
+当 $x\ge a$ 时，右半轴贡献半个半径分布函数，当 $x<a$ 时由反射得到左支. 中位数与众数均为 $a$. 密度在各有限点连续且为正，两尾的衰减快于任意负幂，所以 $E|X|^h$ 与 $E|X-a|^h$ 都恰在 $h>-1$ 时有限. 由对称性及上式的二阶、四阶矩得
+\begin{align*}
+ E X&=a,\qquad \operatorname{Var}X=s^2\Gamma(3/p)/\Gamma(1/p),\\
+ \gamma_1&=0,\qquad \beta_2=\Gamma(5/p)\Gamma(1/p)/\Gamma(3/p)^2.
+\end{align*}
+超额峰度为 $\beta_2-3$. 从 $X=a+s\varepsilon W^{1/p}$ 出发，对符号取平均：
+\begin{align*}
+ M(t)&=e^{at}E\cosh(tsW^{1/p}),\\
+ \varphi(u)&=e^{iua}E\cos(usW^{1/p})\\
+ &=\frac{p e^{iua}}{\Gamma(1/p)}\int_0^\infty\cos(us r)e^{-r^p}\,dr,\qquad u\in\mathbb R.
+\end{align*}
+对非零实 $t$，在同号尾部，矩母积分的指数为 $|t|s r-r^p$. $p>1$ 时它最终小于 $-r^p/2$，$p=1$ 时必须 $|t|s<1$，等号时积分亦发散. $p<1$ 时该指数趋于正无穷. 因此
+\begin{align*}
+ \{t:M(t)<\infty\}&=\begin{cases}\mathbb R,&p>1,\\(-1/s,1/s),&p=1,\\\{0\},&0<p<1.\end{cases}
+\end{align*}
+\textbf{译注}\quad 原页笼统称变换难解，应区分数值积分表示、有限域和是否有初等闭式. 特征函数总存在. 当 $c>2$ 时，即使所有非负整数阶矩均存在，矩母函数仍没有含零的开收敛区间.
+
+\paragraph{指数族与充分性}
+固定 $a,p$，对 $N$ 个独立同分布的观测，令 $T_a=\sum_{i=1}^N|x_i-a|^p$. 联合似然可分解为
+\begin{align*}
+ L(s;\boldsymbol x)
+ &=\prod_{i=1}^N\frac{p}{2s\Gamma(1/p)}
+       \exp\!\left[-\frac{|x_i-a|^p}{s^p}\right]\\
+ &=\left(\frac{p}{2s\Gamma(1/p)}\right)^N\exp(-s^{-p}T_a).
+\end{align*}
+由因子分解定理，$T_a$ 对尺度 $s$ 充分. 自然参数 $-s^{-p}$ 遍历 $(-\infty,0)$，故尺度模型为一参数满正则指数族.
+
+若形状亦未知，即使固定位置，限制 $s=1$ 后，对数密度在 $x>a$ 上含有所有不同幂 $(x-a)^p$. 令 $x-a=e^y$ 即见这些函数线性无关，故全族不是固定有限维指数族. 排序样本总是充分.
+
+若固定正偶整数 $p$ 而位置与尺度未知，记 $T_r=\sum_{i=1}^N x_i^r$，其中 $T_0=N$. 绝对值可去掉，二项展开给出
+\begin{align*}
+ \sum_{i=1}^N|x_i-a|^p
+ &=\sum_{i=1}^N(x_i-a)^p
+   =\sum_{r=0}^p\binom{p}{r}(-a)^{p-r}\sum_{i=1}^N x_i^r,\\
+ \log L(a,s;\boldsymbol x)
+ &=N\log\frac{p}{2s\Gamma(1/p)}-Ns^{-p}(-a)^p
+   +\sum_{r=1}^p\eta_r T_r,\\
+ \eta_r&=-s^{-p}\binom{p}{r}(-a)^{p-r},\qquad 1\le r\le p.
+\end{align*}
+因此 $(T_1,\ldots,T_p)$ 对 $(a,s)$ 充分. 当 $p=2$ 时，这就是正态位置尺度族的两个充分统计量 $\sum_i X_i,\sum_i X_i^2$. 一般地，$\eta_p=-s^{-p}<0$ 且 $\eta_{p-1}/(p\eta_p)=-a$，其余系数均由这两项确定. 当 $p>2$ 时，这些约束给出多项式指数族的二维曲子族. 对其余固定 $p$，每个平移 $|x-a|^p$ 在各自的 $a$ 处有独有的非光滑点，而在其余位置光滑，故这些平移不能张成有限维空间.
+
+\paragraph{矩估计}
+第一矩给 $\widehat a=\bar x$. 若 $p$ 已知，匹配二阶中心矩得 $\widehat s^2=v\Gamma(1/p)/\Gamma(3/p)$，$v>0$ 时为内点解. 若 $p$ 未知，三阶中心矩恒为零，改用二阶及四阶中心矩. 对 $v>0$ 置 $K=\sum_i(x_i-\bar x)^4/(Nv^2)$，解
+\begin{align*}
+K&=\frac{\Gamma(5u)\Gamma(u)}{\Gamma(3u)^2},\qquad u=1/p,
+&\widehat s^2&=v\,\frac{\Gamma(u)}{\Gamma(3u)} .
+\end{align*}
+右端的峰度函数在 $u>0$ 上严格递增. 事实上，以 $\psi=(\log\Gamma)'$ 记对数导数，用 $\psi(z)=-\gamma+\sum_{m\ge0}[(m+1)^{-1}-(m+z)^{-1}]$ 展开得
+\begin{align*}
+5\psi(5u)+\psi(u)-6\psi(3u)
+ &=\sum_{m\ge1}\frac{8mu}{(m+u)(m+3u)(m+5u)}>0 .
+\end{align*}
+因 $\Gamma(u)\sim1/u$，$u\downarrow0$ 时峰度趋于 $9/5$. 由斯特林公式，$u\to\infty$ 时其对数的线性主项是 $u\log(5^5/3^6)>0$，故峰度趋于无穷. 于是 $K>9/5$ 时矩解唯一，再换回 $\widehat b=2^{-u}\widehat s,\ \widehat c=2u$. $K=9/5$ 只对应 $p\to\infty$，更低则无精确矩解. $v=0$ 与正尺度不相容.
+
+\paragraph{似然的内点与无界边界}
+记 $D_p(a)=N^{-1}\sum_i|x_i-a|^p$. 联合对数似然为
+\begin{align*}
+\ell/N&=\log p-\log(2\Gamma(1/p))-\log s-D_p(a)/s^p.
+\end{align*}
+固定 $p,a$ 且 $D_p(a)>0$ 时，尺度得分只变号一次：
+\begin{align*}
+ \frac1N\partial_s\ell&=-s^{-1}+pD_p(a)s^{-p-1},\\
+ \widehat s^p&=pD_p(a).
+\end{align*}
+这是唯一最大点；代回后须使 $D_p(a)$ 尽可能小.
+\begin{enumerate}
+\item 固定 $p>1$ 时，严格凸性给出唯一的位置估计，满足 $\sum_i\operatorname{sgn}(x_i-a)|x_i-a|^{p-1}=0$. $p=2$ 时为均值，此时 UDR 的 $c=1$、$b$ 恰为正态标准差. $p=1$ 时任何样本中位数均可. $0<p<1$ 时各相邻数据点之间目标为凹函数，两端以外向样本靠近会降低目标，故只须在观测点间比较. 对非常数样本在所选位置总有 $D_p>0$. 常数样本可令 $s\downarrow0$ 使似然无界.
+\item 若 $a,s,p$ 均自由，局部剖面峰并不提供全局极大似然估计. 取 $a$ 为一个观测值，设样本中与 $a$ 不同的比例为 $q\in(0,1)$. 当 $p\downarrow0$ 时 $D_p(a)=q+O(p)$. 代入最优尺度，由斯特林公式得
+\begin{align*}
+\ell_p/N
+ &=\log\frac{p}{2\Gamma(1/p)}
+   -\frac{\log(pD_p(a))+1}{p}\\
+ &=-\frac{\log q}{p}+\tfrac12\log p+O(1)\longrightarrow+\infty .
+\end{align*}
+故即使样本非常数，三参数无约束似然仍无界. 指定形状或事先给定闭的正形状区间，才是不同的估计问题. 在闭区间内应比较剖面内点和两个端点.
+\end{enumerate}
+误差节点的直接入边与出边各一条，均经过对称拉普拉斯子族. \badgeref{ErrorS}{\badgetag{S} 缩放性质}则适用于一切正形状.
+
+\Needspace{6\baselineskip}
+\begin{proposition*}[单位改变与中心一起缩放]
+\refstepcounter{udrbadge}\label{badge:ErrorS}
+设 $X\sim\operatorname{Error}(a,b,c)$，$h>0$，则 $hX\sim\operatorname{Error}(ha,hb,c)$.
+\end{proposition*}
+\begin{proof}
+实轴上的反变换为 $x=y/h$. 在密度中先换元再合并尺度：
+\begin{align*}
+ f_{hX}(y)&=f_X(y/h)/h\\
+ &=\frac{\exp[-\tfrac12(|y/h-a|/b)^{2/c}]}{hb\,2^{1+c/2}\Gamma(1+c/2)}\\
+ &=\frac{\exp[-\tfrac12(|y-ha|/(hb))^{2/c}]}{hb\,2^{1+c/2}\Gamma(1+c/2)},\qquad y\in\mathbb R.
+\end{align*}
+位置和尺度同乘 $h$，形状保持不变.
+\textbf{译注}\quad 原徽记页示例的变换区间应取整条实轴.
+\end{proof}
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[every node/.append style={font=\footnotesize}]
+\node[udrcenter,text width=.24\linewidth,minimum height=1.10cm,font=\footnotesize] (hub) at (0,0) {\distref{error}{\shortstack[c]{广义误差分布\\[-1pt]$\mathrm{Error}(a,b,c)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l0) at (-.36\linewidth,0.00cm) {\distref{laplace}{\shortstack[c]{拉普拉斯分布\\[-1pt]$\mathrm{Lap}(a,b)$}}};
+\draw[udrin,udrspecial] (l0.east) -- (hub.west);
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r0) at (.36\linewidth,0.00cm) {\distref{laplace}{\shortstack[c]{拉普拉斯分布\\[-1pt]$\mathrm{Lap}(a,b)$}}};
+\draw[udrout,udrspecial] (hub.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{直接入边}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 来源 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{laplace}{\shortstack[c]{拉普拉斯分布\\[-1pt]$\mathrm{Lap}(a,b)$}} & \edgeref{LaplaceError}{特例} & 零结点，$a=b=\alpha$ 时同于 $\mathrm{Error}(0,\alpha/2,2)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{直接出边}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+序号 & 去向 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{laplace}{\shortstack[c]{拉普拉斯分布\\[-1pt]$\mathrm{Lap}(a,b)$}} & \edgeref{ErrorLaplace}{特例} & $a=0,c=2,b>0$ 时，两侧均为尺度 $2b$ 的拉普拉斯尾. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\Needspace{6\baselineskip}
+\begin{proposition*}[出边 1：误差律的双指数截面]
+\refstepcounter{udredge}\label{edge:ErrorLaplace}
+取 $a=0$，$c=2$，$b>0$，则 $\operatorname{Error}(0,b,2)$ 是左右尺度均为 $2b$ 的 UDR 拉普拉斯律.
+\end{proposition*}
+\begin{proof}
+取 $c=2$ 后 $p=1$，而 $s=2b$. 在实轴上，
+\begin{align*}
+ f_X(x)&=\frac{1}{4b}e^{-|x|/(2b)}\\
+ &=\frac1{4b}\begin{cases}e^{x/(2b)},&x<0,\\ e^{-x/(2b)},&x\ge0.\end{cases}
+\end{align*}
+两侧尺度均为 $2b$. 若位置 $a$ 非零，先减去 $a$ 才落到本图固定零结点的拉普拉斯分布.
+\end{proof}
+
+\clearpage
+\subsection{族的综合与比较}
+
+设平均时长都是两分钟. 单次指数等待的方差是 $4$ 平方分钟. 若依次完成两个阶段，且两段等待时间相互独立、均服从 $\operatorname{Exp}(1)$，则总时长的方差为 $1^2+1^2=2$ 平方分钟. 若以相同概率选取两类服务之一，给定类别后，服务时间分别服从 $\operatorname{Exp}(1)$ 和 $\operatorname{Exp}(3)$. 此时均值仍为两分钟，由全方差公式，方差为 $(1^2+3^2)/2+(3-1)^2/4=6$ 平方分钟. 混合模型还解释了在 $x$ 时刻仍未结束的服务为何与新到服务有不同的类别比例.
+
+\begin{align*}
+\pi_j(x)&=P(J=j\mid X>x)=\frac{p_j e^{-\lambda_j x}}{\sum_h p_h e^{-\lambda_h x}},\\
+h(x)&=\sum_j\pi_j(x)\lambda_j,\\
+\pi_j'(x)&=\pi_j(x)(h(x)-\lambda_j),\\
+h'(x)&=\sum_j\lambda_j\pi_j'(x)\\
+ &=-\left(\sum_j\pi_j(x)\lambda_j^2-h(x)^2\right)\le0.
+\end{align*}
+只要有两种不同的活动速率，不等式便严格成立. 在尚未结束的服务中，最慢一类所占的比例随时间增大. 串联模型的密度在起点附近取决于阶段数. 完成 $k$ 段要求连续发生 $k$ 次转移，所以零点附近密度与 $x^{k-1}$ 同阶.
+
+\newterm{ch06phase}{相型分布}{phase-type distribution}用一个共同模型描述这两种机制. 设连续时间马尔可夫链有有限个暂态，寿命为它首次进入吸收态的时间. 设初始行向量 $\boldsymbol\pi$ 集中在暂态，$Q$ 为暂态生成矩阵，$\mathbf1$ 为全一列向量，并假设以概率一被吸收. 暂态概率行向量满足 $v'(x)=v(x)Q$，$v(0)=\boldsymbol\pi$，因而
+\begin{align*}
+v(x)&=\boldsymbol\pi e^{xQ},\\
+S(x)&=v(x)\mathbf1,\\
+f(x)&=-S'(x)=\boldsymbol\pi e^{xQ}(-Q\mathbf1),\qquad x>0 .
+\end{align*}
+串联时从第一态开始，$Q_{jj}=-\lambda_j$，$Q_{j,j+1}=\lambda_j$（$j<k$），其余元素为零，只有末态能直接吸收. 随机选类时 $\boldsymbol\pi=(p_j)$，$Q$ 是对角元为 $-\lambda_j$ 的对角阵，任何一类都能独立走到吸收. 埃尔朗律是等速串联的情形. 两侧取差以后支撑扩展到实轴，要用左右两个衰减尺度描述. 在对称交点折叠实轴，又回到单阶段的正等待时间.
+
+\paragraph{首次故障与总暴露时间}
+只记录两台设备中首次故障的时刻 $T$，能够识别多少信息？设两台设备的寿命 $X_1,X_2$ 相互独立，且 $X_j\sim\operatorname{Exp}(1/\lambda_j)$，其中 $\lambda_j>0$ 为第 $j$ 台的故障率. 则 $T=\min(X_1,X_2)$. 令 $J$ 为先故障的编号，记 $\Lambda=\lambda_1+\lambda_2$. 同时故障的概率为零. 指定第 $j$ 台在 $t$ 失效而另一台仍存活，得
+\begin{align*}
+ f_{T,J}(t,j)&=\lambda_j e^{-\lambda_jt}e^{-(\Lambda-\lambda_j)t}\\
+ &=(\Lambda e^{-\Lambda t})\,\lambda_j/\Lambda,\qquad t>0.
+\end{align*}
+因此 $T$ 与 $J$ 独立，单凭 $T$ 只能识别总速率. 若在 $N$ 次独立试验中同时记录编号和时间，令 $n_j$ 表示编号 $j$ 的次数，$B=\sum_i t_i$，则
+\begin{align*}
+ \ell&=\sum_{j=1}^2 (n_j\log\lambda_j-B\lambda_j),\\
+ \widehat\lambda_j&=n_j/B\qquad(n_j>0).
+\end{align*}
+若某编号从未出现，其分量似然随速率下降而上升，只在允许零速率的闭边界上取得最优值.
+
+换一种记录方式，每次只记录已知 $k$ 个阶段的总时长 $X_i=\sum_{j=1}^k Y_{ij}$，其中 $i=1,\ldots,N$. 全部 $Nk$ 个阶段时长 $Y_{ij}$ 相互独立，均服从尺度为 $\alpha>0$ 的指数分布 $\operatorname{Exp}(\alpha)$. 记 $q_{\nu,p}$ 为 $\chi^2_\nu$ 的 $p$ 分位数. 对 $0<\delta<1$，\edgeref{ExponentialChisquareB}{总暴露时间的枢轴量}给出
+\begin{align*}
+ \nu&=2Nk,\qquad 2\sum_i X_i/\alpha\sim\chi^2_\nu,\\
+ P\left(q_{\nu,\delta/2}\le 2\sum_i X_i/\alpha\le q_{\nu,1-\delta/2}\right)&=1-\delta.
+\end{align*}
+反解正尺度，精确双侧置信区间为
+\begin{align*}
+ \left[\frac{2\sum_i x_i}{q_{\nu,1-\delta/2}},\
+       \frac{2\sum_i x_i}{q_{\nu,\delta/2}}\right].
+\end{align*}
+单阶段寿命取 $k=1$，自由度随之成为 $2N$.
+
+\paragraph{相近的速率与隐含的类别}
+若两段串联速率为 $\lambda$ 与 $\lambda+h$，$h>0$，接近程度会影响计算密度的方法. 对固定 $x>0$，从卷积保留积分因子，并在积分号下展开：
+\begin{align*}
+ f_h(x)&=\lambda(\lambda+h)e^{-\lambda x}\int_0^x e^{-hu}\,du\\
+ &=\lambda(\lambda+h)e^{-\lambda x}\left(x-\tfrac12hx^2+O(h^2)\right)\\
+ &=e^{-\lambda x}\left[\lambda^2x+h\left(\lambda x-\tfrac12\lambda^2x^2\right)+O(h^2)\right].
+\end{align*}
+常数项就是两阶段埃尔朗密度. 当 $hx$ 很小时，直接相减两个接近的指数会损失有效数字，积分表示保留了差商的极限.
+
+现在回到平均二分钟、方差六平方分钟的选类模型. 若两类等权，随机尺度 $A$ 满足 $E A=2$，$\operatorname{Var}(A)=(6-4)/2=1$，所以尺度为 $1,3$. 四分钟后仍在通话的条件下，慢类概率为
+\begin{align*}
+ P(A=3\mid X>4)&=\frac{e^{-4/3}}{e^{-4}+e^{-4/3}}\\
+ &=\frac{1}{1+e^{-8/3}}.
+\end{align*}
+若放开等权条件，让 $A$ 以概率 $4/5,1/5$ 分别取 $3/2,4$，仍有 $E A=2$，$E A^2=5$. 均值与方差保留了随机尺度的前两矩，却不足以分别确定两个尺度和类别权重.
+
+\paragraph{差的符号与误差的形状}
+令 $L=X_1-X_2$，两个独立指数时长的尺度分别为 $3,1$. 此时左尺度为 $1$、右尺度为 $3$，零点分位水平为 $1/4$. 中位数 $m$ 落在正半轴，折叠后的生存函数仍记录两种尺度：
+\begin{align*}
+ 1-\tfrac34e^{-m/3}&=\tfrac12,\qquad m=3\log(3/2),\\
+ P(|L|>y)&=\tfrac14e^{-y}+\tfrac34e^{-y/3},\qquad y\ge0.
+\end{align*}
+一般左、右尺度为 $a,b$ 时，给定负号的绝对值具有指数尺度 $a$，给定正号的绝对值具有指数尺度 $b$. 两种符号均有正概率，故符号与绝对值独立当且仅当 $a=b$.
+
+广义误差律的尾部还说明了矩与推断的不同限制. 固定幂 $p=1/2,1,2$ 时，矩母函数的有限域依次为 $\{0\}$、$(-1/s,1/s)$ 和 $\mathbb R$. 相应的位置极大似然估计依次从观测点中择优、取样本中位数、取样本均值. 例如对 $(-1,0,2)$ 固定 $a=0$，则
+\begin{align*}
+ D_p(0)&=(1+2^p)/3\longrightarrow 2/3,\qquad p\downarrow0,\\
+ \ell_p/N&=-\log(2/3)/p+\tfrac12\log p+O(1)\longrightarrow+\infty.
+\end{align*}
+对每个固定形状，最佳尺度均为 $(pD_p(0))^{1/p}$；让形状也变化，这些最佳值组成的剖面却无上界.
+
+\par\medskip\Needspace{9.5cm}
+下图用实线表示独立求和、随机选类、取差和折叠等变换. 虚线表示互异速率趋同的极限，点线标出单阶段、同尺度和对称误差等特例.
+\begin{udrgraph}
+\begin{scope}[family/.style={udrnode,text width=2.9cm,minimum height=1cm,align=center},
+  operation/.style={fill=white,inner sep=1.2pt,font=\footnotesize}]
+\node[family] (lo) at (-4.4,3) {\distref{hypoexponential}{\shortstack[c]{低指数分布\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$}}};
+\node[family] (er) at (4.4,3) {\distref{erlang}{\shortstack[c]{埃尔朗分布\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}}};
+\node[family] (ex) at (0,0) {\distref{exponential}{\shortstack[c]{指数分布\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\node[family] (hi) at (-5.4,0) {\distref{hyperexponential}{\shortstack[c]{超指数分布\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}}};
+\node[family] (la) at (0,-3) {\distref{laplace}{\shortstack[c]{拉普拉斯分布\\[-1pt]$\mathrm{Lap}(a,b)$}}};
+\node[family] (ee) at (5.4,-3) {\distref{error}{\shortstack[c]{广义误差分布\\[-1pt]$\mathrm{Error}(a,b,c)$}}};
+\draw[udrout,udrlimit] (lo) -- node[operation,above]{各速率趋同} (er);
+\draw[udrout,udrtrans] (ex) -- node[operation,sloped,above]{异速串联} (lo);
+\draw[udrout,udrtrans] (ex) to[bend left=12] node[operation,sloped,above]{同速串联} (er);
+\draw[udrin,udrspecial] (er) to[bend left=12] node[operation,sloped,below]{单阶段} (ex);
+\draw[udrout,udrtrans] (ex) to[bend right=13] node[operation,above]{随机选类} (hi);
+\draw[udrin,udrspecial] (hi) to[bend right=13] node[operation,below]{同尺度} (ex);
+\draw[udrout,udrtrans] (ex) to[bend right=20] node[operation,left]{独立取差} (la);
+\draw[udrin,udrtrans] (la) to[bend right=20] node[operation,right]{对称折叠} (ex);
+\draw[udrout,udrspecial] (la) to[bend left=14] node[operation,above]{两侧同尺度} (ee);
+\draw[udrin,udrspecial] (ee) to[bend left=14] node[operation,below]{$a=0,\ c=2$} (la);
+\end{scope}
+\end{udrgraph}

@@ -1,0 +1,806 @@
+\section{重尾离散、离散威布尔与首位数字律}
+\label{ch:ch04_discrete_heavy_lifetime}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      box/.style={rounded corners=3pt, minimum width=3.45cm, minimum height=1.1cm,
+        inner sep=3pt, align=center, font=\small},
+      core/.style={box, draw=blue!72!black, line width=1.1pt, fill=blue!8},
+      ext/.style={box, draw=black!62, line width=.8pt, fill=black!4},
+      outbound/.style={draw=blue!76!black, line width=.95pt, -{Stealth[length=2.2mm]}},
+      inbound/.style={draw=black!55, line width=.8pt, -{Stealth[length=2mm]}},
+      btag/.style={solid, draw=blue!65!black, text=blue!65!black, line width=.55pt,
+        fill=white, rounded corners=2pt, inner sep=2pt, font=\scriptsize\bfseries},
+      gtag/.style={solid, draw=black!50, text=black!80, line width=.55pt,
+        fill=white, rounded corners=2pt, inner sep=2pt, font=\scriptsize}]
+      \hypersetup{hidelinks}
+      \node[core] (rank) at (1.3,6)
+        {\distref{zipf}{\shortstack[c]{\textbf{齐普夫分布}\\[-1pt]$\mathrm{Zipf}(a,n)$}}};
+      \node[ext] (equal) at (9.7,7.2)
+        {\distref{discrete_uniform}{\shortstack[c]{离散均匀分布\\[-1pt]$\mathrm{DU}(1,n)$}}};
+      \node[core] (infinite) at (9.7,4.8)
+        {\distref{zeta}{\shortstack[c]{\textbf{齐塔分布}\\[-1pt]$\mathrm{Zeta}(a)$}}};
+      \node[ext] (uniform) at (1.3,2.4)
+        {\distref{standard_uniform}{\shortstack[c]{标准均匀分布\\[-1pt]$U(0,1)$}}};
+      \node[core] (digit) at (9.7,2.4)
+        {\distref{benford}{\shortstack[c]{\textbf{本福德分布}\\[-1pt]$\mathrm{Benford}$~{\scriptsize[V]}}}};
+      \node[core] (life) at (1.3,0)
+        {\distref{discrete_weibull}{\shortstack[c]{\textbf{离散威布尔分布}\\[-1pt]$\mathrm{DW}(p,\beta)$~{\scriptsize[V]}}}};
+      \node[ext] (wait) at (9.7,0)
+        {\distref{geometric}{\shortstack[c]{几何分布\\[-1pt]$\mathrm{Geom}(p)$}}};
+
+      \draw[outbound, densely dotted] ([yshift=2mm]rank.east) -- (equal.west)
+        node[btag,midway] {\edgeref{ZipfDiscreteuniform}{11.1-1}};
+      \draw[outbound, dashed] ([yshift=-2mm]rank.east) -- (infinite.west)
+        node[btag,midway] {\edgeref{ZipfZeta}{11.1-2}};
+      \draw[outbound, densely dotted] (life.east) -- (wait.west)
+        node[btag,midway] {\edgeref{DiscreteweibullGeometric}{11.4-1}};
+      \draw[inbound, solid] (uniform.east) -- (digit.west)
+        node[gtag,midway] {\edgeref{StandarduniformBenford}{I1}};
+
+      \begin{scope}[font=\footnotesize]
+        \draw[rounded corners=3pt, draw=black!30, fill=black!2]
+          (-1.5,-2.65) rectangle (12.5,-1.1);
+        \draw[draw=blue!72!black, line width=1.1pt, fill=blue!8, rounded corners=1pt]
+          (-1.05,-1.68) rectangle (-.25,-1.32);
+        \node[anchor=west] at (0,-1.5) {本章分布};
+        \draw[draw=black!62, line width=.8pt, fill=black!4, rounded corners=1pt]
+          (2.45,-1.68) rectangle (3.25,-1.32);
+        \node[anchor=west] at (3.5,-1.5) {外章分布};
+        \node[btag] at (6.35,-1.5) {11.$x$-$k$};
+        \node[anchor=west] at (7,-1.5) {本章出边};
+        \node[gtag] at (9.85,-1.5) {I1};
+        \node[anchor=west] at (10.5,-1.5) {外章入边};
+        \foreach \x/\pattern/\word in {-.65/solid/变换,2.85/densely dotted/特例,
+                                       6.35/dashed/极限,9.85/dash dot/贝叶斯}{
+          \draw[black!75,\pattern,thick] ([xshift=-.45cm]\x,-2.25) -- ++(.9,0);
+          \node[anchor=west] at ([xshift=.65cm]\x,-2.25) {\word};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{第 11 章分布关系图. 蓝色编号标明小节号和出边序号，灰色编号指向第~\ref{ch:ch05_uniform_bounded}~章的变换证明. \badgetag{V} 表示可用常数步抽样.}
+  \label{fig:ch04-map}
+\end{figure}
+
+\clearpage
+\subsection{齐普夫分布}\label{dist:zipf}
+
+把一部小说里的词型按出现次数由多到少排列，从全文等可能地抽取一个词次，记下它所属词型的名次 $X$. 若第 $k$ 名的抽取概率与 $k^{-a}$ 成比例，就得到有限词表上的\newterm{ch04zipf}{齐普夫分布}{Zipf distribution}. 记\newterm{ch04harmonic}{广义调和数}{generalized harmonic number}为 $H_{j,s}=\sum_{i=1}^j i^{-s}$，并约定 $H_{0,s}=0$. 在 UDR 的记号 $(\alpha,n)$ 中，$\alpha$ 就是这里的质量指数 $a$，$n$ 是表中名次的总数. 本章各质量函数在所列支撑以外取零，$\ln$ 表示自然对数.
+\begin{align*}
+  \Pr(X=k)&=\frac{k^{-a}}{H_{n,a}},\qquad
+  k=1,\ldots,n,\quad n\in\{1,2,\ldots\},\quad a=\alpha\ge0 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.5cm,y=6cm,font=\small]
+  \draw[->] (0.22,0) -- (4.65,0) node[right] {$k$};
+  \draw[->] (0.22,0) -- (0.22,0.54) node[above] {$p_k$};
+  \foreach \v in {0,0.2,0.4}
+    \draw (0.22,\v) -- ++(-2pt,0) node[left] {$\v$};
+  \foreach \k/\p in {1/0.48,2/0.24,3/0.16,4/0.12}{
+    \draw (\k,0) -- ++(0,-2pt) node[below] {$\k$};
+    \draw[semithick] (\k,0) -- (\k,\p);
+    \fill (\k,\p) circle[radius=1.25pt];
+  }
+\end{tikzpicture}
+\caption{齐普夫律（$a=1,n=4$）中，第二名的概率是第一名的一半.}\label{fig:ch04-zipf-pmf}
+\end{figure}
+
+齐普夫在 1949 年的专著中用乔伊斯《尤利西斯》的词频表比较名次与出现次数，考察二者的乘积能否近似保持常数\cite{ch04zipf1949}. 以他命名的名次定律由此可以读成 $a\approx1$ 的经验关系. 把有限词表中的权重归一化，才得到这里可用于抽样的概率模型.
+
+图~\ref{fig:ch04-map} 的相邻关系及方向取自 UDR 在线图\cite{leemis-mcqueston-udr}. Leemis--McQueston 原图用实线双箭头标示某些参数特例，用点线标示贝叶斯复合\cite{leemis-mcqueston-2008}. 本书用点线表示特例，虚线表示极限，实线表示变换，点划线表示贝叶斯关系. 齐普夫节点没有直接入边和性质徽章，两条出边分别表示等权特例和去截断极限. 固定 $n\ge2$，取 $a=0$，各名次等权，就得到第~\ref{ch:ch02_discrete_core}~章的\distref{discrete_uniform}{离散均匀律}. 固定 $a>1$，让名次上限 $n$ 趋于无穷，极限是第~\ref{dist:zeta}~节的齐塔律.
+
+设比例常数为 $c$，把实数阈值 $x$ 截到名次表内，记 $j_n(x)=\min\{n,\max\{0,\lfloor x\rfloor\}\}$. 对整张表求和确定 $c$，对表的前一段求和便得到分布函数：
+\begin{align*}
+  1&=\sum_{k=1}^n c k^{-a}=cH_{n,a},\\
+  F(x)&=\sum_{k=1}^{j_n(x)}\frac{k^{-a}}{H_{n,a}}
+       =\frac{H_{j_n(x),a}}{H_{n,a}} .
+\end{align*}
+以图~\ref{fig:ch04-zipf-pmf} 为例，归一化前的权重依次为 $1,1/2,1/3,1/4$. 同乘 $12$ 得 $12,6,4,3$，所以前两名合占 $18/25$ 的概率. 若问题改为「已知名次至少是 $k$，它恰为 $k$ 的概率是多少」，分母的尾和就要包括第 $k$ 项. 对 $1\le k\le n$，
+\begin{align*}
+  S_k&=\Pr(X\ge k)=1-H_{k-1,a}/H_{n,a},\\
+  h_k&=\Pr(X=k\mid X\ge k)=\frac{k^{-a}}{H_{n,a}-H_{k-1,a}},\\
+  -\ln S_k&=\ln H_{n,a}-\ln(H_{n,a}-H_{k-1,a}).
+\end{align*}
+
+以 $k^r$ 或 $e^{zk}$ 为权重再求一次和，分别得到原点矩和指数变换：
+\begin{align*}
+  m_r=\mathbb E X^r&=\frac{1}{H_{n,a}}\sum_{k=1}^n k^{r-a}
+                     =\frac{H_{n,a-r}}{H_{n,a}},\\
+  B(z)=\mathbb E e^{zX}&=\frac{1}{H_{n,a}}\sum_{k=1}^n k^{-a}e^{zk},\\
+  M(t)&=B(t),\qquad \varphi(t)=B(it),\qquad t\in\mathbb R .
+\end{align*}
+名次有上限且最小为 $1$，故任意实数阶的矩都有限，$B$ 在整个复平面上解析. 以下各节沿用相同的中心化公式. 令 $\mu=m_1$，先把 $(X-\mu)^j$ 按二项式展开，再逐项取期望：
+\begin{align*}
+ \mathbb E(X-\mu)^j&=\sum_{i=0}^j \binom{j}{i}(-\mu)^{j-i}m_i,\qquad m_0=1 .
+\end{align*}
+记 $v$ 为方差，$\gamma_1$ 为偏度，$\kappa$ 为原峰度（标准化四阶中心矩）. 于是
+\begin{align}
+\begin{split}
+ \mu&=m_1,\qquad v=m_2-m_1^2,\\
+ \gamma_1&=(m_3-3m_1m_2+2m_1^3)/v^{3/2},\\
+ \kappa&=(m_4-4m_1m_3+6m_1^2m_2-3m_1^4)/v^2 .
+\end{split}\label{eq:ch04-shape}
+\end{align}
+超额峰度为 $\kappa-3$. 两个标准化量分别要求三阶、四阶绝对矩有限，且 $v>0$. 对有限齐普夫律，将 $m_j=H_{n,a-j}/H_{n,a}$ 代入即可. 例如
+\begin{align*}
+ \mu&=H_{n,a-1}/H_{n,a},\\
+ v&=\frac{H_{n,a}H_{n,a-2}-H_{n,a-1}^2}{H_{n,a}^2}.
+\end{align*}
+若 $n=1$，则 $X=1$ 几乎处处，$\mu=1$，$v=0$，偏度和峰度都无定义.
+
+\paragraph{上限已知时的推断}
+本章的样本估计均假设有 $m\ge1$ 个独立同分布的观测. 对名次模型，排序在抽样前已经确定. 固定 $n\ge2$，令 $T=\sum_i\ln x_i$. 在共同支撑上，似然因子分解为
+\begin{align*}
+ L(a)&=\prod_{i=1}^m\frac{x_i^{-a}}{H_{n,a}}
+      =\exp\{-aT-m\ln H_{n,a}\}.
+\end{align*}
+这是自然统计量为 $\ln X$ 的单参数指数族，自然参数为 $\eta=-a\le0$. 若放宽 UDR 的参数限制，有限和允许 $\eta$ 取任意实数. 由因子分解，$T$ 充分. 比较两组样本，似然比为 $\exp[-a(T-T')]$，恰在 $T=T'$ 时与 $a$ 无关，所以 $T$ 最小充分.
+
+矩估计用样本平均名次 $\bar x$ 匹配总体均值. 对任意实函数 $g$，有限和可以逐项求导：
+\begin{align*}
+ \frac{d}{da}\mathbb E_a g(X)
+   &=-\mathbb E_a[g(X)\ln X]+\mathbb E_a g(X)\,\mathbb E_a\ln X\\
+   &=-\operatorname{Cov}_a(g(X),\ln X).
+\end{align*}
+取 $g(k)=k$，再取与 $X$ 独立同分布的 $X'$，就能看出导数的符号：
+\begin{align*}
+  2\operatorname{Cov}_a(X,\ln X)
+    &=\mathbb E[(X-X')(\ln X-\ln X')]>0 .
+\end{align*}
+在 $a=0$ 处均值为 $(n+1)/2$，在 $a\to\infty$ 时质量集中到第一名，均值趋于 $1$. 因而 $H_{n,a-1}/H_{n,a}=\bar x$ 在 $1<\bar x\le(n+1)/2$ 时有唯一解. $\bar x=1$ 仅给出无穷远极限解，$\bar x>(n+1)/2$ 时无解.
+
+极大似然用到的则是平均对数名次. 记 $h_n(a)=\mathbb E_a\ln X$，有
+\begin{align*}
+ \ell(a)&=-aT-m\ln H_{n,a},\\
+ \ell'(a)&=m h_n(a)-T,\\
+ \ell''(a)&=-m\operatorname{Var}_a(\ln X)<0 .
+\end{align*}
+$h_n(a)$ 从 $h_n(0)$ 严格递减趋于 $0$. 当 $0<T/m<h_n(0)$ 时，$h_n(a)=T/m$ 有唯一正根，即极大似然估计. 若 $T/m\ge h_n(0)$，最大值在 $a=0$. 若全为第一名，似然随 $a$ 增大趋于 $1$，没有有限最大点.
+
+\paragraph{上限也要估计时}
+令 $K=\max_i x_i$. 对正整数观测，联合似然为
+\begin{align*}
+ L(a,n)&=\mathbf1_{\{n\ge K\}} e^{-aT}H_{n,a}^{-m}.
+\end{align*}
+故 $(K,T)$ 充分. 由于支撑随 $n$ 改变，这个模型已超出共同支撑的正则指数族. 对每个有限 $a$，$H_{n,a}$ 随 $n$ 严格递增，故应先取 $\widehat n=K$，再在这个上限下估计 $a$. 若 $K=1$，取 $n=1$ 就达到似然 $1$，所有 $a$ 给出同一个律. 已知 $n=1$ 时也无法从样本识别 $a$.
+
+若要用矩法同时确定两个参数，可用前两名的经验比例 $f_1,f_2$ 匹配相应指示函数的期望. 在 $n\ge2$ 的模型中，
+\begin{align*}
+  f_1&=1/H_{n,a},\qquad f_2=2^{-a}/H_{n,a},\\
+  2^{-a}&=f_2/f_1,\qquad H_{n,a}=1/f_1 .
+\end{align*}
+第一式要求 $0<f_2\le f_1$，代回第二式还须恰有整数 $n\ge\max\{2,K\}$ 满足等式. 因而经验矩有时没有精确解.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[udrnode/.append style={text width=2.8cm,minimum height=1cm}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (hub) at (0,0)
+    {\distref{zipf}{\shortstack[c]{齐普夫分布\\[-1pt]$\mathrm{Zipf}(a,n)$}}};
+  \node[udrnode] (peer0) at (5,1)
+    {\distref{discrete_uniform}{\shortstack[c]{离散均匀分布\\[-1pt]$\mathrm{DU}(1,n)$}}};
+  \draw[udrout,udrspecial] ([yshift=2mm]hub.east) -- (peer0.west);
+  \node[udrnode] (peer1) at (5,-1)
+    {\distref{zeta}{\shortstack[c]{齐塔分布\\[-1pt]$\mathrm{Zeta}(a)$}}};
+  \draw[udrout,udrlimit] ([yshift=-2mm]hub.east) -- (peer1.west);
+\end{scope}
+\end{udrgraph}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 证明 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{discrete_uniform}{\shortstack[c]{离散均匀分布\\[-1pt]$\mathrm{DU}(1,n)$}}
+  & \edgeref{ZipfDiscreteuniform}{11.1-1} & 特例 & $n\ge2$，$a=0$ 时，$X$ 在 $1,\ldots,n$ 上等可能. \\
+2 & \distref{zeta}{\shortstack[c]{齐塔分布\\[-1pt]$\mathrm{Zeta}(a)$}}
+  & \edgeref{ZipfZeta}{11.1-2} & 极限 & 固定 $a>1$，$n\to\infty$ 时，$X_n$ 依全变差收敛于同指数的齐塔律. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition*}[出边 1：名次等权]
+\refstepcounter{udredge}\label{edge:ZipfDiscreteuniform}
+令 $n\ge2$ 为固定整数，在 $\mathrm{Zipf}(a,n)$ 中取 $a=0$，所得分布即端点为 $1,n$ 的离散均匀律.
+\end{proposition*}
+\begin{proof}
+在同一支撑上作恒等变换，无须引入独立副本. 对每个 $1\le k\le n$，
+\begin{align*}
+ k^{-0}&=1,\\
+ H_{n,0}&=\sum_{j=1}^n 1=n,\\
+ \Pr(X=k)&=k^{-0}/H_{n,0}=1/n .
+\end{align*}
+\end{proof}
+\noindent\textbf{译注}\quad 原站离散均匀页要求两个端点严格有序，所以图中的参数特例取 $n\ge2$. 若允许端点重合，则同一计算在 $n=1$ 时给出集中于 $1$ 的点质量.
+
+\begin{proposition*}[出边 2：去掉名次截断]
+\refstepcounter{udredge}\label{edge:ZipfZeta}
+令 $X_n\sim\mathrm{Zipf}(a,n)$，指数 $a\ge0$ 固定. 若 $a>1$，则 $X_n$ 的分布在全变差距离下收敛到同指数的齐塔律. 若 $0\le a\le1$，则对任意固定整数 $j$ 都有 $\Pr(X_n\le j)\to0$.
+\end{proposition*}
+\begin{proof}
+当 $a>1$ 时，$\zeta(a)=\sum_{k\ge1} k^{-a}$ 有限. 令 $\Pr(Y=k)=k^{-a}/\zeta(a)$，$k\ge1$. 在 $1\le k\le n$ 上，
+\begin{align*}
+ \Pr(Y\le n)&=H_{n,a}/\zeta(a),\\
+ \Pr(Y=k\mid Y\le n)&=\frac{k^{-a}/\zeta(a)}{H_{n,a}/\zeta(a)}
+                      =\Pr(X_n=k).
+\end{align*}
+截断使保留的各点质量按同一倍数增加，所增加的总量等于删去的尾概率. 用 $\mathcal L$ 表示分布，全变差距离为
+\begin{align*}
+ 2d_{\rm TV}(\mathcal L(X_n),\mathcal L(Y))
+ &=\sum_{k=1}^n[\Pr(X_n=k)-\Pr(Y=k)]+\sum_{k>n}\Pr(Y=k)\\
+ &=2\Pr(Y>n),\\
+ d_{\rm TV}(\mathcal L(X_n),\mathcal L(Y))
+ &=1-H_{n,a}/\zeta(a)\longrightarrow0 .
+\end{align*}
+若 $0\le a\le1$，分母发散，而对每个固定的 $j\ge1$，当 $n\ge j$ 时
+\begin{align*}
+ \Pr(X_n\le j)&=H_{j,a}/H_{n,a}\longrightarrow0 .
+\end{align*}
+对 $j<1$，左端恒为零. 因此在正整数上没有极限概率律. 论证只比较边缘律，无须假设各 $X_n$ 独立.
+\end{proof}
+\noindent\textbf{译注}\quad 原图的极限边须补上 $a>1$. 特别是经验词频律常取的 $a=1$，其有限归一化常数随上限发散.
+
+\clearpage
+\subsection{本福德分布}\label{dist:benford}
+
+正数 $Y$ 写成 $10^J A$ 时，取 $J=\lfloor\log_{10}Y\rfloor$，便有 $1\le A<10$. 例如 $0.032$ 与 $320$ 有相同的 $A=3.2$，首位有效数字都是 $D=\lfloor A\rfloor=3$. 若 $\log_{10}Y$ 的小数部分在单位区间上均匀，则 $D$ 服从十进制的\newterm{ch04benford}{本福德分布}{Benford distribution}. 这里无须规定数量级 $J$ 的分布. UDR 的 Benford 已指定底数为 $10$，没有待定参数，其质量为
+\begin{align*}
+ b_d=\Pr(D=d)&=\log_{10}\!\left(1+\frac1d\right),\qquad d=1,\ldots,9 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.94cm,y=9cm,font=\small]
+  \draw[->] (0.22,0) -- (9.65,0) node[right] {$d$};
+  \draw[->] (0.22,0) -- (0.22,0.34) node[above] {$b_d$};
+  \foreach \v in {0,0.1,0.2,0.3}
+    \draw (0.22,\v) -- ++(-2pt,0) node[left] {$\v$};
+  \foreach \k/\p in {1/0.30103000,2/0.17609126,3/0.12493874,4/0.09691001,5/0.07918125,6/0.06694679,7/0.05799195,8/0.05115252,9/0.04575749}{
+    \draw (\k,0) -- ++(0,-2pt) node[below] {$\k$};
+    \draw[semithick] (\k,0) -- (\k,\p);
+    \fill (\k,\p) circle[radius=1.25pt];
+  }
+\end{tikzpicture}
+\caption{十进制首位有效数字的概率等于相应对数区间的长度.}\label{fig:ch04-benford-pmf}
+\end{figure}
+
+纽康在 1881 年由常用对数表前部的磨损想到，查表时遇到的首位数字可能并不等频. 他用对数小数部分等可能的假设计算各位数字的频率\cite{ch04newcomb1881}. 本福德于 1938 年在《异常数定律》中汇集多组数值资料，将首位数字的观察频率与对数公式对照\cite{ch04benford1938}. 今天通行的名称取自本福德，首位数字的对数公式已见于纽康的论文.
+
+\paragraph{九段对数区间}
+\phantomsection\label{der:ch04-benford-intervals}
+令 $U=\log_{10}Y-\lfloor\log_{10}Y\rfloor$，则 $A=10^U$. 用均匀分布求首位数字概率，可直接量取相应区间的长度：
+\begin{align*}
+ D=d&\iff d\le 10^U<d+1\\
+    &\iff \log_{10}d\le U<\log_{10}(d+1),\\
+ b_d&=\log_{10}(d+1)-\log_{10}d .
+\end{align*}
+九段区间拼成 $[0,1)$，前 $j$ 段则拼成 $[0,\log_{10}(j+1))$. 沿用第~\ref{dist:zipf}~节的记号 $j_n(x)$，取 $n=9$，对任意实数 $x$ 有
+\begin{align*}
+ \sum_{d=1}^9 b_d&=\log_{10}10-\log_{10}1=1,\\
+ F(x)&=\sum_{d=1}^{j_9(x)} b_d=\log_{10}(1+j_9(x)).
+\end{align*}
+数字 $1$ 的概率约为 $0.3010$，数字 $9$ 的概率约为 $0.0458$. 两个宽度同为一的数字区间，在对数轴上所占长度不同. 对 $1\le d\le9$，取包含左端点的尾事件还给出
+\begin{align*}
+ S_d&=\Pr(D\ge d)=1-\log_{10}d,\\
+ h_d&=b_d/(1-\log_{10}d),\\
+ -\ln S_d&=-\ln(1-\log_{10}d).
+\end{align*}
+
+九个数字都严格为正，故任何实数阶的原点矩都有限. 一阶矩可以通过分部求和化简：
+\begin{align*}
+ m_r&=\sum_{d=1}^9 d^r b_d,\\
+ \mu&=\sum_{d=1}^9d[\log_{10}(d+1)-\log_{10}d]\\
+    &=9\log_{10}10-\sum_{d=1}^9\log_{10}d\\
+    &=9-\log_{10}(9!)\approx3.4402 .
+\end{align*}
+对 $r=2,3,4$ 分别求和，再按式~\eqref{eq:ch04-shape} 中心化，得到
+\begin{align*}
+ v&\approx6.0565,\qquad \gamma_1\approx0.7956,\\
+ \kappa&\approx2.4518,\qquad \kappa-3\approx-0.5482 .
+\end{align*}
+任意函数 $g$ 在这九个数字上的期望都可用同一组 $b_d$ 加权. 对指数函数加权可得
+\begin{align*}
+ M(t)&=\sum_{d=1}^9 b_de^{td},\\
+ \varphi(t)&=\sum_{d=1}^9 b_de^{itd},\qquad t\in\mathbb R .
+\end{align*}
+有限和保证矩母函数对所有实数 $t$ 都有限，并可逐项作任意阶求导.
+
+\paragraph{固定律的充分性与推断}
+对 $m$ 个独立同分布的首位数字，记 $N_d$ 为数字 $d$ 的观测次数. 有序样本的似然为
+\begin{align*}
+ L&=\prod_{i=1}^m b_{d_i}=\prod_{d=1}^9 b_d^{N_d}.
+\end{align*}
+这些 $b_d$ 已由底数决定. 按指数族的写法，这是一族只有载体 $b_d$ 的零维模型. 样本依赖性可全部放入与参数无关的因子，因此常量统计量已充分. 单元素参数空间上的似然自动取到最大值，矩方程也没有未知数可解. 例如 $\bar D-(9-\log_{10}(9!))$ 是样本均值相对理论均值的偏离. 若把 $N_d/m$ 作为九类概率的估计，所用模型已放宽为概率可变的多项模型.
+
+\paragraph{换底与换单位}
+在整数底数 $b\ge2$ 下，令 $U$ 为 $\log_b Y$ 的小数部分. 若 $U$ 在 $[0,1)$ 上均匀，同一推导给出首位数字 $D_b$ 的质量与左分位数：
+\begin{align*}
+ \Pr(D_b=d)&=\log_b(d+1)-\log_b d,\qquad 1\le d\le b-1,\\
+ Q_b(u)&=\min\{d:d+1\ge b^u\}=\lceil b^u\rceil-1,\qquad 0<u<1 .
+\end{align*}
+若计量单位的改变把所有观测乘以同一常数 $c>0$，对数小数部分就在单位圆周上平移. 令 $s=\log_b c-\lfloor\log_b c\rfloor$，用 $\{v\}=v-\lfloor v\rfloor$ 表示小数部分. 在 $0\le t\le1$ 上，分别计算平移后跨过与未跨过端点的区间长度，得
+\begin{align*}
+ \Pr(\{U+s\}<t)&=\min(t,s)+\max(t-s,0)=t .
+\end{align*}
+因而换单位后各数字的理论概率保持不变. 在十进制下，按\hyperref[der:ch04-benford-intervals]{九段对数区间}将 $U$ 映为首位数字，就得到第~\ref{ch:ch05_uniform_bounded}~章的\edgeref{StandarduniformBenford}{标准均匀分布到本福德分布的变换}. 本节点没有直接出边，\badgeref{BenfordV}{性质 \badgetag{V}} 还说明如何用固定步数生成数字.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[udrnode/.append style={text width=2.8cm,minimum height=1cm}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (hub) at (0,0)
+    {\distref{benford}{\shortstack[c]{本福德分布\\[-1pt]$\mathrm{Benford}$}}};
+  \node[udrnode] (peer0) at (-5,0)
+    {\distref{standard_uniform}{\shortstack[c]{标准均匀分布\\[-1pt]$U(0,1)$}}};
+  \draw[udrin,udrtrans] (peer0.east) -- (hub.west);
+\end{scope}
+\end{udrgraph}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 证明 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{standard_uniform}{\shortstack[c]{标准均匀分布\\[-1pt]$U(0,1)$}}
+  & \edgeref{StandarduniformBenford}{I1} & 变换 & $U\sim U(0,1)$，$D=\lfloor10^U\rfloor$，则 $D$ 在 $1,\ldots,9$ 上服从本福德律. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition*}[性质 V：首位数字的生成与分位数]
+\refstepcounter{udrbadge}\label{badge:BenfordV}
+若 $U\sim U(0,1)$，则 $\lfloor10^U\rfloor$ 服从本福德律. 按左分位数约定，精确的反演公式是 $Q(u)=\lceil10^u\rceil-1$，$0<u<1$.
+\end{proposition*}
+\begin{proof}
+首先按分布函数的不等式确定最小的可行整数：
+\begin{align*}
+ F(d)\ge u&\iff \log_{10}(d+1)\ge u\\
+          &\iff d+1\ge10^u,\\
+ Q(u)&=\min\{d:F(d)\ge u\}=\lceil10^u\rceil-1 .
+\end{align*}
+于是 $\Pr(Q(U)\le d)=\Pr(U\le F(d))=F(d)$. 若 $10^u$ 不是整数，上取整后减一等于直接下取整. 而
+\begin{align*}
+ \Pr\bigl(Q(U)\ne\lfloor10^U\rfloor\bigr)
+ &=\sum_{j=2}^9 \Pr(U=\log_{10}j)\\
+ &=0 .
+\end{align*}
+两个式子生成相同的分布，都只用固定次数的初等运算与取整，无须遍历数字. 独立重复生成时，对每个数字使用独立的均匀变量.
+\end{proof}
+\noindent\textbf{译注}\quad 原站用 $\lfloor10^u\rfloor$ 兼指生成式和分位数. 在 $u=\log_{10}2=F(1)$，它返回 $2$，左分位数则返回 $1$. 这不影响图中来自均匀分布的生成边，却会影响指定分位点的查询.
+
+\clearpage
+\subsection{齐塔分布}\label{dist:zeta}
+
+去掉\distref{zipf}{齐普夫分布}的名次上限后，权重 $k^{-a}$ 就要在全部正整数上归一化. 由积分判别，总权重 $\zeta(a)=\sum_{k=1}^\infty k^{-a}$ 恰在 $a>1$ 时有限. 由此得到\newterm{ch04zeta}{齐塔分布}{zeta distribution}. UDR 参数 $\alpha$ 是质量的幂指数 $a$，若按右尾概率的幂指数 $\tau$ 记参数，则 $\tau=a-1$：
+\begin{align*}
+ \Pr(X=k)&=\frac{k^{-a}}{\zeta(a)},\qquad k=1,2,\ldots,\quad a=\alpha=\tau+1>1 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=4.8cm,font=\small]
+  \draw[->] (0.22,0) -- (8.65,0) node[right] {$k$};
+  \draw[->] (0.22,0) -- (0.22,0.68) node[above] {$p_k$};
+  \foreach \v in {0,0.2,0.4,0.6}
+    \draw (0.22,\v) -- ++(-2pt,0) node[left] {$\v$};
+  \foreach \k/\p in {1/0.60792710,2/0.15198178,3/0.06754746,4/0.03799544,5/0.02431708,6/0.01688686,7/0.01240668,8/0.00949886}{
+    \draw (\k,0) -- ++(0,-2pt) node[below] {$\k$};
+    \draw[semithick] (\k,0) -- (\k,\p);
+    \fill (\k,\p) circle[radius=1.25pt];
+  }
+\end{tikzpicture}
+\caption{齐塔律（$a=2$）的前八项. 第九名及以后各项仍有正概率.}\label{fig:ch04-zeta-pmf}
+\end{figure}
+
+齐塔之名来自归一化函数. 黎曼在 1859 年研究给定界限以下的素数个数时，用 $\zeta(s)$ 表示该函数\cite{ch04riemann1859}. 戈隆布在 1970 年给正整数赋予上述概率质量，并证明互素整数的整除事件独立\cite{ch04golomb1970}. 这两篇文献分别说明函数名称和概率模型的一种早期用途，并不能据此判定概率律的首创者.
+这一律是\edgeref{ZipfZeta}{有限名次去截断的极限}，在图谱中没有直接出边或性质徽章.
+
+对任意实数 $x$，置 $j=\max\{0,\lfloor x\rfloor\}$. 分别对全部名次和前 $j$ 名求和，有
+\begin{align*}
+ \sum_{k=1}^{\infty}p_k&=\zeta(a)/\zeta(a)=1,\\
+ F(x)&=H_{j,a}/\zeta(a).
+\end{align*}
+对正整数 $k$，尾概率及由它得到的失效率为
+\begin{align*}
+ S_k&=\Pr(X\ge k)=\frac{\zeta(a)-H_{k-1,a}}{\zeta(a)},\\
+ h_k&=\frac{p_k}{S_k}=\frac{k^{-a}}{\zeta(a)-H_{k-1,a}},\\
+ -\ln S_k&=\ln\zeta(a)-\ln(\zeta(a)-H_{k-1,a}).
+\end{align*}
+\noindent\textbf{译注}\quad 原站齐塔页的一处支撑从 $0$ 开始，那里 $k^{-a}$ 没有定义. 按离散失效率的定义，$\Pr(X=k\mid X\ge k)=k^{-a}/\sum_{j=k}^{\infty}j^{-a}$，分母从 $k$ 起算.
+
+\paragraph{尾指数和矩的临界点}
+质量在第 $k$ 点下降得多快，与第 $k$ 点以外还留有多少总质量，是两个不同的问题. 在递减函数 $u^{-a}$ 的图像两侧取单位宽矩形，得到
+\begin{align*}
+ \int_{k+1}^\infty u^{-a}\,du
+ &\le \sum_{i=k+1}^{\infty}i^{-a}\le\int_k^\infty u^{-a}\,du,\\
+ \frac{(k+1)^{1-a}}{a-1}
+ &\le \zeta(a)\Pr(X>k)\le\frac{k^{1-a}}{a-1},\\
+ \Pr(X>k)&\sim\frac{k^{-(a-1)}}{(a-1)\zeta(a)} .
+\end{align*}
+所以尾指数比质量指数小 $1$. 计算 $r$ 阶矩，只需检验改变指数后所得的正项级数是否收敛：
+\begin{align*}
+ m_r&=\frac{1}{\zeta(a)}\sum_{k=1}^\infty k^{-(a-r)},\\
+ m_r<\infty&\iff a-r>1,\\
+ m_r&=\frac{\zeta(a-r)}{\zeta(a)},\qquad r<a-1 .
+\end{align*}
+在临界点 $a-r=1$，求和的正是发散的调和级数. 特别地，
+\begin{align*}
+ \mu&=\frac{\zeta(a-1)}{\zeta(a)},\qquad a>2,\\
+ v&=\frac{\zeta(a)\zeta(a-2)-\zeta(a-1)^2}{\zeta(a)^2},\qquad a>3 .
+\end{align*}
+$1<a\le2$ 时均值为正无穷，通常意义下的中心矩无从定义. $2<a\le3$ 时均值有限而方差为正无穷. 将 $m_j=\zeta(a-j)/\zeta(a)$ 代入式~\eqref{eq:ch04-shape}，偏度恰在 $a>4$ 时存在，原峰度与超额峰度恰在 $a>5$ 时存在. 这些条件来自期望本身的可积性，齐塔函数在其他区域的解析延拓不能代替发散的求和.
+
+指数变换的情形更为鲜明. 对 $\operatorname{Re} z\le0$，级数由归一化级数逐项控制：
+\begin{align*}
+ B(z)&=\frac{1}{\zeta(a)}\sum_{k=1}^{\infty}e^{zk}k^{-a},\\
+ |e^{zk}k^{-a}|&\le k^{-a}.
+\end{align*}
+矩母函数 $M(t)=B(t)$ 的有限域为 $t\le0$. 对每个 $t>0$，$tk-a\ln k\to\infty$，故通项甚至不趋于零. 矩母函数在原点的任何双侧邻域都不有限，特征函数 $\varphi(t)=B(it)$ 却对所有实数 $t$ 绝对收敛.
+
+\paragraph{没有均值时怎样估计指数}
+对独立样本，记 $T=\sum_i\ln x_i$. 齐塔律的支撑固定，自然参数为 $\eta=-a\in(-\infty,-1)$，构成满正则单参数指数族. 由似然分解可知 $T$ 充分，再比较似然比可知 $T$ 最小充分.
+\begin{align*}
+ L(a;x)&=\exp\{-aT-m\ln\zeta(a)\},\\
+ L(a;x)/L(a;x')&=\exp\{-a(T-T')\}.
+\end{align*}
+对 $a$ 作局部求导时，可在 $a\ge a_0>1$ 上用可和的 $k^{-a_0}(\ln k)^j$ 控制各阶导数的通项. 因此
+\begin{align*}
+ h(a)&=\mathbb E_a\ln X=-\zeta'(a)/\zeta(a),\\
+ \ell'(a)&=m h(a)-T,\\
+ h'(a)&=-\operatorname{Var}_a(\ln X)<0 .
+\end{align*}
+当 $a\downarrow1$ 时，固定整数 $K\ge1$，先考察 $K$ 以外的名次：
+\begin{align*}
+ \Pr_a(X>K)&=1-H_{K,a}/\zeta(a)\longrightarrow1,\\
+ \liminf_{a\downarrow1}h(a)&\ge\ln K .
+\end{align*}
+再令 $K\to\infty$ 就有 $h(a)\to\infty$. 在另一端，用 $k^{-2}\ln k$ 控制尾项，令 $a\to\infty$ 得 $h(a)\to0$. 故只要有一个观测大于 $1$，极大似然估计就是 $h(a)=T/m$ 的唯一根. 若全为 $1$，似然 $\zeta(a)^{-m}\uparrow1$，上确界在参数空间外.
+
+以一阶矩估计 $a$ 时必须限于 $a>2$. 在这个区间内，
+\begin{align*}
+ \frac{d}{da}\mathbb E_a X&=-\operatorname{Cov}_a(X,\ln X)<0,\\
+ \lim_{a\downarrow2}\frac{\zeta(a-1)}{\zeta(a)}&=\infty,\qquad
+ \lim_{a\to\infty}\frac{\zeta(a-1)}{\zeta(a)}=1 .
+\end{align*}
+因而 $\bar x>1$ 时，$\zeta(a-1)/\zeta(a)=\bar x$ 有唯一根，$\bar x=1$ 时无有限根. 在 $1<a\le2$ 时观察到的有限样本均值无法匹配一个有限总体均值. 改用对数矩，方程 $\mathbb E_a\ln X=T/m$ 在整个模型中都有总体依据，所得估计恰与极大似然估计重合.
+
+整除事件又提供了一种有界的观测量. 对正整数 $d$，令 $A_d=\{d\mid X\}$. 按 $d$ 的倍数求和得
+\begin{align*}
+ \Pr(A_d)&=\sum_{j\ge1}\frac{(dj)^{-a}}{\zeta(a)}=d^{-a},\\
+ \Pr(A_d\cap A_e)&=\operatorname{lcm}(d,e)^{-a},\\
+ \Pr(A_d\cap A_e)=\Pr(A_d)\Pr(A_e)&\iff \operatorname{lcm}(d,e)=de
+ \iff \gcd(d,e)=1 .
+\end{align*}
+固定 $d\ge2$，若样本中 $d$ 的倍数占比 $f$ 满足 $0<f<1/d$，则指标矩方程 $d^{-a}=f$ 有解 $a=-\ln f/\ln d$. 这一计算也适用于均值发散的情形.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[udrnode/.append style={text width=2.8cm,minimum height=1cm}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (hub) at (0,0)
+    {\distref{zeta}{\shortstack[c]{齐塔分布\\[-1pt]$\mathrm{Zeta}(a)$}}};
+  \node[udrnode] (peer0) at (-5,0)
+    {\distref{zipf}{\shortstack[c]{齐普夫分布\\[-1pt]$\mathrm{Zipf}(a,n)$}}};
+  \draw[udrin,udrlimit] (peer0.east) -- (hub.west);
+\end{scope}
+\end{udrgraph}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源 & 证明 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{zipf}{\shortstack[c]{齐普夫分布\\[-1pt]$\mathrm{Zipf}(a,n)$}}
+  & \edgeref{ZipfZeta}{11.1-2} & 极限 & 固定 $a>1$，$n\to\infty$ 时，极限为 $\mathrm{Zeta}(a)$，全变差距离为 $1-H_{n,a}/\zeta(a)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\clearpage
+\subsection{离散威布尔分布}\label{dist:discrete_weibull}
+
+一台设备只在周期末受检，记录 $X$ 为失效前完成的整周期数. 若完成至少 $k$ 期的概率为 $S_k=q^{k^\beta}$，则完成恰好 $k$ 期的概率等于相邻两个存活概率之差. 所得模型称为 I 型\newterm{ch04dw}{离散威布尔分布}{discrete Weibull distribution}. UDR 以 $p=\Pr(X=0)$ 记首期失效概率，这里同时使用 $q=1-p$ 与 $\lambda=-\ln q$：
+\begin{align*}
+ p_k=\Pr(X=k)&=q^{k^\beta}-q^{(k+1)^\beta},\qquad k=0,1,\ldots,\\
+ 0<p<1,\quad\beta>0,\qquad q&=1-p=e^{-\lambda},\qquad \lambda>0 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=10cm,font=\small]
+  \draw[->] (-0.78,0) -- (7.65,0) node[right] {$k$};
+  \draw[->] (-0.78,0) -- (-0.78,0.32) node[above] {$p_k$};
+  \foreach \v in {0,0.1,0.2}
+    \draw (-0.78,\v) -- ++(-2pt,0) node[left] {$\v$};
+  \foreach \k/\p in {0/0.10000000,1/0.24390000,2/0.26867951,3/0.20211847,4/0.11351222,5/0.04926140,6/0.01680198,7/0.00454740}{
+    \draw (\k,0) -- ++(0,-2pt) node[below] {$\k$};
+    \draw[semithick] (\k,0) -- (\k,\p);
+    \fill (\k,\p) circle[radius=1.25pt];
+  }
+\end{tikzpicture}
+\caption{整周期寿命的前八项（$p=0.1,\beta=2$）. $k\ge8$ 时仍有正概率.}\label{fig:ch04-weibull-pmf}
+\end{figure}
+
+Nakagawa 与 Osaki 在 1975 年题为《离散威布尔分布》的论文中构造了连续威布尔寿命在离散时间下的对应模型，用于描述按周期计数的失效\cite{ch04nakagawa1975}. 将整数时点代入连续威布尔尾函数，即得离散模型的可靠度，这也说明了名称的由来. 本节固定采用这种构造，以免与从离散失效率直接建模的其他同名模型混淆.
+设 $W$ 是尺度为 $b>0$、形状为 $\beta$ 的连续威布尔寿命，$\Pr(W\ge w)=\exp[-(w/b)^\beta]$，$w\ge0$. 每期长为 $\delta>0$ 时，
+\begin{align*}
+ X&=\lfloor W/\delta\rfloor,\\
+ \Pr(X\ge k)&=\Pr(W\ge k\delta)=\exp[-(\delta/b)^\beta k^\beta],\\
+ \lambda&=(\delta/b)^\beta,\qquad b=\delta\lambda^{-1/\beta}.
+\end{align*}
+周期长为一时，连续尺度为 $\lambda^{-1/\beta}$. 由 $S_0=1$ 和 $S_k\downarrow0$，相邻差求和只留下首尾两项：
+\begin{align*}
+ \sum_{k=0}^j p_k&=S_0-S_{j+1}=1-q^{(j+1)^\beta},\\
+ \sum_{k\ge0}p_k&=1,\\
+ F(x)&=\begin{cases}0,&x<0,\\
+       1-q^{(\lfloor x\rfloor+1)^\beta},&x\ge0.\end{cases}
+\end{align*}
+已完成 $k$ 期的设备在下一期内失效的条件概率，以及由尾概率得到的累积风险，分别为
+\begin{align*}
+ h_k&=(S_k-S_{k+1})/S_k\\
+    &=1-\exp\{-\lambda[(k+1)^\beta-k^\beta]\},\\
+ -\ln S_k&=\lambda k^\beta .
+\end{align*}
+$\beta>1$ 时幂函数严格凸，相邻增量随 $k$ 递增，故 $h_k$ 递增. 当 $\beta=1$ 或 $0<\beta<1$ 时，相邻增量分别恒定或递减，$h_k$ 也分别恒定或递减.
+
+\paragraph{从存活概率读出矩}
+对 $r>0$，把 $X^r$ 写成从第一期到最后一个完整周期的增量之和. 各项非负，可以交换求和与期望：
+\begin{align*}
+ X^r&=\sum_{k\ge1}\bigl[k^r-(k-1)^r\bigr]\mathbf1_{\{X\ge k\}},\\
+ m_r&=\sum_{k\ge1}\bigl[k^r-(k-1)^r\bigr]S_k,\\
+ \mu&=\sum_{k\ge1}S_k,\\
+ v&=\sum_{k\ge1}(2k-1)S_k-\mu^2 .
+\end{align*}
+取 $r=3,4$ 后，按式~\eqref{eq:ch04-shape} 中心化并标准化，就得到偏度和原峰度，再由原峰度减 $3$ 得超额峰度. 因为 $k^\beta/\ln k\to\infty$，所以 $S_k$ 比任何负幂衰减得都快，所有正阶矩都有限. 零阶矩按常数函数定义为 $1$，负阶矩因零点具有正质量而不有限.
+\noindent\textbf{译注}\quad 原站把一般形状下的方差、偏度与峰度列作难解. 尾和给出三者的精确收敛级数，计算时无需假定存在初等闭式.
+
+指数变换对形状更为敏感. 对所有实数 $t$，特征函数绝对收敛，因为
+\begin{align*}
+ \varphi(t)&=\sum_{k\ge0} e^{itk}(S_k-S_{k+1}),\\
+ \sum_{k\ge0}|e^{itk}|p_k&=1.
+\end{align*}
+矩母函数为 $M(t)=\sum_{k\ge0}e^{tk}p_k$，在 $t\le0$ 时总是有限. 对 $t>0$，比较 $tk$ 和 $\lambda k^\beta$ 的大小即可区分三种情形：
+\begin{enumerate}
+\item 若 $\beta>1$，当 $k$ 足够大时 $\lambda k^\beta\ge (t+1)k$，所以
+\begin{align*}
+ e^{tk}p_k&\le e^{tk} S_k=e^{tk-\lambda k^\beta}\le e^{-k}.
+\end{align*}
+此时 $M$ 在整个实轴上有限.
+\item 若 $\beta=1$，由 $p_k=pq^k$ 直接求和得
+\begin{align*}
+ M(t)&=p\sum_{k\ge0}(qe^t)^k=\frac{p}{1-qe^t},\qquad t<-\ln q=\lambda .
+\end{align*}
+在 $t=\lambda$ 处通项已不趋于零，故有限域正是 $t<\lambda$.
+\item 若 $0<\beta<1$，用单个尾事件估计整个期望，有
+\begin{align*}
+ M(t)&\ge e^{tk}\Pr(X\ge k)=e^{tk-\lambda k^\beta}\longrightarrow\infty .
+\end{align*}
+此时有限域为 $t\le0$.
+\end{enumerate}
+
+\paragraph{矩估计与完整样本似然}
+设寿命观测独立同分布，$N_k$ 为样本中 $k$ 的频数. 由 $L=\prod_k p_k^{N_k}$，非零频数连同相应取值构成充分统计量. 完整双参数模型不属于固定有限维指数族. 若属于这样的族，把对数载体和常数函数也计入，则所有对数质量作为 $k$ 的函数，都应落在同一个有限维线性空间中. 然而固定 $\lambda=1$，令 $\beta=j$ 取整数 $j\ge2$，得到
+\begin{align*}
+ \ln p_k&=-k^j+\ln\!\left(1-e^{-[(k+1)^j-k^j]}\right)\\
+        &=-k^j+o(1),\qquad k\to\infty .
+\end{align*}
+任意有限线性组合若恒为零，比较最高幂便知其系数为零，依次比较可知各系数都为零. 这给出无限多个线性无关的对数质量，矛盾. 若固定 $\beta=1$，则 $\ln p_k=\ln p+k\ln q$，得到单参数几何指数族，$\sum_i x_i$ 充分.
+
+普通矩法令上述尾和给出的 $m_1,m_2$ 分别等于 $\bar x,\overline{x^2}$. 这两个原点矩方程有唯一有限参数解，当且仅当样本极差 $\max_i x_i-\min_i x_i\ge 2$. 例如，样本 $(0,1)$ 要求 $E[X(X-1)]=\overline{x^2}-\bar x=0$，而任一容许参数下 $\Pr(X=2)>0$，故该期望严格为正.
+
+\begin{derivation}
+固定均值 $\mu>0$. 对每个 $\beta>0$，尾和 $\sum_{k\ge1}e^{-\lambda k^\beta}$ 随 $\lambda$ 从零增至无穷而连续地从无穷严格降至零，故均值方程唯一确定 $\lambda=\lambda(\beta)$. 在 $\lambda\ge a>0,\ \beta\ge b>0$ 上，一、二阶矩尾和均由可和级数 $\sum_{k\ge1}(2k-1)e^{-a k^b}$ 控制，因而对两个参数联合连续. 在均值方程的根两侧各取一个 $\lambda$ 值，稍微改变 $\beta$ 后，相应均值仍分居 $\mu$ 两侧，故根 $\lambda(\beta)$ 连续，固定均值下的方差 $v(\beta)$ 也连续.
+
+取 $\beta_2>\beta_1$，记 $\lambda_i=\lambda(\beta_i)$，$S_{i,k}=e^{-\lambda_i k^{\beta_i}}$. 若 $\lambda_2\ge\lambda_1$，第二组尾概率在 $k\ge2$ 处严格较小，两组尾和不能相等，故 $\lambda_2<\lambda_1$. 令 $t=(\lambda_1/\lambda_2)^{1/(\beta_2-\beta_1)}>1$，则 $\Delta S_k=S_{2,k}-S_{1,k}$ 在 $1\le k<t$ 时为正，在 $k>t$ 时为负. 由两组均值相等及二阶矩的尾和公式，得
+\begin{align*}
+ \sum_{k\ge1}\Delta S_k&=\mu-\mu=0,\\
+ v(\beta_2)-v(\beta_1)&=\sum_{k\ge1}(2k-1)\Delta S_k\\
+ &=2\sum_{k\ge1}(k-t)\Delta S_k+(2t-1)\sum_{k\ge1}\Delta S_k\\
+ &=2\sum_{k\ge1}(k-t)\Delta S_k<0 .
+\end{align*}
+
+当 $\beta\downarrow0$ 时，对每个整数 $K>\mu$，由 $\mu\ge K S_K$ 得 $S_1=S_K^{1/K^\beta}\le(\mu/K)^{1/K^\beta}$. 先令 $\beta\downarrow0$ 再令 $K\to\infty$，可知 $S_1\to0$. 柯西不等式给出 $\mu^2=(E[X\mathbf1_{\{X\ge1\}}])^2\le m_2 S_1$，故 $v(\beta)\to\infty$.
+
+为求另一端点，记 $n=\lfloor\mu\rfloor$、$r=\{\mu\}=\mu-n$. 因 $X$ 取整数值，
+\[
+ v(\beta)-r(1-r)=E[(X-n)(X-n-1)]>0 ,
+\]
+其中严格性来自 $\{n,n+1\}$ 以外的正质量. 任取 $r<w<1$，用 $\lambda_w=-\ln w/(n+1)^\beta$ 构造比较分布. 其尾概率 $w^{(k/(n+1))^\beta}$ 在 $\beta\to\infty$ 时，对 $1\le k\le n$ 趋于 $1$，在 $k=n+1$ 处恒为 $w$，对 $k>n+1$ 趋于零. 当 $\beta\ge1$ 且 $k>n+1$ 时，该尾概率至多为 $w^{k/(n+1)}$，故前两阶矩的尾和均可逐项取极限. 比较分布的均值趋于 $n+w>\mu$，其二阶矩满足
+\begin{align*}
+ \lim_{\beta\to\infty}\sum_{k\ge1}(2k-1)w^{(k/(n+1))^\beta}
+ &=\sum_{k=1}^{n}(2k-1)+(2n+1)w\\
+ &=n^2+(2n+1)w .
+\end{align*}
+于是当 $\beta$ 足够大时，$\lambda_w<\lambda(\beta)$，比较分布的每一项尾概率都较大. 因此
+\[
+ \limsup_{\beta\to\infty}v(\beta)\le n^2+(2n+1)w-\mu^2 .
+\]
+令 $w\downarrow r$，右端即为 $r(1-r)$. 结合严格下界，方差随 $\beta$ 连续严格递减，恰好取遍 $(r(1-r),\infty)$.
+
+若 $\bar x>0$，取 $\mu=\bar x$，令 $v_m=\overline{x^2}-\bar x^2$. 对经验分布使用同一恒等式，得
+\[
+ v_m-r(1-r)=\frac1m\sum_{i=1}^m(x_i-n)(x_i-n-1).
+\]
+右端各项非负，且 $v_m=r(1-r)$ 当且仅当所有观测都在 $\{n,n+1\}$ 中，即极差至多为一. 极差至少为二时，$v_m$ 落入上述开区间，唯一确定 $\beta$，进而唯一确定 $\lambda$ 和 $p$. 若 $\bar x=0$，样本全为零，均值方程本身无解.
+\end{derivation}
+
+要显式估计两个参数，也可以匹配指示函数的矩. 令 $\widehat S_j=m^{-1}\sum_i\mathbf1_{\{x_i\ge j\}}$，由前两期存活率解得
+\begin{align*}
+ S_1&=q,\qquad S_2=q^{2^\beta},\\
+ \widehat p&=1-\widehat S_1,\\
+ \widehat\beta&=\frac{\ln(\ln\widehat S_2/\ln\widehat S_1)}{\ln 2}.
+\end{align*}
+这两个指示矩方程有内点解的充要条件是 $0<\widehat S_2<\widehat S_1<1$，即零期、恰好一期以及至少两期这三组均有观测. 例如 $80\%$ 完成至少一期，$40\%$ 完成至少两期，则 $\widehat p=0.2$. 由于 $0.4<0.8^2$，$\ln(0.4)/\ln(0.8)>2$，从而 $\widehat\beta>1$，估计的条件失效率随年龄增加. 若改为每两期受检一次，记录 $Z=\lfloor X/2\rfloor$，则
+\begin{align*}
+ \Pr(Z\ge j)&=\Pr(X\ge2j)=\bigl(q^{2^\beta}\bigr)^{j^\beta},\\
+ p_{\rm new}&=1-q^{2^\beta},\qquad \beta_{\rm new}=\beta .
+\end{align*}
+
+极大似然利用全部频数. 令 $A_k=k^\beta$、$D_k=(k+1)^\beta-k^\beta$，撇号表示对 $\beta$ 求导，特别取 $A'_0=0$，对 $k>0$ 有 $A'_k=k^\beta\ln k$. 由质量的乘积形式可逐项写出得分：
+\begin{align*}
+ p_k&=e^{-\lambda A_k}(1-e^{-\lambda D_k}),\\
+ \ell&=\sum_k N_k\{-\lambda A_k+\ln(1-e^{-\lambda D_k})\},\\
+ \partial_\lambda\ell&=\sum_k N_k\left[-A_k+\frac{D_k}{e^{\lambda D_k}-1}\right],\\
+ \partial_\beta\ell&=\lambda\sum_k N_k\left[-A'_k+\frac{D'_k}{e^{\lambda D_k}-1}\right].
+\end{align*}
+固定 $\beta$ 后，$\lambda$ 得分严格递减. 若有一个正观测，得分在 $\lambda\downarrow0$ 时趋于正无穷，在 $\lambda\to\infty$ 时趋于 $-\sum_k N_k A_k<0$. 先求唯一根 $\widehat\lambda(\beta)$，再最大化剖面对数似然 $\ell(\widehat\lambda(\beta),\beta)$. 内点处第二个得分也为零，最后换回 $p=1-e^{-\lambda}$. 要判断这个过程能否给出联合最大值，可以直接考察样本极差.
+\begin{enumerate}
+\item 若只观察到相邻两个整数 $k,k+1$，其中高值比例为 $0<w<1$，记 $s=p_k+p_{k+1}$、$u=p_{k+1}/s$. 因 $s\le1$，两点似然由二项似然的最大值控制：
+\begin{align*}
+ L&=s^m(1-u)^{m(1-w)}u^{mw}\\
+  &\le(1-w)^{m(1-w)}w^{mw}.
+\end{align*}
+令 $\beta\to\infty$，沿 $\lambda=-\ln w/(k+1)^\beta$ 取参数，则
+\begin{align*}
+ S_k&=w^{(k/(k+1))^\beta}\longrightarrow1,\\
+ S_{k+1}&=w,\\
+ S_{k+2}&=w^{((k+2)/(k+1))^\beta}\longrightarrow0 .
+\end{align*}
+两点质量遂趋于 $1-w,w$，达到上述上确界的极限. 有限参数在两点以外仍有正质量，故达不到上确界. 作为比较，若两点为 $0,1$ 且事先指定 $\beta=1$，则
+\begin{align*}
+ L(p)&=p^m(1-p)^{mw},\\
+ \ell'(p)&=m/p-mw/(1-p),\\
+ \widehat p&=1/(1+w),\\
+ \max L&=(1+w)^{-m}\bigl[w/(1+w)\bigr]^{mw}.
+\end{align*}
+此时得分由正变负，最大值在子模型内部取得.
+\item 若所有观测均为 $k$，取 $b=k+1/2$，令 $\lambda=b^{-\beta}$、$\beta\to\infty$. 此时
+\begin{align*}
+ S_k&=\exp[-(k/b)^\beta]\longrightarrow1,\\
+ S_{k+1}&=\exp[-((k+1)/b)^\beta]\longrightarrow0,\\
+ L&=(S_k-S_{k+1})^m\longrightarrow1 .
+\end{align*}
+任一有限参数下 $p_k<1$，故只有上确界. 全零样本也可固定 $\beta$ 而令 $p\uparrow1$.
+\item 若最小值为 $k$，最大值为 $j\ge k+2$，各至少出现一次. 令 $u=\lambda(k+1)^\beta$、$R=(j/(k+1))^\beta$. 当 $\beta\to\infty$ 时，
+\begin{align*}
+ L&\le p_k p_j\le(1-S_{k+1})S_j\\
+  &=(1-e^{-u})e^{-Ru}\le ue^{-Ru}\le1/(eR)\longrightarrow0 .
+\end{align*}
+这个界对 $\lambda$ 一致. 当 $\beta\downarrow0$ 时令 $v_0=\lambda j^\beta$，同样有一致的界
+\begin{align*}
+ L&\le p_j\le v_0e^{-v_0}[(1+1/j)^\beta-1]\\
+  &\le e^{-1}[(1+1/j)^\beta-1]\longrightarrow0 .
+\end{align*}
+最后让 $\beta$ 留在任一紧的正形状区间. 当 $\lambda\downarrow0$ 时，$p_j\le\lambda D_j\to0$，当 $\lambda\to\infty$ 时，$p_j\le S_j\to0$，两者在该区间均一致. 于是似然的正水平集落在参数域内的紧集上，由连续性得到内点全局最大值. 若剖面有多个驻点，应比较似然的高度.
+\end{enumerate}
+
+离散威布尔分布在图~\ref{fig:ch04-map} 中没有直接入边. 取 $\beta=1$ 就得到第~\ref{ch:ch02_discrete_core}~章的\distref{geometric}{几何分布}，而\badgeref{DiscreteweibullV}{性质 \badgetag{V}} 对所有 $\beta>0$ 都成立.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[udrnode/.append style={text width=2.8cm,minimum height=1cm}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (hub) at (0,0)
+    {\distref{discrete_weibull}{\shortstack[c]{离散威布尔分布\\[-1pt]$\mathrm{DW}(p,\beta)$}}};
+  \node[udrnode] (peer0) at (5,0)
+    {\distref{geometric}{\shortstack[c]{几何分布\\[-1pt]$\mathrm{Geom}(p)$}}};
+  \draw[udrout,udrspecial] (hub.east) -- (peer0.west);
+\end{scope}
+\end{udrgraph}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标 & 证明 & 类型 & 条件与结论 \\ \midrule
+1 & \distref{geometric}{\shortstack[c]{几何分布\\[-1pt]$\mathrm{Geom}(p)$}}
+  & \edgeref{DiscreteweibullGeometric}{11.4-1} & 特例 & 固定 $0<p<1$，令 $\beta=1$，则 $X$ 为首次成功前的失败数，支撑从 $0$ 起. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition*}[出边 1：形状为一时的等待计数]
+\refstepcounter{udredge}\label{edge:DiscreteweibullGeometric}
+固定 $0<p<1$，令 $\beta=1$. 则离散威布尔变量 $X$ 服从以零为起点、成功概率为 $p$ 的几何分布.
+\end{proposition*}
+\begin{proof}
+恒等变换保留支撑 $k=0,1,\ldots$，且
+\begin{align*}
+ \Pr(X=k)&=S_k-S_{k+1}\\
+         &=q^k-q^{k+1}\\
+         &=p(1-p)^k .
+\end{align*}
+独立伯努利试验中，前 $k$ 次失败且下一次成功的概率正是此式. 独立性用于试验解释，代入形状参数只涉及一个寿命变量. 若计入首次成功的那次试验，总次数是 $X+1$，支撑为 $1,2,\ldots$.
+\end{proof}
+
+\begin{proposition*}[性质 V：按周期反演]
+\refstepcounter{udrbadge}\label{badge:DiscreteweibullV}
+令 $U\sim U(0,1)$，给定 $q=1-p\in(0,1)$ 与 $\beta>0$. 以 $Q(u)=\min\{k:F(k)\ge u\}$ 定义广义分位数，则
+\begin{align*}
+ Q(u)&=\left\lceil\left(\frac{\ln(1-u)}{\ln q}\right)^{1/\beta}\right\rceil-1,\qquad 0<u<1.
+\end{align*}
+$Q(U)$ 服从相应的离散威布尔律.
+\end{proposition*}
+\begin{proof}
+对整数 $k\ge0$，因为 $\ln q<0$，取对数后除以它要改变不等号方向：
+\begin{align*}
+ F(k)\ge u
+ &\iff q^{(k+1)^\beta}\le1-u\\
+ &\iff (k+1)^\beta\ln q\le\ln(1-u)\\
+ &\iff k+1\ge\bigl[\ln(1-u)/\ln q\bigr]^{1/\beta}.
+\end{align*}
+在最后一式中取最小整数 $k$ 即得所示分位数. 再用均匀变量验证其分布：
+\begin{align*}
+ \Pr(Q(U)\le k)&=\Pr(U\le F(k))\\
+               &=F(k).
+\end{align*}
+把初等函数与取整各计作一次运算，步数与返回的寿命无关. 若要生成独立样本，每次使用独立的均匀变量即可.
+\end{proof}
+\noindent\textbf{译注}\quad 原站分布页称逆分布函数难以求出，性质 V 页却给出了反演. 区分阶梯函数的通常反函数和上述广义分位数，即可消除歧义. 例如 $u=p=F(0)$ 时必须返回 $0$，上取整后减一正好保留这个端点.
+
+\clearpage
+\subsection{分布族综合}
+
+同一张名次表有两种读法. 把有限个幂权重除以它们的和，就能从表内抽样. 把这张表看作无限名次表的一部分，则必须先问表外还有多少概率. 当 $a>1$，\edgeref{ZipfZeta}{去截断命题}给出的误差恰是齐塔律在第 $n$ 名之后的尾概率. 这个误差还可以解释为同一次实验中两个名次不同的概率.
+
+取 $Y\sim\mathrm{Zeta}(a)$，独立另取 $Z_n\sim\mathrm{Zipf}(a,n)$. 若 $Y\le n$ 就保留它，否则用 $Z_n$ 替换，所得名次记作 $X_n$. 对每个 $1\le k\le n$，
+\begin{align*}
+ \Pr(X_n=k)&=\Pr(Y=k)+\Pr(Y>n)\Pr(Z_n=k)\\
+ &=\Pr(Y\le n)\Pr(Z_n=k)+\Pr(Y>n)\Pr(Z_n=k)\\
+ &=\Pr(Z_n=k),\\
+ \Pr(X_n\ne Y)&=\Pr(Y>n).
+\end{align*}
+最后一式成立，因为每次替换都把大于 $n$ 的名次换为至多 $n$ 的名次. 例如 $a=2$ 时，尾和的积分上界给出
+\begin{align*}
+ \Pr(X_n\ne Y)&\le\frac{1}{\zeta(2)}\int_n^\infty u^{-2}\,du
+                =\frac{1}{n\zeta(2)} .
+\end{align*}
+由于 $\zeta(2)>1$，取 $n=1000$ 已足以使两个名次不同的概率低于 $10^{-3}$.
+
+在词频问题常见的临界值 $a=1$，任何固定的前 $j$ 名所占的概率都趋于零. 要描述名次在扩大中的表上落在哪里，可以改读相对对数名次 $V_n=\ln X_n/\ln n$（$n\ge2$）. 用积分比较调和数，对整数 $j\ge1$ 有
+\begin{align*}
+ \ln(j+1)&\le H_{j,1}\le1+\ln j .
+\end{align*}
+固定 $0<u<1$，则
+\begin{align*}
+ \Pr(V_n\le u)&=\Pr(X_n\le\lfloor n^u\rfloor)\\
+              &=H_{\lfloor n^u\rfloor,1}/H_{n,1}\longrightarrow u .
+\end{align*}
+在 $u=0$ 处该概率为 $1/H_{n,1}\to0$，在 $u=1$ 处恒为 $1$，故 $V_n$ 依分布收敛于标准均匀律. 固定名次所占概率消失，而随 $n$ 增长的名次区间仍可占有稳定的概率.
+
+\Needspace{\dimexpr7.3cm+10\baselineskip\relax}
+从整周期寿命和首位数字也能看到观测方式的作用. 在周期模型中，我们从相邻时点的存活概率求差，$W$ 的寿命形状由此进入 $\lfloor W/\delta\rfloor$ 的尾部. 在数字模型中，我们对对数轴上的相邻端点求差，$\lfloor10^U\rfloor$ 最终只保留九个可能值. 两个模型都能用均匀变量作常数步反演，但它们允许的矩可以很不相同.
+
+若关心极端观测对总体平均的影响，应先区分幂矩和指数矩. 有限齐普夫律与十进制本福德律都有所有正指数矩. 对固定 $a>1$ 去掉名次上限后，齐塔律的每个正指数矩都发散，幂矩也要满足 $r<a-1$. 而 $0<\beta<1$ 的离散威布尔律具有所有正阶幂矩，其正指数矩仍全部发散. 因而观察窗口内的有限矩，必须连同窗口以外的概率模型一起解释.
+
+\begin{udrgraph}
+\begin{scope}[udrnode/.append style={text width=2.8cm,minimum height=1cm},
+  operation/.style={midway,sloped,font=\footnotesize,inner sep=2.5pt}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (rank) at (0,5)
+    {\distref{zipf}{\shortstack[c]{齐普夫分布\\[-1pt]$\mathrm{Zipf}(a,n)$}}};
+  \node[udrnode] (equal) at (7.8,6)
+    {\distref{discrete_uniform}{\shortstack[c]{离散均匀分布\\[-1pt]$\mathrm{DU}(1,n)$}}};
+  \node[udrcenter] (infinite) at (7.8,4)
+    {\distref{zeta}{\shortstack[c]{齐塔分布\\[-1pt]$\mathrm{Zeta}(a)$}}};
+  \node[udrnode] (uniform) at (0,2)
+    {\distref{standard_uniform}{\shortstack[c]{标准均匀分布\\[-1pt]$U(0,1)$}}};
+  \node[udrcenter] (digit) at (7.8,2)
+    {\distref{benford}{\shortstack[c]{本福德分布\\[-1pt]$\mathrm{Benford}$}}};
+  \node[udrcenter] (life) at (0,0)
+    {\distref{discrete_weibull}{\shortstack[c]{离散威布尔分布\\[-1pt]$\mathrm{DW}(p,\beta)$}}};
+  \node[udrnode] (wait) at (7.8,0)
+    {\distref{geometric}{\shortstack[c]{几何分布\\[-1pt]$\mathrm{Geom}(p)$}}};
+  \draw[udrout,udrspecial] ([yshift=2mm]rank.east) -- node[operation,above] {$a=0$，$n\ge2$} (equal.west);
+  \draw[udrout,udrlimit] ([yshift=-2mm]rank.east) -- node[operation,below] {固定 $a>1$，$n\to\infty$} (infinite.west);
+  \draw[udrin,udrtrans] (uniform.east) -- node[operation,above] {$D=\lfloor10^U\rfloor$} (digit.west);
+  \draw[udrout,udrspecial] (life.east) -- node[operation,above] {$\beta=1$} (wait.west);
+\end{scope}
+\end{udrgraph}
