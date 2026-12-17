@@ -8,7 +8,7 @@
 
 Fourth Edition · Full-Vector Textbook & Reference Handbook (615 pages · 76 distributions · 124 directed relationships · 77 property badges)
 
-[**Interactive Web Atlas (GitHub Pages)**](https://nbt0.github.io/udr-textbook-cn-/) · [**Download Full PDF (Releases)**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**Download Offline Web Bundle**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**Bilingual Glossary**](GLOSSARY.md)
+[**Interactive Web Atlas (English)**](https://nbt0.github.io/udr-textbook-cn-/en/) · [**中文版图谱**](https://nbt0.github.io/udr-textbook-cn-/) · [**Download Full PDF (Releases)**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**Download Offline Web Bundle**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**Bilingual Glossary**](GLOSSARY.md)
 
 </div>
 
@@ -30,9 +30,9 @@ Built around Lawrence M. Leemis and Jacquelyn T. McQueston's *Univariate Distrib
 - **Standalone sections & two-way derivations**: Every distribution starts on a new page with a PDF/PMF plot, historical background, step-by-step derivations, a local relationship diagram, and clickable incoming/outgoing edge tables.
 - **Three reference appendices**: Appendix A (summary table of core formulas and moments for all 76 distributions), Appendix B (two-way index of all 124 edges plus shortest paths between any two distributions), and Appendix C (summary of the 10 property-badge classes and supplementary proofs).
 - **Bilingual glossary & index**: 118 core terms registered via `\newterm`, mapped 1:1 to [GLOSSARY.md](GLOSSARY.md), with a clickable page index at the end of the book.
-- **Companion interactive atlas**: Browse live on [GitHub Pages](https://nbt0.github.io/udr-textbook-cn-/) or unzip the offline two-HTML bundle locally, with all 124 edge derivations, all 76 distribution notes, and live parameter sliders.
+- **Companion interactive atlas**: Browse live on GitHub Pages in [English](https://nbt0.github.io/udr-textbook-cn-/en/) or [Simplified Chinese](https://nbt0.github.io/udr-textbook-cn-/) (with an in-page `EN / 中文` switcher that preserves the current distribution or edge), with all 124 edge derivations, all 76 distribution notes, and live parameter sliders.
 
-*Language note: The current `v1.0.0` PDF prose and web UI labels are in Simplified Chinese. The full-page master chart, distribution names, KaTeX formulas, and glossary are already English-readable, and an **English edition** of both the textbook and web atlas is planned (see [Roadmap](#roadmap)).*
+*Language note: The interactive web atlas is now available in full **English** (UI, all 76 distribution notes, and all 124 edge derivations) alongside Simplified Chinese. The `v1.0.0` Release PDF and offline ZIP remain in Simplified Chinese; the English textbook PDF is in progress (Chapters 2–13, front matter, and Appendix B translated; Chapter 1, Appendices A and C, and the full PDF build remain — see [Roadmap](#roadmap)).*
 
 </td>
 </tr>
@@ -54,9 +54,9 @@ The diagram below corresponds to **Figure 1.2** in Chapter 1, redrawn as pure ve
 
 ## Interactive Web Atlas
 
-Live site: **<https://nbt0.github.io/udr-textbook-cn-/>**
+Live site: **[English](https://nbt0.github.io/udr-textbook-cn-/en/)** (<https://nbt0.github.io/udr-textbook-cn-/en/>) · **[简体中文](https://nbt0.github.io/udr-textbook-cn-/)**
 
-The web atlas focuses on **connections and lookup** rather than acting as a passive dictionary. It supports light/dark themes and an animated pulse / static toggle (respecting the system `prefers-reduced-motion` setting). The offline archive `UDR_Interactive_Atlas_v4_Offline.zip` (~548 KB) contains only two self-contained plaintext HTML files (`index.html` and `relation.html`, with all CSS and JS inlined). Unzip and double-click to run offline; when online, KaTeX loads automatically for sharp formula rendering.
+The web atlas focuses on **connections and lookup** rather than acting as a passive dictionary. It supports light/dark themes and an animated pulse / static toggle (respecting the system `prefers-reduced-motion` setting). The `v1.0.0` offline archive `UDR_Interactive_Atlas_v4_Offline.zip` (~548 KB, Simplified Chinese) contains only two self-contained plaintext HTML files (`index.html` and `relation.html`, with all CSS and JS inlined). Unzip and double-click to run offline; when online, KaTeX loads automatically for sharp formula rendering.
 
 ### 1. Global Interactive Relationship Map
 
@@ -141,8 +141,11 @@ Large compiled binaries (the full PDF and offline web archive) are distributed t
 │   ├── chapters/                        # Front matter, Chapters 1–13, Appendices A–C
 │   └── graphics/                        # Vector cover PDF, template logo, and figures
 ├── docs/                                # GitHub Pages root (self-contained HTML)
-│   ├── index.html                       # Interactive master atlas & distribution lab
-│   ├── relation.html                    # Derivation detail & local network page
+│   ├── index.html                       # Interactive master atlas & lab (Chinese)
+│   ├── relation.html                    # Derivation detail & local network (Chinese)
+│   ├── en/                              # Interactive atlas (English, full translation)
+│   │   ├── index.html
+│   │   └── relation.html
 │   └── .nojekyll
 ├── assets/                              # Cover, master chart, and screenshots for README
 ├── GLOSSARY.md                          # 118-entry Chinese–English glossary
@@ -191,8 +194,8 @@ The output is written to `manuscript/generated/main.pdf`. Because the book conta
 This first release was put online shortly after finishing the Chinese fourth edition, and there is still plenty of room to polish it. Planned next steps include:
 
 - **Maintenance (`v1.0.1`)**: fix minor leftover details (such as a stray "third edition" reference on PDF p. 24 in Chapter 1) along with any early reader-reported typos.
-- **English textbook (`manuscript-en/`)**: translate Chapters 1–13, Appendices A–C, and figure legends into English, paired with the English-only vector cover variant and a lightweight English LaTeX preamble (without `xeCJK`).
-- **Bilingual / English web atlas**: add an English UI toggle (`CN / EN`) and export the translated 124 edge derivations and 76 distribution notes into both GitHub Pages and the offline bundle.
+- **Bilingual / English web atlas (live)**: shipped the full English interactive atlas at `/en/` with a query-preserving `EN / 中文` switcher, covering all 124 edge derivations and 76 distribution notes (English offline bundle queued for the next Release).
+- **English textbook (`manuscript-en/`, in progress)**: Chapters 2–13, front matter, Appendix B, and the English-only vector cover are translated; remaining work covers Chapter 1, Appendices A and C, and the full XeLaTeX PDF build.
 - **Community errata**: review and fold in corrections submitted via Issues and Pull Requests.
 
 ---

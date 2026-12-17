@@ -8,7 +8,7 @@
 
 第四版 · 全矢量中文教材与速查手册（615 页 · 76 种分布 · 124 条有向关系 · 77 项性质徽章）
 
-[**在线交互关系图谱（GitHub Pages）**](https://nbt0.github.io/udr-textbook-cn-/) · [**下载完整 PDF（Releases）**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**下载离线网站压缩包**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**中英术语表**](GLOSSARY.md)
+[**在线交互图谱（中文）**](https://nbt0.github.io/udr-textbook-cn-/) · [**English Atlas**](https://nbt0.github.io/udr-textbook-cn-/en/) · [**下载完整 PDF（Releases）**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**下载离线网站压缩包**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**中英术语表**](GLOSSARY.md)
 
 </div>
 
@@ -23,14 +23,14 @@
 
 ### 项目简介
 
-本书以 Lawrence M. Leemis 与 Jacquelyn T. McQueston 的一元概率分布关系图（UDR）体系为蓝本，以**中心极限定理（CLT）**为主线重构为由浅入深的 13 章正文与 3 份速查附录，兼作系统学习教材与日常查阅工具手册。
+本书以 Lawrence M. Leemis 与 Jacquelyn T. McQueston 的一元概率分布关系图（UDR）体系为蓝本，以<strong>中心极限定理（CLT）</strong>为主线重构为由浅入深的 13 章正文与 3 份速查附录，兼作系统学习教材与日常查阅工具手册。
 
 - **完整覆盖**：76 种一元概率分布、124 条有向关系（变换、特例、极限、贝叶斯混合）与 77 项性质徽章。
 - **纯矢量 PDF**：全书共 615 页，不含栅格插图；第 2–13 章均以全彩矢量关系图谱开篇，图中编号可直接点击跳转至对应证明。
 - **独立小节与双向推导**：每个分布独立起页，包含密度/概率质量函数图、历史溯源、公式推导、局部关系图以及可双向跳转的入边表与出边表。
 - **三类速查附录**：附录 A（76 分布核心公式与数字特征总览）、附录 B（124 条边双向索引与任意两分布最短路径）、附录 C（十类性质徽章汇总与补充证明）。
 - **中英术语对照与索引**：正文 `\newterm` 登记 118 条核心术语，与 [GLOSSARY.md](GLOSSARY.md) 一一对应，文末附可点击页码索引。
-- **配套交互图谱**：支持 [GitHub Pages 在线浏览](https://nbt0.github.io/udr-textbook-cn-/) 与离线双 HTML 压缩包双击打开，内嵌教材全部 124 条关系与 76 种分布的原文推导及实时参数滑块。
+- **配套交互图谱**：支持 [中文版](https://nbt0.github.io/udr-textbook-cn-/) 与 [英文版](https://nbt0.github.io/udr-textbook-cn-/en/) GitHub Pages 在线浏览（页内可一键切换并保留当前分布或关系），并提供离线双 HTML 压缩包，内嵌教材全部 124 条关系与 76 种分布的完整推导及实时参数滑块。
 
 </td>
 </tr>
@@ -52,7 +52,7 @@
 
 ## 在线交互关系图谱
 
-访问地址：**<https://nbt0.github.io/udr-textbook-cn-/>**
+访问地址：**[中文版](https://nbt0.github.io/udr-textbook-cn-/)** · **[English](https://nbt0.github.io/udr-textbook-cn-/en/)**
 
 网站侧重展示分布之间的**关系与联系**，提供浅色/深色主题与动态脉冲/静止模式切换（遵循系统 `prefers-reduced-motion` 设置）。离线版 `UDR_Interactive_Atlas_v4_Offline.zip`（约 548 KB）仅包含 `index.html` 与 `relation.html` 两个自包含明文 HTML 文件（全部 CSS 与 JS 均已内联），解压后双击即可在无网环境下运行；联网时自动加载 KaTeX 增强公式渲染。
 
@@ -139,8 +139,11 @@
 │   ├── chapters/                        # frontmatter、第 1–13 章与附录 A–C
 │   └── graphics/                        # 封面矢量 PDF、模板 logo 与配图资源
 ├── docs/                                # GitHub Pages 站点根目录（自包含 HTML）
-│   ├── index.html                       # 交互关系总图与分布实验室
-│   ├── relation.html                    # 关系推导详情与单分布网络页
+│   ├── index.html                       # 中文交互关系总图与分布实验室
+│   ├── relation.html                    # 中文关系推导详情与单分布网络页
+│   ├── en/                              # 英文版交互图谱（全量翻译）
+│   │   ├── index.html
+│   │   └── relation.html
 │   └── .nojekyll
 ├── assets/                              # README 展示用封面、总图与网站截图
 ├── GLOSSARY.md                          # 118 条中英术语对照表
