@@ -1,5 +1,7 @@
 <div align="center">
 
+**简体中文** · [English](README.en.md)
+
 # 一元概率分布及其关系网络教程
 
 **Univariate Probability Distributions and Their Relationship Network**
@@ -143,7 +145,9 @@
 ├── assets/                              # README 展示用封面、总图与网站截图
 ├── GLOSSARY.md                          # 118 条中英术语对照表
 ├── LICENSE                              # 双重许可说明（CC BY-NC-SA 4.0 / MIT）
-└── NOTICE.md                            # 第三方来源与署名声明
+├── NOTICE.md                            # 第三方来源与署名声明
+├── README.md                            # 中文 README
+└── README.en.md                         # 英文 README
 ```
 
 ---
