@@ -1,0 +1,805 @@
+\section{Heavy-Tailed Discrete, Discrete Weibull, and Leading-Digit Laws}
+\label{ch:ch04_discrete_heavy_lifetime}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      box/.style={rounded corners=3pt, minimum width=3.65cm, minimum height=1.1cm,
+        inner sep=3pt, align=center, font=\small},
+      core/.style={box, draw=blue!72!black, line width=1.1pt, fill=blue!8},
+      ext/.style={box, draw=black!62, line width=.8pt, fill=black!4},
+      outbound/.style={draw=blue!76!black, line width=.95pt, -{Stealth[length=2.2mm]}},
+      inbound/.style={draw=black!55, line width=.8pt, -{Stealth[length=2mm]}},
+      btag/.style={solid, draw=blue!65!black, text=blue!65!black, line width=.55pt,
+        fill=white, rounded corners=2pt, inner sep=2pt, font=\scriptsize\bfseries},
+      gtag/.style={solid, draw=black!50, text=black!80, line width=.55pt,
+        fill=white, rounded corners=2pt, inner sep=2pt, font=\scriptsize}]
+      \hypersetup{hidelinks}
+      \node[core] (rank) at (1.3,6)
+        {\distref{zipf}{\shortstack[c]{\textbf{Zipf}\\[-1pt]$\mathrm{Zipf}(a,n)$}}};
+      \node[ext] (equal) at (9.7,7.2)
+        {\distref{discrete_uniform}{\shortstack[c]{Discrete Uniform\\[-1pt]$\mathrm{DU}(1,n)$}}};
+      \node[core] (infinite) at (9.7,4.8)
+        {\distref{zeta}{\shortstack[c]{\textbf{Zeta}\\[-1pt]$\mathrm{Zeta}(a)$}}};
+      \node[ext] (uniform) at (1.3,2.4)
+        {\distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}}};
+      \node[core] (digit) at (9.7,2.4)
+        {\distref{benford}{\shortstack[c]{\textbf{Benford}\\[-1pt]$\mathrm{Benford}$~{\scriptsize[V]}}}};
+      \node[core] (life) at (1.3,0)
+        {\distref{discrete_weibull}{\shortstack[c]{\textbf{Discrete Weibull}\\[-1pt]$\mathrm{DW}(p,\beta)$~{\scriptsize[V]}}}};
+      \node[ext] (wait) at (9.7,0)
+        {\distref{geometric}{\shortstack[c]{Geometric\\[-1pt]$\mathrm{Geom}(p)$}}};
+
+      \draw[outbound, densely dotted] ([yshift=2mm]rank.east) -- (equal.west)
+        node[btag,midway] {\edgeref{ZipfDiscreteuniform}{11.1-1}};
+      \draw[outbound, dashed] ([yshift=-2mm]rank.east) -- (infinite.west)
+        node[btag,midway] {\edgeref{ZipfZeta}{11.1-2}};
+      \draw[outbound, densely dotted] (life.east) -- (wait.west)
+        node[btag,midway] {\edgeref{DiscreteweibullGeometric}{11.4-1}};
+      \draw[inbound, solid] (uniform.east) -- (digit.west)
+        node[gtag,midway] {\edgeref{StandarduniformBenford}{I1}};
+
+      \begin{scope}[font=\footnotesize]
+        \draw[rounded corners=3pt, draw=black!30, fill=black!2]
+          (-1.5,-2.65) rectangle (12.5,-1.1);
+        \draw[draw=blue!72!black, line width=1.1pt, fill=blue!8, rounded corners=1pt]
+          (-1.10,-1.66) rectangle (-0.40,-1.34);
+        \node[anchor=west] at (-0.28,-1.5) {This chapter};
+        \draw[draw=black!62, line width=.8pt, fill=black!4, rounded corners=1pt]
+          (2.35,-1.66) rectangle (3.05,-1.34);
+        \node[anchor=west] at (3.17,-1.5) {Other chapter};
+        \node[btag] at (6.35,-1.5) {11.$x$-$k$};
+        \node[anchor=west] at (7.12,-1.5) {Outgoing};
+        \node[gtag] at (9.65,-1.5) {I1};
+        \node[anchor=west] at (10.08,-1.5) {Incoming};
+        \foreach \x/\pattern/\word in {-1.05/solid/Transformation,2.95/densely dotted/Special case,
+                                       6.45/dashed/Limiting,9.35/dash dot/Bayesian}{
+          \draw[black!75,\pattern,thick] (\x,-2.25) -- ++(.95,0);
+          \node[anchor=west] at ([xshift=1.05cm]\x,-2.25) {\word};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{Distribution relationship map for Chapter~11. Blue labels indicate the section number and outgoing edge index, while the gray label points to the transformation proof in Chapter~\ref{ch:ch05_uniform_bounded}. \badgetag{V} indicates that the distribution can be sampled in a constant number of steps.}
+  \label{fig:ch04-map}
+\end{figure}
+
+\clearpage
+\subsection{Zipf Distribution}\label{dist:zipf}
+
+Rank the word types in a novel in decreasing order of frequency, draw a word token uniformly at random from the text, and record the rank $X$ of its word type. If the probability of drawing rank $k$ is proportional to $k^{-a}$, we obtain the \newterm{ch04zipf}{Zipf distribution}{Zipf distribution} on a finite vocabulary. Write the \newterm{ch04harmonic}{generalized harmonic number}{generalized harmonic number} as $H_{j,s}=\sum_{i=1}^j i^{-s}$, with the convention $H_{0,s}=0$. In the UDR notation $(\alpha,n)$, $\alpha$ is the probability-mass exponent $a$ used here, and $n$ is the total number of ranks in the table. Throughout this chapter, each probability mass function vanishes outside its stated support, and $\ln$ denotes the natural logarithm:
+\begin{align*}
+  \Pr(X=k)&=\frac{k^{-a}}{H_{n,a}},\qquad
+  k=1,\ldots,n,\quad n\in\{1,2,\ldots\},\quad a=\alpha\ge0 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.5cm,y=6cm,font=\small]
+  \draw[->] (0.22,0) -- (4.65,0) node[right] {$k$};
+  \draw[->] (0.22,0) -- (0.22,0.54) node[above] {$p_k$};
+  \foreach \v in {0,0.2,0.4}
+    \draw (0.22,\v) -- ++(-2pt,0) node[left] {$\v$};
+  \foreach \k/\p in {1/0.48,2/0.24,3/0.16,4/0.12}{
+    \draw (\k,0) -- ++(0,-2pt) node[below] {$\k$};
+    \draw[semithick] (\k,0) -- (\k,\p);
+    \fill (\k,\p) circle[radius=1.25pt];
+  }
+\end{tikzpicture}
+\caption{In the Zipf law ($a=1,n=4$), the second rank carries half the probability of the first.}\label{fig:ch04-zipf-pmf}
+\end{figure}
+
+In his 1949 monograph, Zipf used the word-frequency table of Joyce's \emph{Ulysses} to compare rank with occurrence count, asking whether their product remains approximately constant~\cite{ch04zipf1949}. The rank law named after him can thus be read as the empirical relation $a\approx1$. Normalizing the weights over a finite vocabulary turns this relation into the probability model used for sampling here.
+
+The adjacencies and directions in Figure~\ref{fig:ch04-map} are taken from the online UDR chart~\cite{leemis-mcqueston-udr}. The original Leemis--McQueston chart marks certain parametric special cases with solid double-headed arrows and Bayesian compounding with dotted lines~\cite{leemis-mcqueston-2008}. In this book, dotted lines denote special cases, dashed lines denote limits, solid lines denote transformations, and dash-dotted lines denote Bayesian relationships. The Zipf node has no direct incoming edges and no property badges; its two outgoing edges represent the equal-weight special case and the truncation-removal limit. Fixing $n\ge2$ and setting $a=0$ gives every rank equal weight, yielding the \distref{discrete_uniform}{discrete uniform law} of Chapter~\ref{ch:ch02_discrete_core}. Fixing $a>1$ and letting the rank cap $n$ tend to infinity gives the zeta law of Section~\ref{dist:zeta}.
+
+Let $c$ be the normalizing constant, and clamp a real threshold $x$ to the rank table by writing $j_n(x)=\min\{n,\max\{0,\lfloor x\rfloor\}\}$. Summing over the whole table determines $c$, and summing over an initial prefix gives the distribution function:
+\begin{align*}
+  1&=\sum_{k=1}^n c k^{-a}=cH_{n,a},\\
+  F(x)&=\sum_{k=1}^{j_n(x)}\frac{k^{-a}}{H_{n,a}}
+       =\frac{H_{j_n(x),a}}{H_{n,a}} .
+\end{align*}
+In Figure~\ref{fig:ch04-zipf-pmf}, for example, the unnormalized weights are $1,1/2,1/3,1/4$. Multiplying by $12$ gives $12,6,4,3$, so the top two ranks together account for probability $18/25$. If instead we ask, ``given that the rank is at least $k$, what is the probability that it equals $k$?'' then the tail sum in the denominator includes the $k$th term. For $1\le k\le n$:
+\begin{align*}
+  S_k&=\Pr(X\ge k)=1-H_{k-1,a}/H_{n,a},\\
+  h_k&=\Pr(X=k\mid X\ge k)=\frac{k^{-a}}{H_{n,a}-H_{k-1,a}},\\
+  -\ln S_k&=\ln H_{n,a}-\ln(H_{n,a}-H_{k-1,a}).
+\end{align*}
+
+Summing again against weights $k^r$ or $e^{zk}$ yields the raw moments and exponential transform:
+\begin{align*}
+  m_r=\mathbb E X^r&=\frac{1}{H_{n,a}}\sum_{k=1}^n k^{r-a}
+                     =\frac{H_{n,a-r}}{H_{n,a}},\\
+  B(z)=\mathbb E e^{zX}&=\frac{1}{H_{n,a}}\sum_{k=1}^n k^{-a}e^{zk},\\
+  M(t)&=B(t),\qquad \varphi(t)=B(it),\qquad t\in\mathbb R .
+\end{align*}
+Because the rank is bounded above and takes minimum value $1$, every moment of real order is finite, and $B$ is analytic on the entire complex plane. The remaining sections of this chapter share the same centering formulas. Set $\mu=m_1$, expand $(X-\mu)^j$ by the binomial theorem, and take expectations term by term:
+\begin{align*}
+ \mathbb E(X-\mu)^j&=\sum_{i=0}^j \binom{j}{i}(-\mu)^{j-i}m_i,\qquad m_0=1 .
+\end{align*}
+Write $v$ for the variance, $\gamma_1$ for the skewness, and $\kappa$ for the raw kurtosis (the standardized fourth central moment). Then:
+\begin{align}
+\begin{split}
+ \mu&=m_1,\qquad v=m_2-m_1^2,\\
+ \gamma_1&=(m_3-3m_1m_2+2m_1^3)/v^{3/2},\\
+ \kappa&=(m_4-4m_1m_3+6m_1^2m_2-3m_1^4)/v^2 .
+\end{split}\label{eq:ch04-shape}
+\end{align}
+The excess kurtosis is $\kappa-3$. These two standardized quantities require finite third and fourth absolute moments, respectively, together with $v>0$. For the finite Zipf law, one simply substitutes $m_j=H_{n,a-j}/H_{n,a}$. In particular:
+\begin{align*}
+ \mu&=H_{n,a-1}/H_{n,a},\\
+ v&=\frac{H_{n,a}H_{n,a-2}-H_{n,a-1}^2}{H_{n,a}^2}.
+\end{align*}
+If $n=1$, then $X=1$ almost surely, $\mu=1$, $v=0$, and both skewness and kurtosis are undefined.
+
+\paragraph{Inference When the Upper Bound Is Known}
+Throughout this chapter, sample estimation assumes $m\ge1$ independent, identically distributed observations. For rank models, the ordering is fixed prior to sampling. Fix $n\ge2$ and set $T=\sum_i\ln x_i$. On the common support, the likelihood factors as:
+\begin{align*}
+ L(a)&=\prod_{i=1}^m\frac{x_i^{-a}}{H_{n,a}}
+      =\exp\{-aT-m\ln H_{n,a}\}.
+\end{align*}
+This is a one-parameter exponential family with natural statistic $\ln X$ and natural parameter $\eta=-a\le0$. If the UDR parameter restriction is relaxed, the finite sum allows $\eta$ to be any real number. By factorization, $T$ is sufficient. Comparing two samples gives the likelihood ratio $\exp[-a(T-T')]$, which is independent of $a$ if and only if $T=T'$; hence $T$ is minimal sufficient.
+
+Method-of-moments estimation equates the sample mean rank $\bar x$ to the population mean. For any real-valued function $g$, the finite sum may be differentiated term by term:
+\begin{align*}
+ \frac{d}{da}\mathbb E_a g(X)
+   &=-\mathbb E_a[g(X)\ln X]+\mathbb E_a g(X)\,\mathbb E_a\ln X\\
+   &=-\operatorname{Cov}_a(g(X),\ln X).
+\end{align*}
+Taking $g(k)=k$ and introducing an independent copy $X'$ with the same distribution as $X$ reveals the sign of the derivative:
+\begin{align*}
+  2\operatorname{Cov}_a(X,\ln X)
+    &=\mathbb E[(X-X')(\ln X-\ln X')]>0 .
+\end{align*}
+At $a=0$ the mean is $(n+1)/2$, and as $a\to\infty$ the mass concentrates at rank $1$, so the mean approaches $1$. Therefore $H_{n,a-1}/H_{n,a}=\bar x$ has a unique solution when $1<\bar x\le(n+1)/2$. When $\bar x=1$ there is only a limiting solution at infinity, and when $\bar x>(n+1)/2$ there is no solution.
+
+Maximum likelihood instead uses the average log-rank. Setting $h_n(a)=\mathbb E_a\ln X$, we obtain:
+\begin{align*}
+ \ell(a)&=-aT-m\ln H_{n,a},\\
+ \ell'(a)&=m h_n(a)-T,\\
+ \ell''(a)&=-m\operatorname{Var}_a(\ln X)<0 .
+\end{align*}
+The function $h_n(a)$ decreases strictly from $h_n(0)$ toward $0$. When $0<T/m<h_n(0)$, the equation $h_n(a)=T/m$ has a unique positive root, which is the maximum likelihood estimate. If $T/m\ge h_n(0)$, the maximum is attained at $a=0$. If every observation equals rank $1$, the likelihood approaches $1$ as $a$ increases, and no finite maximizer exists.
+
+\paragraph{When the Upper Bound Is Also Estimated}
+Let $K=\max_i x_i$. For positive integer observations, the joint likelihood is:
+\begin{align*}
+ L(a,n)&=\mathbf1_{\{n\ge K\}} e^{-aT}H_{n,a}^{-m}.
+\end{align*}
+Thus $(K,T)$ is sufficient. Because the support depends on $n$, this model lies outside a regular exponential family with common support. For every finite $a$, $H_{n,a}$ is strictly increasing in $n$, so one first sets $\widehat n=K$ and then estimates $a$ with this upper bound. If $K=1$, choosing $n=1$ already achieves likelihood $1$, and every $a$ yields the same law. Likewise, when $n=1$ is known, $a$ is not identifiable from the sample.
+
+To determine both parameters simultaneously by the method of moments, one may match the empirical proportions $f_1,f_2$ of the first two ranks to the expectations of their indicator functions. In the model with $n\ge2$:
+\begin{align*}
+  f_1&=1/H_{n,a},\qquad f_2=2^{-a}/H_{n,a},\\
+  2^{-a}&=f_2/f_1,\qquad H_{n,a}=1/f_1 .
+\end{align*}
+The first relation requires $0<f_2\le f_1$, and substituting back into the second further requires that an exact integer $n\ge\max\{2,K\}$ satisfy the equality. Consequently, empirical moments sometimes yield no exact solution.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[udrnode/.append style={text width=3.2cm,minimum height=1cm}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (hub) at (0,0)
+    {\distref{zipf}{\shortstack[c]{Zipf\\[-1pt]$\mathrm{Zipf}(a,n)$}}};
+  \node[udrnode] (peer0) at (5,1)
+    {\distref{discrete_uniform}{\shortstack[c]{Discrete Uniform\\[-1pt]$\mathrm{DU}(1,n)$}}};
+  \draw[udrout,udrspecial] ([yshift=2mm]hub.east) -- (peer0.west);
+  \node[udrnode] (peer1) at (5,-1)
+    {\distref{zeta}{\shortstack[c]{Zeta\\[-1pt]$\mathrm{Zeta}(a)$}}};
+  \draw[udrout,udrlimit] ([yshift=-2mm]hub.east) -- (peer1.west);
+\end{scope}
+\end{udrgraph}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Proof & Type & Conditions and Result \\ \midrule
+1 & \distref{discrete_uniform}{\shortstack[c]{Discrete Uniform\\[-1pt]$\mathrm{DU}(1,n)$}}
+  & \edgeref{ZipfDiscreteuniform}{11.1-1} & Special case & For $n\ge2$ and $a=0$, $X$ is equally likely on $1,\ldots,n$. \\
+2 & \distref{zeta}{\shortstack[c]{Zeta\\[-1pt]$\mathrm{Zeta}(a)$}}
+  & \edgeref{ZipfZeta}{11.1-2} & Limiting & For fixed $a>1$, as $n\to\infty$, $X_n$ converges in total variation to the zeta law with the same exponent. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition*}[Outgoing Edge 1: Equal Rank Weights]
+\refstepcounter{udredge}\label{edge:ZipfDiscreteuniform}
+Let $n\ge2$ be a fixed integer. Setting $a=0$ in $\mathrm{Zipf}(a,n)$ yields the discrete uniform distribution with endpoints $1$ and $n$.
+\end{proposition*}
+\begin{proof}
+We apply the identity map on the same support, without introducing independent copies. For each $1\le k\le n$:
+\begin{align*}
+ k^{-0}&=1,\\
+ H_{n,0}&=\sum_{j=1}^n 1=n,\\
+ \Pr(X=k)&=k^{-0}/H_{n,0}=1/n .
+\end{align*}
+\end{proof}
+\noindent\textbf{Note.}\enspace The original UDR site's discrete uniform page requires the two endpoints to be strictly ordered, so the parametric special case on the chart takes $n\ge2$. If coinciding endpoints are allowed, the same calculation gives a point mass at $1$ when $n=1$.
+
+\begin{proposition*}[Outgoing Edge 2: Removing the Rank Truncation]
+\refstepcounter{udredge}\label{edge:ZipfZeta}
+Let $X_n\sim\mathrm{Zipf}(a,n)$ with fixed exponent $a\ge0$. If $a>1$, then the distribution of $X_n$ converges in total variation distance to the zeta distribution with the same exponent. If $0\le a\le1$, then $\Pr(X_n\le j)\to0$ for every fixed integer $j$.
+\end{proposition*}
+\begin{proof}
+When $a>1$, the sum $\zeta(a)=\sum_{k\ge1} k^{-a}$ is finite. Define $\Pr(Y=k)=k^{-a}/\zeta(a)$ for $k\ge1$. For $1\le k\le n$:
+\begin{align*}
+ \Pr(Y\le n)&=H_{n,a}/\zeta(a),\\
+ \Pr(Y=k\mid Y\le n)&=\frac{k^{-a}/\zeta(a)}{H_{n,a}/\zeta(a)}
+                      =\Pr(X_n=k).
+\end{align*}
+Truncation scales every retained point mass up by the same factor, and the total mass added equals the tail probability removed. Writing $\mathcal L$ for the law of a random variable, the total variation distance satisfies:
+\begin{align*}
+ 2d_{\rm TV}(\mathcal L(X_n),\mathcal L(Y))
+ &=\sum_{k=1}^n[\Pr(X_n=k)-\Pr(Y=k)]+\sum_{k>n}\Pr(Y=k)\\
+ &=2\Pr(Y>n),\\
+ d_{\rm TV}(\mathcal L(X_n),\mathcal L(Y))
+ &=1-H_{n,a}/\zeta(a)\longrightarrow0 .
+\end{align*}
+If $0\le a\le1$, the denominator diverges, and for every fixed $j\ge1$ with $n\ge j$:
+\begin{align*}
+ \Pr(X_n\le j)&=H_{j,a}/H_{n,a}\longrightarrow0 .
+\end{align*}
+For $j<1$, the left-hand side is identically zero. Hence there is no limiting probability law on the positive integers. The argument compares only marginal distributions and requires no independence among the $X_n$.
+\end{proof}
+\noindent\textbf{Note.}\enspace The limiting edge on the original chart requires the extra condition $a>1$. In particular, for the value $a=1$ commonly encountered in empirical word-frequency laws, the finite normalizing constant diverges with the upper bound.
+
+\clearpage
+\subsection{Benford Distribution}\label{dist:benford}
+
+When a positive number $Y$ is written as $10^J A$ with $J=\lfloor\log_{10}Y\rfloor$, we have $1\le A<10$. For instance, $0.032$ and $320$ share the same $A=3.2$, and both have leading significant digit $D=\lfloor A\rfloor=3$. If the fractional part of $\log_{10}Y$ is uniform on the unit interval, then $D$ follows the base-$10$ \newterm{ch04benford}{Benford distribution}{Benford distribution}. No distribution need be specified for the order of magnitude $J$. In UDR, the Benford distribution already fixes the base at $10$ and has no free parameters; its probability mass function is given by:
+\begin{align*}
+ b_d=\Pr(D=d)&=\log_{10}\!\left(1+\frac1d\right),\qquad d=1,\ldots,9 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.94cm,y=9cm,font=\small]
+  \draw[->] (0.22,0) -- (9.65,0) node[right] {$d$};
+  \draw[->] (0.22,0) -- (0.22,0.34) node[above] {$b_d$};
+  \foreach \v in {0,0.1,0.2,0.3}
+    \draw (0.22,\v) -- ++(-2pt,0) node[left] {$\v$};
+  \foreach \k/\p in {1/0.30103000,2/0.17609126,3/0.12493874,4/0.09691001,5/0.07918125,6/0.06694679,7/0.05799195,8/0.05115252,9/0.04575749}{
+    \draw (\k,0) -- ++(0,-2pt) node[below] {$\k$};
+    \draw[semithick] (\k,0) -- (\k,\p);
+    \fill (\k,\p) circle[radius=1.25pt];
+  }
+\end{tikzpicture}
+\caption{The probability of each base-$10$ leading significant digit equals the length of the corresponding logarithmic interval.}\label{fig:ch04-benford-pmf}
+\end{figure}
+
+In 1881, Newcomb noticed that the earlier pages of tables of common logarithms were more worn than the later ones, suggesting that leading digits encountered in lookups might not occur equally often. Assuming the fractional part of the logarithm is uniformly distributed, he computed the frequency of each digit~\cite{ch04newcomb1881}. In 1938, Benford compiled numerous numerical datasets in ``The Law of Anomalous Numbers'' and compared the observed frequencies of leading digits with the logarithmic formula~\cite{ch04benford1938}. Although the distribution now bears Benford's name, the logarithmic formula for leading digits already appeared in Newcomb's paper.
+
+\paragraph{Nine Logarithmic Intervals}
+\phantomsection\label{der:ch04-benford-intervals}
+Let $U=\log_{10}Y-\lfloor\log_{10}Y\rfloor$, so that $A=10^U$. Computing leading-digit probabilities from the uniform distribution simply measures the length of each corresponding interval:
+\begin{align*}
+ D=d&\iff d\le 10^U<d+1\\
+    &\iff \log_{10}d\le U<\log_{10}(d+1),\\
+ b_d&=\log_{10}(d+1)-\log_{10}d .
+\end{align*}
+The nine intervals partition $[0,1)$, and the first $j$ intervals combine to form $[0,\log_{10}(j+1))$. Reusing the notation $j_n(x)$ from Section~\ref{dist:zipf} with $n=9$, we obtain, for every real $x$:
+\begin{align*}
+ \sum_{d=1}^9 b_d&=\log_{10}10-\log_{10}1=1,\\
+ F(x)&=\sum_{d=1}^{j_9(x)} b_d=\log_{10}(1+j_9(x)).
+\end{align*}
+The digit $1$ has probability approximately $0.3010$, whereas the digit $9$ has probability approximately $0.0458$. Two digit intervals of the same unit width occupy very different lengths on the logarithmic axis. For $1\le d\le9$, taking the tail event that includes the left endpoint also gives:
+\begin{align*}
+ S_d&=\Pr(D\ge d)=1-\log_{10}d,\\
+ h_d&=b_d/(1-\log_{10}d),\\
+ -\ln S_d&=-\ln(1-\log_{10}d).
+\end{align*}
+
+Because all nine digits are strictly positive, every raw moment of real order is finite. The first moment simplifies by summation by parts:
+\begin{align*}
+ m_r&=\sum_{d=1}^9 d^r b_d,\\
+ \mu&=\sum_{d=1}^9d[\log_{10}(d+1)-\log_{10}d]\\
+    &=9\log_{10}10-\sum_{d=1}^9\log_{10}d\\
+    &=9-\log_{10}(9!)\approx3.4402 .
+\end{align*}
+Summing separately for $r=2,3,4$ and centering via Equation~\eqref{eq:ch04-shape} yields:
+\begin{align*}
+ v&\approx6.0565,\qquad \gamma_1\approx0.7956,\\
+ \kappa&\approx2.4518,\qquad \kappa-3\approx-0.5482 .
+\end{align*}
+The expectation of any function $g$ on these nine digits is weighted by the same probabilities $b_d$. Weighting exponential functions gives:
+\begin{align*}
+ M(t)&=\sum_{d=1}^9 b_de^{td},\\
+ \varphi(t)&=\sum_{d=1}^9 b_de^{itd},\qquad t\in\mathbb R .
+\end{align*}
+Finiteness of the sum guarantees that the moment generating function is finite for all real $t$ and can be differentiated term by term to any order.
+
+\paragraph{Sufficiency and Inference for a Fixed Law}
+For $m$ independent, identically distributed leading digits, let $N_d$ be the observed count of digit $d$. The likelihood of the ordered sample is:
+\begin{align*}
+ L&=\prod_{i=1}^m b_{d_i}=\prod_{d=1}^9 b_d^{N_d}.
+\end{align*}
+These probabilities $b_d$ are already fixed by the base. Written as an exponential family, this is a zero-dimensional model consisting solely of the carrier $b_d$. All dependence on the sample can be absorbed into the parameter-free factor, so a constant statistic is already sufficient. On a singleton parameter space, the likelihood automatically attains its maximum, and the moment equations contain no unknowns to solve for. For example, $\bar D-(9-\log_{10}(9!))$ measures the departure of the sample mean from the theoretical mean. If one treats $N_d/m$ as an estimate of the nine category probabilities, the model has already been enlarged to a multinomial model with free probabilities.
+
+\paragraph{Changing the Base and Changing Units}
+In an integer base $b\ge2$, let $U$ be the fractional part of $\log_b Y$. If $U$ is uniform on $[0,1)$, the same derivation gives the probability mass function and left quantile function of the leading digit $D_b$:
+\begin{align*}
+ \Pr(D_b=d)&=\log_b(d+1)-\log_b d,\qquad 1\le d\le b-1,\\
+ Q_b(u)&=\min\{d:d+1\ge b^u\}=\lceil b^u\rceil-1,\qquad 0<u<1 .
+\end{align*}
+If a change of measurement units multiplies every observation by the same constant $c>0$, the fractional part of the logarithm is shifted around the unit circle. Set $s=\log_b c-\lfloor\log_b c\rfloor$, and write $\{v\}=v-\lfloor v\rfloor$ for the fractional part. For $0\le t\le1$, summing the lengths of the shifted intervals that do and do not wrap across the endpoint gives:
+\begin{align*}
+ \Pr(\{U+s\}<t)&=\min(t,s)+\max(t-s,0)=t .
+\end{align*}
+Thus the theoretical digit probabilities remain invariant under a change of units. In base $10$, mapping $U$ to the leading digit via the \hyperref[der:ch04-benford-intervals]{nine logarithmic intervals} yields the \edgeref{StandarduniformBenford}{transformation from the standard uniform to the Benford distribution} in Chapter~\ref{ch:ch05_uniform_bounded}. This node has no direct outgoing edges, and \badgeref{BenfordV}{Property~\badgetag{V}} further explains how to generate digits in a fixed number of steps.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[udrnode/.append style={text width=3.2cm,minimum height=1cm}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (hub) at (0,0)
+    {\distref{benford}{\shortstack[c]{Benford\\[-1pt]$\mathrm{Benford}$}}};
+  \node[udrnode] (peer0) at (-5,0)
+    {\distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}}};
+  \draw[udrin,udrtrans] (peer0.east) -- (hub.west);
+\end{scope}
+\end{udrgraph}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Proof & Type & Conditions and Result \\ \midrule
+1 & \distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}}
+  & \edgeref{StandarduniformBenford}{I1} & Transformation & If $U\sim U(0,1)$ and $D=\lfloor10^U\rfloor$, then $D$ follows the Benford law on $1,\ldots,9$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition*}[Property V: Generating Leading Digits and the Quantile Function]
+\refstepcounter{udrbadge}\label{badge:BenfordV}
+If $U\sim U(0,1)$, then $\lfloor10^U\rfloor$ follows the Benford law. Under the left-quantile convention, the exact inversion formula is $Q(u)=\lceil10^u\rceil-1$ for $0<u<1$.
+\end{proposition*}
+\begin{proof}
+First determine the smallest feasible integer from the distribution-function inequality:
+\begin{align*}
+ F(d)\ge u&\iff \log_{10}(d+1)\ge u\\
+          &\iff d+1\ge10^u,\\
+ Q(u)&=\min\{d:F(d)\ge u\}=\lceil10^u\rceil-1 .
+\end{align*}
+Hence $\Pr(Q(U)\le d)=\Pr(U\le F(d))=F(d)$. Whenever $10^u$ is not an integer, rounding up and subtracting one agrees with rounding down directly. Moreover:
+\begin{align*}
+ \Pr\bigl(Q(U)\ne\lfloor10^U\rfloor\bigr)
+ &=\sum_{j=2}^9 \Pr(U=\log_{10}j)\\
+ &=0 .
+\end{align*}
+Both formulas produce the same distribution, and each uses only a fixed number of elementary operations and a single rounding step, without iterating through the digits. For independent repeated draws, use an independent uniform variate for each digit.
+\end{proof}
+\noindent\textbf{Note.}\enspace The original UDR site uses $\lfloor10^u\rfloor$ for both the generation formula and the quantile function. At $u=\log_{10}2=F(1)$, that expression returns $2$, whereas the left quantile returns $1$. This does not affect the generating edge from the uniform distribution on the chart, but it does affect querying specific quantile points.
+
+\clearpage
+\subsection{Zeta Distribution}\label{dist:zeta}
+
+When the rank cap of the \distref{zipf}{Zipf distribution} is removed, the weights $k^{-a}$ must be normalized over all positive integers. By the integral test, the total weight $\zeta(a)=\sum_{k=1}^\infty k^{-a}$ is finite if and only if $a>1$. This gives the \newterm{ch04zeta}{zeta distribution}{zeta distribution}. The UDR parameter $\alpha$ is the probability-mass exponent $a$; if one instead parametrizes by the right-tail probability exponent $\tau$, then $\tau=a-1$:
+\begin{align*}
+ \Pr(X=k)&=\frac{k^{-a}}{\zeta(a)},\qquad k=1,2,\ldots,\quad a=\alpha=\tau+1>1 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=4.8cm,font=\small]
+  \draw[->] (0.22,0) -- (8.65,0) node[right] {$k$};
+  \draw[->] (0.22,0) -- (0.22,0.68) node[above] {$p_k$};
+  \foreach \v in {0,0.2,0.4,0.6}
+    \draw (0.22,\v) -- ++(-2pt,0) node[left] {$\v$};
+  \foreach \k/\p in {1/0.60792710,2/0.15198178,3/0.06754746,4/0.03799544,5/0.02431708,6/0.01688686,7/0.01240668,8/0.00949886}{
+    \draw (\k,0) -- ++(0,-2pt) node[below] {$\k$};
+    \draw[semithick] (\k,0) -- (\k,\p);
+    \fill (\k,\p) circle[radius=1.25pt];
+  }
+\end{tikzpicture}
+\caption{The first eight terms of the zeta law ($a=2$). Every rank from the ninth onward still carries positive probability.}\label{fig:ch04-zeta-pmf}
+\end{figure}
+
+The name ``zeta'' comes from the normalizing function. In his 1859 paper on the number of primes below a given bound, Riemann denoted this function by $\zeta(s)$~\cite{ch04riemann1859}. In 1970, Golomb assigned these probability masses to the positive integers and proved that divisibility events for coprime integers are independent~\cite{ch04golomb1970}. These two references document the name of the function and an early probabilistic application, respectively; they do not establish who first introduced the probability law itself. This law arises as the \edgeref{ZipfZeta}{limit obtained by removing the finite rank truncation}, and it has no direct outgoing edges or property badges in the atlas.
+
+For any real $x$, set $j=\max\{0,\lfloor x\rfloor\}$. Summing over all ranks and over the first $j$ ranks, respectively, gives:
+\begin{align*}
+ \sum_{k=1}^{\infty}p_k&=\zeta(a)/\zeta(a)=1,\\
+ F(x)&=H_{j,a}/\zeta(a).
+\end{align*}
+For a positive integer $k$, the tail probability and the resulting hazard rate are:
+\begin{align*}
+ S_k&=\Pr(X\ge k)=\frac{\zeta(a)-H_{k-1,a}}{\zeta(a)},\\
+ h_k&=\frac{p_k}{S_k}=\frac{k^{-a}}{\zeta(a)-H_{k-1,a}},\\
+ -\ln S_k&=\ln\zeta(a)-\ln(\zeta(a)-H_{k-1,a}).
+\end{align*}
+\noindent\textbf{Note.}\enspace One entry on the original UDR zeta page starts the support at $0$, where $k^{-a}$ is undefined. By the definition of the discrete hazard rate, $\Pr(X=k\mid X\ge k)=k^{-a}/\sum_{j=k}^{\infty}j^{-a}$, with the denominator beginning at $k$.
+
+\paragraph{Tail Exponent and Moment Thresholds}
+How fast the point mass decays at $k$ and how much total mass remains beyond $k$ are two distinct questions. Bounding the decreasing function $u^{-a}$ with unit-width rectangles on either side yields:
+\begin{align*}
+ \int_{k+1}^\infty u^{-a}\,du
+ &\le \sum_{i=k+1}^{\infty}i^{-a}\le\int_k^\infty u^{-a}\,du,\\
+ \frac{(k+1)^{1-a}}{a-1}
+ &\le \zeta(a)\Pr(X>k)\le\frac{k^{1-a}}{a-1},\\
+ \Pr(X>k)&\sim\frac{k^{-(a-1)}}{(a-1)\zeta(a)} .
+\end{align*}
+Thus the tail exponent is smaller than the probability-mass exponent by $1$. To compute the $r$th moment, we need only check whether the resulting series of positive terms with shifted exponent converges:
+\begin{align*}
+ m_r&=\frac{1}{\zeta(a)}\sum_{k=1}^\infty k^{-(a-r)},\\
+ m_r<\infty&\iff a-r>1,\\
+ m_r&=\frac{\zeta(a-r)}{\zeta(a)},\qquad r<a-1 .
+\end{align*}
+At the threshold $a-r=1$, the series is precisely the divergent harmonic series. In particular:
+\begin{align*}
+ \mu&=\frac{\zeta(a-1)}{\zeta(a)},\qquad a>2,\\
+ v&=\frac{\zeta(a)\zeta(a-2)-\zeta(a-1)^2}{\zeta(a)^2},\qquad a>3 .
+\end{align*}
+For $1<a\le2$, the mean is $+\infty$, and central moments in the usual sense are undefined. For $2<a\le3$, the mean is finite while the variance is $+\infty$. Substituting $m_j=\zeta(a-j)/\zeta(a)$ into Equation~\eqref{eq:ch04-shape}, we see that the skewness exists if and only if $a>4$, and the raw kurtosis and excess kurtosis exist if and only if $a>5$. These conditions come from the integrability of the expectations themselves; analytic continuation of the zeta function to other regions cannot substitute for a divergent sum.
+
+The exponential transform exhibits an even sharper contrast. For $\operatorname{Re} z\le0$, the series is dominated term by term by the normalizing series:
+\begin{align*}
+ B(z)&=\frac{1}{\zeta(a)}\sum_{k=1}^{\infty}e^{zk}k^{-a},\\
+ |e^{zk}k^{-a}|&\le k^{-a}.
+\end{align*}
+The domain of finiteness of the moment generating function $M(t)=B(t)$ is $t\le0$. For every $t>0$, $tk-a\ln k\to\infty$, so the general term does not even tend to zero. Thus the moment generating function fails to be finite on any two-sided neighborhood of the origin, whereas the characteristic function $\varphi(t)=B(it)$ converges absolutely for all real $t$.
+
+\paragraph{Estimating the Exponent When the Mean Fails to Exist}
+For an independent sample, write $T=\sum_i\ln x_i$. The zeta law has fixed support and natural parameter $\eta=-a\in(-\infty,-1)$, forming a full regular one-parameter exponential family. Factorization of the likelihood shows that $T$ is sufficient, and comparing likelihood ratios shows that $T$ is minimal sufficient:
+\begin{align*}
+ L(a;x)&=\exp\{-aT-m\ln\zeta(a)\},\\
+ L(a;x)/L(a;x')&=\exp\{-a(T-T')\}.
+\end{align*}
+To differentiate locally with respect to $a$, note that on $a\ge a_0>1$ the terms of the $j$th derivative are dominated by the summable sequence $k^{-a_0}(\ln k)^j$. Therefore:
+\begin{align*}
+ h(a)&=\mathbb E_a\ln X=-\zeta'(a)/\zeta(a),\\
+ \ell'(a)&=m h(a)-T,\\
+ h'(a)&=-\operatorname{Var}_a(\ln X)<0 .
+\end{align*}
+As $a\downarrow1$, fix an integer $K\ge1$ and look first at ranks beyond $K$:
+\begin{align*}
+ \Pr_a(X>K)&=1-H_{K,a}/\zeta(a)\longrightarrow1,\\
+ \liminf_{a\downarrow1}h(a)&\ge\ln K .
+\end{align*}
+Letting $K\to\infty$ then gives $h(a)\to\infty$. At the other end, dominating the tail terms by $k^{-2}\ln k$ and letting $a\to\infty$ gives $h(a)\to0$. Hence, as long as at least one observation exceeds $1$, the maximum likelihood estimate is the unique root of $h(a)=T/m$. If all observations equal $1$, then the likelihood $\zeta(a)^{-m}\uparrow1$, and the supremum lies outside the parameter space.
+
+Estimating $a$ from the first moment requires restricting to $a>2$. On this interval:
+\begin{align*}
+ \frac{d}{da}\mathbb E_a X&=-\operatorname{Cov}_a(X,\ln X)<0,\\
+ \lim_{a\downarrow2}\frac{\zeta(a-1)}{\zeta(a)}&=\infty,\qquad
+ \lim_{a\to\infty}\frac{\zeta(a-1)}{\zeta(a)}=1 .
+\end{align*}
+Consequently, when $\bar x>1$ the equation $\zeta(a-1)/\zeta(a)=\bar x$ has a unique root, while when $\bar x=1$ there is no finite root. For $1<a\le2$, an observed finite sample mean cannot match a finite population mean. Switching to the logarithmic moment, the equation $\mathbb E_a\ln X=T/m$ has a well-defined population counterpart throughout the entire model, and the resulting estimator coincides with the maximum likelihood estimate.
+
+Divisibility events provide another bounded observable. For a positive integer $d$, set $A_d=\{d\mid X\}$. Summing over multiples of $d$ gives:
+\begin{align*}
+ \Pr(A_d)&=\sum_{j\ge1}\frac{(dj)^{-a}}{\zeta(a)}=d^{-a},\\
+ \Pr(A_d\cap A_e)&=\operatorname{lcm}(d,e)^{-a},\\
+ \Pr(A_d\cap A_e)=\Pr(A_d)\Pr(A_e)&\iff \operatorname{lcm}(d,e)=de
+ \iff \gcd(d,e)=1 .
+\end{align*}
+Fix $d\ge2$. If the sample proportion $f$ of multiples of $d$ satisfies $0<f<1/d$, then the indicator-moment equation $d^{-a}=f$ has the solution $a=-\ln f/\ln d$. This calculation remains valid even when the mean diverges.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[udrnode/.append style={text width=3.2cm,minimum height=1cm}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (hub) at (0,0)
+    {\distref{zeta}{\shortstack[c]{Zeta\\[-1pt]$\mathrm{Zeta}(a)$}}};
+  \node[udrnode] (peer0) at (-5,0)
+    {\distref{zipf}{\shortstack[c]{Zipf\\[-1pt]$\mathrm{Zipf}(a,n)$}}};
+  \draw[udrin,udrlimit] (peer0.east) -- (hub.west);
+\end{scope}
+\end{udrgraph}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Proof & Type & Conditions and Result \\ \midrule
+1 & \distref{zipf}{\shortstack[c]{Zipf\\[-1pt]$\mathrm{Zipf}(a,n)$}}
+  & \edgeref{ZipfZeta}{11.1-2} & Limiting & For fixed $a>1$, as $n\to\infty$, the limit is $\mathrm{Zeta}(a)$, with total variation distance $1-H_{n,a}/\zeta(a)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\clearpage
+\subsection{Discrete Weibull Distribution}\label{dist:discrete_weibull}
+
+Suppose a device is inspected only at the end of each period, and record $X$ as the number of complete periods finished before failure. If the probability of completing at least $k$ periods is $S_k=q^{k^\beta}$, then the probability of completing exactly $k$ periods equals the difference between two consecutive survival probabilities. The resulting model is called the Type~I \newterm{ch04dw}{discrete Weibull distribution}{discrete Weibull distribution}. UDR denotes the first-period failure probability by $p=\Pr(X=0)$; here we also use $q=1-p$ and $\lambda=-\ln q$:
+\begin{align*}
+ p_k=\Pr(X=k)&=q^{k^\beta}-q^{(k+1)^\beta},\qquad k=0,1,\ldots,\\
+ 0<p<1,\quad\beta>0,\qquad q&=1-p=e^{-\lambda},\qquad \lambda>0 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=10cm,font=\small]
+  \draw[->] (-0.78,0) -- (7.65,0) node[right] {$k$};
+  \draw[->] (-0.78,0) -- (-0.78,0.32) node[above] {$p_k$};
+  \foreach \v in {0,0.1,0.2}
+    \draw (-0.78,\v) -- ++(-2pt,0) node[left] {$\v$};
+  \foreach \k/\p in {0/0.10000000,1/0.24390000,2/0.26867951,3/0.20211847,4/0.11351222,5/0.04926140,6/0.01680198,7/0.00454740}{
+    \draw (\k,0) -- ++(0,-2pt) node[below] {$\k$};
+    \draw[semithick] (\k,0) -- (\k,\p);
+    \fill (\k,\p) circle[radius=1.25pt];
+  }
+\end{tikzpicture}
+\caption{The first eight terms of the completed-period lifetime ($p=0.1,\beta=2$). Positive probability remains for all $k\ge8$.}\label{fig:ch04-weibull-pmf}
+\end{figure}
+
+In their 1975 paper ``The Discrete Weibull Distribution,'' Nakagawa and Osaki constructed this discrete-time analogue of a continuous Weibull lifetime to describe failures counted by period~\cite{ch04nakagawa1975}. Evaluating the continuous Weibull tail function at integer times yields the reliability of the discrete model, explaining the origin of the name. Throughout this section we fix this construction to avoid confusion with other distributions of the same name built directly from a discrete hazard rate. Let $W$ be a continuous Weibull lifetime with scale $b>0$ and shape $\beta$, so that $\Pr(W\ge w)=\exp[-(w/b)^\beta]$ for $w\ge0$. When each period has length $\delta>0$:
+\begin{align*}
+ X&=\lfloor W/\delta\rfloor,\\
+ \Pr(X\ge k)&=\Pr(W\ge k\delta)=\exp[-(\delta/b)^\beta k^\beta],\\
+ \lambda&=(\delta/b)^\beta,\qquad b=\delta\lambda^{-1/\beta}.
+\end{align*}
+When the period has unit length, the continuous scale is $\lambda^{-1/\beta}$. Since $S_0=1$ and $S_k\downarrow0$, summing the consecutive differences telescopes to the endpoints:
+\begin{align*}
+ \sum_{k=0}^j p_k&=S_0-S_{j+1}=1-q^{(j+1)^\beta},\\
+ \sum_{k\ge0}p_k&=1,\\
+ F(x)&=\begin{cases}0,&x<0,\\
+       1-q^{(\lfloor x\rfloor+1)^\beta},&x\ge0.\end{cases}
+\end{align*}
+The conditional probability that a device having completed $k$ periods fails during the next period, together with the cumulative hazard obtained from the tail probability, are given by:
+\begin{align*}
+ h_k&=(S_k-S_{k+1})/S_k\\
+    &=1-\exp\{-\lambda[(k+1)^\beta-k^\beta]\},\\
+ -\ln S_k&=\lambda k^\beta .
+\end{align*}
+When $\beta>1$, the power function is strictly convex, so its consecutive increments increase with $k$, and hence $h_k$ is increasing. When $\beta=1$ or $0<\beta<1$, the consecutive increments are constant or decreasing, respectively, and $h_k$ is likewise constant or decreasing.
+
+\paragraph{Reading Moments from Survival Probabilities}
+For $r>0$, write $X^r$ as a sum of increments from the first period up to the last completed period. Because every term is nonnegative, we may interchange summation and expectation:
+\begin{align*}
+ X^r&=\sum_{k\ge1}\bigl[k^r-(k-1)^r\bigr]\mathbf1_{\{X\ge k\}},\\
+ m_r&=\sum_{k\ge1}\bigl[k^r-(k-1)^r\bigr]S_k,\\
+ \mu&=\sum_{k\ge1}S_k,\\
+ v&=\sum_{k\ge1}(2k-1)S_k-\mu^2 .
+\end{align*}
+Evaluating $r=3,4$ and centering and standardizing via Equation~\eqref{eq:ch04-shape} yields the skewness and raw kurtosis, and subtracting $3$ from the raw kurtosis gives the excess kurtosis. Since $k^\beta/\ln k\to\infty$, the tail $S_k$ decays faster than any negative power of $k$, so all positive-order moments are finite. The zeroth moment is $1$ by the convention for the constant function, whereas negative-order moments fail to be finite because $0$ carries positive mass.
+
+\noindent\textbf{Note.}\enspace The original UDR site lists the variance, skewness, and kurtosis as intractable for general shape parameters. The tail sums provide exact convergent series for all three, allowing computation without assuming elementary closed forms.
+
+The exponential transform is more sensitive to the shape parameter. For every real $t$, the characteristic function converges absolutely, since:
+\begin{align*}
+ \varphi(t)&=\sum_{k\ge0} e^{itk}(S_k-S_{k+1}),\\
+ \sum_{k\ge0}|e^{itk}|p_k&=1.
+\end{align*}
+The moment generating function $M(t)=\sum_{k\ge0}e^{tk}p_k$ is always finite for $t\le0$. For $t>0$, comparing $tk$ with $\lambda k^\beta$ separates three regimes:
+\begin{enumerate}
+\item If $\beta>1$, then $\lambda k^\beta\ge (t+1)k$ for all sufficiently large $k$, so:
+\begin{align*}
+ e^{tk}p_k&\le e^{tk} S_k=e^{tk-\lambda k^\beta}\le e^{-k}.
+\end{align*}
+In this case $M$ is finite on the entire real line.
+\item If $\beta=1$, summing directly with $p_k=pq^k$ gives:
+\begin{align*}
+ M(t)&=p\sum_{k\ge0}(qe^t)^k=\frac{p}{1-qe^t},\qquad t<-\ln q=\lambda .
+\end{align*}
+At $t=\lambda$ the general term no longer tends to zero, so the domain of finiteness is precisely $t<\lambda$.
+\item If $0<\beta<1$, bounding the expectation from below by a single tail event gives:
+\begin{align*}
+ M(t)&\ge e^{tk}\Pr(X\ge k)=e^{tk-\lambda k^\beta}\longrightarrow\infty .
+\end{align*}
+In this case the domain of finiteness is $t\le0$.
+\end{enumerate}
+
+\paragraph{Method of Moments and Complete-Sample Likelihood}
+Suppose the lifetime observations are independent and identically distributed, and let $N_k$ be the sample count of $k$. From $L=\prod_k p_k^{N_k}$, the nonzero counts together with their corresponding values form a sufficient statistic. The full two-parameter model does not belong to any exponential family of fixed finite dimension. If it did, then including the log-carrier and the constant function, all log-mass functions (viewed as functions of $k$) would lie in a single finite-dimensional linear space. However, fixing $\lambda=1$ and taking integer shapes $\beta=j$ with $j\ge2$ gives:
+\begin{align*}
+ \ln p_k&=-k^j+\ln\!\left(1-e^{-[(k+1)^j-k^j]}\right)\\
+        &=-k^j+o(1),\qquad k\to\infty .
+\end{align*}
+If any finite linear combination vanishes identically, comparing the highest powers shows that its leading coefficient must be zero, and repeating inductively forces every coefficient to vanish. This yields infinitely many linearly independent log-mass functions, a contradiction. If instead $\beta=1$ is fixed, then $\ln p_k=\ln p+k\ln q$, giving the one-parameter geometric exponential family, for which $\sum_i x_i$ is sufficient.
+
+The ordinary method of moments sets the tail-sum expressions for $m_1$ and $m_2$ equal to $\bar x$ and $\overline{x^2}$, respectively. These two raw-moment equations have a unique finite-parameter solution if and only if the sample range satisfies $\max_i x_i-\min_i x_i\ge 2$. For example, the sample $(0,1)$ would require $E[X(X-1)]=\overline{x^2}-\bar x=0$, whereas $\Pr(X=2)>0$ for every admissible parameter pair, making that expectation strictly positive.
+
+\begin{derivation}
+Fix a mean $\mu>0$. For each $\beta>0$, the tail sum $\sum_{k\ge1}e^{-\lambda k^\beta}$ decreases continuously and strictly from $\infty$ to $0$ as $\lambda$ increases from $0$ to $\infty$, so the mean equation uniquely determines $\lambda=\lambda(\beta)$. On the region $\lambda\ge a>0,\ \beta\ge b>0$, both the first- and second-moment tail sums are dominated by the convergent series $\sum_{k\ge1}(2k-1)e^{-a k^b}$ and are therefore jointly continuous in the two parameters. Choosing one value of $\lambda$ on each side of the root of the mean equation, a slight perturbation of $\beta$ keeps the corresponding means on opposite sides of $\mu$; hence the root $\lambda(\beta)$ is continuous, and the variance $v(\beta)$ at fixed mean is continuous as well.
+
+Take $\beta_2>\beta_1$, and write $\lambda_i=\lambda(\beta_i)$ and $S_{i,k}=e^{-\lambda_i k^{\beta_i}}$. If $\lambda_2\ge\lambda_1$, then the second set of tail probabilities is strictly smaller at every $k\ge2$, so the two tail sums cannot coincide; thus $\lambda_2<\lambda_1$. Set $t=(\lambda_1/\lambda_2)^{1/(\beta_2-\beta_1)}>1$. Then $\Delta S_k=S_{2,k}-S_{1,k}$ is positive for $1\le k<t$ and negative for $k>t$. Using the equality of the two means and the tail-sum formula for the second moment gives:
+\begin{align*}
+ \sum_{k\ge1}\Delta S_k&=\mu-\mu=0,\\
+ v(\beta_2)-v(\beta_1)&=\sum_{k\ge1}(2k-1)\Delta S_k\\
+ &=2\sum_{k\ge1}(k-t)\Delta S_k+(2t-1)\sum_{k\ge1}\Delta S_k\\
+ &=2\sum_{k\ge1}(k-t)\Delta S_k<0 .
+\end{align*}
+
+As $\beta\downarrow0$, for every integer $K>\mu$, the inequality $\mu\ge K S_K$ yields $S_1=S_K^{1/K^\beta}\le(\mu/K)^{1/K^\beta}$. Letting $\beta\downarrow0$ first and then $K\to\infty$ shows that $S_1\to0$. The Cauchy--Schwarz inequality gives $\mu^2=(E[X\mathbf1_{\{X\ge1\}}])^2\le m_2 S_1$, whence $v(\beta)\to\infty$.
+
+For the other endpoint, write $n=\lfloor\mu\rfloor$ and $r=\{\mu\}=\mu-n$. Because $X$ is integer-valued:
+\[
+ v(\beta)-r(1-r)=E[(X-n)(X-n-1)]>0 ,
+\]
+where strictness comes from positive mass outside $\{n,n+1\}$. Pick any $r<w<1$, and form a comparison distribution with $\lambda_w=-\ln w/(n+1)^\beta$. As $\beta\to\infty$, its tail probability $w^{(k/(n+1))^\beta}$ converges to $1$ for $1\le k\le n$, equals $w$ identically at $k=n+1$, and converges to $0$ for $k>n+1$. When $\beta\ge1$ and $k>n+1$, this tail probability is at most $w^{k/(n+1)}$, so limits may be taken term by term in the tail sums for the first two moments. The mean of the comparison distribution converges to $n+w>\mu$, and its second moment satisfies:
+\begin{align*}
+ \lim_{\beta\to\infty}\sum_{k\ge1}(2k-1)w^{(k/(n+1))^\beta}
+ &=\sum_{k=1}^{n}(2k-1)+(2n+1)w\\
+ &=n^2+(2n+1)w .
+\end{align*}
+Hence, for all sufficiently large $\beta$, we have $\lambda_w<\lambda(\beta)$, so every tail probability of the comparison distribution is larger. Therefore:
+\[
+ \limsup_{\beta\to\infty}v(\beta)\le n^2+(2n+1)w-\mu^2 .
+\]
+Letting $w\downarrow r$, the right-hand side reduces to $r(1-r)$. Combined with the strict lower bound, the variance decreases continuously and strictly with $\beta$, sweeping out precisely $(r(1-r),\infty)$.
+
+If $\bar x>0$, set $\mu=\bar x$ and $v_m=\overline{x^2}-\bar x^2$. Applying the same identity to the empirical distribution gives:
+\[
+ v_m-r(1-r)=\frac1m\sum_{i=1}^m(x_i-n)(x_i-n-1).
+\]
+Every term on the right-hand side is nonnegative, and $v_m=r(1-r)$ if and only if all observations lie in $\{n,n+1\}$, that is, the range is at most $1$. Whenever the range is at least $2$, $v_m$ falls inside the open interval above, uniquely determining $\beta$, and thereby uniquely determining $\lambda$ and $p$. If $\bar x=0$, all observations equal zero and the mean equation itself has no solution.
+\end{derivation}
+
+To estimate both parameters explicitly, one can also match moments of indicator functions. Setting $\widehat S_j=m^{-1}\sum_i\mathbf1_{\{x_i\ge j\}}$, solving from the survival rates of the first two periods yields:
+\begin{align*}
+ S_1&=q,\qquad S_2=q^{2^\beta},\\
+ \widehat p&=1-\widehat S_1,\\
+ \widehat\beta&=\frac{\ln(\ln\widehat S_2/\ln\widehat S_1)}{\ln 2}.
+\end{align*}
+These two indicator-moment equations have an interior solution if and only if $0<\widehat S_2<\widehat S_1<1$, meaning that all three groups---zero periods, exactly one period, and at least two periods---are represented in the sample. For instance, if $80\%$ complete at least one period and $40\%$ complete at least two periods, then $\widehat p=0.2$. Since $0.4<0.8^2$, we have $\ln(0.4)/\ln(0.8)>2$ and hence $\widehat\beta>1$, so the estimated conditional hazard rate increases with age. If instead inspections occur every two periods and we record $Z=\lfloor X/2\rfloor$, then:
+\begin{align*}
+ \Pr(Z\ge j)&=\Pr(X\ge2j)=\bigl(q^{2^\beta}\bigr)^{j^\beta},\\
+ p_{\rm new}&=1-q^{2^\beta},\qquad \beta_{\rm new}=\beta .
+\end{align*}
+
+Maximum likelihood uses all sample counts. Write $A_k=k^\beta$ and $D_k=(k+1)^\beta-k^\beta$, with primes denoting differentiation with respect to $\beta$; in particular, $A'_0=0$ and $A'_k=k^\beta\ln k$ for $k>0$. From the factored form of the probability mass function, the scores can be written term by term:
+\begin{align*}
+ p_k&=e^{-\lambda A_k}(1-e^{-\lambda D_k}),\\
+ \ell&=\sum_k N_k\{-\lambda A_k+\ln(1-e^{-\lambda D_k})\},\\
+ \partial_\lambda\ell&=\sum_k N_k\left[-A_k+\frac{D_k}{e^{\lambda D_k}-1}\right],\\
+ \partial_\beta\ell&=\lambda\sum_k N_k\left[-A'_k+\frac{D'_k}{e^{\lambda D_k}-1}\right].
+\end{align*}
+With $\beta$ fixed, the $\lambda$-score is strictly decreasing. Provided there is at least one positive observation, this score tends to $+\infty$ as $\lambda\downarrow0$ and to $-\sum_k N_k A_k<0$ as $\lambda\to\infty$. One first finds the unique root $\widehat\lambda(\beta)$ and then maximizes the profile log-likelihood $\ell(\widehat\lambda(\beta),\beta)$. At an interior point the second score also vanishes, and one converts back via $p=1-e^{-\lambda}$. To determine whether this procedure attains a joint maximum, we can examine the sample range directly.
+\begin{enumerate}
+\item Suppose only two consecutive integers $k$ and $k+1$ are observed, with proportion $0<w<1$ at the higher value. Write $s=p_k+p_{k+1}$ and $u=p_{k+1}/s$. Since $s\le1$, the two-point likelihood is bounded above by the maximum of the binomial likelihood:
+\begin{align*}
+ L&=s^m(1-u)^{m(1-w)}u^{mw}\\
+  &\le(1-w)^{m(1-w)}w^{mw}.
+\end{align*}
+Letting $\beta\to\infty$ along the path $\lambda=-\ln w/(k+1)^\beta$ yields:
+\begin{align*}
+ S_k&=w^{(k/(k+1))^\beta}\longrightarrow1,\\
+ S_{k+1}&=w,\\
+ S_{k+2}&=w^{((k+2)/(k+1))^\beta}\longrightarrow0 .
+\end{align*}
+The two point masses thus converge to $1-w$ and $w$, reaching the supremum in the limit. Any finite parameter pair assigns positive mass outside $\{k,k+1\}$ and therefore cannot attain the supremum. By comparison, if the two observed values are $0$ and $1$ and $\beta=1$ is fixed in advance, then:
+\begin{align*}
+ L(p)&=p^m(1-p)^{mw},\\
+ \ell'(p)&=m/p-mw/(1-p),\\
+ \widehat p&=1/(1+w),\\
+ \max L&=(1+w)^{-m}\bigl[w/(1+w)\bigr]^{mw}.
+\end{align*}
+Here the score changes from positive to negative, and the maximum is attained in the interior of the submodel.
+\item Suppose all observations equal $k$. Take $b=k+1/2$, set $\lambda=b^{-\beta}$, and let $\beta\to\infty$. Then:
+\begin{align*}
+ S_k&=\exp[-(k/b)^\beta]\longrightarrow1,\\
+ S_{k+1}&=\exp[-((k+1)/b)^\beta]\longrightarrow0,\\
+ L&=(S_k-S_{k+1})^m\longrightarrow1 .
+\end{align*}
+For every finite parameter pair we have $p_k<1$, so only a supremum exists. For an all-zero sample, one may also fix $\beta$ and let $p\uparrow1$.
+\item Suppose the minimum observation is $k$ and the maximum is $j\ge k+2$, each occurring at least once. Set $u=\lambda(k+1)^\beta$ and $R=(j/(k+1))^\beta$. As $\beta\to\infty$:
+\begin{align*}
+ L&\le p_k p_j\le(1-S_{k+1})S_j\\
+  &=(1-e^{-u})e^{-Ru}\le ue^{-Ru}\le1/(eR)\longrightarrow0 .
+\end{align*}
+This bound is uniform in $\lambda$. As $\beta\downarrow0$, set $v_0=\lambda j^\beta$ to obtain a similarly uniform bound:
+\begin{align*}
+ L&\le p_j\le v_0e^{-v_0}[(1+1/j)^\beta-1]\\
+  &\le e^{-1}[(1+1/j)^\beta-1]\longrightarrow0 .
+\end{align*}
+Finally, restrict $\beta$ to any compact interval of positive shape values. As $\lambda\downarrow0$, $p_j\le\lambda D_j\to0$, and as $\lambda\to\infty$, $p_j\le S_j\to0$, both uniformly on that interval. Therefore every positive upper level set of the likelihood lies inside a compact subset of the parameter domain, and continuity guarantees an interior global maximum. If the profile has multiple stationary points, one should compare their likelihood values.
+\end{enumerate}
+
+The discrete Weibull distribution has no direct incoming edges in Figure~\ref{fig:ch04-map}. Setting $\beta=1$ yields the \distref{geometric}{geometric distribution} of Chapter~\ref{ch:ch02_discrete_core}, while \badgeref{DiscreteweibullV}{Property~\badgetag{V}} holds for every $\beta>0$.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[udrnode/.append style={text width=3.2cm,minimum height=1cm}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (hub) at (0,0)
+    {\distref{discrete_weibull}{\shortstack[c]{Discrete Weibull\\[-1pt]$\mathrm{DW}(p,\beta)$}}};
+  \node[udrnode] (peer0) at (5,0)
+    {\distref{geometric}{\shortstack[c]{Geometric\\[-1pt]$\mathrm{Geom}(p)$}}};
+  \draw[udrout,udrspecial] (hub.east) -- (peer0.west);
+\end{scope}
+\end{udrgraph}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Proof & Type & Conditions and Result \\ \midrule
+1 & \distref{geometric}{\shortstack[c]{Geometric\\[-1pt]$\mathrm{Geom}(p)$}}
+  & \edgeref{DiscreteweibullGeometric}{11.4-1} & Special case & For fixed $0<p<1$ and $\beta=1$, $X$ counts the failures before the first success, supported on $\{0,1,\ldots\}$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition*}[Outgoing Edge 1: Waiting Count at Unit Shape]
+\refstepcounter{udredge}\label{edge:DiscreteweibullGeometric}
+Fix $0<p<1$ and set $\beta=1$. Then the discrete Weibull random variable $X$ follows the geometric distribution starting at zero with success probability $p$.
+\end{proposition*}
+\begin{proof}
+The identity map preserves the support $k=0,1,\ldots$, and:
+\begin{align*}
+ \Pr(X=k)&=S_k-S_{k+1}\\
+         &=q^k-q^{k+1}\\
+         &=p(1-p)^k .
+\end{align*}
+In independent Bernoulli trials, the probability of $k$ initial failures followed by a success is precisely this expression. Independence enters only in the trial interpretation; substituting the shape parameter involves a single lifetime variable. If the trial of the first success is included, the total count is $X+1$, supported on $1,2,\ldots$.
+\end{proof}
+
+\begin{proposition*}[Property V: Period-by-Period Inversion]
+\refstepcounter{udrbadge}\label{badge:DiscreteweibullV}
+Let $U\sim U(0,1)$, and fix $q=1-p\in(0,1)$ and $\beta>0$. Defining the generalized quantile by $Q(u)=\min\{k:F(k)\ge u\}$, we have:
+\begin{align*}
+ Q(u)&=\left\lceil\left(\frac{\ln(1-u)}{\ln q}\right)^{1/\beta}\right\rceil-1,\qquad 0<u<1.
+\end{align*}
+Then $Q(U)$ follows the corresponding discrete Weibull distribution.
+\end{proposition*}
+\begin{proof}
+For an integer $k\ge0$, since $\ln q<0$, taking logarithms and dividing by $\ln q$ reverses the inequality:
+\begin{align*}
+ F(k)\ge u
+ &\iff q^{(k+1)^\beta}\le1-u\\
+ &\iff (k+1)^\beta\ln q\le\ln(1-u)\\
+ &\iff k+1\ge\bigl[\ln(1-u)/\ln q\bigr]^{1/\beta}.
+\end{align*}
+Taking the smallest integer $k$ satisfying the last inequality yields the stated quantile formula. Checking its distribution via the uniform variable gives:
+\begin{align*}
+ \Pr(Q(U)\le k)&=\Pr(U\le F(k))\\
+               &=F(k).
+\end{align*}
+Counting each elementary function evaluation and rounding step as one operation, the number of steps does not depend on the returned lifetime. To generate an independent sample, draw an independent uniform variate for each observation.
+\end{proof}
+\noindent\textbf{Note.}\enspace The original UDR distribution page states that the inverse distribution function is intractable, whereas the Property~V page provides this inversion. Distinguishing the ordinary inverse of a step function from the generalized quantile above removes the ambiguity. For instance, at $u=p=F(0)$ the quantile must return $0$, and rounding up before subtracting one preserves that endpoint.
+
+\clearpage
+\subsection{Family Synthesis}
+
+The same rank table can be read in two ways. Dividing finitely many power weights by their sum allows sampling inside the table. Viewing the table as the initial segment of an infinite rank table instead requires asking how much probability remains beyond it. When $a>1$, the error given by the \edgeref{ZipfZeta}{truncation-removal proposition} is precisely the tail probability of the zeta law beyond rank $n$. This error can also be interpreted as the probability that two coupled ranks differ in the same experiment.
+
+Take $Y\sim\mathrm{Zeta}(a)$ and, independently, $Z_n\sim\mathrm{Zipf}(a,n)$. Keep $Y$ if $Y\le n$, and otherwise replace it with $Z_n$; denote the resulting rank by $X_n$. For each $1\le k\le n$:
+\begin{align*}
+ \Pr(X_n=k)&=\Pr(Y=k)+\Pr(Y>n)\Pr(Z_n=k)\\
+ &=\Pr(Y\le n)\Pr(Z_n=k)+\Pr(Y>n)\Pr(Z_n=k)\\
+ &=\Pr(Z_n=k),\\
+ \Pr(X_n\ne Y)&=\Pr(Y>n).
+\end{align*}
+The last equality holds because every replacement substitutes a rank at most $n$ for a rank exceeding $n$. For example, when $a=2$, the integral upper bound on the tail sum gives:
+\begin{align*}
+ \Pr(X_n\ne Y)&\le\frac{1}{\zeta(2)}\int_n^\infty u^{-2}\,du
+                =\frac{1}{n\zeta(2)} .
+\end{align*}
+Since $\zeta(2)>1$, taking $n=1000$ already makes the probability that the two ranks differ smaller than $10^{-3}$.
+
+At the critical value $a=1$ typical of word-frequency problems, the probability carried by any fixed top-$j$ prefix tends to zero. To describe where a rank falls inside the expanding table, one can read instead the relative log-rank $V_n=\ln X_n/\ln n$ ($n\ge2$). Comparing the harmonic number with integrals gives, for every integer $j\ge1$:
+\begin{align*}
+ \ln(j+1)&\le H_{j,1}\le1+\ln j .
+\end{align*}
+For any fixed $0<u<1$:
+\begin{align*}
+ \Pr(V_n\le u)&=\Pr(X_n\le\lfloor n^u\rfloor)\\
+              &=H_{\lfloor n^u\rfloor,1}/H_{n,1}\longrightarrow u .
+\end{align*}
+At $u=0$ this probability equals $1/H_{n,1}\to0$, and at $u=1$ it is identically $1$, so $V_n$ converges in distribution to the standard uniform law. Fixed ranks lose all probability mass, while rank intervals that grow with $n$ still retain stable probability.
+
+\Needspace{\dimexpr7.3cm+10\baselineskip\relax}
+Completed-period lifetimes and leading digits likewise illustrate the effect of how a quantity is observed. In the periodic model, we difference survival probabilities at consecutive times, so the lifetime shape of $W$ enters the tail of $\lfloor W/\delta\rfloor$. In the digit model, we difference adjacent endpoints on the logarithmic axis, leaving only nine possible values for $\lfloor10^U\rfloor$. Both models admit constant-step inversion from a uniform variate, yet the moments they permit can be quite different.
+
+When assessing how extreme observations affect a population average, one should distinguish power moments from exponential moments. Both the finite Zipf law and the base-$10$ Benford law possess all positive exponential moments. Removing the rank cap at fixed $a>1$, the zeta law has every positive exponential moment diverging, and its power moments require $r<a-1$. By contrast, the discrete Weibull law with $0<\beta<1$ has all positive-order power moments, yet all of its positive exponential moments still diverge. Consequently, finite moments within an observation window must always be interpreted alongside the probability model outside that window.
+
+\begin{udrgraph}
+\begin{scope}[udrnode/.append style={text width=3.2cm,minimum height=1cm},
+  operation/.style={midway,sloped,font=\footnotesize,inner sep=2.5pt}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (rank) at (0,5)
+    {\distref{zipf}{\shortstack[c]{Zipf\\[-1pt]$\mathrm{Zipf}(a,n)$}}};
+  \node[udrnode] (equal) at (7.8,6)
+    {\distref{discrete_uniform}{\shortstack[c]{Discrete Uniform\\[-1pt]$\mathrm{DU}(1,n)$}}};
+  \node[udrcenter] (infinite) at (7.8,4)
+    {\distref{zeta}{\shortstack[c]{Zeta\\[-1pt]$\mathrm{Zeta}(a)$}}};
+  \node[udrnode] (uniform) at (0,2)
+    {\distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}}};
+  \node[udrcenter] (digit) at (7.8,2)
+    {\distref{benford}{\shortstack[c]{Benford\\[-1pt]$\mathrm{Benford}$}}};
+  \node[udrcenter] (life) at (0,0)
+    {\distref{discrete_weibull}{\shortstack[c]{Discrete Weibull\\[-1pt]$\mathrm{DW}(p,\beta)$}}};
+  \node[udrnode] (wait) at (7.8,0)
+    {\distref{geometric}{\shortstack[c]{Geometric\\[-1pt]$\mathrm{Geom}(p)$}}};
+  \draw[udrout,udrspecial] ([yshift=2mm]rank.east) -- node[operation,above] {$a=0$, $n\ge2$} (equal.west);
+  \draw[udrout,udrlimit] ([yshift=-2mm]rank.east) -- node[operation,below] {Fixed $a>1$, $n\to\infty$} (infinite.west);
+  \draw[udrin,udrtrans] (uniform.east) -- node[operation,above] {$D=\lfloor10^U\rfloor$} (digit.west);
+  \draw[udrout,udrspecial] (life.east) -- node[operation,above] {$\beta=1$} (wait.west);
+\end{scope}
+\end{udrgraph}

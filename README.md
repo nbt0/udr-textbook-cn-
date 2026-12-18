@@ -6,7 +6,7 @@
 
 **Univariate Probability Distributions and Their Relationship Network**
 
-第四版 · 全矢量中文教材与速查手册（615 页 · 76 种分布 · 124 条有向关系 · 77 项性质徽章）
+第四版 · 全矢量中英双语教材与速查手册（中文 615 页 / 英文 687 页 · 76 种分布 · 124 条有向关系 · 77 项性质徽章）
 
 [**在线交互图谱（中文）**](https://nbt0.github.io/udr-textbook-cn-/) · [**English Atlas**](https://nbt0.github.io/udr-textbook-cn-/en/) · [**下载完整 PDF（Releases）**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**下载离线网站压缩包**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**中英术语表**](GLOSSARY.md)
 
@@ -26,11 +26,11 @@
 本书以 Lawrence M. Leemis 与 Jacquelyn T. McQueston 的一元概率分布关系图（UDR）体系为蓝本，以<strong>中心极限定理（CLT）</strong>为主线重构为由浅入深的 13 章正文与 3 份速查附录，兼作系统学习教材与日常查阅工具手册。
 
 - **完整覆盖**：76 种一元概率分布、124 条有向关系（变换、特例、极限、贝叶斯混合）与 77 项性质徽章。
-- **纯矢量 PDF**：全书共 615 页，不含栅格插图；第 2–13 章均以全彩矢量关系图谱开篇，图中编号可直接点击跳转至对应证明。
+- **纯矢量 PDF**：提供中文版（615 页）与英文版（687 页）两份全矢量 PDF 及完整 XeLaTeX 源码，均不含栅格插图；第 2–13 章均以全彩矢量关系图谱开篇，图中编号可直接点击跳转至对应证明。
 - **独立小节与双向推导**：每个分布独立起页，包含密度/概率质量函数图、历史溯源、公式推导、局部关系图以及可双向跳转的入边表与出边表。
 - **三类速查附录**：附录 A（76 分布核心公式与数字特征总览）、附录 B（124 条边双向索引与任意两分布最短路径）、附录 C（十类性质徽章汇总与补充证明）。
 - **中英术语对照与索引**：正文 `\newterm` 登记 118 条核心术语，与 [GLOSSARY.md](GLOSSARY.md) 一一对应，文末附可点击页码索引。
-- **配套交互图谱**：支持 [中文版](https://nbt0.github.io/udr-textbook-cn-/) 与 [英文版](https://nbt0.github.io/udr-textbook-cn-/en/) GitHub Pages 在线浏览（页内可一键切换并保留当前分布或关系），并提供离线双 HTML 压缩包，内嵌教材全部 124 条关系与 76 种分布的完整推导及实时参数滑块。
+- **配套交互图谱**：支持 [中文版](https://nbt0.github.io/udr-textbook-cn-/) 与 [英文版](https://nbt0.github.io/udr-textbook-cn-/en/) GitHub Pages 在线浏览（页内可一键切换并保留当前分布或关系），并提供中英文离线双 HTML 压缩包，内嵌教材全部 124 条关系与 76 种分布的完整推导及实时参数滑块。
 
 </td>
 </tr>
@@ -54,7 +54,7 @@
 
 访问地址：**[中文版](https://nbt0.github.io/udr-textbook-cn-/)** · **[English](https://nbt0.github.io/udr-textbook-cn-/en/)**
 
-网站侧重展示分布之间的**关系与联系**，提供浅色/深色主题与动态脉冲/静止模式切换（遵循系统 `prefers-reduced-motion` 设置）。离线版 `UDR_Interactive_Atlas_v4_Offline.zip`（约 548 KB）仅包含 `index.html` 与 `relation.html` 两个自包含明文 HTML 文件（全部 CSS 与 JS 均已内联），解压后双击即可在无网环境下运行；联网时自动加载 KaTeX 增强公式渲染。
+网站侧重展示分布之间的**关系与联系**，提供浅色/深色主题与动态脉冲/静止模式切换（遵循系统 `prefers-reduced-motion` 设置）。离线版提供 `UDR_Interactive_Atlas_v4_Offline.zip`（约 556 KB，中文）与 `UDR_Interactive_Atlas_v4_EN_Offline.zip`（约 566 KB，英文）两个压缩包，各自仅包含 `index.html` 与 `relation.html` 两个自包含明文 HTML 文件（全部 CSS 与 JS 均已内联），解压后双击即可在无网环境下运行；若需离线使用页内语言切换，可将英文包解压至中文目录的 `en/` 子目录中。联网时自动加载 KaTeX 增强公式渲染。
 
 ### 1. 全局交互关系总图
 
@@ -132,12 +132,17 @@
 
 ```text
 .
-├── manuscript/                          # 完整 XeLaTeX 源码（可直接克隆编译）
+├── manuscript/                          # 中文版完整 XeLaTeX 源码（可直接克隆编译）
 │   ├── main.tex                         # 主入口（导言区、元数据与章次编排）
 │   ├── mathtranslations-translation-template.cls  # 官方排版模板（未修改）
 │   ├── references.bib                   # BibLaTeX 参考文献库
 │   ├── chapters/                        # frontmatter、第 1–13 章与附录 A–C
 │   └── graphics/                        # 封面矢量 PDF、模板 logo 与配图资源
+├── manuscript-en/                       # 英文版完整 XeLaTeX 源码（article 类，无需 ctex/xeCJK）
+│   ├── main.tex                         # 主入口（导言区、元数据与章次编排）
+│   ├── references.bib                   # BibLaTeX 参考文献库（102 条）
+│   ├── chapters/                        # frontmatter、第 1–13 章与附录 A–C（17 个 .tex）
+│   └── graphics/                        # 英文版 S1 封面 PDF 与第 1 章矢量图源码/PDF
 ├── docs/                                # GitHub Pages 站点根目录（自包含 HTML）
 │   ├── index.html                       # 中文交互关系总图与分布实验室
 │   ├── relation.html                    # 中文关系推导详情与单分布网络页
@@ -177,7 +182,7 @@ LC_ALL=C xelatex -interaction=nonstopmode -output-directory=generated main.tex
 
 产物输出至 `manuscript/generated/main.pdf`。全书含大量纯矢量 TikZ 图谱，完整三遍编译在常规笔记本 CPU 上约需 20–30 分钟。局部修改某一章时，可在 `generated/only.tex` 中写入例如 `\includeonly{chapters/ch08_normal_sampling}` 进行单章快速编译（注意 `main.tex` 中部分源码文件名保留了早期编号，实际章次以 `main.tex` 的 `\include` 顺序为准）。
 
-### 构建核验记录（第四版）
+### 构建核验记录（中文第四版，v1.0.0）
 
 - 严格审计（`audit_latex.py --strict`）：`0` 错误、`0` 警告
 - 编译日志（`main.log`）：`0` 告警、`0` `Overfull \hbox`、`0` 缺失字符
@@ -185,11 +190,21 @@ LC_ALL=C xelatex -interaction=nonstopmode -output-directory=generated main.tex
 - 术语对齐：`GLOSSARY.md` 覆盖全部 `118 / 118` 条 `\newterm`
 - 网页导出：124 / 124 条关系边推导与 76 / 76 种分布正文非空，零原始 TeX 宏泄漏
 
+### 英文版编译与核验记录（第四版，v1.1.0）
+
+英文版源码位于 `manuscript-en/`，基于标准 `article` 类，仅需 `xelatex`、`biber` 与 `CMUSerif`（无需 `ctex` 或 `xeCJK`），将上述命令中的工作目录切换为 `manuscript-en` 后按相同三遍 `xelatex` / `biber` 流程即可生成 `manuscript-en/generated/main.pdf`。
+
+- 页数与结构：`687` 页（`5,187,413` 字节），结构校验 `17/17 PASS`，术语覆盖 `118/118` 条 `\newterm`
+- 严格审计（`audit_latex.py --strict`）：`0` 错误、`0` 警告
+- 编译日志（`main.log`）：`0` 错误、`0` 警告、`0` 缺失字符、`0` `Overfull \hbox`、`0` `Overfull \vbox`
+- 嵌入字体与导航：`64` 个嵌入子集字体（`0` 个 Fandol 字体），`68,547` 条 GoTo 跳转链接，`138` 个 PDF 书签
+- 版本差异说明：中文版第 1 章残留的 1 处“第三版”字样已在英文版中修正；`v1.1.0` 附带的中文 PDF 与 `v1.0.0` 保持字节一致，未重新编译
+
 ---
 
 ## 勘误与贡献
 
-欢迎数学与统计学同好通过 **Issue** 反馈笔误、公式瑕疵、参数记号歧义或前端显示问题，也欢迎直接修改 `manuscript/chapters/` 下的 `.tex` 源码提交 **Pull Request**。提交 Issue 时如能注明 PDF 页码（或印刷页码）、章节编号及截图，将非常便于复核与修订。
+欢迎数学与统计学同好通过 **Issue** 反馈笔误、公式瑕疵、参数记号歧义或前端显示问题，也欢迎直接修改 `manuscript/chapters/` 或 `manuscript-en/chapters/` 下的 `.tex` 源码提交 **Pull Request**。提交 Issue 时如能注明 PDF 页码（或印刷页码）、章节编号及截图，将非常便于复核与修订。
 
 ---
 
@@ -200,5 +215,5 @@ LC_ALL=C xelatex -interaction=nonstopmode -output-directory=generated main.tex
 - **知识体系来源**：Lawrence M. Leemis & Jacquelyn T. McQueston, *"Univariate Distribution Relationships"*, *The American Statistician*, 2008, 62(1), 45–53（DOI: `10.1198/000313008X270448`），在线图谱站点：<https://www.math.wm.edu/~leemis/chart/UDR/UDR.html>。本仓库不分发原站 HTML 镜像或原始 PDF 文件，原图与论文权益归原作者及出版方所有。如原作者或出版方有任何意见，请随时通过 Issue 联系，我们将及时修改或下架。
 - **排版模板**：采用 [MathTranslations](https://mathtranslations.org/guide/) 开源模板（MIT License，`.cls` 与 `logo.pdf` 保持上游原样）。
 - **双重许可**：详见 [LICENSE](LICENSE) 与 [NOTICE.md](NOTICE.md)。
-  - 中文教材正文、独立推导、重绘矢量图与 `GLOSSARY.md`：**CC BY-NC-SA 4.0**（非商业学术学习与交流）。
+  - 中英文教材正文、独立推导、重绘矢量图与 `GLOSSARY.md`：**CC BY-NC-SA 4.0**（非商业学术学习与交流）。
   - 配套交互前端（`docs/`）与模板文件：**MIT License**。

@@ -1,0 +1,2110 @@
+\section{The Normal Core and Classical Sampling Distributions}
+\label{ch:ch08_normal_sampling}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      box/.style={rounded corners=3.5pt, inner sep=0pt, outer sep=.6pt},
+      core/.style={box, draw=blue!72!black, line width=1.1pt, fill=blue!8, font=\small},
+      ext/.style={box, draw=black!62, line width=0.8pt, fill=black!4, font=\footnotesize},
+      outbound/.style={draw=blue!76!black, line width=0.95pt,
+        -{Stealth[length=2.2mm,width=1.6mm]}},
+      inbound/.style={draw=black!55, line width=0.72pt,
+        -{Stealth[length=2.0mm,width=1.4mm]}},
+      btag/.style={solid, draw=blue!65!black, fill=white, rounded corners=1.8pt,
+        line width=.55pt, inner sep=1.5pt, font=\scriptsize\bfseries, text=blue!75!black},
+      gtag/.style={solid, draw=black!45, fill=white, rounded corners=1.5pt,
+        line width=.5pt, inner sep=1.4pt, font=\scriptsize, text=black!75}]
+      \hypersetup{hidelinks}
+      \setlength{\XeTeXLinkMargin}{0pt}
+      \newcommand{\atlascore}[2][2.48cm]{\XeTeXLinkBox{%
+        \parbox[c][1.08cm][c]{#1}{\centering\shortstack[c]{#2}}}}
+      \newcommand{\atlasext}[2][2.28cm]{\XeTeXLinkBox{%
+        \parbox[c][.96cm][c]{#1}{\centering\shortstack[c]{#2}}}}
+      \newcommand{\atlasexttall}[2][2.36cm]{\XeTeXLinkBox{%
+        \parbox[c][1.18cm][c]{#1}{\centering\shortstack[c]{#2}}}}
+
+      \node[core] (stdnorm) at (3.75,13.65)
+        {\distref{standard_normal}{\atlascore[3.52cm]{\textbf{Standard Normal}\\[-1pt]$N(0,1)$}}};
+      \node[core] (norm) at (9.9,13.65)
+        {\distref{normal}{\atlascore{\textbf{Normal}\\[-1pt]$N(\mu,\sigma^2)$~{\scriptsize[L]}}}};
+      \node[core] (chisq) at (9.9,7.35)
+        {\distref{chi_square}{\atlascore{\textbf{Chi-Square}\\[-1pt]$\chi^2(n)$~{\scriptsize[C]}}}};
+      \node[core] (chi) at (7.15,10.9)
+        {\distref{chi}{\atlascore{\textbf{Chi}\\[-1pt]$\chi(n)$}}};
+      \node[core] (tdist) at (3.95,5.25)
+        {\distref{t}{\atlascore{\textbf{Student's $t$}\\[-1pt]$t(n)$}}};
+      \node[core] (fdist) at (5.85,2.65)
+        {\distref{f}{\atlascore{\textbf{$F$}\\[-1pt]$F(n_1,n_2)$~{\scriptsize[I]}}}};
+      \node[core] (lognorm) at (14.8,13.65)
+        {\distref{log_normal}{\atlascore{\textbf{Lognormal}\\[-1pt]$\mathrm{LN}(\alpha,\beta)$~{\scriptsize[P]}}}};
+      \node[core] (gamnorm) at (15.4,16.95)
+        {\distref{gamma_normal}{\atlascore[3.28cm]{\textbf{Normal-Gamma}\\[-1pt]$(\Theta,\Lambda)$}}};
+      \node[ext] (pascal) at (2.25,16.95)
+        {\distref{pascal}{\atlasext{Pascal\\[-1pt]$\mathrm{Pascal}(n,p)$}}};
+      \node[ext] (poisson) at (6.8,16.95)
+        {\distref{poisson}{\atlasext{Poisson\\[-1pt]$\mathrm{Pois}(\lambda)$}}};
+      \node[ext] (binomial) at (10.5,16.95)
+        {\distref{binomial}{\atlasext{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+      \node[ext] (invgauss) at (4.55,8.3)
+        {\distref{inverse_gaussian}{\atlasext[2.82cm]{Inverse Gaussian\\[-1pt]$\mathrm{IG}(\mu,\lambda)$}}};
+      \node[ext] (ncchisq) at (11.85,10.9)
+        {\distref{noncentral_chi_square}{\atlasexttall[2.42cm]{Noncentral\\[-1.5pt]Chi-Square\\[-1pt]$\chi^2_n(\delta)$}}};
+      \node[ext] (gengamma) at (17.4,11.45)
+        {\distref{generalized_gamma}{\atlasext[3.32cm]{Generalized Gamma\\[-1pt]$\mathrm{GG}(\alpha,\beta,\gamma)$}}};
+      \node[ext] (gamma) at (15.4,9.25)
+        {\distref{gamma}{\atlasext{Gamma\\[-1pt]$G(\beta,\alpha)$}}};
+      \node[ext] (beta) at (17.95,15.45)
+        {\distref{beta}{\atlasext{Beta\\[-1pt]$\mathrm{Beta}(b,b)$}}};
+      \node[ext] (erlang) at (15.4,6.55)
+        {\distref{erlang}{\atlasext{Erlang\\[-1pt]$\mathrm{Erlang}(\alpha,m)$}}};
+      \node[ext] (expdist) at (12.2,3.1)
+        {\distref{exponential}{\atlasext{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+      \node[ext] (stdcauchy) at (0.95,7.1)
+        {\distref{standard_cauchy}{\atlasexttall[2.32cm]{Standard\\[-1.5pt]Cauchy\\[-1pt]$C(0,1)$}}};
+      \node[ext] (nct) at (0.95,3.45)
+        {\distref{noncentral_t}{\atlasext{Noncentral $t$\\[-1pt]$t(n,\delta)$}}};
+      \node[ext] (ncf) at (1.5,1.65)
+        {\distref{noncentral_f}{\atlasext{Noncentral $F$\\[-1pt]$F(n_1,n_2,\delta)$}}};
+
+      \draw[inbound, dashed] (pascal.east)
+        -- ([xshift=-0.96cm]norm.north)
+        node[gtag, pos=0.5] {\edgeref{PascalNormal}{I1}};
+      \draw[inbound, dashed] (poisson.south)
+        -- ([xshift=-0.35cm]norm.north)
+        node[gtag, pos=0.5] {\edgeref{PoissonNormal}{I2}};
+      \draw[inbound, dashed] (binomial.south)
+        -- ([xshift=0.26cm]norm.north)
+        node[gtag, pos=0.5] {\edgeref{BinomialNormal}{I3}};
+      \draw[inbound, dashed] (beta.west)
+        -- ([yshift=0.32cm]norm.east)
+        node[gtag, pos=0.5] {\edgeref{BetaNormal}{I4}};
+      \draw[inbound, dashed] ([xshift=-0.16cm]gamma.north)
+        .. controls (15.05,11.95) and (12.55,12.25) .. ([xshift=0.99cm]norm.south)
+        node[gtag, pos=0.5] {\edgeref{GammaNormal1}{I5}};
+      \draw[inbound, dashed] ([xshift=-0.38cm]gengamma.north)
+        -- ([yshift=-0.18cm]lognorm.east)
+        node[gtag, pos=0.5] {\edgeref{GeneralizedgammaLognormal}{I6}};
+      \draw[inbound, dashed] ([xshift=-0.15cm]invgauss.north)
+        -- ([xshift=-0.18cm]stdnorm.south)
+        node[gtag, pos=0.5] {\edgeref{InversegaussianStandardnormal}{I7}};
+      \draw[inbound, solid] (invgauss.east)
+        -- ([yshift=-0.09cm]chisq.west)
+        node[gtag, pos=0.5] {\edgeref{InversegaussianChisquare}{I8}};
+      \draw[inbound, densely dotted] ([xshift=-0.08cm]ncchisq.south)
+        -- ([xshift=0.49cm]chisq.north)
+        node[gtag, pos=0.5] {\edgeref{NoncentralchisquareChisquare}{I9}};
+      \draw[inbound, densely dotted] ([xshift=0.54cm]nct.north)
+        -- ([xshift=-0.72cm]tdist.south)
+        node[gtag, pos=0.5] {\edgeref{NoncentraltT}{I10}};
+      \draw[inbound, dashed] (ncf.east)
+        -- ([yshift=-0.26cm]fdist.west)
+        node[gtag, pos=0.5] {\edgeref{NoncentralfF}{I11}};
+      \draw[inbound, solid] ([yshift=0.14cm]gamma.west)
+        .. controls (13.3,9.42) and (11.5,8.9) .. ([xshift=0.98cm]chisq.north)
+        node[gtag, pos=0.45] {\edgeref{GammaChisquareB}{I12}};
+      \draw[inbound, densely dotted] ([yshift=-0.22cm]gamma.west)
+        -- ([yshift=0.36cm]chisq.east)
+        node[gtag, pos=0.38] {\edgeref{GammaChisquareT}{I13}};
+      \draw[inbound, solid] ([yshift=0.29cm]erlang.west)
+        .. controls (13,7.25) and (12.25,7.66) .. ([yshift=0.08cm]chisq.east)
+        node[gtag, pos=0.41] {\edgeref{ErlangChisquareB}{I14}};
+      \draw[inbound, densely dotted] (erlang.west)
+        -- ([yshift=-0.16cm]chisq.east)
+        node[gtag, pos=0.38] {\edgeref{ErlangChisquareT}{I15}};
+      \draw[inbound, solid] ([xshift=0.26cm]expdist.north)
+        .. controls (12.95,5.4) and (12.25,6.25) .. ([xshift=1.02cm]chisq.south)
+        node[gtag, pos=0.31] {\edgeref{ExponentialChisquareB}{I16}};
+      \draw[inbound, densely dotted] ([xshift=-0.19cm]expdist.north)
+        -- ([xshift=0.62cm]chisq.south)
+        node[gtag, pos=0.54] {\edgeref{ExponentialChisquareT}{I17}};
+      \draw[inbound, solid] ([yshift=-0.1cm]expdist.west)
+        -- ([yshift=0.01cm]fdist.east)
+        node[gtag, pos=0.5] {\edgeref{ExponentialF}{I18}};
+
+      \draw[outbound, solid] ([xshift=0.96cm]stdnorm.south)
+        -- ([xshift=-0.18cm]chi.north)
+        node[btag, pos=0.5] {\edgeref{StandardnormalChi}{6.1-1}};
+      \draw[outbound, solid] ([xshift=0.4cm]stdnorm.south)
+        .. controls (4.7,10.8) and (6.25,9) .. ([yshift=0.37cm]chisq.west)
+        node[btag, pos=0.52] {\edgeref{StandardnormalChisquare}{6.1-2}};
+      \draw[outbound, solid] ([yshift=0.36cm]stdnorm.east)
+        .. controls (6,14.75) and (7.65,14.75) .. ([yshift=0.36cm]norm.west)
+        node[btag, pos=0.5] {\edgeref{StandardnormalNormal}{6.1-3}};
+      \draw[outbound, solid] ([yshift=-0.09cm]stdnorm.west)
+        .. controls (1.55,12.15) and (0.95,9.4) .. (stdcauchy.north)
+        node[btag, pos=0.5] {\edgeref{StandardnormalStandardcauchy}{6.1-4}};
+      \draw[outbound, solid] ([xshift=-0.16cm]norm.south)
+        -- ([xshift=-0.16cm]chisq.north)
+        node[btag, pos=0.5] {\edgeref{NormalChisquare}{6.2-1}};
+      \draw[outbound, dash dot] ([xshift=0.98cm]norm.north)
+        -- ([yshift=0.06cm]gamnorm.west)
+        node[btag, pos=0.5] {\edgeref{NormalGammanormal}{6.2-2}};
+      \draw[outbound, solid] ([yshift=-0.12cm]norm.east)
+        -- ([yshift=-0.12cm]lognorm.west)
+        node[btag, pos=0.5] {\edgeref{NormalLognormal}{6.2-3}};
+      \draw[outbound, solid] ([xshift=0.38cm]norm.south)
+        -- ([xshift=-0.27cm]ncchisq.north)
+        node[btag, pos=0.5] {\edgeref{NormalNoncentralchisquare}{6.2-4}};
+      \draw[outbound, solid] (norm.west) -- (stdnorm.east)
+        node[btag, pos=0.5] {\edgeref{NormalStandardnormalB}{6.2-5}};
+      \draw[outbound, densely dotted] ([yshift=-0.36cm]norm.west)
+        .. controls (7.65,12.55) and (6,12.55) .. ([yshift=-0.36cm]stdnorm.east)
+        node[btag, pos=0.5] {\edgeref{NormalStandardnormalT}{6.2-6}};
+      \draw[outbound, solid] ([xshift=-0.78cm]chisq.north)
+        -- ([xshift=0.24cm]chi.south)
+        node[btag, pos=0.5] {\edgeref{ChisquareChi}{6.3-1}};
+      \draw[outbound, densely dotted] ([yshift=-0.42cm]chisq.east)
+        .. controls (12.25,6.62) and (13.35,5.94) .. ([yshift=-0.3cm]erlang.west)
+        node[btag, pos=0.61] {\edgeref{ChisquareErlang}{6.3-2}};
+      \draw[outbound, densely dotted] ([xshift=0.18cm]chisq.south)
+        .. controls (10.08,5.42) and (10.55,4.75) .. ([xshift=-0.78cm]expdist.north)
+        node[btag, pos=0.34] {\edgeref{ChisquareExponential}{6.3-3}};
+      \draw[outbound, solid] ([xshift=-0.88cm]chisq.south)
+        -- ([xshift=0.31cm]fdist.north)
+        node[btag, pos=0.4] {\edgeref{ChisquareF}{6.3-4}};
+      \draw[outbound, solid] ([xshift=0.52cm]tdist.south)
+        -- ([xshift=-0.78cm]fdist.north)
+        node[btag, pos=0.5] {\edgeref{TF}{6.4-1}};
+      \draw[outbound, densely dotted] ([yshift=0.15cm]tdist.west)
+        -- ([xshift=0.36cm]stdcauchy.south)
+        node[btag, pos=0.53] {\edgeref{TStandardcauchy}{6.4-2}};
+      \draw[outbound, dashed] ([xshift=-0.32cm]tdist.north)
+        .. controls (2.25,7.65) and (2.65,10.3) .. ([xshift=-0.72cm]stdnorm.south)
+        node[btag, pos=0.5] {\edgeref{TStandardnormal}{6.4-3}};
+      \draw[outbound, dashed] ([xshift=0.98cm]fdist.north)
+        .. controls (8.23,4.05) and (9.05,5.15) .. ([xshift=-0.33cm]chisq.south)
+        node[btag, pos=0.38] {\edgeref{FChisquare}{6.5-1}};
+
+      \begin{scope}[font=\footnotesize, every node/.style={inner sep=0pt}]
+        \draw[rounded corners=3pt, fill=black!2, draw=black!30, line width=0.55pt]
+          (-0.18,-0.73) rectangle (19.07,0.61);
+        \draw[black!16, line width=0.35pt] (0.12,-0.06) -- (18.77,-0.06);
+        \draw[rounded corners=1.6pt, draw=blue!72!black, fill=blue!8, line width=1.1pt]
+          (0.22,0.12) rectangle (0.99,0.44);
+        \node[anchor=west] at (1.20,0.28) {This chapter (8)};
+        \draw[outbound] (4.65,0.28) -- (6.12,0.28)
+          node[btag,pos=0.42] {\texttt{6.x-k}};
+        \node[anchor=west] at (6.32,0.28) {Outgoing (18)};
+        \draw[rounded corners=1.6pt, draw=black!62, fill=black!4, line width=0.8pt]
+          (9.77,0.12) rectangle (10.54,0.44);
+        \node[anchor=west] at (10.75,0.28) {Other chapters (13)};
+        \draw[inbound] (14.17,0.28) -- (15.97,0.28)
+          node[gtag,pos=0.42] {\texttt{I1}--\texttt{I18}};
+        \node[anchor=west] at (16.17,0.28) {Incoming (18)};
+        \foreach \leftx/\rightx/\labelx/\pattern/\words in {
+          0.22/0.92/1.10/solid/{Solid\enspace Transformation},
+          5.35/6.25/6.43/densely dotted/{Dotted\enspace Special case},
+          10.45/11.20/11.38/dashed/{Dashed\enspace Limiting},
+          14.40/15.40/15.58/dash dot/{Dash-dot\enspace Bayesian}} {
+          \draw[black!75, line width=0.85pt, \pattern] (\leftx,-0.39) -- (\rightx,-0.39);
+          \node[anchor=west] at (\labelx,-0.39) {\words};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{Map of the relationships among the normal and classical sampling distributions in Chapter~\ref{ch:ch08_normal_sampling}. Each blue label \texttt{6.x-k} corresponds to row $k$ of the outgoing-edge table in Section~\texttt{6.x}. Gray labels mark incoming edges from other chapters. Click a label to see the proof.}
+  \label{fig:ch08-map}
+\end{figure}
+
+\clearpage
+\subsection{Standard Normal Distribution}\label{dist:standard_normal}
+Suppose the random variable $Z$ has probability density function:
+\[
+  \phi(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}, \qquad -\infty < z < \infty,
+\]
+Then $Z$ follows the \newterm{ch08stdnormal}{standard normal distribution}{standard normal distribution}, written $Z \sim N(0,1)$.
+As shown in Figure~\ref{fig:ch08-stdnormal-pdf}, the density curve is bell-shaped and symmetric about $z=0$, where it attains its peak $\phi(0)=1/\sqrt{2\pi}\approx 0.399$.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.35cm,y=6.5cm,font=\small]
+  \draw[->] (-3.65,0) -- (3.65,0) node[right] {$z$};
+  \draw[->] (0,0) -- (0,0.49) node[above] {$\phi(z)$};
+  \foreach \k in {-3,-2,-1,0,1,2,3}
+    \draw (\k,0) -- ++(0,-0.012) node[below] {$\k$};
+  \draw[semithick] plot[domain=-3.4:3.4, samples=120]
+    (\x,{exp(-\x*\x/2)/sqrt(2*pi)});
+  \fill (0,{1/sqrt(2*pi)}) circle[radius=1.2pt]
+    node[above right=2pt] {$1/\sqrt{2\pi}\approx 0.399$};
+\end{tikzpicture}
+\caption{Standard normal density function $\phi(z)$}\label{fig:ch08-stdnormal-pdf}
+\end{figure}
+
+If a fair coin is tossed many times, what is the probability that the number of heads falls within a given interval? Adding the binomial probabilities term by term becomes more laborious as the number of tosses grows. In 1733, Abraham de Moivre gave a method for approximating the probability of a central interval under the symmetric binomial distribution by the area under a bell-shaped curve. In 1738, he included this result in the second edition of \emph{The Doctrine of Chances}.\cite{ch08moivre1733,ch08moivre1738}
+Laplace later extended this approximation to sums of more general independent random variables, developing the central limit theorem. For a normal variable with mean $\mu$ and standard deviation $\sigma>0$, subtracting $\mu$ and then dividing by $\sigma$ sets the mean to $0$ and the standard deviation to $1$. Thus a single table of standard normal probabilities suffices to look up normal probabilities for any mean and standard deviation.
+
+First, verify that the total area under the curve is $1$. Write $A=\int_{-\infty}^{\infty}e^{-x^2/2}\,dx$. Multiplying two copies of this integral gives an integrand that depends only on $x^2+y^2$, making polar coordinates a natural choice:
+\begin{align*}
+  x&=r\cos\theta,\qquad y=r\sin\theta,\\
+  \left|\frac{\partial(x,y)}{\partial(r,\theta)}\right|
+    &=\left|\begin{matrix}\cos\theta&-r\sin\theta\\
+                            \sin\theta& r\cos\theta\end{matrix}\right|=r,\\
+  A^2&=\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}
+          e^{-(x^2+y^2)/2}\,dx\,dy\\
+     &=\int_0^{2\pi}\int_0^\infty e^{-r^2/2}r\,dr\,d\theta
+       =2\pi\bigl[-e^{-r^2/2}\bigr]_0^\infty=2\pi.
+\end{align*}
+Since $A>0$, taking the positive square root gives:
+\begin{align*}
+  \int_{-\infty}^{\infty}\phi(z)\,dz
+    &=\frac{A}{\sqrt{2\pi}}=\frac{\sqrt{2\pi}}{\sqrt{2\pi}}=1.
+\end{align*}
+
+Let $\Phi(z)$ denote the area under the curve to the left of $z$. By symmetry, the area to the left of the origin is $1/2$. Substituting $v=t/\sqrt{2}$ in the integral from $0$ to $z$ and writing the error function as $\operatorname{erf}(w)=2\int_0^w e^{-v^2}\,dv/\sqrt\pi$, we obtain:
+\begin{align*}
+  \Phi(z)&=\Pr(Z\le z)=\int_{-\infty}^{z}\phi(t)\,dt\\
+         &=\frac12+\frac{1}{\sqrt{\pi}}\int_0^{z/\sqrt2}e^{-v^2}\,dv
+          =\frac12\bigl[1+\operatorname{erf}(z/\sqrt2)\bigr].
+\end{align*}
+The values of $\Phi$ on the nonnegative half-axis determine its values on the entire real line, since:
+\begin{align*}
+  \phi(-z)&=\frac{e^{-(-z)^2/2}}{\sqrt{2\pi}}=\phi(z),\\
+  \Phi(-z)&=\int_z^\infty\phi(-t)\,dt
+           =\int_z^\infty\phi(t)\,dt=1-\Phi(z).
+\end{align*}
+
+To find the moment generating function, complete the square to reduce the integral to that of a shifted normal density. For any $s\in\mathbb R$:
+\begin{align*}
+  sz-\tfrac12 z^2&=-\tfrac12(z-s)^2+\tfrac12s^2,\\
+  M_Z(s)&=\mathbb E e^{sZ}
+          =\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}e^{sz-z^2/2}\,dz\\
+        &=e^{s^2/2}\int_{-\infty}^{\infty}\phi(z-s)\,dz\\
+        &=e^{s^2/2}\int_{-\infty}^{\infty}\phi(t)\,dt
+          =e^{s^2/2},\qquad t=z-s.
+\end{align*}
+
+For the characteristic function, use the derivative of the density, $\phi'(z)=-z\phi(z)$. Since $|z|\phi(z)$ is integrable, we may differentiate with respect to $u$ under the integral sign. Integration by parts gives:
+\begin{align*}
+  \varphi_Z(u)&=\int_{-\infty}^{\infty}e^{iuz}\phi(z)\,dz,\\
+  \varphi_Z'(u)&=\int_{-\infty}^{\infty}iz\,e^{iuz}\phi(z)\,dz
+                 =-i\int_{-\infty}^{\infty}e^{iuz}\phi'(z)\,dz\\
+               &=-i\bigl[e^{iuz}\phi(z)\bigr]_{-\infty}^{\infty}
+                 +i(iu)\int_{-\infty}^{\infty}e^{iuz}\phi(z)\,dz
+                 =-u\varphi_Z(u).
+\end{align*}
+The boundary term vanishes because $|e^{iuz}|=1$ and $\phi(z)\to0$ as $|z|\to\infty$. Solving with the initial condition $\varphi_Z(0)=1$ gives:
+\begin{align*}
+  \frac{d}{du}\bigl(e^{u^2/2}\varphi_Z(u)\bigr)
+    &=e^{u^2/2}\bigl(u\varphi_Z(u)+\varphi_Z'(u)\bigr)=0,\\
+  e^{u^2/2}\varphi_Z(u)&=\varphi_Z(0)=1,\\
+  \varphi_Z(u)&=e^{-u^2/2},\qquad u\in\mathbb R.
+\end{align*}
+
+Expanding the moment generating function about the origin and matching coefficients of like powers gives the moments of all orders at once:
+\begin{align*}
+  \sum_{j=0}^{\infty}\frac{\mathbb E Z^j}{j!}s^j
+    &=M_Z(s)=e^{s^2/2}
+     =\sum_{k=0}^{\infty}\frac{s^{2k}}{2^k k!},\\
+  \mathbb E Z^{2k-1}&=0,\qquad
+  \mathbb E Z^{2k}=\frac{(2k)!}{2^k k!}=(2k-1)!!,\qquad k\ge1.
+\end{align*}
+In particular, the mean is zero, so the central moments equal the corresponding raw moments. Thus:
+\begin{align*}
+  \mathbb E Z&=0,\qquad \operatorname{Var}Z=\mathbb E Z^2-(\mathbb E Z)^2=1,\\
+  g_1&=\frac{\mathbb E Z^3}{(\operatorname{Var}Z)^{3/2}}=0,\\
+  \beta_2&=\frac{\mathbb E Z^4}{(\operatorname{Var}Z)^2}=3,\qquad
+  \gamma_2=\beta_2-3=0.
+\end{align*}
+
+The parameter space of the standard normal model consists of the single point $(0,1)$. There are no parameters to estimate, so a constant statistic is sufficient. For a sample $z_1,\ldots,z_m$, one can assess the fit by comparing $\bar z$ and $\overline{z^2}$ with their theoretical values $0$ and $1$, respectively. The UDR map assigns no property badge to this node.
+
+\par\medskip\Needspace{14\baselineskip}
+\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=1.22cm,y=1.28cm,box/.style={text width=3.95cm,align=center,font=\footnotesize,minimum height=1.0cm,inner sep=3pt,execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}}]
+  \node[udrcenter,box] (hub) at (0,0) {Standard Normal\\[-1pt]$N(0,1)$};
+  \node[udrnode,box] (ininversegaussian) at (-5,1.5)
+    {\distref{inverse_gaussian}{Inverse Gaussian}\\[-1pt]$\mathrm{IG}(\mu,\lambda)$};
+  \node[udrnode,box] (innormal) at (-5,0)
+    {\distref{normal}{Normal}\\[-1pt]$N(\mu,\sigma^2)$};
+  \node[udrnode,box] (int) at (-5,-1.5)
+    {\distref{t}{Student's $t$}\\[-1pt]$t(n)$};
+  \node[udrnode,box] (outchi) at (5,2.1)
+    {\distref{chi}{Chi}\\[-1pt]$\chi(n)$};
+  \node[udrnode,box] (outchisquare) at (5,0.7)
+    {\distref{chi_square}{Chi-Square}\\[-1pt]$\chi^2(n)$};
+  \node[udrnode,box] (outnormal) at (5,-0.7)
+    {\distref{normal}{Normal}\\[-1pt]$N(\mu,\sigma^2)$};
+  \node[udrnode,box] (outstandardcauchy) at (5,-2.1)
+    {\distref{standard_cauchy}{Standard Cauchy}\\[-1pt]$C(0,1)$};
+
+  \draw[udrin,udrlimit] (ininversegaussian.east) -- ([yshift=0.36cm]hub.west); % InversegaussianStandardnormal
+  \draw[udrin,udrtrans] ([yshift=0.12cm]innormal.east) -- ([yshift=0.12cm]hub.west); % NormalStandardnormalB
+  \draw[udrin,udrspecial] ([yshift=-0.12cm]innormal.east) -- ([yshift=-0.12cm]hub.west); % NormalStandardnormalT
+  \draw[udrin,udrlimit] (int.east) -- ([yshift=-0.36cm]hub.west); % TStandardnormal
+  \draw[udrout,udrtrans] ([yshift=0.36cm]hub.east) -- (outchi.west); % StandardnormalChi
+  \draw[udrout,udrtrans] ([yshift=0.12cm]hub.east) -- (outchisquare.west); % StandardnormalChisquare
+  \draw[udrout,udrtrans] ([yshift=-0.12cm]hub.east) -- (outnormal.west); % StandardnormalNormal
+  \draw[udrout,udrtrans] ([yshift=-0.36cm]hub.east) -- (outstandardcauchy.west); % StandardnormalStandardcauchy
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Relationship Notes & Type & Conditions and Conclusion \\ \midrule
+1 & \distref{inverse_gaussian}{Inverse Gaussian distribution}\newline $\mathrm{IG}(\mu,\lambda)$
+  & \edgeref{InversegaussianStandardnormal}{\texttt{\scriptsize Inversegaussian\allowbreak Standardnormal}}
+  & Limiting & For fixed $\mu>0$, as $\lambda\to\infty$, $(X-\mu)/\sqrt{\mu^3/\lambda}\Rightarrow N(0,1)$. \\
+2 & \distref{normal}{Normal distribution}\newline $N(\mu,\sigma^2)$
+  & \edgeref{NormalStandardnormalB}{\texttt{\scriptsize Normal\allowbreak StandardnormalB}}
+  & Transformation & For $\sigma>0$, $(X-\mu)/\sigma\sim N(0,1)$. \\
+3 & \distref{normal}{Normal distribution}\newline $N(\mu,\sigma^2)$
+  & \edgeref{NormalStandardnormalT}{\texttt{\scriptsize Normal\allowbreak StandardnormalT}}
+  & Special case & Set $\mu=0$ and $\sigma^2=1$. \\
+4 & \distref{t}{Student's $t$ distribution}\newline $t(n)$
+  & \edgeref{TStandardnormal}{\texttt{\scriptsize TStandard\allowbreak normal}}
+  & Limiting & If $X_n\sim t(n)$, then $X_n\Rightarrow N(0,1)$ as $n\to\infty$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+(Note. The notes on the incoming edge from the inverse Gaussian specify only division by the standard deviation before taking the limit. For fixed $\mu>0$, the standard deviation tends to zero, so $\mu$ must also be subtracted to obtain the limit in the table.)
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Relationship Notes & Type & Conditions and Conclusion \\ \midrule
+1 & \distref{chi}{Chi distribution}\newline $\chi(n)$
+  & \edgeref{StandardnormalChi}{\texttt{\scriptsize Standardnormal\allowbreak Chi}}
+  & Transformation & If $Z\sim N(0,1)$, then $|Z|\sim\chi(1)$. \\
+2 & \distref{chi_square}{Chi-square distribution}\newline $\chi^2(n)$
+  & \edgeref{StandardnormalChisquare}{\texttt{\scriptsize Standardnormal\allowbreak Chisquare}}
+  & Transformation & If the $Z_i$ are independent and standard normal, then $\sum_{i=1}^n Z_i^2\sim\chi^2(n)$. \\
+3 & \distref{normal}{Normal distribution}\newline $N(\mu,\sigma^2)$
+  & \edgeref{StandardnormalNormal}{\texttt{\scriptsize Standardnormal\allowbreak Normal}}
+  & Transformation & If $Z\sim N(0,1)$ and $\sigma>0$, then $\mu+\sigma Z\sim N(\mu,\sigma^2)$. \\
+4 & \distref{standard_cauchy}{Standard Cauchy distribution}\newline $C(0,1)$
+  & \edgeref{StandardnormalStandardcauchy}{\texttt{\scriptsize Standardnormal\allowbreak Standardcauchy}}
+  & Transformation & If $Z_1,Z_2$ are independent and standard normal, then $Z_1/Z_2\sim C(0,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[Outgoing Edge 1: Absolute Value and the Chi Distribution with One Degree of Freedom, $|Z|\sim\chi(1)$]
+\refstepcounter{udredge}\label{edge:StandardnormalChi}
+If $Z\sim N(0,1)$, then its absolute value has a chi distribution with one degree of freedom.
+\end{proposition}
+\begin{proof}
+Let $Y=|Z|$. For $y<0$, $F_Y(y)=0$. For $y\ge0$:
+\begin{align*}
+  F_Y(y)&=\Pr(-y\le Z\le y)=\int_{-y}^{y}\phi(z)\,dz\\
+        &=\Phi(y)-\Phi(-y)=2\Phi(y)-1,\\
+  F_Y(0)&=2\Phi(0)-1=0.
+\end{align*}
+(Note. The original notes omit the constant $-1$ from the distribution function here. Substituting $y=0$ reveals the omission.)
+There is no probability mass at the origin, and differentiation on the positive half-axis gives:
+\begin{align*}
+  f_Y(y)&=\frac{d}{dy}\bigl(2\Phi(y)-1\bigr)=2\phi(y)\\
+        &=\sqrt{\frac{2}{\pi}}\,e^{-y^2/2}=f_{\chi(1)}(y),\qquad y>0.
+  \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[Outgoing Edge 2: Sum of Squares of Independent Standard Normals, $\sum_{i=1}^n Z_i^2\sim\chi^2(n)$]
+\refstepcounter{udredge}\label{edge:StandardnormalChisquare}
+If $Z_1,\ldots,Z_n$ are mutually independent and each has a standard normal distribution, then their sum of squares has a chi-square distribution with $n$ degrees of freedom.
+\end{proposition}
+\begin{proof}
+First consider $Q_i=Z_i^2$. For each $q>0$, the squaring transformation has two inverse branches. By the piecewise transformation theorem, Theorem~\ref{thm:ch01-piecewise}:
+\begin{align*}
+  z_\pm(q)&=\pm\sqrt q,\qquad
+  \left|\frac{dz_\pm}{dq}\right|=\frac{1}{2\sqrt q},\\
+  f_{Q_i}(q)&=\frac{\phi(\sqrt q)+\phi(-\sqrt q)}{2\sqrt q}
+             =\frac{q^{-1/2}e^{-q/2}}{\sqrt{2\pi}}.
+\end{align*}
+Let $a=\tfrac12-s>0$ and substitute $t=aq$ in the integral, so that $dq=dt/a$. Write $\Gamma(u)=\int_0^\infty t^{u-1}e^{-t}\,dt$ for $u>0$. Using $\Gamma(\tfrac12)=\sqrt{\pi}$ gives:
+\begin{align*}
+  M_{Q_i}(s)
+    &=\int_0^\infty e^{sq}f_{Q_i}(q)\,dq
+     =\frac{1}{\sqrt{2\pi}}\int_0^\infty q^{-1/2}e^{-aq}\,dq\\
+    &=\frac{a^{-1/2}}{\sqrt{2\pi}}\int_0^\infty t^{-1/2}e^{-t}\,dt
+     =(1-2s)^{-1/2}.
+\end{align*}
+The $Q_i$ are mutually independent, so the moment generating function of $S=\sum_{i=1}^n Q_i$ is:
+\begin{align*}
+  M_S(s)&=\mathbb E\!\left[\prod_{i=1}^n e^{sQ_i}\right]
+         =\prod_{i=1}^n \mathbb E e^{sQ_i}
+         =(1-2s)^{-n/2}.
+\end{align*}
+Starting from the chi-square density with $n$ degrees of freedom, apply the same substitution:
+\begin{align*}
+  f_{\chi^2(n)}(q)&=\frac{q^{n/2-1}e^{-q/2}}{2^{n/2}\Gamma(n/2)},\qquad q>0,\\
+  M_{\chi^2(n)}(s)&=\frac{1}{2^{n/2}\Gamma(n/2)}
+                     \int_0^\infty q^{n/2-1}e^{-aq}\,dq\\
+                  &=\frac{a^{-n/2}}{2^{n/2}\Gamma(n/2)}
+                     \int_0^\infty t^{n/2-1}e^{-t}\,dt\\
+                  &=(1-2s)^{-n/2}=M_S(s),\qquad s<\tfrac12.
+\end{align*}
+The two moment generating functions agree in a neighborhood of the origin, so Theorem~\ref{thm:ch01-mgf} gives $S\sim\chi^2(n)$.
+\end{proof}
+
+\begin{proposition}[Outgoing Edge 3: Affine Transformation and the General Normal Distribution, $\mu+\sigma Z\sim N(\mu,\sigma^2)$]
+\refstepcounter{udredge}\label{edge:StandardnormalNormal}
+If $Z\sim N(0,1)$, $\mu\in\mathbb R$, and $\sigma>0$, then $X=\mu+\sigma Z$ has a normal distribution with mean $\mu$ and variance $\sigma^2$.
+\end{proposition}
+\begin{proof}
+Since $\sigma>0$, solving the inequality $\mu+\sigma Z\le x$ gives:
+\begin{align*}
+  F_X(x)&=\Pr\!\left(Z\le\frac{x-\mu}{\sigma}\right)
+         =\int_{-\infty}^{(x-\mu)/\sigma}\phi(z)\,dz
+         =\Phi\!\left(\frac{x-\mu}{\sigma}\right).
+\end{align*}
+Differentiating with respect to $x$, we obtain the scale factor in the density from the derivative of the inverse transformation:
+\begin{align*}
+  z&=\frac{x-\mu}{\sigma},\qquad \frac{dz}{dx}=\frac1{\sigma},\\
+  f_X(x)&=\Phi'(z)\frac{dz}{dx}
+          =\frac1{\sigma}\phi\!\left(\frac{x-\mu}{\sigma}\right)\\
+        &=\frac{1}{\sigma\sqrt{2\pi}}
+          \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
+          =f_{N(\mu,\sigma^2)}(x),\qquad x\in\mathbb R.
+  \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[Outgoing Edge 4: Ratio of Independent Standard Normals, $Z_1/Z_2\sim C(0,1)$]
+\refstepcounter{udredge}\label{edge:StandardnormalStandardcauchy}
+If $Z_1,Z_2$ are independent and each has a standard normal distribution, then their ratio $Z_1/Z_2$ has the \distref{standard_cauchy}{standard Cauchy distribution}.
+\end{proposition}
+\begin{proof}
+Since $\Pr(Z_2=0)=0$, we may use the transformation $r=z_1/z_2$, $v=z_2$ on $z_2\ne0$. The inverse transformation and its Jacobian determinant are:
+\begin{align*}
+  (z_1,z_2)&=(rv,v),\\
+  \left|\frac{\partial(z_1,z_2)}{\partial(r,v)}\right|
+    &=\left|\det\begin{pmatrix} v&r\\0&1\end{pmatrix}\right|=|v|.
+\end{align*}
+Independence and Theorem~\ref{thm:ch01-jacobian} give the joint density. We then integrate with respect to $v$ as in Corollary~\ref{cor:ch01-sum-prod-ratio}:
+\begin{align*}
+  f_{R,V}(r,v)&=\phi(rv)\phi(v)|v|
+                =\frac{|v|}{2\pi}e^{-(1+r^2)v^2/2},\\
+  f_R(r)&=\frac1{2\pi}\int_{-\infty}^\infty |v|e^{-(1+r^2)v^2/2}\,dv\\
+        &=\frac1{\pi}\int_0^\infty v e^{-(1+r^2)v^2/2}\,dv.
+\end{align*}
+On the positive half-axis, let $w=(1+r^2)v^2/2$. Then:
+\begin{align*}
+  dw&=(1+r^2)v\,dv,\qquad 0<w<\infty,\\
+  f_R(r)&=\frac{1}{\pi(1+r^2)}\int_0^\infty e^{-w}\,dw\\
+        &=\frac{1}{\pi(1+r^2)}=f_{C(0,1)}(r),\qquad r\in\mathbb R.
+  \qedhere
+\end{align*}
+\end{proof}
+
+\clearpage
+
+\subsection{Normal Distribution}\label{dist:normal}
+Let $\mu\in\mathbb R$ and $\sigma>0$. If a random variable $X$ has density
+\[
+  f_X(x)=\frac{1}{\sigma\sqrt{2\pi}}
+    \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),
+  \qquad -\infty<x<\infty,
+\]
+then $X$ is said to have a \newterm{ch08normal}{normal distribution}{normal distribution}, written $X\sim N(\mu,\sigma^2)$.
+The second parameter $\sigma^2$ in the UDR notes is the variance, whereas APPL's \texttt{NormalRV} takes the two arguments $(\mu,\sigma)$.
+As shown in Figure~\ref{fig:ch08-normal-pdf}, the peak occurs at $\mu$ and has height $1/(\sigma\sqrt{2\pi})$. Holding $\sigma$ fixed and varying $\mu$ shifts the curve along the horizontal axis. Holding $\mu$ fixed and decreasing $\sigma$ raises the peak and draws the tails inward.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.1cm,y=4.6cm,font=\small]
+  \draw[->] (-3.8,0) -- (3.85,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,0.91) node[above] {$f_X(x)$};
+  \foreach \k in {-3,-2,-1,0,1,2,3}
+    \draw (\k,0) -- ++(0,-0.018) node[below] {$\k$};
+  \draw[semithick] plot[domain=-3.6:3.6, samples=120]
+    (\x,{exp(-\x*\x/2)/sqrt(2*pi)});
+  \draw[semithick,dashed] plot[domain=-3.6:3.6, samples=120]
+    (\x,{exp(-2*(\x-1)*(\x-1))/(0.5*sqrt(2*pi))});
+  \draw[semithick,densely dotted] plot[domain=-3.6:3.6, samples=120]
+    (\x,{exp(-(\x+0.5)*(\x+0.5)/4.5)/(1.5*sqrt(2*pi))});
+  \draw[semithick] (-3.6,0.84) -- ++(0.65,0) node[right] {$N(0,1)$};
+  \draw[semithick,dashed] (-3.6,0.73) -- ++(0.65,0) node[right] {$N(1,0.5^2)$};
+  \draw[semithick,densely dotted] (-3.6,0.62) -- ++(0.65,0) node[right] {$N(-0.5,1.5^2)$};
+\end{tikzpicture}
+\caption{Effects of location and scale on the normal density}\label{fig:ch08-normal-pdf}
+\end{figure}
+
+In his 1809 treatise on celestial orbits, Gauss studied how to determine orbital parameters from observations subject to error. For independent errors of equal precision, minimizing the sum of squares is equivalent to maximizing the likelihood under the Gaussian error law. Starting from a different problem, Laplace studied approximations to sums of many random terms in his 1810 paper and his 1812 \emph{Analytical Theory of Probability}. The former provides a model for measurements; the latter explains why many different errors can give rise to similar bell-shaped curves. By 1889, Galton was already using the word ``normal'' to describe this curve in \emph{Natural Inheritance}.\cite{ch08gauss1809,ch08laplace1810,ch08laplace1812,ch08galton1889}
+
+Standardizing the horizontal coordinate to $z=(x-\mu)/\sigma$ lets us compute areas under the curve using the distribution function $\Phi$ of the \distref{standard_normal}{standard normal distribution}. Since $dx=\sigma\,dz$, we have:
+\begin{align*}
+  \int_{-\infty}^\infty f_X(x)\,dx
+    &=\int_{-\infty}^\infty \frac{\phi(z)}{\sigma}\,\sigma\,dz=1,\\
+  F_X(x)&=\int_{-\infty}^x \frac1\sigma\phi\!\left(\frac{t-\mu}{\sigma}\right)\,dt
+    =\int_{-\infty}^{(x-\mu)/\sigma}\phi(z)\,dz
+    =\Phi\!\left(\frac{x-\mu}{\sigma}\right).
+\end{align*}
+Thus we may take $X=\mu+\sigma Z$, where $Z\sim N(0,1)$. Taking the constant factors outside the expectations yields two transforms:
+\begin{align*}
+  M_X(s)&=e^{\mu s}\mathbb E e^{\sigma sZ}
+         =e^{\mu s}M_Z(\sigma s)=e^{\mu s+\sigma^2s^2/2},\\
+  \varphi_X(u)&=e^{i\mu u}\mathbb E e^{i\sigma uZ}
+         =e^{i\mu u}\varphi_Z(\sigma u)=e^{i\mu u-\sigma^2u^2/2},
+         \qquad s,u\in\mathbb R.
+\end{align*}
+The log moment generating function $K_X=\log M_X$ is a quadratic polynomial. Evaluating its successive derivatives at zero gives all the cumulants:
+\begin{align*}
+  K_X'(s)&=\mu+\sigma^2s,\qquad K_X''(s)=\sigma^2,\\
+  \kappa_1&=\mu,\qquad \kappa_2=\sigma^2,\qquad \kappa_j=0\quad(j\ge3).
+\end{align*}
+The central moments can also be computed directly from the moments of $Z$. Since $X-\mathbb EX=\sigma Z$, we have:
+\begin{align*}
+  \mu_2&=\sigma^2\mathbb E Z^2=\sigma^2,\qquad
+  \mu_3=\sigma^3\mathbb E Z^3=0,\qquad \mu_4=\sigma^4\mathbb E Z^4=3\sigma^4,\\
+  g_1&=\mu_3/\sigma^3=0,\qquad \beta_2=\mu_4/\sigma^4=3,\qquad \gamma_2=0.
+\end{align*}
+
+Suppose we have $m\ge2$ independent and identically distributed observations $x_1,\ldots,x_m$, and write $v=\sigma^2$. What information from the sample suffices to estimate $\mu$ and $v$? Expanding the squared terms in the likelihood gives:
+\begin{align*}
+  T_1&=\sum_{i=1}^m x_i,\qquad T_2=\sum_{i=1}^m x_i^2,\\
+  \sum_{i=1}^m(x_i-\mu)^2&=T_2-2\mu T_1+m\mu^2,\\
+  L(\mu,v)&=(2\pi v)^{-m/2}e^{-m\mu^2/(2v)}
+             \exp\!\left(\frac{\mu}{v}T_1-\frac{1}{2v}T_2\right).
+\end{align*}
+By the factorization theorem, $(T_1,T_2)$ is sufficient, and the corresponding natural parameter is $(\mu/v,-1/(2v))$.
+Equating the first two sample moments to their theoretical counterparts and writing $A=\sum_{i=1}^m(x_i-\bar x)^2$ gives the method-of-moments estimates:
+\begin{align*}
+  \bar x&=\widehat\mu,\qquad T_2/m=\widehat\mu^2+\widehat v,\\
+  \widehat v&=T_2/m-\bar x^2=A/m.
+\end{align*}
+To find the maximum likelihood estimates, expand the sum of squares about the sample mean instead:
+\begin{align*}
+  \sum_{i=1}^m(x_i-\mu)^2&=A+m(\bar x-\mu)^2,\\
+  \ell(\mu,v)&=-\tfrac m2\log(2\pi v)-\frac{A+m(\bar x-\mu)^2}{2v},\\
+  \partial_\mu\ell&=\frac{m(\bar x-\mu)}{v},\qquad
+  \frac{d}{dv}\ell(\bar x,v)=\frac{A-mv}{2v^2}.
+\end{align*}
+For fixed $v$, the unique maximum occurs at $\mu=\bar x$. If $A>0$, the last derivative changes from positive to negative across $v=A/m$, so the maximum likelihood estimate is also $(\bar x,A/m)$, with $\widehat\sigma=\sqrt{A/m}$. If all observations are equal, the moment equations give $v=0$, which lies outside the parameter space, while $\ell(\bar x,v)$ tends to infinity as $v\downarrow0$.
+
+The expectation of $\bar X$ is $\mu$, and its variance is $v/m$. Applying the expansion of $A$ to the random sample reveals the bias of the variance estimate:
+\begin{align*}
+  \mathbb EA&=\sum_{i=1}^m\mathbb E(X_i-\mu)^2-m\mathbb E(\bar X-\mu)^2
+              =mv-m(v/m)=(m-1)v,\\
+  \mathbb E(A/m)&=\frac{m-1}{m}v,\qquad
+  \mathbb ES^2=v,\quad S^2=\frac{A}{m-1}.
+\end{align*}
+
+UDR uses \badgeref{NormalL}{\badgetag{L}} to indicate that the normal family is closed under linear combinations of independent variables.
+
+\begin{proposition}[Property L: Closure under linear combinations of independent variables]
+\refstepcounter{udrbadge}\label{badge:NormalL}
+Let $X_i\sim N(\mu_i,\sigma_i^2)$ be mutually independent, and let the real coefficients $a_i$ not all be zero. Then $\sum a_iX_i\sim N(\sum a_i\mu_i,\sum a_i^2\sigma_i^2)$.
+\end{proposition}
+\begin{proof}
+Write $Y=\sum_i a_iX_i$, $b=\sum_i a_i\mu_i$, and $v=\sum_i a_i^2\sigma_i^2$. By independence:
+\begin{align*}
+  M_Y(s)&=\mathbb E\prod_i e^{sa_iX_i}=\prod_i M_{X_i}(a_is)\\
+        &=\prod_i\exp\!\left(a_i\mu_i s+\tfrac12 a_i^2\sigma_i^2s^2\right)\\
+        &=\exp(bs+vs^2/2)=M_{N(b,v)}(s).
+\end{align*}
+At least one $a_i$ is nonzero, so $v>0$. The two moment generating functions agree in a neighborhood of the origin, so $Y\sim N(b,v)$. If all the coefficients are zero, then $Y$ is identically zero.
+\end{proof}
+
+\par\medskip\Needspace{9.8cm}
+\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=1.22cm,y=1.28cm,box/.style={text width=3.95cm,align=center,font=\footnotesize,minimum height=1.0cm,inner sep=3pt,execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}}]
+  \node[udrcenter,box,minimum height=1.9cm] (hub) at (0,0) {Normal distribution\\[-1pt]$N(\mu,\sigma^2)$};
+  \node[udrnode,box] (inbeta) at (-5,3.5)
+    {\distref{beta}{Beta distribution}\\[-1pt]$\mathrm{Beta}(b,b)$};
+  \draw[udrin,udrlimit] (inbeta.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.75cm]hub.west); % BetaNormal
+  \node[udrnode,box] (inbinomial) at (-5,2.1)
+    {\distref{binomial}{Binomial distribution}\\[-1pt]$\mathrm{Bin}(n,p)$};
+  \draw[udrin,udrlimit] (inbinomial.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.45cm]hub.west); % BinomialNormal
+  \node[udrnode,box] (ingamma) at (-5,0.7)
+    {\distref{gamma}{Gamma distribution}\\[-1pt]$G(\beta,\alpha)$};
+  \draw[udrin,udrlimit] (ingamma.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.15cm]hub.west); % GammaNormal1
+  \node[udrnode,box] (inpascal) at (-5,-0.7)
+    {\distref{pascal}{Pascal distribution}\\[-1pt]$\mathrm{Pascal}(n,p)$};
+  \draw[udrin,udrlimit] (inpascal.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.15cm]hub.west); % PascalNormal
+  \node[udrnode,box] (inpoisson) at (-5,-2.1)
+    {\distref{poisson}{Poisson distribution}\\[-1pt]$\mathrm{Pois}(\lambda)$};
+  \draw[udrin,udrlimit] (inpoisson.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.45cm]hub.west); % PoissonNormal
+  \node[udrnode,box] (instandardnormal) at (-5,-3.5)
+    {\distref{standard_normal}{Standard normal distribution}\\[-1pt]$N(0,1)$};
+  \draw[udrin,udrtrans] (instandardnormal.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.75cm]hub.west); % StandardnormalNormal
+  \node[udrnode,box] (outchisquare) at (5,2.8)
+    {\distref{chi_square}{Chi-square distribution}\\[-1pt]$\chi^2(n)$};
+  \draw[udrout,udrtrans] ([yshift=0.75cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outchisquare.west); % NormalChisquare
+  \node[udrnode,box] (outgammanormal) at (5,1.4)
+    {\distref{gamma_normal}{Normal-gamma distribution}\\[-1pt]$(\Theta,\Lambda)$};
+  \draw[udrout,udrbayes] ([yshift=0.45cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outgammanormal.west); % NormalGammanormal
+  \node[udrnode,box] (outlognormal) at (5,0)
+    {\distref{log_normal}{Lognormal distribution}\\[-1pt]$\mathrm{LN}(\alpha,\beta)$};
+  \draw[udrout,udrtrans] ([yshift=0.15cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outlognormal.west); % NormalLognormal
+  \node[udrnode,box] (outnoncentralchisquare) at (5,-1.4)
+    {\distref{noncentral_chi_square}{Noncentral chi-square distribution}\\[-1pt]$\chi^2_n(\delta)$};
+  \draw[udrout,udrtrans] ([yshift=-0.15cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outnoncentralchisquare.west); % NormalNoncentralchisquare
+  \node[udrnode,box] (outstandardnormal) at (5,-2.8)
+    {\distref{standard_normal}{Standard normal distribution}\\[-1pt]$N(0,1)$};
+  \draw[udrout,udrtrans] ([yshift=-0.45cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.15cm]outstandardnormal.west); % NormalStandardnormalB
+  \draw[udrout,udrspecial] ([yshift=-0.75cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.15cm]outstandardnormal.west); % NormalStandardnormalT
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Relationship Notes & Type & Conditions and Conclusion \\ \midrule
+1 & \distref{beta}{Beta distribution}\newline $\mathrm{Beta}(b,b)$
+  & \edgeref{BetaNormal}{\texttt{\scriptsize BetaNormal}}
+  & Limiting & If $X\sim\mathrm{Beta}(b,b)$, then $2\sqrt{2b+1}(X-1/2)\Rightarrow Z$ as $b\to\infty$. \\
+2 & \distref{binomial}{Binomial distribution}\newline $\mathrm{Bin}(n,p)$
+  & \edgeref{BinomialNormal}{\texttt{\scriptsize BinomialNormal}}
+  & Limiting & For fixed $0<p<1$, $(X-np)/\sqrt{np(1-p)}\Rightarrow Z$ as $n\to\infty$. \\
+3 & \distref{gamma}{Gamma distribution}\newline $G(\beta,\alpha)$
+  & \edgeref{GammaNormal1}{\texttt{\scriptsize GammaNormal1}}
+  & Limiting & With scale $\alpha$, as the shape $\beta\to\infty$, $(X-\alpha\beta)/(\alpha\sqrt\beta)\Rightarrow Z$. \\
+4 & \distref{pascal}{Pascal distribution}\newline $\mathrm{Pascal}(n,p)$
+  & \edgeref{PascalNormal}{\texttt{\scriptsize PascalNormal}}
+  & Limiting & For fixed $p$, the failure count, centered at $n(1-p)/p$ and divided by $\sqrt{n(1-p)}/p$, converges in distribution to $Z$ as $n\to\infty$. \\
+5 & \distref{poisson}{Poisson distribution}\newline $\mathrm{Pois}(\lambda)$
+  & \edgeref{PoissonNormal}{\texttt{\scriptsize PoissonNormal}}
+  & Limiting & As $\lambda\to\infty$, $(X-\lambda)/\sqrt\lambda\Rightarrow Z$. \\
+6 & \distref{standard_normal}{Standard normal distribution}\newline $N(0,1)$
+  & \edgeref{StandardnormalNormal}{\texttt{\scriptsize Standardnormal\allowbreak Normal}}
+  & Transformation & $\mu+\sigma Z\sim N(\mu,\sigma^2)$, with $\sigma>0$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+In the table, $Z\sim N(0,1)$. (Note. The Pascal relationship notes use the total number of trials needed to reach the $n$th success, with mean $n/p$. The distribution notes count failures starting at zero, so $n$ must be subtracted. The explanatory page on the original site also points out this difference.)
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Relationship Notes & Type & Conditions and Conclusion \\ \midrule
+1 & \distref{chi_square}{Chi-square distribution}\newline $\chi^2(n)$
+  & \edgeref{NormalChisquare}{\texttt{\scriptsize Normal\allowbreak Chisquare}}
+  & Transformation & If the $X_i\sim N(\mu,\sigma^2)$ are independent, then $\sum_{i=1}^n (X_i-\mu)^2/\sigma^2\sim\chi^2(n)$. \\
+2 & \distref{gamma_normal}{Normal-gamma distribution}\newline $(\Theta,\Lambda)$
+  & \edgeref{NormalGammanormal}{\texttt{\scriptsize Normal\allowbreak Gammanormal}}
+  & Bayesian & If $\Lambda\sim\mathrm{Ga}(a,b)$ and $\Theta\mid\Lambda\sim N(h,1/(\kappa\Lambda))$, updating with a normal sample leaves the posterior in the same family. \\
+3 & \distref{log_normal}{Lognormal distribution}\newline $\mathrm{LN}(\alpha,\beta)$
+  & \edgeref{NormalLognormal}{\texttt{\scriptsize Normal\allowbreak Lognormal}}
+  & Transformation & If $X\sim N(\mu,\sigma^2)$, then $e^X\sim\mathrm{LN}(e^\mu,\sigma)$. \\
+4 & \distref{noncentral_chi_square}{Noncentral chi-square distribution}\newline $\chi^2_n(\delta)$
+  & \edgeref{NormalNoncentralchisquare}{\texttt{\scriptsize Normal\allowbreak Noncentral\allowbreak chisquare}}
+  & Transformation & If the $Y_i\sim N(d_i,1)$ are independent, then $\sum_{i=1}^nY_i^2$ has a noncentral chi-square distribution with $n$ degrees of freedom and noncentrality parameter $\sum_i d_i^2$. \\
+5 & \distref{standard_normal}{Standard normal distribution}\newline $N(0,1)$
+  & \edgeref{NormalStandardnormalB}{\texttt{\scriptsize Normal\allowbreak StandardnormalB}}
+  & Transformation & If $X\sim N(\mu,\sigma^2)$, then $(X-\mu)/\sigma\sim N(0,1)$. \\
+6 & \distref{standard_normal}{Standard normal distribution}\newline $N(0,1)$
+  & \edgeref{NormalStandardnormalT}{\texttt{\scriptsize Normal\allowbreak StandardnormalT}}
+  & Special case & Setting $\mu=0$ and $\sigma^2=1$ gives $N(0,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[Outgoing edge 1: Sum of squares about a known center]
+\refstepcounter{udredge}\label{edge:NormalChisquare}
+If the $X_i$ are independent and all have distribution $N(\mu,\sigma^2)$, then $\sum_{i=1}^n (X_i-\mu)^2/\sigma^2\sim\chi^2(n)$.
+\end{proposition}
+\begin{proof}
+Let $Z_i=(X_i-\mu)/\sigma$. The derivative of the inverse transformation $x_i=\mu+\sigma z_i$ is $\sigma$, so:
+\begin{align*}
+  f_{Z_i}(z)&=\sigma f_{X_i}(\mu+\sigma z)=\phi(z),\\
+  f_{Z_1,\ldots,Z_n}(z_1,\ldots,z_n)&=\prod_{i=1}^n\sigma f_{X_i}(\mu+\sigma z_i)
+                                  =\prod_{i=1}^n\phi(z_i).
+\end{align*}
+The $Z_i$ remain independent. Let $S=\sum_i Z_i^2$. For $s<1/2$, the substitution $t=\sqrt{1-2s}\,z$ gives:
+\begin{align*}
+  M_{Z_i^2}(s)&=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-(1-2s)z^2/2}\,dz
+               =\frac1{\sqrt{1-2s}}\int_{-\infty}^\infty\phi(t)\,dt,\\
+  M_S(s)&=\prod_{i=1}^n M_{Z_i^2}(s)=(1-2s)^{-n/2}=M_{\chi^2(n)}(s).
+\end{align*}
+By uniqueness of moment generating functions, $S\sim\chi^2(n)$.
+(Note. Pages 1--2 of \texttt{NormalChisquare.pdf} define $V_i=Y_i^2$, but later square $V_i$ again. The correct statement is $V_i\sim\chi^2(1)$, so the sum is $\sum_i V_i$.)
+\end{proof}
+
+\begin{proposition}[Outgoing edge 2: Normal likelihood and normal-gamma conjugate updating]
+\refstepcounter{udredge}\label{edge:NormalGammanormal}
+Let $\Theta$ be the unknown mean and $\Lambda=1/\sigma^2$ the unknown precision. First take $\Lambda\sim\mathrm{Ga}(a,b)$ (shape $a>0$, rate $b>0$), then take $\Theta\mid\Lambda=\lambda\sim N(h,1/(\kappa\lambda))$, where $h\in\mathbb R$ and $\kappa>0$.
+If, conditional on the parameters, the $X_i$ are independent and all have distribution $N(\Theta,1/\Lambda)$, then the posterior belongs to the same joint family.
+\end{proposition}
+\begin{proof}
+By the conditional factorization theorem~\ref{thm:ch01-compound}, first multiply the density of the precision by the conditional density of the mean given the precision. Ignoring factors that do not depend on $(\theta,\lambda)$, the prior and likelihood are, respectively:
+\begin{align*}
+  p(\theta,\lambda)&\propto
+    \lambda^{a-1}e^{-b\lambda}\sqrt{\lambda}\,
+    e^{-\kappa\lambda(\theta-h)^2/2},\\
+  L(\theta,\lambda)&\propto\lambda^{m/2}
+    \exp\!\left(-\tfrac{\lambda}{2}\sum_{i=1}^m(x_i-\theta)^2\right).
+\end{align*}
+In the product, all terms involving $\theta$ lie in the sum of squares in the exponent. Write $\kappa'=\kappa+m$, $h'=(\kappa h+m\bar x)/\kappa'$, and $A=\sum_i(x_i-\bar x)^2$. Expand the sample sum of squares about $\bar x$, then complete the square in $\theta$:
+\begin{align*}
+  \sum_i(x_i-\theta)^2&=A+m(\theta-\bar x)^2,\\
+  \kappa(\theta-h)^2+m(\theta-\bar x)^2
+    &=\kappa'(\theta-h')^2+\frac{\kappa m}{\kappa'}(\bar x-h)^2,\\
+  a'&=a+m/2,\qquad b'=b+\frac A2+\frac{\kappa m}{2\kappa'}(\bar x-h)^2.
+\end{align*}
+The joint posterior thus factors again into a gamma factor and a conditional normal factor:
+\begin{align*}
+  p(\theta,\lambda\mid x)&\propto
+    \lambda^{a'-1}e^{-b'\lambda}\sqrt{\lambda}\,
+    e^{-\kappa'\lambda(\theta-h')^2/2},\\
+  \Lambda\mid x&\sim\mathrm{Ga}(a',b'),\qquad
+  \Theta\mid\Lambda=\lambda,x\sim N\!\left(h',1/(\kappa'\lambda)\right).
+\end{align*}
+Finally, we can integrate out the precision. Writing $d=b'+\kappa'(\theta-h')^2/2$ and restoring the normalizing constants of the two densities gives:
+\begin{align*}
+  \int_0^\infty\lambda^{a'-1/2}e^{-d\lambda}\,d\lambda
+    &=d^{-a'-1/2}\Gamma(a'+1/2),\\
+  p(\theta\mid x)&=\frac{\Gamma(a'+1/2)}{\Gamma(a')}
+    \sqrt{\frac{\kappa'}{2\pi b'}}
+    \left(1+\frac{\kappa'(\theta-h')^2}{2b'}\right)^{-a'-1/2},\\
+  \frac{\Theta-h'}{\sqrt{b'/(\kappa'a')}}\ \bigg|\ x&\sim t(2a').
+\end{align*}
+The original site marks this edge as unfinished; page 112 of the cited handbook actually gives the joint prior for $(\mu,\sigma)$. For the Jacobian relating the two coordinate systems, see the section on the \distref{gamma_normal}{normal-gamma distribution}.\cite{ch08forbes2011}
+\end{proof}
+
+\begin{proposition}[Outgoing edge 3: Exponentiation]
+\refstepcounter{udredge}\label{edge:NormalLognormal}
+If $X\sim N(\mu,\sigma^2)$, then $Y=e^X$ has a lognormal distribution with parameters $(e^\mu,\sigma)$ in the original site's parameterization.
+\end{proposition}
+\begin{proof}
+The exponential function is strictly increasing. For $y\le0$, $F_Y(y)=0$. For $y>0$, taking logarithms and then differentiating gives the following, in agreement with the change-of-variable formula in Theorem~\ref{thm:ch01-monotone}:
+\begin{align*}
+  F_Y(y)&=\Pr(X\le\log y)=\Phi\!\left(\frac{\log y-\mu}{\sigma}\right),\\
+  f_Y(y)&=\frac{1}{y\sigma}\phi\!\left(\frac{\log y-\mu}{\sigma}\right)\\
+        &=\frac{1}{y\beta}\phi\!\left(\frac{\log(y/\alpha)}{\beta}\right),
+          \qquad \alpha=e^\mu,\quad \beta=\sigma.
+\end{align*}
+This is precisely the lognormal density in the original site's parameterization $(\alpha,\beta)$.
+\end{proof}
+
+\begin{proposition}[Outgoing edge 4: Sums of squares with nonzero means and Poisson mixtures]
+\refstepcounter{udredge}\label{edge:NormalNoncentralchisquare}
+If the $Y_i\sim N(d_i,1)$ are independent, let $\delta=\sum_{i=1}^n d_i^2$. Then $Q=\sum_iY_i^2$ has the distribution denoted by $\mathrm{noncentral\ chisquare}(\delta,n)$ on the original site. In the identically distributed case $X_i\sim N(\mu,\sigma^2)$ treated on the original site, take $Y_i=X_i/\sigma$, so $\delta=n\mu^2/\sigma^2$.
+\end{proposition}
+\begin{proof}
+First find the moment generating function of the square of one component. Take $s<1/2$, write $c=1-2s$, and complete the square in the exponent:
+\begin{align*}
+  sy^2-\tfrac12(y-d_i)^2&=-\tfrac c2(y-d_i/c)^2+sd_i^2/c,\\
+  M_{Y_i^2}(s)&=\frac{e^{sd_i^2/c}}{\sqrt{2\pi}}
+        \int_{-\infty}^\infty e^{-c(y-d_i/c)^2/2}\,dy
+        =c^{-1/2}e^{sd_i^2/c}.
+\end{align*}
+Independence allows us to multiply the moment generating functions of the components. Using $s/c=(1/c-1)/2$, expand the exponential involving the noncentrality parameter:
+\begin{align*}
+  M_Q(s)&=\prod_i M_{Y_i^2}(s)=c^{-n/2}e^{s\delta/c}\\
+        &=c^{-n/2}e^{-\delta/2}\exp[\delta/(2c)]\\
+        &=\sum_{k=0}^\infty w_k\,c^{-n/2-k},\qquad
+          w_k=e^{-\delta/2}\frac{(\delta/2)^k}{k!}.
+\end{align*}
+The $w_k$ are Poisson probabilities with mean $\delta/2$, and $c^{-n/2-k}$ is the moment generating function of $\chi^2(n+2k)$. The terms are nonnegative and can be integrated term by term. Since $\sum_k w_k=1$, the corresponding mixture density integrates to one, and its moment generating function equals $M_Q$ in a neighborhood of zero. By uniqueness:
+\begin{align*}
+  f_Q(q)&=\sum_{k=0}^\infty w_k f_{\chi^2(n+2k)}(q)\\
+        &=\sum_{k=0}^\infty w_k\,
+          \frac{q^{n/2+k-1}e^{-q/2}}{2^{n/2+k}\Gamma(n/2+k)},\qquad q>0.
+\end{align*}
+This is the noncentral chi-square density. When $\delta=0$, all the weight is at $k=0$, recovering the central chi-square density. Note that the factor $1/2$ in the Poisson mixing mean is not part of the noncentrality parameter $\delta$.
+\end{proof}
+
+\begin{proposition}[Outgoing edge 5: Affine standardization for edge B]
+\refstepcounter{udredge}\label{edge:NormalStandardnormalB}
+For any $\mu\in\mathbb R,\sigma>0$, if $X\sim N(\mu,\sigma^2)$, then $(X-\mu)/\sigma\sim N(0,1)$.
+\end{proposition}
+\begin{proof}
+Let $Y=(X-\mu)/\sigma$. Since $\sigma>0$, the direction of the inequality is preserved when solving $Y\le z$:
+\begin{align*}
+  F_Y(z)&=\Pr(X\le\mu+\sigma z)=F_X(\mu+\sigma z)\\
+        &=\Phi\!\left(\frac{\mu+\sigma z-\mu}{\sigma}\right)=\Phi(z),
+          \qquad z\in\mathbb R,\\
+  f_Y(z)&=\Phi'(z)=\phi(z).
+\end{align*}
+(Note. Page 1 of \texttt{NormalStandardnormalB.pdf} incorrectly gives the range as $y>0$. As $x$ ranges over the real line, $y=(x-\mu)/\sigma$ also ranges over the entire real line.)
+\end{proof}
+
+\begin{proposition}[Outgoing edge 6: Fixing the parameters for edge T]
+\refstepcounter{udredge}\label{edge:NormalStandardnormalT}
+The member of the normal family with $\mu=0,\sigma^2=1$ is the standard normal distribution.
+\end{proposition}
+\begin{proof}
+Leave the random variable $X$ unchanged and set the parameters in its density. From $\sigma^2=1$ and $\sigma>0$ we get $\sigma=1$, so:
+\begin{align*}
+  f_X(x)&=\frac1{\sigma}\phi\!\left(\frac{x-\mu}{\sigma}\right)
+          =\phi\!\left(\frac{x-0}{1}\right)=\phi(x),\\
+  F_X(x)&=\int_{-\infty}^x f_X(t)\,dt=\int_{-\infty}^x\phi(t)\,dt=\Phi(x).
+  \qedhere
+\end{align*}
+\end{proof}
+
+\clearpage
+
+\subsection{Chi-square distribution}\label{dist:chi_square}
+Let $n>0$ be the degrees of freedom, and write $a=n/2$. If a random variable $Q$ has density
+\[
+  f_Q(q)=\frac{q^{a-1}e^{-q/2}}{2^a\Gamma(a)},\qquad q>0,
+\]
+on the positive half-line and zero density on the negative half-line, then $Q$ is said to have a \newterm{ch08chisquare}{chi-square distribution}{chi-square distribution}, denoted by $Q\sim\chi^2(n)$ or $\chi_n^2$. Its support is $[0,\infty)$. When $n$ is a positive integer, $Q$ can be obtained by summing the squares of $n$ independent standard normal variables. In Figure~\ref{fig:ch08-chisquare-pdf}, the density for two degrees of freedom decreases from the origin. For the other three degrees of freedom shown, the densities first rise and then fall, with peaks at $q=2,4,6$, respectively.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.55cm,y=7.5cm,font=\small]
+  \draw[->] (0,0) -- (18.8,0) node[right] {$q$};
+  \draw[->] (0,0) -- (0,0.56) node[above] {$f_Q(q)$};
+  \foreach \k in {0,2,4,6,8,10,12,14,16,18}
+    \draw (\k,0) -- ++(0,-0.012) node[below] {$\k$};
+  \draw[semithick] plot[domain=0:18, samples=120] (\x,{0.5*exp(-\x/2)});
+  \draw[semithick,dashed] plot[domain=0:18, samples=120] (\x,{0.25*\x*exp(-\x/2)});
+  \draw[semithick,densely dotted] plot[domain=0:18, samples=120] (\x,{\x*\x*exp(-\x/2)/16});
+  \draw[semithick,dash dot] plot[domain=0:18, samples=120] (\x,{\x*\x*\x*exp(-\x/2)/96});
+  \draw[semithick] (12,0.48) -- ++(1.5,0) node[right] {$n=2$};
+  \draw[semithick,dashed] (12,0.42) -- ++(1.5,0) node[right] {$n=4$};
+  \draw[semithick,densely dotted] (12,0.36) -- ++(1.5,0) node[right] {$n=6$};
+  \draw[semithick,dash dot] (12,0.30) -- ++(1.5,0) node[right] {$n=8$};
+\end{tikzpicture}
+\caption{Chi-square densities for four choices of degrees of freedom}\label{fig:ch08-chisquare-pdf}
+\end{figure}
+
+In 1876, Helmert used sums of powers of observational errors to study dispersion and its sampling variability. In 1900, Pearson squared the difference between the observed and expected frequencies in each cell, divided each square by the expected frequency, and summed the results. He used this statistic to judge whether the discrepancies were consistent with random sampling. Today, both use the notation $\chi^2$. Normal residuals yield an exact distribution, whereas goodness-of-fit tests based on frequencies usually use a limiting distribution.\cite{ch08helmert1876,ch08pearson1900}
+
+Set $t=q/2$; the scale factor in the density cancels exactly. Write $P(a,z)=\Gamma(a)^{-1}\int_0^z t^{a-1}e^{-t}\,dt$ for the regularized lower incomplete gamma function. The total area and the area to the left of $q$ are thus given by:
+\begin{align*}
+  f_Q(q)\,dq&=\frac{(2t)^{a-1}e^{-t}}{2^a\Gamma(a)}\,2\,dt
+             =\frac{t^{a-1}e^{-t}}{\Gamma(a)}\,dt,\\
+  \int_0^\infty f_Q(q)\,dq&=\frac{\Gamma(a)}{\Gamma(a)}=1,\\
+  F_Q(q)&=\frac1{\Gamma(a)}\int_0^{q/2}t^{a-1}e^{-t}\,dt=P(a,q/2),\qquad q>0.
+\end{align*}
+For $q\le0$, $F_Q(q)=0$. To obtain the moment generating function, multiply by $e^{sq}$, which changes the exponential decay rate to $c=1/2-s$. If $s<1/2$, substituting $t=cq$ in the integral gives:
+\begin{align*}
+  M_Q(s)&=\frac{1}{2^a\Gamma(a)}\int_0^\infty q^{a-1}e^{-cq}\,dq\\
+        &=\frac{c^{-a}}{2^a\Gamma(a)}\int_0^\infty t^{a-1}e^{-t}\,dt
+          =(1-2s)^{-a}.
+\end{align*}
+For $s\ge1/2$, the tail integral diverges. For complex $z$, the integral converges absolutely and uniformly on compact subsets of the half-plane $\operatorname{Re}z<1/2$. The identity on the real axis therefore extends to this half-plane. Taking the principal branch gives:
+\begin{align*}
+  \mathbb E e^{zQ}&=\exp[-a\log(1-2z)],\\
+  \varphi_Q(u)&=\mathbb E e^{iuQ}=(1-2iu)^{-a},\qquad u\in\mathbb R.
+\end{align*}
+(Note. The original card repeats the restriction on the moment generating function after the characteristic function. On the real axis, $|e^{iuX}|=1$, so no such restriction applies.)
+
+Expanding the logarithm of the moment generating function in powers of $s$ and comparing coefficients of $s^j/j!$ gives:
+\begin{align*}
+  K_Q(s)&=-a\log(1-2s)=a\sum_{j=1}^\infty\frac{(2s)^j}{j},\qquad |s|<1/2,\\
+  \kappa_j&=a\,2^j(j-1)!,\qquad j\ge1,\\
+  \kappa_1&=n,\qquad \kappa_2=2n,\qquad \kappa_3=8n,\qquad \kappa_4=48n.
+\end{align*}
+The mean is $n$ and the variance is $2n$. Expanding the centered moment generating function through degree four shows that the fourth central moment also contains a term from the square of the variance:
+\begin{align*}
+  e^{K_Q(s)-ns}
+    &=1+\frac{\kappa_2}{2!}s^2+\frac{\kappa_3}{3!}s^3
+      +\frac{\kappa_4+3\kappa_2^2}{4!}s^4+O(s^5),\\
+  \mu_3&=8n,\qquad \mu_4=48n+3(2n)^2,\\
+  g_1&=\frac{8n}{(2n)^{3/2}}=\sqrt{8/n},\qquad
+  \beta_2=\frac{\mu_4}{(2n)^2}=3+\frac{12}{n},\qquad \gamma_2=\frac{12}{n}.
+\end{align*}
+
+The degrees of freedom are usually fixed by the experimental design. If $m$ independent observations $q_i>0$ come from the same chi-square distribution with unknown degrees of freedom, the first moment gives an unbiased method-of-moments estimator:
+\begin{align*}
+  \mathbb E Q&=n,\qquad \widehat n_{\rm MM}=\bar q,\\
+  \mathbb E\bar Q&=\frac1m\sum_{i=1}^m\mathbb E Q_i=n.
+\end{align*}
+To use the full likelihood information, write $T=\sum_{i=1}^m\log q_i$. Multiplying the densities of the observations and then taking logarithms gives:
+\begin{align*}
+  L(a)&=\frac{\exp(-\sum_i q_i/2)}{2^{ma}\Gamma(a)^m}\exp[(a-1)T],\\
+  \ell(a)&=(a-1)T-ma\log2-m\log\Gamma(a)-\tfrac12\sum_i q_i.
+\end{align*}
+By the factorization theorem, $T$ is sufficient for $a$ and hence for $n=2a$. Write $\psi=(\log\Gamma)'$ and $\psi_1=\psi'$. Then:
+\begin{align*}
+  \ell'(a)&=T-m\log2-m\psi(a),\\
+  \ell''(a)&=-m\psi_1(a)=-m\sum_{j=0}^\infty(a+j)^{-2}<0,\\
+  \psi(\widehat a)&=T/m-\log2,\qquad \widehat n_{\rm ML}=2\widehat a.
+\end{align*}
+As $a$ increases from zero to infinity, $\psi(a)$ increases from $-\infty$ to $+\infty$. The score equation therefore has a unique root, which can be found by bisection and is the global maximizer of the likelihood. If the degrees of freedom are restricted to positive integers, only the nearest feasible integers on either side of the continuous solution need to be compared. If the continuous solution is less than $1$, choose $1$.
+
+The UDR uses \badgeref{ChisquareC}{\badgetag{C}} to mark the property that the degrees of freedom add when independent chi-square variables are summed.
+
+\begin{proposition}[Property C: Convolution with different degrees of freedom]
+\refstepcounter{udrbadge}\label{badge:ChisquareC}
+The sum of independent $Q_i\sim\chi^2(n_i)$ has distribution $\chi^2(\sum_i n_i)$, where each $n_i>0$.
+\end{proposition}
+\begin{proof}
+Write $S=\sum_iQ_i$ and $\nu=\sum_i n_i$. For any $s<1/2$, independence gives:
+\begin{align*}
+  M_S(s)&=\mathbb E\prod_i e^{sQ_i}=\prod_i\mathbb E e^{sQ_i}\\
+        &=\prod_i(1-2s)^{-n_i/2}
+          =(1-2s)^{-\nu/2}=M_{\chi^2(\nu)}(s).
+\end{align*}
+This equality holds in a neighborhood of zero, so $S\sim\chi^2(\nu)$.
+\end{proof}
+
+\par\medskip\Needspace{12.6cm}
+\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=1.22cm,y=1.28cm,box/.style={text width=3.95cm,align=center,font=\footnotesize,minimum height=1.0cm,inner sep=3pt,execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}}]
+  \node[udrcenter,box,minimum height=3.4cm] (hub) at (0,0) {Chi-square\\[-1pt]$\chi^2(n)$};
+  \node[udrnode,box] (inerlang) at (-5,4.9)
+    {\distref{erlang}{Erlang}\\[-1pt]$\mathrm{Erlang}(\alpha,m)$};
+  \draw[udrin,udrtrans] ([yshift=0.15cm]inerlang.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=1.5cm]hub.west); % ErlangChisquareB
+  \draw[udrin,udrspecial] ([yshift=-0.15cm]inerlang.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=1.2cm]hub.west); % ErlangChisquareT
+  \node[udrnode,box] (inexponential) at (-5,3.5)
+    {\distref{exponential}{Exponential}\\[-1pt]$\mathrm{Exp}(\alpha)$};
+  \draw[udrin,udrtrans] ([yshift=0.15cm]inexponential.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.9cm]hub.west); % ExponentialChisquareB
+  \draw[udrin,udrspecial] ([yshift=-0.15cm]inexponential.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.6cm]hub.west); % ExponentialChisquareT
+  \node[udrnode,box] (inf) at (-5,2.1)
+    {\distref{f}{$F$}\\[-1pt]$F(n_1,n_2)$};
+  \draw[udrin,udrlimit] (inf.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=0.3cm]hub.west); % FChisquare
+  \node[udrnode,box] (ingamma) at (-5,0.7)
+    {\distref{gamma}{Gamma}\\[-1pt]$G(\beta,\alpha)$};
+  \draw[udrin,udrtrans] ([yshift=0.15cm]ingamma.east) .. controls +(.75,0) and +(-.75,0) .. (hub.west); % GammaChisquareB
+  \draw[udrin,udrspecial] ([yshift=-0.15cm]ingamma.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.3cm]hub.west); % GammaChisquareT
+  \node[udrnode,box] (ininversegaussian) at (-5,-0.7)
+    {\distref{inverse_gaussian}{Inverse Gaussian}\\[-1pt]$\mathrm{IG}(\mu,\lambda)$};
+  \draw[udrin,udrtrans] (ininversegaussian.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.6cm]hub.west); % InversegaussianChisquare
+  \node[udrnode,box] (innoncentralchisquare) at (-5,-2.1)
+    {\distref{noncentral_chi_square}{Noncentral chi-square}\\[-1pt]$\chi^2_n(\delta)$};
+  \draw[udrin,udrspecial] (innoncentralchisquare.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-0.9cm]hub.west); % NoncentralchisquareChisquare
+  \node[udrnode,box] (innormal) at (-5,-3.5)
+    {\distref{normal}{Normal}\\[-1pt]$N(\mu,\sigma^2)$};
+  \draw[udrin,udrtrans] (innormal.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-1.2cm]hub.west); % NormalChisquare
+  \node[udrnode,box] (instandardnormal) at (-5,-4.9)
+    {\distref{standard_normal}{Standard normal}\\[-1pt]$N(0,1)$};
+  \draw[udrin,udrtrans] (instandardnormal.east) .. controls +(.75,0) and +(-.75,0) .. ([yshift=-1.5cm]hub.west); % StandardnormalChisquare
+  \node[udrnode,box] (outchi) at (5,2.1)
+    {\distref{chi}{Chi}\\[-1pt]$\chi(n)$};
+  \draw[udrout,udrtrans] ([yshift=0.75cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outchi.west); % ChisquareChi
+  \node[udrnode,box] (outerlang) at (5,0.7)
+    {\distref{erlang}{Erlang}\\[-1pt]$\mathrm{Erlang}(\alpha,m)$};
+  \draw[udrout,udrspecial] ([yshift=0.25cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outerlang.west); % ChisquareErlang
+  \node[udrnode,box] (outexponential) at (5,-0.7)
+    {\distref{exponential}{Exponential}\\[-1pt]$\mathrm{Exp}(\alpha)$};
+  \draw[udrout,udrspecial] ([yshift=-0.25cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outexponential.west); % ChisquareExponential
+  \node[udrnode,box] (outf) at (5,-2.1)
+    {\distref{f}{$F$}\\[-1pt]$F(n_1,n_2)$};
+  \draw[udrout,udrtrans] ([yshift=-0.75cm]hub.east) .. controls +(.75,0) and +(-.75,0) .. (outf.west); % ChisquareF
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.05}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Relationship notes & Type & Conditions and conclusion \\ \midrule
+1 & \distref{erlang}{Erlang distribution}\newline $\mathrm{Erlang}(\alpha,m)$
+  & \edgeref{ErlangChisquareB}{\texttt{\scriptsize Erlang\allowbreak ChisquareB}}
+  & Transformation & If $X\sim\mathrm{Erlang}(\alpha,m)$, then $2X/\alpha\sim\chi^2(2m)$. \\
+2 & \distref{erlang}{Erlang distribution}\newline $\mathrm{Erlang}(\alpha,m)$
+  & \edgeref{ErlangChisquareT}{\texttt{\scriptsize Erlang\allowbreak ChisquareT}}
+  & Special case & Scale $\alpha=2$ and integer shape $m$ give $\chi^2(2m)$. \\
+3 & \distref{exponential}{Exponential distribution}\newline $\mathrm{Exp}(\alpha)$
+  & \edgeref{ExponentialChisquareB}{\texttt{\scriptsize Exponential\allowbreak ChisquareB}}
+  & Transformation & For independent variables with common mean $\alpha$, $(2/\alpha)\sum_{i=1}^mX_i\sim\chi^2(2m)$. \\
+4 & \distref{exponential}{Exponential distribution}\newline $\mathrm{Exp}(\alpha)$
+  & \edgeref{ExponentialChisquareT}{\texttt{\scriptsize Exponential\allowbreak ChisquareT}}
+  & Special case & For mean $\alpha=2$, $X\sim\chi^2(2)$ (the scale-two special case). \\
+5 & \distref{f}{$F$ distribution}\newline $F(n_1,n_2)$
+  & \edgeref{FChisquare}{\texttt{\scriptsize FChisquare}}
+  & Limiting & If $X\sim F(n_1,n_2)$, then with $n_1$ fixed, $n_1X\Rightarrow\chi^2(n_1)$ as $n_2\to\infty$. \\
+6 & \distref{gamma}{Gamma distribution}\newline $G(\beta,\alpha)$
+  & \edgeref{GammaChisquareB}{\texttt{\scriptsize Gamma\allowbreak ChisquareB}}
+  & Transformation & For shape $\beta$ and scale $\alpha$, $2X/\alpha\sim\chi^2(2\beta)$. \\
+7 & \distref{gamma}{Gamma distribution}\newline $G(\beta,\alpha)$
+  & \edgeref{GammaChisquareT}{\texttt{\scriptsize Gamma\allowbreak ChisquareT}}
+  & Special case & Setting $\alpha=2$ and $\beta=n/2$ gives $\chi^2(n)$. \\
+8 & \distref{inverse_gaussian}{Inverse Gaussian distribution}\newline $\mathrm{IG}(\mu,\lambda)$
+  & \edgeref{InversegaussianChisquare}{\texttt{\scriptsize Inversegaussian\allowbreak Chisquare}}
+  & Transformation & If $X\sim\mathrm{IG}(\mu,\lambda)$, then $\lambda(X-\mu)^2/(\mu^2X)\sim\chi^2(1)$. \\
+9 & \distref{noncentral_chi_square}{Noncentral chi-square distribution}\newline $\chi^2_n(\delta)$
+  & \edgeref{NoncentralchisquareChisquare}{\texttt{\scriptsize Noncentral\allowbreak chisquare\allowbreak Chisquare}}
+  & Special case & Set the noncentrality parameter to $\delta=0$ and retain the degrees of freedom $n$. \\
+10 & \distref{normal}{Normal distribution}\newline $N(\mu,\sigma^2)$
+  & \edgeref{NormalChisquare}{\texttt{\scriptsize Normal\allowbreak Chisquare}}
+  & Transformation & For independent and identically distributed variables with known $\mu,\sigma$, $\sum_{i=1}^n (X_i-\mu)^2/\sigma^2\sim\chi^2(n)$. \\
+11 & \distref{standard_normal}{Standard normal distribution}\newline $N(0,1)$
+  & \edgeref{StandardnormalChisquare}{\texttt{\scriptsize Standardnormal\allowbreak Chisquare}}
+  & Transformation & For independent $Z_i\sim N(0,1)$, $\sum_{i=1}^n Z_i^2\sim\chi^2(n)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+Each pair of parallel arrows gives two statements. The solid arrows allow any scale to be chosen and then rescaled; for an exponential sample, the observations can also be summed before rescaling. The dotted arrows specify the scale directly. The exponential special case can also be checked directly from the \edgeref{ChisquareExponential}{chi-square density with two degrees of freedom}.
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Relationship notes & Type & Conditions and conclusion \\ \midrule
+1 & \distref{chi}{Chi distribution}\newline $\chi(n)$
+  & \edgeref{ChisquareChi}{\texttt{\scriptsize ChisquareChi}}
+  & Transformation & If $Q\sim\chi^2(n)$, then $\sqrt Q\sim\chi(n)$. \\
+2 & \distref{erlang}{Erlang distribution}\newline $\mathrm{Erlang}(\alpha,m)$
+  & \edgeref{ChisquareErlang}{\texttt{\scriptsize Chisquare\allowbreak Erlang}}
+  & Special case & For a positive integer $m$, $\chi^2(2m)$ is the Erlang distribution with scale $2$ and shape $m$. \\
+3 & \distref{exponential}{Exponential distribution}\newline $\mathrm{Exp}(\alpha)$
+  & \edgeref{ChisquareExponential}{\texttt{\scriptsize Chisquare\allowbreak Exponential}}
+  & Special case & $\chi^2(2)$ is the exponential distribution with mean $2$. \\
+4 & \distref{f}{$F$ distribution}\newline $F(n_1,n_2)$
+  & \edgeref{ChisquareF}{\texttt{\scriptsize ChisquareF}}
+  & Transformation & For independent $Q_j\sim\chi^2(n_j)$, $(Q_1/n_1)/(Q_2/n_2)\sim F(n_1,n_2)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[Outgoing edge 1: Recovering length from squared length]
+\refstepcounter{udredge}\label{edge:ChisquareChi}
+If $Q\sim\chi^2(n)$, then $\sqrt Q$ has the $\chi(n)$ density.
+\end{proposition}
+\begin{proof}
+Write $R=\sqrt Q$ and let $a=n/2$. Since $Q$ has no probability mass at the origin, $F_R(0)=0$. The squaring function is strictly increasing for $r>0$, so:
+\begin{align*}
+  F_R(r)&=\Pr(Q\le r^2)=F_Q(r^2),\\
+  f_R(r)&=2r f_Q(r^2)
+         =2r\,\frac{(r^2)^{a-1}e^{-r^2/2}}{2^a\Gamma(a)}\\
+        &=\frac{2^{1-a}r^{n-1}e^{-r^2/2}}{\Gamma(a)}
+         =f_{\chi(n)}(r).
+  \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[Outgoing edge 2: Even degrees of freedom]
+\refstepcounter{udredge}\label{edge:ChisquareErlang}
+For a positive integer $m$, $\chi^2(2m)$ is the same as $\mathrm{Erlang}(2,m)$ on the original site.
+\end{proposition}
+\begin{proof}
+Take $n=2m$, so that $a=m$ is a positive integer. Repeated application of the gamma function recurrence, followed by substitution into the density, gives:
+\begin{align*}
+  \Gamma(m)&=(m-1)!\,\Gamma(1)=(m-1)!,\\
+  f_{\chi^2(2m)}(x)&=\frac{x^{m-1}e^{-x/2}}{2^m\Gamma(m)}
+     =\frac{(x/2)^{m-1}e^{-x/2}}{2(m-1)!},\qquad x>0.
+\end{align*}
+This is the density of the \distref{erlang}{Erlang distribution} with shape $m$ and scale $2$, corresponding to rate $1/2$.
+\end{proof}
+
+\begin{proposition}[Outgoing edge 3: Two degrees of freedom]
+\refstepcounter{udredge}\label{edge:ChisquareExponential}
+The distribution $\chi^2(2)$ is the same as the \distref{exponential}{exponential distribution} with mean parameter $\alpha=2$.
+\end{proposition}
+\begin{proof}
+Let $n=2$, so that $a=1$ and $\Gamma(1)=1$. For $x>0$, the density and its right-tail integral give:
+\begin{align*}
+  f_Q(x)&=\frac{x^0e^{-x/2}}{2\Gamma(1)}=\tfrac12 e^{-x/2},\\
+  \Pr(Q>x)&=\int_x^\infty\tfrac12 e^{-t/2}\,dt
+             =[-e^{-t/2}]_x^\infty=e^{-x/2},\\
+  \mathbb E Q&=\int_0^\infty e^{-x/2}\,dx=2.
+\end{align*}
+This gives rate $1/2$ and the mean parameter $2$ used on the original site.
+\end{proof}
+
+\begin{proposition}[Outgoing edge 4: Ratio of normalized independent chi-square variables]
+\refstepcounter{udredge}\label{edge:ChisquareF}
+Let $U\sim\chi^2(n_1)$ and $V\sim\chi^2(n_2)$ be independent. Dividing each by its degrees of freedom gives the ratio:
+\begin{align*}
+ R=\frac{U/n_1}{V/n_2}&\sim F(n_1,n_2).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Let $a=n_1/2$, $b=n_2/2$, and $c=n_1/n_2$. Retain the denominator variable $V$ and change variables from $(U,V)$ to $(R,V)$ in the positive quadrant. The inverse transformation and its Jacobian determinant are:
+\begin{align*}
+  (u,v)&=(crv,v),\\
+  \left|\frac{\partial(u,v)}{\partial(r,v)}\right|
+    &=\left|\det\begin{pmatrix}cv&cr\\0&1\end{pmatrix}\right|=cv.
+\end{align*}
+By independence, multiply the two marginal densities and then multiply by the Jacobian factor:
+\begin{align*}
+  f_{R,V}(r,v)&=f_U(crv)f_V(v)\,cv\\
+    &=\frac{c^ar^{a-1}}{2^{a+b}\Gamma(a)\Gamma(b)}
+       v^{a+b-1}e^{-(1+cr)v/2}.
+\end{align*}
+For fixed $r>0$, substitute $t=(1+cr)v/2$ in the integral over $v$ and express the result using the beta function $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$:
+\begin{align*}
+  f_R(r)&=\int_0^\infty f_{R,V}(r,v)\,dv\\
+    &=\frac{c^ar^{a-1}}{\Gamma(a)\Gamma(b)(1+cr)^{a+b}}
+       \int_0^\infty t^{a+b-1}e^{-t}\,dt\\
+    &=\frac{c^ar^{a-1}}{B(a,b)(1+cr)^{a+b}}=f_{F(n_1,n_2)}(r).
+  \qedhere
+\end{align*}
+\end{proof}
+
+\clearpage
+
+\subsection{\texorpdfstring{$t$ distribution}{t distribution}}\label{dist:t}
+Let $Z\sim N(0,1)$ and $Q\sim\chi^2(n)$ be independent. If $Z$ is measured on the random scale $\sqrt{Q/n}$, the resulting ratio $T=Z/\sqrt{Q/n}$ follows a \newterm{ch08studentt}{$t$ distribution}{Student's t distribution}, denoted by $t(n)$ or $t_n$. Writing $a=n/2$, we have the density:
+\[
+  f_T(x)=c_n(1+x^2/n)^{-(n+1)/2},\qquad
+  c_n=\frac{\Gamma(a+1/2)}{\sqrt{n\pi}\,\Gamma(a)},\qquad x\in\mathbb R,\ n>0.
+\]
+When $Q/n$ happens to be very small, even an ordinary-sized value of $Z$ can yield a large $|T|$. Figure~\ref{fig:ch08-t-pdf} compares the densities for two choices of degrees of freedom with the standard normal density.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.2cm,y=7.8cm,font=\small]
+  \draw[->] (-4.5,0) -- (4.5,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,0.47) node[above] {$f(x)$};
+  \foreach \k in {-4,-2,0,2,4}
+    \draw (\k,0) -- ++(0,-0.065cm) node[below] {$\k$};
+  \draw[semithick,densely dotted] plot[domain=-4.2:4.2, samples=120] (\x,{1/(pi*(1+\x*\x))});
+  \draw[semithick,dashed] plot[domain=-4.2:4.2, samples=120] (\x,{2/(pi*sqrt(3)*(1+\x*\x/3)^2)});
+  \draw[semithick] plot[domain=-4.2:4.2, samples=120] (\x,{exp(-\x*\x/2)/sqrt(2*pi)});
+  \draw[semithick,densely dotted] (2,0.41) -- ++(0.45cm,0) node[right] {$t(1)$};
+  \draw[semithick,dashed] (2,0.34) -- ++(0.45cm,0) node[right] {$t(3)$};
+  \draw[semithick] (2,0.27) -- ++(0.45cm,0) node[right] {$N(0,1)$};
+\end{tikzpicture}
+\caption{$t$ densities with $1$ and $3$ degrees of freedom and the standard normal density}\label{fig:ch08-t-pdf}
+\end{figure}
+
+While working at the Guinness brewery, Gosset was interested in how precisely a small number of repeated trials could determine the population mean. In 1908, under the pseudonym Student, he published ``The Probable Error of a Mean,'' accounting for the randomness in estimating the standard deviation in his error analysis. The original paper denoted the ratio by $z$ and used a different denominator for the sample variance from the modern convention. Fisher later popularized the $t$ notation and the use of the distribution for small-sample inference. The $m-1$ degrees of freedom arise because one common mean is estimated from $m$ observations.\cite{ch08student1908,ch08fisher1925}
+
+Given $Q=q$, the variance of $T$ is $n/q$. Integrating over $q$ shows how the two densities combine:
+\begin{align*}
+ f_T(x)&=\int_0^\infty \sqrt{q/n}\,\phi(x\sqrt{q/n})\,f_Q(q)\,dq\\
+ &=\frac{1}{\sqrt{2\pi n}\,2^a\Gamma(a)}
+   \int_0^\infty q^{a-1/2} e^{-(1+x^2/n)q/2}\,dq\\
+ &=\frac{\Gamma(a+1/2)}{\sqrt{2\pi n}\,2^a\Gamma(a)}
+   \left(\frac{2}{1+x^2/n}\right)^{a+1/2}
+   =c_n(1+x^2/n)^{-a-1/2}.
+\end{align*}
+To check the total area directly, set $y=x^2/n$ on the positive half-axis and then set $v=1/(1+y)$. By symmetry:
+\begin{align*}
+ \int_{\mathbb R} f_T(x)\,dx
+ &=c_n\sqrt n\int_0^\infty y^{-1/2}(1+y)^{-a-1/2}\,dy\\
+ &=c_n\sqrt n\int_0^1 v^{a-1}(1-v)^{-1/2}\,dv
+ =c_n\sqrt n\,B(a,1/2)=1.
+\end{align*}
+To compute a partial area, use the lower regularized incomplete beta function
+$I_z(a,b)=B(a,b)^{-1}\int_0^z v^{a-1}(1-v)^{b-1}\,dv$, where $a,b>0,\ 0\le z\le1$. Write $w(x)=n/(n+x^2)$. When $x\ge0$, the same substitution maps the right tail to the interval $[0,w(x)]$, so:
+\begin{align*}
+ \Pr(T>x)&=\frac{1}{2B(a,1/2)}\int_0^{w(x)}v^{a-1}(1-v)^{-1/2}\,dv
+          =\tfrac12 I_{w(x)}(a,1/2),\\
+ F_T(x)&=\begin{cases}
+    \tfrac12 I_{w(x)}(a,1/2),&x<0,\\
+    1-\tfrac12 I_{w(x)}(a,1/2),&x\ge0 .
+ \end{cases}
+\end{align*}
+(Note. On page 1 of \texttt{T.pdf}, the factor $(n+t^2)^{(n-1)/2}$ is misprinted in the integrals for both the distribution function and the survival function. The density above gives the correct factor, $(n+t^2)^{-(n+1)/2}$.)
+
+Both tails of the density decay with the same power. Let $C=c_n n^{(n+1)/2}$. Then, for $s\ne0$:
+\begin{align*}
+ f_T(x)&\sim C|x|^{-n-1}\qquad (|x|\to\infty),\\
+ M_T(s)&=M_T(|s|)\ \ge\int_1^\infty e^{|s|x}f_T(x)\,dx=\infty,\qquad M_T(0)=1 .
+\end{align*}
+The characteristic function can be computed by first conditioning on $Q$. Setting $t=q/2$ gives:
+\begin{align*}
+ \varphi_T(u)&=\mathbb E\!\left[\mathbb E(e^{iuT}\mid Q)\right]
+ =\int_0^\infty e^{-nu^2/(2q)}f_Q(q)\,dq\\
+ &=\frac1{\Gamma(a)}\int_0^\infty t^{a-1}\exp[-t-nu^2/(4t)]\,dt .
+\end{align*}
+The integrand is dominated by the gamma density, so the integral converges for every real $u$.
+
+Multiplying the density by $|x|^p$ requires $p>-1$ for integrability near the origin and $p<n$ for integrability in the tails. In this range, again setting $y=x^2/n$ gives:
+\begin{align*}
+ \mathbb E|T|^p&=c_n n^{(p+1)/2}
+ \int_0^\infty y^{(p-1)/2}(1+y)^{-(n+1)/2}\,dy\\
+ &=n^{p/2}\frac{B((p+1)/2,(n-p)/2)}{B(1/2,n/2)} .
+\end{align*}
+At both endpoints, the corresponding integrals diverge logarithmically. Any odd-order moment that exists is zero by symmetry. Taking $p=2,4$ in turn and using the gamma recurrence to cancel common factors gives:
+\begin{align*}
+ \mathbb ET&=0\quad(n>1),&
+ m_2=\operatorname{Var}T&=\frac{n}{n-2}\quad(n>2),\\
+ g_1&=0\quad(n>3),&
+ m_4&=\frac{3n^2}{(n-2)(n-4)}\quad(n>4),\\
+ \beta_2&=\frac{m_4}{m_2^2}=\frac{3(n-2)}{n-4},&
+ \gamma_2&=\beta_2-3=\frac6{n-4}\quad(n>4).
+\end{align*}
+
+The degrees of freedom are usually determined by the sampling design. If only $m$ independent $t$ variables are observed and $n$ is to be estimated from the data, the second moment can be matched when $n>2$:
+\begin{align*}
+ D&=\tfrac1m\sum_i x_i^2,\qquad D=\frac{\widehat n}{\widehat n-2},\\
+ (D-1)\widehat n&=2D,\qquad \widehat n_{\rm MM}=\frac{2D}{D-1}\quad(D>1).
+\end{align*}
+Even when the second moment does not exist, a logarithmic moment can still be used. The absolute moments are finite on both sides of $p=0$, so differentiation at zero is possible. Under the continuous model, the observations are almost surely nonzero, giving:
+\begin{align*}
+ 2\mathbb E\log|T|&=2\left.\frac{d}{dp}\log\mathbb E|T|^p\right|_{p=0}
+ =\log n+\psi(1/2)-\psi(n/2),\\
+ 2\,\overline{\log|x|}&=\log\widehat n+\psi(1/2)-\psi(\widehat n/2).
+\end{align*}
+The right-hand side is strictly decreasing in the degrees of freedom because $\psi_1(a)=\sum_{j\ge0}(a+j)^{-2}>\int_0^\infty(a+t)^{-2}\,dt=1/a$. If there is an interior solution, it can be found by bisection.
+
+Let $d_i=x_i^2$. Taking the logarithm of the joint density and differentiating with respect to $n$ gives:
+\begin{align*}
+ \ell(n)&=m\log c_n-\tfrac{n+1}{2}\sum_i\log(1+d_i/n),\\
+ 2(\log c_n)'&=\psi((n+1)/2)-\psi(n/2)-1/n,\\
+ 2\ell'(n)&=2m(\log c_n)'-\sum_i\log(1+d_i/n)
+             +\frac{n+1}{n}\sum_i\frac{d_i}{n+d_i}.
+\end{align*}
+The unordered squared observations are sufficient for $n$. To find the maximum likelihood estimate, compare the original likelihood at every point where the score is zero with its boundary limits as $n\downarrow0$ and $n\to\infty$. If the supremum is attained only in the normal limit, there is no finite maximum likelihood estimate.
+
+When the degrees of freedom are unknown, the $t$ family has no finite-dimensional exponential-family representation. If such a representation existed, then for fixed $n_0>0$, all log-density differences $g_n=\log f_n-\log f_{n_0}$ would lie in the span of the constant function and finitely many statistics. However:
+\begin{align*}
+ \frac{d}{dx}\log f_n(x)&=-\frac{(n+1)x}{n+x^2}.
+\end{align*}
+Choose any pairwise distinct $n_1,\ldots,n_k$, all different from $n_0$. If $\sum_j d_j g_{n_j}=0$, differentiating and putting the terms over a common denominator yields a rational function identity over the complex numbers. Fix $r$. At $z_r=i\sqrt{n_r}$, only $g_{n_r}'$ has a pole:
+\begin{align*}
+ 0&=\lim_{x\to z_r}(x-z_r)\sum_{j=1}^k d_j g_{n_j}'(x)\\
+  &=-d_r(n_r+1)\lim_{x\to z_r}\frac{x}{x+z_r}=-d_r(n_r+1)/2 .
+\end{align*}
+Thus every coefficient is zero, so the log-density differences cannot all lie in a single finite-dimensional space.
+
+UDR assigns no property badges to the $t$ distribution. Its three outgoing edges correspond to squaring, fixing the degrees of freedom at a particular value, and letting the degrees of freedom tend to infinity, respectively.
+
+\par\medskip\Needspace{12\baselineskip}
+\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=1.22cm,y=1.28cm,box/.style={text width=3.95cm,align=center,font=\footnotesize,minimum height=1.0cm,inner sep=3pt,execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}}]
+  \node[udrcenter,box] (hub) at (0,0)
+    {$t$ distribution\\[-1pt]$t(n)$};
+  \node[udrnode,box] (innoncentralt) at (-5,0)
+    {\distref{noncentral_t}{Noncentral $t$ distribution}\\[-1pt]$t(n,\delta)$};
+  \node[udrnode,box] (outf) at (5,1.4)
+    {\distref{f}{$F$ distribution}\\[-1pt]$F(1,n)$};
+  \node[udrnode,box] (outstandardcauchy) at (5,0)
+    {\distref{standard_cauchy}{Standard Cauchy distribution}\\[-1pt]$C(0,1)$};
+  \node[udrnode,box] (outstandardnormal) at (5,-1.4)
+    {\distref{standard_normal}{Standard normal distribution}\\[-1pt]$N(0,1)$};
+  \draw[udrin,udrspecial] (innoncentralt.east) -- (hub.west); % NoncentraltT
+  \draw[udrout,udrtrans] ([yshift=0.17cm]hub.east) -- (outf.west); % TF
+  \draw[udrout,udrspecial] (hub.east) -- (outstandardcauchy.west); % TStandardcauchy
+  \draw[udrout,udrlimit] ([yshift=-0.17cm]hub.east) -- (outstandardnormal.west); % TStandardnormal
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Relationship Handout & Type & Conditions and Conclusion \\ \midrule
+1 & \distref{noncentral_t}{Noncentral $t$ distribution}\newline $t(n,\delta)$
+  & \edgeref{NoncentraltT}{\texttt{\scriptsize NoncentraltT}} & Special case & Setting $\delta=0$ in the noncentral $t(n,\delta)$ distribution gives $t(n)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Relationship Handout & Type & Conditions and Conclusion \\ \midrule
+1 & \distref{f}{$F$ distribution}\newline $F(1,n)$
+  & \edgeref{TF}{\texttt{\scriptsize TF}} & Transformation & If $T\sim t(n)$, then $T^2\sim F(1,n)$. \\
+2 & \distref{standard_cauchy}{Standard Cauchy distribution}\newline $C(0,1)$
+  & \edgeref{TStandardcauchy}{\texttt{\scriptsize TStandard\allowbreak cauchy}} & Special case & When $n=1$, $t(n)$ is the standard Cauchy distribution. \\
+3 & \distref{standard_normal}{Standard normal distribution}\newline $N(0,1)$
+  & \edgeref{TStandardnormal}{\texttt{\scriptsize TStandard\allowbreak normal}} & Limiting & As $n\to\infty$, $t(n)\Rightarrow N(0,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[Outgoing edge 1: Squaring removes the sign]
+\refstepcounter{udredge}\label{edge:TF}
+If $T\sim t(n)$, then $T^2\sim F(1,n)$.
+\end{proposition}
+\begin{proof}
+A positive squared value $y$ has two preimages. Account for the Jacobian on each branch and then use symmetry:
+\begin{align*}
+ f_{T^2}(y)&=\frac{f_T(\sqrt y)+f_T(-\sqrt y)}{2\sqrt y}\\
+ &=c_n y^{-1/2}(1+y/n)^{-(n+1)/2}\\
+ &=\frac{n^{-1/2}y^{-1/2}}{B(1/2,n/2)(1+y/n)^{(n+1)/2}}
+ =f_{F(1,n)}(y),\qquad y>0 .
+\end{align*}
+(Note. The original edge handout describes squaring as a one-to-one transformation. On the entire real line, both the positive and negative branches must be included; otherwise the density integrates to only $1/2$.)
+\end{proof}
+
+\begin{proposition}[Outgoing edge 2: Standard Cauchy at one degree of freedom]
+\refstepcounter{udredge}\label{edge:TStandardcauchy}
+The $t(1)$ distribution is the standard Cauchy distribution.
+\end{proposition}
+\begin{proof}
+Substituting $n=1$ into the normalizing constant and the density gives:
+\begin{align*}
+ c_1&=\frac{\Gamma(1)}{\sqrt\pi\,\Gamma(1/2)}=\frac1\pi,\\
+ f_{t(1)}(x)&=c_1(1+x^2)^{-1}
+ =\frac1{\pi(1+x^2)},\qquad x\in\mathbb R .
+\end{align*}
+This is exactly the standard Cauchy density.
+\end{proof}
+
+\begin{proposition}[Outgoing edge 3: Normal limit as the degrees of freedom increase]
+\refstepcounter{udredge}\label{edge:TStandardnormal}
+As $n\to\infty$, $t(n)$ converges to the standard normal distribution.
+\end{proposition}
+\begin{proof}
+Write $a=n/2$ and fix $x\in\mathbb R$. By Stirling's formula and $\log(1+v)/v\to1$ as $v\to0$, we obtain:
+\begin{align*}
+ c_n&=\frac{\Gamma(a+1/2)}{\sqrt{2\pi a}\,\Gamma(a)}
+       \longrightarrow\frac1{\sqrt{2\pi}},\\
+ \frac{n+1}{2}\log(1+x^2/n)&\longrightarrow x^2/2,\\
+ f_{t(n)}(x)&=c_n\exp[-(n+1)\log(1+x^2/n)/2]\longrightarrow\phi(x).
+\end{align*}
+The area common to the two densities tends to one because their pointwise minimum is dominated by $\phi$. Hence:
+\begin{align*}
+ \int_{\mathbb R}\min(f_{t(n)},\phi)\,dx&\longrightarrow \int_{\mathbb R}\phi(x)\,dx=1,\\
+ \int_{\mathbb R}|f_{t(n)}-\phi|\,dx
+ &=2-2\int_{\mathbb R}\min(f_{t(n)},\phi)\,dx\longrightarrow0 .
+\end{align*}
+Convergence in distribution follows from Lemma~\ref{thm:ch01-scheffe}. The modulus of the difference between the two characteristic functions is also bounded by this $L^1$ distance, so Theorem~\ref{thm:ch01-levy} can be applied as well.
+\end{proof}
+
+\clearpage
+\subsection{\texorpdfstring{$F$ distribution}{F distribution}}\label{dist:f}
+Let $Q_1,Q_2$ be independent chi-square variables with $n_1,n_2$ degrees of freedom, respectively. Dividing each sum of squares by its own degrees of freedom and taking the ratio $X=(Q_1/n_1)/(Q_2/n_2)$ gives an \newterm{ch08fdist}{$F$ distribution}{$F$ distribution}, denoted by $F(n_1,n_2)$. Write $a=n_1/2,\ b=n_2/2,\ c=a/b$. By the \edgeref{ChisquareF}{formula for the ratio of independent chi-square variables}, its density is:
+\[
+  f_X(x)=\frac{c^a x^{a-1}}{B(a,b)(1+cx)^{a+b}},\qquad x>0.
+\]
+For two independent normal samples, dividing the unbiased sample variance $S_j^2$ by the population variance $\sigma_j^2$ gives such a standardized sum of squares, with degrees of freedom equal to the sample size minus one. UDR uses positive integer degrees of freedom, whereas the density formula applies to arbitrary $n_1,n_2>0$. In Figure~\ref{fig:ch08-f-pdf}, the ratio becomes increasingly concentrated near $1$ as both degrees of freedom increase together.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2cm,y=4cm,font=\small]
+  \draw[->] (0,0) -- (4.8,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.12) node[above] {$f_X(x)$};
+  \foreach \k in {0,1,2,3,4}
+    \draw (\k,0) -- ++(0,-0.065cm) node[below] {$\k$};
+  \draw[semithick,densely dotted] plot[domain=0:4.5, samples=120] (\x,{1/(1+\x)^2});
+  \draw[semithick,dashed] plot[domain=0:4.5, samples=120] (\x,{6*\x/(1+\x)^4});
+  \draw[semithick] plot[domain=0:4.5, samples=120] (\x,{30*(\x/(1+\x)^3)^2});
+  \draw[semithick,densely dotted] (2.7,0.96) -- ++(0.45cm,0) node[right] {$F(2,2)$};
+  \draw[semithick,dashed] (2.7,0.82) -- ++(0.45cm,0) node[right] {$F(4,4)$};
+  \draw[semithick] (2.7,0.68) -- ++(0.45cm,0) node[right] {$F(6,6)$};
+\end{tikzpicture}
+\caption{Three $F$ densities with equal numerator and denominator degrees of freedom}\label{fig:ch08-f-pdf}
+\end{figure}
+
+At the 1924 International Congress of Mathematicians in Toronto, Fisher used half the logarithm of the variance ratio to unify several sampling distributions. In 1925, he applied this approach to the analysis of variance in \emph{Statistical Methods for Research Workers}. For example, when comparing the between-treatment and within-treatment mean squares, one must allow for fluctuations due to random error itself. In 1934, Snedecor designated the variance ratio by $F$ in honor of Fisher and provided tables for practical use. Hence it is also called the Fisher--Snedecor distribution.\cite{ch08fisher1924,ch08fisher1925,ch08snedecor1934}
+
+On the positive half-axis, set $y=cx$ and then set $w=y/(1+y)$. The second substitution maps the entire range of the variance ratio into the unit interval:
+\begin{align*}
+ f_X(x)\,dx&=\frac{y^{a-1}}{B(a,b)(1+y)^{a+b}}\,dy,\qquad
+ y=\frac{w}{1-w},\quad dy=\frac{dw}{(1-w)^2},\\
+ \int_0^\infty f_X(x)\,dx&=\frac1{B(a,b)}\int_0^1 w^{a-1}(1-w)^{b-1}\,dw=1,\\
+ F_X(x)&=\frac1{B(a,b)}\int_0^{cx/(1+cx)} w^{a-1}(1-w)^{b-1}\,dw
+        =I_{cx/(1+cx)}(a,b),\qquad x>0 .
+\end{align*}
+For $x\le0$, $F_X(x)=0$. Retaining the exponential factor in the first substitution gives the domains of existence of the two transforms directly:
+\begin{align*}
+ \varphi_X(u)&=\frac1{B(a,b)}\int_0^\infty e^{iuy/c}\frac{y^{a-1}}{(1+y)^{a+b}}\,dy,\qquad u\in\mathbb R,\\
+ f_X(x)&\sim \frac{c^{-b}}{B(a,b)}x^{-b-1}\qquad(x\to\infty),\\
+ M_X(s)&=\int_0^\infty e^{sx} f_X(x)\,dx\le1\qquad(s\le0),\\
+ M_X(s)&\ge\int_1^\infty e^{sx} f_X(x)\,dx=\infty\qquad(s>0).
+\end{align*}
+The integral for the characteristic function converges absolutely, whereas the moment generating function is not finite throughout any open neighborhood of zero.
+
+Multiplying the integrand in the beta integral by $x^p=c^{-p}w^p/(1-w)^p$ gives:
+\begin{align*}
+ m_p=\mathbb EX^p&=\frac{c^{-p}}{B(a,b)}\int_0^1 w^{a+p-1}(1-w)^{b-p-1}\,dw\\
+ &=c^{-p}\frac{B(a+p,b-p)}{B(a,b)},\qquad -a<p<b .
+\end{align*}
+The two bounds come from the left and right endpoints of the integral, respectively. For a positive integer $j$ with $j<b$, the gamma recurrence gives:
+\begin{align*}
+ m_j&=(b/a)^j\prod_{k=0}^{j-1}\frac{a+k}{b-1-k},
+ &h=m_1&=\frac b{b-1}\quad(b>1).
+\end{align*}
+To obtain the central moments, use the mean as the unit of measurement and write $R_j=m_j/h^j$. Then:
+\begin{align*}
+ R_2&=\frac{(a+1)(b-1)}{a(b-2)},&
+ R_3&=R_2\frac{(a+2)(b-1)}{a(b-3)},&
+ R_4&=R_3\frac{(a+3)(b-1)}{a(b-4)} .
+\end{align*}
+Expanding $(X-h)^j$ and writing $D=a(a+b-1)$ gives:
+\begin{align*}
+ V&=R_2-1=\frac{a+b-1}{a(b-2)},\qquad \operatorname{Var}X=h^2V\quad(b>2),\\
+ g_1&=\frac{R_3-3R_2+2}{V^{3/2}}
+     =\frac{2(2a+b-1)\sqrt{b-2}}{(b-3)\sqrt D}\quad(b>3),\\
+ \beta_2&=\frac{R_4-4R_3+6R_2-3}{V^2},\\
+ \gamma_2&=\beta_2-3
+ =\frac{6[D(5b-11)+(b-1)^2(b-2)]}{D(b-3)(b-4)}\quad(b>4).
+\end{align*}
+Thus the mean, variance, skewness, and kurtosis require the denominator degrees of freedom $n_2$ to exceed $2,4,6,8$, respectively.
+
+To estimate both degrees of freedom from independent observations of the variance ratio, match the mean and variance to the sample moments when $b>2$. Let $v_m=m^{-1}\sum_i(x_i-\bar x)^2$ and solve the equations in turn:
+\begin{align*}
+ \bar x&=\frac{\widehat b}{\widehat b-1},&
+ \widehat b&=\frac{\bar x}{\bar x-1},\\
+ \frac{v_m}{\bar x^2}&=\frac{1+(\widehat b-1)/\widehat a}{\widehat b-2},&
+ \widehat a&=\frac{\widehat b-1}{(\widehat b-2)v_m/\bar x^2-1}.
+\end{align*}
+A feasible solution requires $\widehat b>2,\ \widehat a>0$. The estimates of the degrees of freedom are $2\widehat a,2\widehat b$. Even when the tail is very heavy, the logarithmic moments remain finite. From $K(p)=\log m_p$ we obtain:
+\begin{align*}
+ K(p)&=-p\log c+\log B(a+p,b-p)-\log B(a,b),\\
+ \mathbb E\log X&=K'(0)=-\log c+\psi(a)-\psi(b),\\
+ \operatorname{Var}(\log X)&=K''(0)=\psi_1(a)+\psi_1(b).
+\end{align*}
+Replacing the left-hand sides of the last two equations with the sample mean and variance of the log-transformed observations gives another set of moment equations.
+
+For maximum likelihood estimation, set $L_i=\log(1+cx_i),\ w_i=cx_i/(1+cx_i)$, and let an overbar denote a sample average. The log-likelihood per observation and its derivatives are:
+\begin{align*}
+ \ell/m&=a\log c-\log B(a,b)+(a-1)\overline{\log x}-(a+b)\bar L,\\
+ \partial_a L_i&=w_i/a,\qquad \partial_b L_i=-w_i/b,\\
+ \partial_a\ell/m&=\log c+1-\psi(a)+\psi(a+b)+\overline{\log x}-\bar L-(a+b)\bar w/a,\\
+ \partial_b\ell/m&=-a/b-\psi(b)+\psi(a+b)-\bar L+(a+b)\bar w/b .
+\end{align*}
+At an interior solution, both scores are zero. One can use $\log a,\log b$ as coordinates and compare stationary points with boundary limits. The unordered sample is sufficient, but $\sum_i\log(1+cx_i)$ varies with the unknown $c$, so the likelihood cannot be reconstructed from the sample mean and variance alone. If only integer degrees of freedom are allowed, compare the likelihood over feasible integer pairs and check the supremum as one or both degrees of freedom tend to infinity. If both degrees of freedom are determined by the sample sizes, the quantity usually of interest is the ratio of the two population variances; see the two-sample derivation in Section~\ref{sec:ch08-synthesis}.
+
+If both degrees of freedom are unknown, the subfamily with fixed $b>0$ already rules out a finite-dimensional exponential-family representation. Fix a reference value $a_0>0$ and write $g_a=\log f_{a,b}-\log f_{a_0,b}$. From the density:
+\begin{align*}
+ \frac{d}{dx}\log f_{a,b}(x)&=\frac{a-1}{x}-\frac{a+b}{x+b/a},\qquad x>0 .
+\end{align*}
+Choose any pairwise distinct $a_1,\ldots,a_k$, all different from $a_0$. If $\sum_j d_jg_{a_j}=0$, differentiating and putting the terms over a common denominator gives a rational function identity. At $x_r=-b/a_r$, only $g_{a_r}'$ has a pole, so:
+\begin{align*}
+ 0&=\lim_{x\to x_r}(x-x_r)\sum_{j=1}^k d_jg_{a_j}'(x)\\
+  &=-d_r(a_r+b),\qquad r=1,\ldots,k .
+\end{align*}
+All coefficients are zero, so any number of such log-density differences are linearly independent.
+
+When comparing two samples, reversing their order takes the reciprocal of the variance ratio. This gives UDR's \badgeref{FI}{\badgetag{I}} property.
+
+\begin{proposition}[Taking the reciprocal interchanges the degrees of freedom]
+\refstepcounter{udrbadge}\label{badge:FI}
+If $X\sim F(n_1,n_2)$, then $1/X\sim F(n_2,n_1)$.
+\end{proposition}
+\begin{proof}
+For $y>0$, the Jacobian for transforming from the reciprocal back to the original variable is $y^{-2}$. Collecting powers term by term gives:
+\begin{align*}
+ f_{1/X}(y)&=y^{-2}f_X(1/y)
+ =\frac{c^a y^{-a-1}}{B(a,b)(1+c/y)^{a+b}}\\
+ &=\frac{c^a y^{b-1}}{B(a,b)(y+c)^{a+b}}\\
+ &=\frac{(1/c)^b y^{b-1}}{B(b,a)(1+y/c)^{a+b}}
+ =f_{F(n_2,n_1)}(y).
+ \qedhere
+\end{align*}
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}
+\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=1.22cm,y=1.28cm,box/.style={text width=3.95cm,align=center,font=\footnotesize,minimum height=1.0cm,inner sep=3pt,execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}}]
+  \node[udrcenter,box] (hub) at (0,0)
+    {$F$ distribution\\[-1pt]$F(n_1,n_2)$};
+  \node[udrnode,box] (inchisquare) at (-5,2.1)
+    {\distref{chi_square}{Chi-square distribution}\\[-1pt]$\chi^2(n)$};
+  \node[udrnode,box] (inexponential) at (-5,0.7)
+    {\distref{exponential}{Exponential distribution}\\[-1pt]$\mathrm{Exp}(1)$};
+  \node[udrnode,box] (innoncentralf) at (-5,-0.7)
+    {\distref{noncentral_f}{Noncentral $F$ distribution}\\[-1pt]$F(n_1,n_2,\delta)$};
+  \node[udrnode,box] (int) at (-5,-2.1)
+    {\distref{t}{$t$ distribution}\\[-1pt]$t(n)$};
+  \node[udrnode,box] (outchisquare) at (5,0)
+    {\distref{chi_square}{Chi-square distribution}\\[-1pt]$\chi^2(n)$};
+  \draw[udrin,udrtrans] (inchisquare.east) -- ([yshift=0.255cm]hub.west); % ChisquareF
+  \draw[udrin,udrtrans] (inexponential.east) -- ([yshift=0.085cm]hub.west); % ExponentialF
+  \draw[udrin,udrlimit] (innoncentralf.east) -- ([yshift=-0.085cm]hub.west); % NoncentralfF
+  \draw[udrin,udrtrans] (int.east) -- ([yshift=-0.255cm]hub.west); % TF
+  \draw[udrout,udrlimit] (hub.east) -- (outchisquare.west); % FChisquare
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Relationship Handout & Type & Conditions and Conclusion \\ \midrule
+1 & \distref{chi_square}{Chi-square distribution}\newline $\chi^2(n)$
+  & \edgeref{ChisquareF}{\texttt{\scriptsize ChisquareF}} & Transformation & For independent $Q_j\sim\chi^2(n_j)$, $(Q_1/n_1)/(Q_2/n_2)\sim F(n_1,n_2)$. \\
+2 & \distref{exponential}{Exponential distribution}\newline $\mathrm{Exp}(1)$
+  & \edgeref{ExponentialF}{\texttt{\scriptsize ExponentialF}} & Transformation & For independent $X_1,X_2\sim\mathrm{Exp}(1)$, $X_1/X_2\sim F(2,2)$. \\
+3 & \distref{noncentral_f}{Noncentral $F$ distribution}\newline $F(n_1,n_2,\delta)$
+  & \edgeref{NoncentralfF}{\texttt{\scriptsize NoncentralfF}} & Limiting & For fixed $n_1,n_2$, the distribution converges to $F(n_1,n_2)$ as the noncentrality parameter $\delta\downarrow0$. \\
+4 & \distref{t}{$t$ distribution}\newline $t(n)$
+  & \edgeref{TF}{\texttt{\scriptsize TF}} & Transformation & If $T\sim t(n)$, then $T^2\sim F(1,n)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Relationship Handout & Type & Conditions and Conclusion \\ \midrule
+1 & \distref{chi_square}{Chi-square distribution}\newline $\chi^2(n)$
+  & \edgeref{FChisquare}{\texttt{\scriptsize FChisquare}} & Limiting & For fixed $n_1$, if $X_k\sim F(n_1,k)$, then $n_1X_k\Rightarrow\chi^2(n_1)$ as $k\to\infty$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[Outgoing edge 1: Chi-square limit with fixed numerator degrees of freedom]
+\refstepcounter{udredge}\label{edge:FChisquare}
+Fix $n_1$. If $X_k\sim F(n_1,k)$, then $n_1X_k\Rightarrow\chi^2(n_1)$.
+\end{proposition}
+\begingroup
+\setlength{\emergencystretch}{2em}
+\begin{proof}
+The proof in the UDR handout \texttt{FChisquare.pdf} that uses the strong law of large numbers to handle the denominator was contributed by Rubén Becerril Borja on December 25, 2014.
+Take $U\sim\chi^2(n_1)$ and a sequence of independent standard normal variables $Z_j$ independent of $U$. For integer $k$, construct all denominators on the same probability space to obtain:
+\begin{align*}
+ V_k&=\sum_{j=1}^kZ_j^2\sim\chi^2(k),&
+ n_1X_k&\ \stackrel{d}{=}\ \frac{U}{V_k/k},\\
+ V_k/k&\xrightarrow{\rm a.s.}\mathbb E Z_1^2=1,&
+ \frac{U}{V_k/k}&\xrightarrow{\rm a.s.}U .
+\end{align*}
+Thus $n_1X_k\Rightarrow\chi^2(n_1)$. For real degrees of freedom $k>0$, take $V_k\sim\chi^2(k)$ independent of $U$ and apply Chebyshev's inequality directly:
+\begin{align*}
+ \mathbb E(V_k/k)&=1,\qquad \operatorname{Var}(V_k/k)=2/k,\\
+ \Pr(|V_k/k-1|>\varepsilon)&\le\frac{2}{k\varepsilon^2}\longrightarrow0
+ \qquad(\varepsilon>0).
+\end{align*}
+Slutsky's theorem gives the same conclusion. If the factor $n_1$ is omitted, the limit is $U/n_1$.
+\end{proof}
+\endgroup
+
+\clearpage
+
+\subsection{Lognormal Distribution}\label{dist:log_normal}
+Let $Z\sim N(0,1)$ and $X=\alpha e^{\beta Z}$, where $\alpha,\beta>0$. Then $\log X=\log\alpha+\beta Z$ is normally distributed, and $X$ is said to have a \newterm{ch08lognormal}{lognormal distribution}{lognormal distribution}, denoted by $\mathrm{LN}(\alpha,\beta)$. Transforming from $x$ back to the standard normal coordinate $z=\log(x/\alpha)/\beta$ gives the Jacobian $dz/dx=1/(\beta x)$, so the density is:
+\[
+  f_X(x)=\frac{1}{\beta x\sqrt{2\pi}}
+  \exp\!\left[-\frac{\log^2(x/\alpha)}{2\beta^2}\right],\qquad x>0.
+\]
+The parameter $\alpha$ is the median, and $\beta$ is the log-scale standard deviation. Each curve in Figure~\ref{fig:ch08-lognormal-pdf} has half its area on either side of $1$, but the location of its peak varies with $\beta$.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2cm,y=4.5cm,font=\small]
+  \draw[->] (0,0) -- (4.8,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.05) node[above] {$f_X(x)$};
+  \foreach \k in {0,1,2,3,4}
+    \draw (\k,0) -- ++(0,-0.065cm) node[below] {$\k$};
+  % Sample at equal intervals on the log scale to retain the rising segment near zero.
+  \pgfmathsetmacro{\logmax}{ln(4.5)}
+  \foreach \shapeparam/\pattern in {0.5/solid,1.0/dashed,1.5/densely dotted} {
+    \draw[semithick,\pattern] (0,0) -- plot[domain=-9:\logmax, samples=211]
+      ({exp(\x)},{exp(-\x-(\x/\shapeparam)^2/2)/(\shapeparam*sqrt(2*pi))});
+  }
+  \draw[semithick] (2.7,0.91) -- ++(0.45cm,0) node[right] {$\beta=0.5$};
+  \draw[semithick,dashed] (2.7,0.78) -- ++(0.45cm,0) node[right] {$\beta=1.0$};
+  \draw[semithick,densely dotted] (2.7,0.65) -- ++(0.45cm,0) node[right] {$\beta=1.5$};
+\end{tikzpicture}
+\caption{Lognormal densities with median $\alpha=1$ and different log-scale standard deviations}\label{fig:ch08-lognormal-pdf}
+\end{figure}
+
+In 1879, Galton pointed out that deviations in positive quantities in vital and social statistics are often measured proportionally. For some problems, treating twice and half a given height as equally large relative deviations makes more sense than treating them as equal differences in length. In the paper that immediately followed, McAlister studied the law of error of the geometric mean. On a logarithmic scale, proportional deviations become additive deviations, hence the modern name ``lognormal''.\cite{ch08galton1879,ch08mcalister1879}
+
+To read off areas under the normal curve, transform the upper limit $x$ to the logarithmic scale as well:
+\begin{align*}
+ \int_0^\infty f_X(t)\,dt
+ &=\int_{-\infty}^{\infty}\phi(v)\,dv=1,\qquad v=\log(t/\alpha)/\beta,\\
+ F_X(x)&=\int_{-\infty}^{\log(x/\alpha)/\beta}\phi(v)\,dv
+ =\Phi\bigl(\log(x/\alpha)/\beta\bigr)\quad(x>0),\\
+ F_X(\alpha)&=\Phi(0)=1/2 .
+\end{align*}
+For $x\le0$, $F_X(x)=0$. (Note. The original distribution handout uses $\alpha$ as the scale in both the density and the median, but writes $\log x-\alpha$ in the distribution function. The density on the same page requires $\log x-\log\alpha$ here.)
+
+The exponential moments of the normal distribution give the power moments of $X$ of every real order. Write $q=e^{\beta^2}$. Then:
+\begin{align*}
+ m_p&=\alpha^p\mathbb E e^{p\beta Z}=\alpha^p e^{p^2\beta^2/2}
+ =\alpha^p q^{p^2/2},\qquad p\in\mathbb R,\\
+ h&=m_1=\alpha\sqrt q,\qquad
+ m_2/h^2=q,\quad m_3/h^3=q^3,\quad m_4/h^4=q^6 .
+\end{align*}
+Converting raw moments to central moments reveals the common factor $q-1$:
+\begin{align*}
+ v&=m_2-h^2=h^2(q-1),\\
+ \mu_3/h^3&=q^3-3q+2=(q-1)^2(q+2),\\
+ \mu_4/h^4&=q^6-4q^3+6q-3=(q-1)^2(q^4+2q^3+3q^2-3),\\
+ g_1&=\mu_3/v^{3/2}=(q+2)\sqrt{q-1},\\
+ \beta_2&=\mu_4/v^2=q^4+2q^3+3q^2-3,\qquad \gamma_2=\beta_2-3 .
+\end{align*}
+All these moments are finite, but exponential moments with positive arguments diverge. Returning to standard normal coordinates, we have, for $s>0$:
+\begin{align*}
+ M_X(s)&=\frac1{\sqrt{2\pi}}\int_{\mathbb R}
+           \exp\bigl(s\alpha e^{\beta z}-z^2/2\bigr)\,dz,\\
+ s\alpha e^{\beta z}-z^2/2&\longrightarrow+\infty\qquad (z\to+\infty).
+\end{align*}
+Thus the integrand eventually exceeds a positive constant in the right tail. For $s\le0$ and for purely imaginary arguments, respectively, we have:
+\begin{align*}
+ M_X(s)&=\mathbb E e^{sX}\le1\qquad(s\le0),\\
+ \varphi_X(u)&=\mathbb E e^{iu\alpha e^{\beta Z}}
+ =\int_{\mathbb R}e^{iu\alpha e^{\beta z}}\phi(z)\,dz,\qquad u\in\mathbb R .
+\end{align*}
+The latter integral converges absolutely because the modulus of the complex exponential is identically one.
+
+On the original scale, $m_2/h^2=e^{\beta^2}$ determines the shape, and then $h=\alpha e^{\beta^2/2}$ determines the scale. For $m$ independent positive observations, substituting the sample moments gives, in order:
+\begin{align*}
+ \frac{m_2}{h^2}&=q
+   &&\Longrightarrow\quad \widehat q=\frac{\overline{x^2}}{\bar x^2},\\
+ \beta^2&=\log q
+   &&\Longrightarrow\quad \widehat\beta_{\rm MM}^2=\log\widehat q,\\
+ \alpha&=h/\sqrt q
+   &&\Longrightarrow\quad \widehat\alpha_{\rm MM}=\bar x/\sqrt{\widehat q}.
+\end{align*}
+If the observations are not all equal, then $\overline{x^2}>\bar x^2$, and the method-of-moments estimate is unique in the parameter space. If they are all equal, the moment equations give only the boundary value $\beta=0$.
+
+On the logarithmic scale, set $y_i=\log x_i,\ H=\log\alpha,\ B=\beta^2$. The Jacobian does not depend on the parameters, so $\sum_i y_i,\sum_i y_i^2$ are sufficient statistics for this exponential family. Setting the two scores to zero in turn gives:
+\begin{align*}
+ \ell(H,B)&=-\sum_i\log x_i-\tfrac m2\log(2\pi B)-\tfrac1{2B}\sum_i(y_i-H)^2,\\
+ \partial_H\ell&=m(\bar y-H)/B,\qquad \widehat H=\bar y,\\
+ \partial_B\ell(\bar y,B)&=\frac{\sum_i(y_i-\bar y)^2-mB}{2B^2},\\
+ \widehat\alpha_{\rm ML}&=e^{\bar y},\qquad
+ \widehat\beta_{\rm ML}^2=m^{-1}\sum_i(y_i-\bar y)^2 .
+\end{align*}
+If the log observations are not all equal, the last score changes sign from positive to negative, giving a maximum. If they are all equal, the likelihood is unbounded as $B\downarrow0$. When $m>1$, replacing the denominator of the variance estimate by $m-1$ gives an unbiased estimate. The geometric mean is a median-unbiased estimator of $\alpha$, since:
+\begin{align*}
+ \bar Y&\sim N(H,B/m),\qquad \Pr(e^{\bar Y}\le\alpha)=\Phi(0)=1/2,\\
+ \mathbb E e^{\bar Y}&=e^{H+B/(2m)}=\alpha e^{B/(2m)} .
+\end{align*}
+
+Logarithms turn products of independent positive quantities into sums of independent variables, yielding the UDR \badgeref{LognormalP}{\badgetag{P}} property.
+
+\begin{proposition}[Closure under Products]
+\refstepcounter{udrbadge}\label{badge:LognormalP}
+Let $X_i\sim\mathrm{LN}(\alpha_i,\beta_i)$ be mutually independent, $i=1,\ldots,k$. In the original site's scale parameterization, their product satisfies:
+\begin{align*}
+ \prod_{i=1}^k X_i&\sim\mathrm{LN}\!\left(\prod_{i=1}^k\alpha_i,\sqrt{\sum_{i=1}^k\beta_i^2}\right).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Let $Y_i=\log X_i$; the $Y_i$ remain mutually independent. Write $A=\prod_i\alpha_i,\ B^2=\sum_i\beta_i^2$, taking $B>0$. Transforming each variable back to logarithmic coordinates and multiplying the characteristic functions gives:
+\begin{align*}
+ f_{Y_i}(v)&=e^v f_{X_i}(e^v)=\beta_i^{-1}\phi((v-\log\alpha_i)/\beta_i),\\
+ \varphi_{\sum_i Y_i}(u)&=\prod_i\exp(iu\log\alpha_i-u^2\beta_i^2/2)
+ =\exp(iu\log A-u^2 B^2/2).
+\end{align*}
+Hence $\sum_iY_i\sim N(\log A,B^2)$. For any $y>0$:
+\begin{align*}
+ \Pr\!\left(\prod_i X_i\le y\right)&=\Pr\!\left(\sum_iY_i\le\log y\right)
+ =\Phi\!\left(\frac{\log(y/A)}B\right).
+\end{align*}
+For two factors, the product density can also be obtained directly. Let $t=X_2$. The inverse transformation $(y,t)\mapsto(y/t,t)$ has Jacobian $1/t$. Writing $z=\log(y/A),\ v=\log(t/\alpha_2)$ gives:
+\begin{align*}
+ f_{X_1X_2}(y)&=\int_0^\infty f_{X_1}(y/t)f_{X_2}(t)\,\frac{dt}{t}\\
+ &=\frac1{2\pi y\beta_1\beta_2}\int_{\mathbb R}
+ \exp\!\left[-\frac{(z-v)^2}{2\beta_1^2}-\frac{v^2}{2\beta_2^2}\right]\,dv .
+\end{align*}
+Completing the square in $v$ leaves a shifted Gaussian integral:
+\begin{align*}
+ \frac{(z-v)^2}{\beta_1^2}+\frac{v^2}{\beta_2^2}
+ &=\frac{B^2}{\beta_1^2\beta_2^2}\left(v-\frac{\beta_2^2 z}{B^2}\right)^2+\frac{z^2}{B^2},\\
+ f_{X_1X_2}(y)&=\frac{e^{-z^2/(2B^2)}}{2\pi y\beta_1\beta_2}
+                 \frac{\sqrt{2\pi}\,\beta_1\beta_2}{B}
+ =\frac{\phi(z/B)}{yB}.
+\end{align*}
+This formula shows directly that the lognormal family is closed under products of independent variables.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}
+\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=1.22cm,y=1.28cm,box/.style={text width=3.95cm,align=center,font=\footnotesize,minimum height=1.0cm,inner sep=3pt,execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}}]
+  \node[udrcenter,box] (hub) at (2.5,0)
+    {Lognormal\\[-1pt]$\mathrm{LN}(\alpha,\beta)$};
+  \node[udrnode,box] (ingeneralizedgamma) at (-2.5,0.7)
+    {\distref{generalized_gamma}{Generalized gamma}\\[-1pt]$\mathrm{GG}(\alpha,\beta,\gamma)$};
+  \node[udrnode,box] (innormal) at (-2.5,-0.7)
+    {\distref{normal}{Normal}\\[-1pt]$N(\mu,\sigma^2)$};
+  \draw[udrin,udrlimit] (ingeneralizedgamma.east) -- ([yshift=0.085cm]hub.west); % GeneralizedgammaLognormal
+  \draw[udrin,udrtrans] (innormal.east) -- ([yshift=-0.085cm]hub.west); % NormalLognormal
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Relationship Handout & Type & Conditions and Conclusion \\ \midrule
+1 & \distref{generalized_gamma}{Generalized gamma distribution}\newline $\mathrm{GG}(\alpha,\beta,\gamma)$
+  & \edgeref{GeneralizedgammaLognormal}{\texttt{\scriptsize Generalized\allowbreak gamma\allowbreak Lognormal}} & Limiting & For shape parameters $\beta\to\infty,\ \gamma\downarrow0$, with $\gamma^2\beta\to1/s^2$ and $\alpha\beta^{1/\gamma}\to m>0$, the limit is $\mathrm{LN}(m,s)$. \\
+2 & \distref{normal}{Normal distribution}\newline $N(\mu,\sigma^2)$
+  & \edgeref{NormalLognormal}{\texttt{\scriptsize Normal\allowbreak Lognormal}} & Transformation & $Y=e^X$, with median $e^\mu$ and log-scale standard deviation $\sigma$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+(Note. The unfinished handout for the generalized gamma edge also stipulates $\alpha\to\infty$, which contradicts the other conditions. If $G=(X/\alpha)^\gamma\sim\mathrm{Ga}(\beta,1)$, then $\sqrt\beta\log(G/\beta)\Rightarrow N(0,1)$, since $(G-\beta)/\sqrt\beta\Rightarrow N(0,1)$ and $\log(1+v)/v\to1$. Writing $\log X$ as $\log(\alpha\beta^{1/\gamma})+\log(G/\beta)/\gamma$ gives the limit in the table. This requires $\alpha\to0$.)
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Relationship Handout & Type & Conditions and Conclusion \\ \midrule
+\multicolumn{5}{@{}l}{The original diagram lists no direct outgoing edges.}\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\paragraph{Reverse Logarithmic Transformation}
+Conversely, if $X\sim\mathrm{LN}(\alpha,\beta)$, then $\log X\sim N(\log\alpha,\beta^2)$. The Jacobian $e^y$ used in this change of variables also appears in the \badgeref{LognormalP}{proof of closure under products}. The main diagram shows only the direction from the normal distribution by exponentiation.
+
+\clearpage
+\subsection{Chi Distribution}\label{dist:chi}
+Take $n$ mutually independent standard normal variables $Z_1,\ldots,Z_n$. The distance $R=(\sum_{i=1}^n Z_i^2)^{1/2}$ of the vector $(Z_1,\ldots,Z_n)$ from the origin has a \newterm{ch08chi}{chi distribution}{chi distribution}, denoted by $R\sim\chi(n)$. Writing $a=n/2$, its density is:
+\[
+  f_R(r)=\frac{2^{1-a}}{\Gamma(a)}r^{n-1}e^{-r^2/2},\qquad r>0.
+\]
+UDR takes $n=1,2,\ldots$. This density formula is meaningful for all real $n>0$, with support $[0,\infty)$. In one dimension, the length is the absolute value of a standard normal variable, and the density decreases from the origin. The other two curves in Figure~\ref{fig:ch08-chi-pdf} peak at $r=1$ and $r=\sqrt3$, respectively.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.9cm,y=4.8cm,font=\small]
+  \draw[->] (0,0) -- (4.8,0) node[right] {$r$};
+  \draw[->] (0,0) -- (0,0.9) node[above] {$f_R(r)$};
+  \foreach \k in {0,1,2,3,4}
+    \draw (\k,0) -- ++(0,-0.018) node[below] {$\k$};
+  \draw[semithick] plot[domain=0:4.5, samples=120] (\x,{sqrt(2/pi)*exp(-\x*\x/2)});
+  \draw[semithick,dashed] plot[domain=0:4.5, samples=120] (\x,{\x*exp(-\x*\x/2)});
+  \draw[semithick,densely dotted] plot[domain=0:4.5, samples=120] (\x,{0.5*\x*\x*\x*exp(-\x*\x/2)});
+  \draw[semithick] (3.1,0.78) -- ++(0.42,0) node[right] {$n=1$};
+  \draw[semithick,dashed] (3.1,0.68) -- ++(0.42,0) node[right] {$n=2$};
+  \draw[semithick,densely dotted] (3.1,0.58) -- ++(0.42,0) node[right] {$n=4$};
+\end{tikzpicture}
+\caption{Densities of the lengths of standard normal vectors in one, two, and four dimensions}\label{fig:ch08-chi-pdf}
+\end{figure}
+
+In 1860, Maxwell discussed the velocities of elastic particles in a gas. Three mutually independent velocity components with the same normal law of error combine to give a nonnegative speed. If the component standard deviation is $\sigma$, then the speed divided by $\sigma$ has distribution $\chi(3)$. The three-dimensional case is therefore called the Maxwell speed distribution. In general dimension, the name ``chi'' reflects the relationship between the length and its square, which has a $\chi^2$ distribution.\cite{ch08maxwell1860}
+
+In the density integral, let $t=r^2/2$. Since $dt=r\,dr$, the power of the length becomes the power in the gamma integral:
+\begin{align*}
+  r^{n-1}\,dr&=(2t)^{a-1}\,dt,\\
+  \int_0^\infty f_R(r)\,dr&=\frac1{\Gamma(a)}\int_0^\infty t^{a-1}e^{-t}\,dt=1,\\
+  F_R(r)&=\frac1{\Gamma(a)}\int_0^{r^2/2}t^{a-1}e^{-t}\,dt=P(a,r^2/2),\qquad r>0.
+\end{align*}
+For $r\le0$, $F_R(r)=0$. To obtain the moment of order $p$, multiply the integrand by $r^p=(2t)^{p/2}$:
+\begin{align*}
+  m_p=\mathbb E R^p
+    &=\frac{2^{p/2}}{\Gamma(a)}\int_0^\infty t^{a+p/2-1}e^{-t}\,dt
+      =2^{p/2}\frac{\Gamma(a+p/2)}{\Gamma(a)},\qquad p>-n.
+\end{align*}
+For $p\le-n$, the integral diverges at the origin. The identity $\Gamma(x+1)=x\Gamma(x)$ cuts the number of gamma function evaluations in half:
+\begin{align*}
+  m_{p+2}&=2(a+p/2)m_p=(n+p)m_p,\\
+  m_1&=\sqrt2\,\frac{\Gamma(a+1/2)}{\Gamma(a)}=:h,\qquad m_2=nm_0=n,\\
+  m_3&=(n+1)h,\qquad m_4=(n+2)n.
+\end{align*}
+Expanding powers of $R-h$ expresses the variance, skewness, kurtosis, and excess kurtosis in terms of $h$ and $n$:
+\begin{align*}
+  v&=m_2-h^2=n-h^2,\\
+  \mu_3&=m_3-3hm_2+2h^3=h(1-2v),\\
+  \mu_4&=m_4-4hm_3+6h^2m_2-3h^4=n(n+2)+(2n-4)h^2-3h^4,\\
+  g_1&=\frac{h(1-2v)}{v^{3/2}},\qquad
+  \beta_2=\frac{n(n+2)+(2n-4)h^2-3h^4}{v^2},\qquad \gamma_2=\beta_2-3.
+\end{align*}
+When taking the logarithm of the centered moment generating function, the square of the quadratic term also contributes to the fourth-order term. Comparing coefficients gives:
+\begin{align*}
+  \log\mathbb E e^{s(R-h)}
+    &=\frac{v}{2}s^2+\frac{\mu_3}{6}s^3
+      +\frac{\mu_4-3v^2}{24}s^4+O(s^5),\\
+  \kappa_1&=h,\qquad \kappa_2=v,\qquad
+  \kappa_3=\mu_3,\qquad \kappa_4=\mu_4-3v^2.
+\end{align*}
+
+Dividing each moment by the corresponding factorial gives the power series for the moment generating function. To justify termwise integration, note that for any complex $w$:
+\begin{align*}
+  |w|r&\le r^2/4+|w|^2,\\
+  e^{|w|r}f_R(r)&\le\frac{2^{1-a}e^{|w|^2}}{\Gamma(a)}\,r^{n-1}e^{-r^2/4}.
+\end{align*}
+The right-hand side is integrable both near zero and at infinity. Thus the following series converges absolutely everywhere, and the same entire function gives the two transforms on the real and imaginary axes:
+\begin{align*}
+  H(w)&=\mathbb E e^{wR}=\sum_{j=0}^\infty\frac{m_jw^j}{j!}
+       =\sum_{j=0}^\infty\frac{2^{j/2}\Gamma(a+j/2)}{j!\,\Gamma(a)}\,w^j,\\
+  M_R(s)&=H(s),\qquad \varphi_R(u)=H(iu),\qquad s,u\in\mathbb R.
+\end{align*}
+
+If only $m$ independent and identically distributed lengths $r_i>0$ are observed, how can the dimension be estimated? The second moment $m_2=n$ gives:
+\begin{align*}
+  \widehat n_{\rm MM}&=\frac1m\sum_{i=1}^m r_i^2,\qquad
+  \mathbb E\!\left[\frac1m\sum_{i=1}^m R_i^2\right]=\frac1m\sum_{i=1}^m n=n.
+\end{align*}
+This is an unbiased method-of-moments estimator, and its value need not be an integer. If an integer must be reported, the rounding rule depends on the loss function.
+Now write $T=\sum_i\log r_i$ and factor the joint density according to its dependence on the parameter:
+\begin{align*}
+  L(n)&=\left(\frac{2^{1-n/2}}{\Gamma(n/2)}\right)^m
+        \exp[(n-1)T]\exp\!\left(-\tfrac12\sum_i r_i^2\right),\\
+  \ell(n)&=m(1-n/2)\log2-m\log\Gamma(n/2)+(n-1)T-\tfrac12\sum_i r_i^2.
+\end{align*}
+The factorization gives the sufficient statistic $T$. In the continuous parameter space $n>0$, the first two derivatives of the log-likelihood give:
+\begin{align*}
+  \ell'(n)&=T-\tfrac m2[\log2+\psi(n/2)],\\
+  \ell''(n)&=-\tfrac m4\psi_1(n/2)<0,\qquad
+  \psi(\widehat n_{\rm ML}/2)=2T/m-\log2.
+\end{align*}
+Since $\psi$ increases strictly from $-\infty$ to $+\infty$, the continuous model has a unique maximum likelihood solution. In the UDR integer model, it suffices to compare the likelihoods at the adjacent positive integers bracketing the continuous solution; if the continuous solution is less than $1$, take $1$.
+
+The chi distribution has no property badge in the UDR diagram. \edgeref{ChisquareChi}{Taking the square root of a chi-square variable} gives a chi distribution with the same degrees of freedom. In one dimension, \edgeref{StandardnormalChi}{taking the absolute value of a standard normal variable} also gives this distribution.
+
+\par\medskip\Needspace{12\baselineskip}
+\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=1.22cm,y=1.28cm,box/.style={text width=3.95cm,align=center,font=\footnotesize,minimum height=1.0cm,inner sep=3pt,execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}}]
+  \node[udrcenter,box] (hub) at (2.5,0) {Chi\\[-1pt]$\chi(n)$};
+  \node[udrnode,box] (inchisquare) at (-2.5,0.7)
+    {\distref{chi_square}{Chi-square}\\[-1pt]$\chi^2(n)$};
+  \draw[udrin,udrtrans] (inchisquare.east) -- ([yshift=0.085cm]hub.west); % ChisquareChi
+  \node[udrnode,box] (instandardnormal) at (-2.5,-0.7)
+    {\distref{standard_normal}{Standard normal}\\[-1pt]$N(0,1)$};
+  \draw[udrin,udrtrans] (instandardnormal.east) -- ([yshift=-0.085cm]hub.west); % StandardnormalChi
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Relationship Handout & Type & Conditions and Conclusion \\ \midrule
+1 & \distref{chi_square}{Chi-square distribution}\newline $\chi^2(n)$
+  & \edgeref{ChisquareChi}{\texttt{\scriptsize ChisquareChi}}
+  & Transformation & $Q\sim\chi^2(n)$, $\sqrt Q\sim\chi(n)$. \\
+2 & \distref{standard_normal}{Standard normal distribution}\newline $N(0,1)$
+  & \edgeref{StandardnormalChi}{\texttt{\scriptsize Standardnormal\allowbreak Chi}}
+  & Transformation & $|Z|\sim\chi(1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+\paragraph{Reverse Squaring Transformation}
+Conversely, if $R\sim\chi(n)$, then for $Q=R^2$ and $q>0$:
+\begin{align*}
+  f_Q(q)&=\frac{f_R(\sqrt q)}{2\sqrt q}
+          =\frac{q^{n/2-1}e^{-q/2}}{2^{n/2}\Gamma(n/2)}=f_{\chi^2(n)}(q).
+\end{align*}
+This is the inverse of the square-root transformation and is not listed as a direct outgoing edge in the original diagram.
+
+\clearpage
+\subsection{Normal-Gamma Distribution}\label{dist:gamma_normal}
+Treat both the population mean $\Theta$ and the precision $\Lambda$ as random variables. Let $\Lambda\sim\mathrm{Ga}(a,b)$, where $a,b>0$ are the shape and rate, respectively. Given $\Lambda=\lambda$, let $\Theta\sim N(h,1/(\kappa\lambda))$, where $h\in\mathbb R,\ \kappa>0$. Then $(\Theta,\Lambda)$ is said to have a \newterm{ch08gammanormal}{normal-gamma distribution}{normal-gamma distribution}. Multiplying the conditional density by the marginal density of the precision yields the joint density:
+\[
+ p(y,\lambda)=\sqrt{\kappa\lambda}\,\phi\bigl((y-h)\sqrt{\kappa\lambda}\bigr)\,
+ \frac{b^a}{\Gamma(a)}\lambda^{a-1}e^{-b\lambda},\qquad y\in\mathbb R,\quad\lambda>0.
+\]
+For fixed $\lambda$, the conditional density of $\Theta$ is always centered at $h$. Quadrupling the precision halves the standard deviation, as shown in Figure~\ref{fig:ch08-gammanormal-slices}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.2cm,y=4.8cm,font=\small]
+  \draw[->] (-4.5,0) -- (4.5,0) node[right] {$\theta$};
+  \draw[->] (0,0) -- (0,0.9) node[above] {$f_{\Theta\mid\Lambda}(\theta\mid\lambda)$};
+  \foreach \k in {-4,-2,0,2,4}
+    \draw (\k,0) -- ++(0,-0.065cm) node[below] {$\k$};
+  \draw[semithick,densely dotted] plot[domain=-4.2:4.2, samples=120] (\x,{sqrt(0.5/(2*pi))*exp(-0.5*\x*\x/2)});
+  \draw[semithick,dashed] plot[domain=-4.2:4.2, samples=120] (\x,{sqrt(1.5/(2*pi))*exp(-1.5*\x*\x/2)});
+  \draw[semithick] plot[domain=-4.2:4.2, samples=120] (\x,{sqrt(4/(2*pi))*exp(-4*\x*\x/2)});
+  \draw[semithick,densely dotted] (2,0.77) -- ++(0.45cm,0) node[right] {$\lambda=0.5$};
+  \draw[semithick,dashed] (2,0.65) -- ++(0.45cm,0) node[right] {$\lambda=1.5$};
+  \draw[semithick] (2,0.53) -- ++(0.45cm,0) node[right] {$\lambda=4$};
+\end{tikzpicture}
+\caption{Three conditional normal densities given the precision, with $h=0,\ \kappa=1$}\label{fig:ch08-gammanormal-slices}
+\end{figure}
+
+In their 1961 book \emph{Applied Statistical Decision Theory}, Raiffa and Schlaifer studied conjugate analysis for a normal model with both the mean and process precision unknown. Expressing these two sources of uncertainty as a conditional normal distribution and a marginal gamma distribution, respectively, leaves only four numbers to update when new observations arrive. The literature also calls this family the normal-gamma; its bivariate joint structure is detailed on page 112 of the fourth edition of Forbes et al.\cite{ch08raiffa1961,ch08forbes2011}
+
+The handbook uses the mean and standard deviation $(\mu,\sigma)$ as coordinates, with precision $\Lambda=\sigma^{-2}$. Its parameters $(\mu_0,\tau,\nu,s^2)$ correspond to $h=\mu_0,\ \kappa=\tau,\ a=\nu/2,\ b=\nu s^2/2$. The gamma distribution with shape and rate $(a,b)$ here has parameters $(1/b,a)$ in the original site's scale--shape parameterization. Write the precision density as $g(\lambda)=b^a\lambda^{a-1}e^{-b\lambda}/\Gamma(a)$. If the standard deviation is used as the vertical coordinate instead, the Jacobian gives:
+\begin{align*}
+ \left|\frac{d\lambda}{d\sigma}\right|&=2\sigma^{-3},\\
+ p_{\Theta,\sigma}(y,\sigma)&=p(y,\sigma^{-2})\,2\sigma^{-3}\\
+ &=\frac{\sqrt\kappa}{\sqrt{2\pi}\sigma}e^{-\kappa(y-h)^2/(2\sigma^2)}
+   \frac{2b^a}{\Gamma(a)}\sigma^{-2a-1}e^{-b/\sigma^2},\qquad \sigma>0 .
+\end{align*}
+It is the variance $\sigma^2$ that has an inverse gamma marginal; the standard deviation is its square root. (Note. The original edge handout writes the joint kernel as a function of one variable, $f(x)$, and includes an undefined $\omega$ in an exponent. The Jacobian requires the exponent of $b$ to be $a=\nu/2$.)
+
+In precision coordinates, integrating over the mean at fixed $\lambda$ uses the fact that each conditional normal curve has area one. First let $z=(y-h)\sqrt{\kappa\lambda}$ and then let $t=b\lambda$ to obtain:
+\begin{align*}
+ \int_{\mathbb R}p(y,\lambda)\,dy&=g(\lambda)\int_{\mathbb R}\phi(z)\,dz=g(\lambda),\\
+ \int_0^\infty g(\lambda)\,d\lambda
+ &=\frac1{\Gamma(a)}\int_0^\infty t^{a-1}e^{-t}\,dt=1 .
+\end{align*}
+If the inner integral stops at $y$ and the outer integral at $l>0$, the probability of the resulting rectangle is:
+\begin{align*}
+ F(y,l)&=\int_0^l\int_{-\infty}^y p(v,\lambda)\,dv\,d\lambda\\
+ &=\int_0^l g(\lambda)\Phi\bigl((y-h)\sqrt{\kappa\lambda}\bigr)\,d\lambda .
+\end{align*}
+For $l\le0$, $F(y,l)=0$.
+
+Each coordinate has its own marginal moments. Multiplying the precision density by $\lambda^p$ gives the power moments below, alongside the cumulant generating function and cumulants:
+\begin{align*}
+ \mathbb E\Lambda^p&=\frac{b^{-p}}{\Gamma(a)}\int_0^\infty t^{a+p-1}e^{-t}\,dt
+ =b^{-p}\frac{\Gamma(a+p)}{\Gamma(a)},\qquad p>-a,\\
+ \log\mathbb E e^{t\Lambda}&=-a\log(1-t/b),\qquad t<b,\\
+ K_j&=\left.\frac{d^j}{dt^j}\log\mathbb E e^{t\Lambda}\right|_{t=0}
+ =\frac{a(j-1)!}{b^j}\qquad (j\ge1).
+\end{align*}
+The mean, variance, and standardized shape measures of the precision follow from these cumulants:
+\begin{align*}
+ \mathbb E\Lambda&=K_1=a/b,\qquad v_\Lambda=K_2=a/b^2,\\
+ g_1&=K_3/K_2^{3/2}=2/\sqrt a,\qquad
+ \beta_2=(K_4+3K_2^2)/K_2^2=3+6/a,\qquad \gamma_2=6/a .
+\end{align*}
+Now take $Z\sim N(0,1)$ independent of $\Lambda$ and write $\Theta=h+Z/\sqrt{\kappa\Lambda}$. Here it is the negative-order moments of the precision that are needed:
+\begin{align*}
+ \mathbb E|\Theta-h|^p&=\kappa^{-p/2}\mathbb E|Z|^p\,\mathbb E\Lambda^{-p/2}\\
+ &=\left(\frac b\kappa\right)^{p/2}\mathbb E|Z|^p\,
+   \frac{\Gamma(a-p/2)}{\Gamma(a)},\qquad 0<p<2a .
+\end{align*}
+When $p\ge2a$, the integral diverges at the zero endpoint of the precision range. Using symmetry about $h$ and $\mathbb EZ^2=1,\ \mathbb EZ^4=3$ gives:
+\begin{align*}
+ \mathbb E\Theta&=h\quad(a>1/2),&
+ v_\Theta&=\frac{b}{\kappa(a-1)}\quad(a>1),\\
+ g_1&=0\quad(a>3/2),&
+ \mu_4&=\frac{3b^2}{\kappa^2(a-1)(a-2)}\quad(a>2),\\
+ \beta_2&=\mu_4/v_\Theta^2=\frac{3(a-1)}{a-2},&
+ \gamma_2&=\beta_2-3=\frac3{a-2}\quad(a>2).
+\end{align*}
+These skewness and kurtosis measures describe one coordinate at a time. When $a>1$, $\mathbb E(\Theta-h\mid\Lambda)=0$ gives $\operatorname{Cov}(\Theta,\Lambda)=0$. The conditional variance $1/(\kappa\Lambda)$ varies with the precision, however, so the two coordinates are still dependent.
+
+Averaging the conditional normal characteristic function over the precision, with the complex exponential bounded in modulus by one, gives:
+\begin{align*}
+ \varphi(u,v)&=\mathbb E\bigl[e^{iv\Lambda}\mathbb E(e^{iu\Theta}\mid\Lambda)\bigr]\\
+ &=e^{iuh}\int_0^\infty e^{ivl-u^2/(2\kappa l)}g(l)\,dl .
+\end{align*}
+For real exponents, the behavior near zero precision determines whether the moment generating function exists:
+\begin{align*}
+ M(s,t)&=\mathbb E\bigl[e^{t\Lambda}\mathbb E(e^{s\Theta}\mid\Lambda)\bigr]\\
+ &=\frac{b^ae^{sh}}{\Gamma(a)}\int_0^\infty l^{a-1}
+   \exp\!\left[-(b-t)l+\frac{s^2}{2\kappa l}\right]\,dl,\\
+ M(0,t)&=(1-t/b)^{-a}\quad(t<b).
+\end{align*}
+When $s\ne0$, the substitution $r=1/l$ turns the integral near zero into an integral whose integrand grows like $e^{s^2r/(2\kappa)}r^{-a-1}$ at infinity. When $s=0,\ t\ge b$, the integral diverges at infinity. Thus the joint moment generating function is finite only on the half-line given above.
+
+Which parameters can be estimated depends on what is recorded. If a normal sample $x_1,\ldots,x_m$ is recorded, let $A=\sum_i(x_i-\bar x)^2>0$. The parameters to be estimated are then the population mean and precision:
+\begin{align*}
+ \ell(\mu,\lambda)&=\tfrac m2\log\lambda-\tfrac\lambda2[A+m(\mu-\bar x)^2]+\text{constant},\\
+ \widehat\mu&=\bar x,\qquad \partial_\lambda\ell(\bar x,\lambda)=m/(2\lambda)-A/2,\qquad
+ \widehat\lambda=m/A .
+\end{align*}
+For Bayesian updating, see the \edgeref{NormalGammanormal}{normal-gamma conjugate construction}. To fit the four hyperparameters of the joint distribution, assume in what follows that $m$ independent complete pairs $(y_i,l_i)$ are recorded, with $l_i>0$.
+
+First match the first two moments using the sample mean $L=\bar l$ and sample variance $V=m^{-1}\sum_i(l_i-L)^2$ of the precision, then use conditional moments to estimate $h,\kappa$:
+\begin{align*}
+ L&=\widetilde a/\widetilde b,\qquad V=\widetilde a/\widetilde b^2,
+ &\widetilde a&=L^2/V,\qquad \widetilde b=L/V\quad(V>0),\\
+ \mathbb E(\Lambda\Theta)&=h\,\mathbb E\Lambda,
+ &\widetilde h&=h_w=\frac{\sum_i l_i y_i}{\sum_i l_i},\\
+ \mathbb E[\Lambda(\Theta-h)^2]&=1/\kappa,
+ &\widetilde\kappa&=m/D_w,\qquad D_w=\sum_i l_i(y_i-h_w)^2>0 .
+\end{align*}
+These weighted moments exist for every $a>0$, even when the marginal variance of $\Theta$ diverges.
+
+Multiplying the densities of the observed pairs, taking logarithms, and dropping constants independent of the parameters gives:
+\begin{align*}
+ \ell={}&m[a\log b-\log\Gamma(a)]+(a-1)\sum_i\log l_i-b\sum_i l_i\\
+ &+\tfrac m2\log\kappa+\tfrac12\sum_i\log l_i-\tfrac\kappa2\sum_i l_i(y_i-h)^2 .
+\end{align*}
+Expanding the square shows that $\sum_i\log l_i,\sum_i l_i,\sum_i l_i y_i,\sum_i l_i y_i^2$ are sufficient. Their natural coefficients are, in order, $a-1/2,-b-\kappa h^2/2,\kappa h,-\kappa/2$. The two scores for the conditional normal part give, in turn:
+\begin{align*}
+ \partial_h\ell&=\kappa\sum_i l_i(y_i-h),&\widehat h&=h_w,\\
+ \partial_\kappa\ell(h_w,\kappa)&=\frac m{2\kappa}-\frac{D_w}{2},
+ &\widehat\kappa&=m/D_w .
+\end{align*}
+The weighted sum of squares attains its unique minimum at $h_w$. When $D_w>0$, the second derivative with respect to $\kappa$, $-m/(2\kappa^2)$, is negative, so the conditional maximizer is unique. For the gamma part, solve first for the rate and then for the shape:
+\begin{align*}
+ \partial_b\ell&=ma/b-mL,\qquad b(a)=a/L,\\
+ \partial_a\ell&=m\log b-m\psi(a)+\sum_i\log l_i,\\
+ \log\widehat a-\psi(\widehat a)&=\log L-\overline{\log l},\qquad
+ \widehat b=\widehat a/L .
+\end{align*}
+If the precision observations are not all equal, strict concavity of the logarithm makes the right-hand side positive. Let $H(a)=\log a-\psi(a)$ and examine the two endpoints for the shape equation:
+\begin{align*}
+ H'(a)&=1/a-\psi_1(a)<0,\\
+ H(a)&=\log a-\psi(1+a)+1/a\longrightarrow+\infty\quad(a\downarrow0),\\
+ H(a)&=1/(2a)+O(a^{-2})\longrightarrow0\quad(a\to\infty).
+\end{align*}
+The profile score changes sign just once, from positive to negative, and bisection finds the unique root. Given $a$, the other three estimates have closed forms. If the $l_i$ are all equal, the gamma marginal can concentrate at their common value, with no finite maximum. If $D_w=0$, the conditional normal likelihood is unbounded as $\kappa\to\infty$.
+
+UDR lists this bivariate distribution among the continuous distributions and assigns it no property badge. The arrow pointing to it gives a conjugate prior for the mean and precision.
+
+\par\medskip\Needspace{12\baselineskip}
+\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=1.22cm,y=1.28cm,box/.style={text width=3.95cm,align=center,font=\footnotesize,minimum height=1.0cm,inner sep=3pt,execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}}]
+  \node[udrcenter,box] (hub) at (2.5,0)
+    {Normal-gamma\\[-1pt]$(\Theta,\Lambda)$};
+  \node[udrnode,box] (innormal) at (-2.5,0)
+    {\distref{normal}{Normal}\\[-1pt]$N(\mu,\sigma^2)$};
+  \draw[udrin,udrbayes] (innormal.east) -- (hub.west); % NormalGammanormal
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Relationship Handout & Type & Conditions and Conclusion \\ \midrule
+1 & \distref{normal}{Normal distribution}\newline $N(\mu,\sigma^2)$
+  & \edgeref{NormalGammanormal}{\texttt{\scriptsize Normal\allowbreak Gammanormal}} & Bayesian & The precision has a gamma distribution, and the mean given the precision has a normal distribution. Together they form a conjugate prior. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{3.1cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Relationship Handout & Type & Conditions and Conclusion \\ \midrule
+\multicolumn{5}{@{}l}{The original diagram lists no direct outgoing edges.}\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\paragraph{Marginalization and the Scope of the Original Diagram}
+Integrating $\Lambda$ out of the joint distribution gives $t(2a)$ as the distribution of the standardized variable $(\Theta-h)\sqrt{a\kappa/b}$, whereas integrating out $\Theta$ leaves the gamma marginal of the precision. When reading the diagram, always specify which random parameter has been integrated out.
+
+\clearpage
+
+\subsection{Chapter Synthesis: A Unified View of Sampling Distributions}\label{sec:ch08-synthesis}
+
+Suppose that two experimenters retain, respectively, the mean and the residuals from the same set of measurements. Under the normal model, these two pieces of information are independent. In the sample space, the mean is given by projection along a fixed direction, and the remaining $m-1$ mutually orthogonal coordinates capture all the residuals.
+
+\begin{theorem}[Orthogonal Decomposition of a Normal Sample]\label{thm:ch08-sampling}
+Let $m\ge2$, let $X_1,\ldots,X_m$ be independent and each have distribution $N(\mu,\sigma^2)$, and set $S^2=\sum_i(X_i-\bar X)^2/(m-1)$. Then:
+\begin{align*}
+ \bar X&\sim N(\mu,\sigma^2/m),&
+ Q=\frac{(m-1)S^2}{\sigma^2}&\sim\chi^2(m-1),&
+ \bar X&\ \text{and}\ Q\ \text{are independent}.
+\end{align*}
+In particular, $\sqrt{m-1}\,S/\sigma\sim\chi(m-1)$ and $\sqrt m(\bar X-\mu)/S\sim t(m-1)$.
+\end{theorem}
+\begingroup
+\setlength{\emergencystretch}{2em}
+\begin{proof}
+Let $Z_i=(X_i-\mu)/\sigma$. In $\mathbb R^m$, take the first row vector to be $e_0=(1,\ldots,1)/\sqrt m$ and the remaining rows to be the Helmert contrasts:
+\begin{align*}
+ e_j&=(\underbrace{1,\ldots,1}_{j},-j,0,\ldots,0)/\sqrt{j(j+1)},\qquad 1\le j<m .
+\end{align*}
+The components of each $e_j$ sum to zero ($j\ge1$), and its squared norm is $(j+j^2)/[j(j+1)]=1$. If $0<j<k$, then $e_k$ is constant on the support of $e_j$, so their inner product is zero. These rows form an orthogonal matrix $H$. Set $W=HZ$. Then $|\det H|=1$ and $\|H^{\mathsf T}w\|^2=\|w\|^2$. The Jacobian formula gives:
+\begin{align*}
+ f_W(w)=(2\pi)^{-m/2}\exp(-\|w\|^2/2)=\prod_{j=0}^{m-1}\phi(w_j).
+\end{align*}
+Thus all the $W_j$ are independent standard normal variables. The first coordinate is $W_0=\sqrt m(\bar X-\mu)/\sigma$. The difference of squared norms is:
+\begin{align*}
+ \sum_{j=1}^{m-1}W_j^2
+ &=\sum_i(X_i-\mu)^2/\sigma^2-m(\bar X-\mu)^2/\sigma^2\\
+ &=\sum_i(X_i-\bar X)^2/\sigma^2=Q .
+\end{align*}
+Thus $Q$ is the sum of squares of $m-1$ independent standard normal variables and is independent of $W_0$. Taking the square root of $Q$ yields the chi distribution. Forming $W_0/\sqrt{Q/(m-1)}$ yields the stated $t$ ratio. Since $Q>0$ almost surely, the denominator is well defined.
+\end{proof}
+\endgroup
+
+This is the case of \newterm{ch08cochran}{Cochran's theorem}{Cochran's theorem} with two projections of ranks $1$ and $m-1$. More generally, partition the orthogonal coordinates into disjoint groups of sizes $r_j$. The sums of squares within the groups are independent and have distributions $\chi^2(r_j)$, respectively. Choosing an orthonormal basis for each of the orthogonal subspaces, the density factorization above applies unchanged. Analysis of variance uses precisely this method of allocating degrees of freedom by subspace.\cite{ch08cochran1934}
+
+Now take two independent normal samples of sizes $m_1,m_2\ge2$ and variances $\sigma_1^2,\sigma_2^2$. Apply the orthogonal transformation above to each sample. The two residual sums of squares remain independent, so:
+\begin{align*}
+ \frac{S_1^2/S_2^2}{\sigma_1^2/\sigma_2^2}
+ =\frac{Q_1/(m_1-1)}{Q_2/(m_2-1)}\sim F(m_1-1,m_2-1).
+\end{align*}
+For example, if four independent readings are $9,10,10,11$, then $\bar x=10$ and the residual sum of squares is $2$. The maximum likelihood estimate of the variance is $2/4$, while the unbiased variance estimate used for inference on the mean is $2/3$. Testing $\mu=9$ gives the observed value $2(10-9)/\sqrt{2/3}=\sqrt6$, which should be compared with $t(3)$. The missing degree of freedom is precisely the coordinate that carries the mean.
+
+\paragraph{Choosing Operations from the Diagram}
+Follow the arrows downward from the normal sample. The left branch standardizes the sample mean, while the right branch standardizes the residual sum of squares. The two arrows into $t$ indicate that the two quantities are used together to form a ratio. To construct an $F$ ratio, all that is needed is two independent chi-square variables: divide each by its own degrees of freedom, then take the ratio. When comparing the variances of two populations, independence comes from the two samples. A single normal sample can also yield independent orthogonal components: when $m\ge3$, two residual coordinates give $W_1^2/W_2^2\sim F(1,1)$. Squaring the $t$ statistic formed from the mean coordinate and the residual mean square gives an $F(1,m-1)$ distribution. The branches to the left and right of the normal sample introduce a prior for the unknown parameters and change the scale of the observations by exponentiation, respectively.
+\begin{udrgraph}
+\begin{scope}[x=1.24cm,y=1.28cm,box/.style={text width=3.7cm,align=center,font=\footnotesize,minimum height=1.0cm,inner sep=3pt,execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}},
+              op/.style={font=\scriptsize,align=center,inner sep=2pt}]
+  \node[udrcenter,box] (normal) at (0,4.2)
+    {\distref{normal}{Normal sample}\\[-1pt]$X_i\sim N(\mu,\sigma^2)$};
+  \node[udrnode,box] (gamma) at (-5.1,4.2)
+    {\distref{gamma_normal}{Normal-gamma distribution}\\[-1pt]$(\Theta,\Lambda)$};
+  \node[udrnode,box] (logn) at (5.1,4.2)
+    {\distref{log_normal}{Lognormal distribution}\\[-1pt]$\mathrm{LN}(e^\mu,\sigma)$};
+  \node[udrnode,box] (std) at (-3.1,0.8)
+    {\distref{standard_normal}{Standard normal distribution}\\[-1pt]$Z\sim N(0,1)$};
+  \node[udrnode,box] (sq) at (3.1,0.8)
+    {\distref{chi_square}{Chi-square distribution}\\[-1pt]$Q\sim\chi^2(m-1)$};
+  \node[udrnode,box] (student) at (-3.1,-1.8)
+    {\distref{t}{Student's $t$ distribution}\\[-1pt]$t(m-1)$};
+  \node[udrnode,box] (chi) at (5.1,-1.8)
+    {\distref{chi}{Chi distribution}\\[-1pt]$\chi(m-1)$};
+  \node[udrnode,box] (fr) at (0,-4.4)
+    {\distref{f}{$F$ distribution}\\[-1pt]$F(n_1,n_2)$};
+  \draw[udrout,udrbayes] (normal) -- node[op,above]{Conjugate prior} (gamma);
+  \draw[udrout,udrtrans] (normal) -- node[op,above]{Exponentiate} (logn);
+  \draw[udrout,udrtrans] (normal) -- node[op,sloped,above,pos=.52]{Standardize the\\[-1pt]sample mean} (std);
+  \draw[udrout,udrtrans] (normal) -- node[op,sloped,above,pos=.52]{Standardize the\\[-1pt]residual sum of squares} (sq);
+  \draw[udrout,udrtrans] (std) -- node[op,left]{Numerator} (student);
+  \draw[udrout,udrtrans] ([xshift=-.9cm]sq.south) -- node[op,sloped,above]{Independent denominator} ([xshift=.9cm]student.north);
+  \draw[udrout,udrtrans] (sq) -- node[op,sloped,above,pos=.52]{Take the\\[-1pt]square root} (chi);
+  \draw[udrout,udrtrans] (sq) -- node[op,sloped,below]{Ratio of independent mean squares} (fr);
+  \draw[udrout,udrtrans] (student) -- node[op,sloped,below]{Square} (fr);
+\end{scope}
+\end{udrgraph}

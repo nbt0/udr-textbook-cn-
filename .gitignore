@@ -1,5 +1,6 @@
 # 编译与构建产物
 manuscript/generated/
+manuscript-en/generated/
 *.aux
 *.bbl
 *.bcf
@@ -20,6 +21,8 @@ manuscript/generated/
 *.pdf
 !manuscript/graphics/**/*.pdf
 !manuscript/graphics/*.pdf
+!manuscript-en/graphics/**/*.pdf
+!manuscript-en/graphics/*.pdf
 *.zip
 
 # 本地系统与编辑器临时文件

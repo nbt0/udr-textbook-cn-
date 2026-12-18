@@ -1,0 +1,32 @@
+\udrbackheading{Preface}
+\begingroup
+\linespread{1.0}\fontsize{10pt}{12.8pt}\selectfont
+\setlength{\parskip}{0.18\baselineskip}
+\titlespacing*{\subsection}{0pt}{0.65\baselineskip}{0.25\baselineskip}
+
+This book is modeled on the \emph{Univariate Distribution Relationships} (UDR) framework of Leemis and McQueston \autocite{leemis-mcqueston-udr}. The fourth edition comprises 13 chapters and Appendices A--C, covering 76 univariate probability distributions, 124 directed relationships, and 77 property badges in a single progressive sequence designed both as a textbook for systematic study and as a handbook for daily reference.
+
+\subsection*{Organization}
+
+Chapter~1 introduces the core methods and presents the full-page distribution relationship chart. First-time readers may use the chart to survey the families before reviewing the CDF method, Jacobian transformations, moment generating functions, and characteristic functions, and then proceed through the three parts below.
+
+\noindent\textbf{Part I.\enspace Core Pillars and Convergence to the CLT (Chapters 2--6).}\enspace
+Starting from fundamental discrete counting distributions, Part~I moves through bounded-support families centered on the standard uniform hub, the exponential and phase-type families, and the gamma family, culminating in the normal distribution and classical sampling distributions. A binomial count is a sum of independent and identically distributed Bernoulli variables; for sums of such variables with finite positive variance, the Central Limit Theorem shows that the centered and standardized sum converges in distribution to the standard normal distribution as the sample size grows.
+
+\noindent\textbf{Part II.\enspace Beyond Normality: Breaking CLT Assumptions (Chapters 7--9).}\enspace
+Part~II first examines sample maxima and minima in reliability settings, then turns to the Pareto family to see when heavy tails eliminate finite variance. For an i.i.d.\ Cauchy sample, the sample mean follows the exact same Cauchy distribution, illustrating that independence and identical distribution alone do not guarantee the usual normal approximation.
+
+\noindent\textbf{Part~III.\enspace Compound Sampling and Advanced Topics (Chapters 10--13).}\enspace
+This part begins with finite-population sampling, Bayesian discrete mixtures, and power-series families, continues with heavy-tailed discrete distributions, discrete lifetimes, and Benford's law, and closes with noncentral sampling distributions and the inverse Gaussian family arising from first-passage times.
+
+\subsection*{Structure and How to Use This Book}
+
+Chapters are arranged in a single linear order for both sequential reading and fast lookup. Chapters~2--13 each open with a full-color vector relationship map whose linked badges jump directly to the corresponding derivations. Each distribution section starts on a fresh page with a PDF or PMF plot, historical notes, step-by-step derivations, a local relationship diagram, and clickable incoming and outgoing edge tables. Use Appendix~A for a summary of formulas and moments, Appendix~B for directed relationships and shortest paths, and Appendix~C for the ten property-badge classes and supplementary proofs.
+
+\subsection*{Credits, Source, and License}
+{\fontsize{9pt}{11.5pt}\selectfont\setlength{\parskip}{0.16\baselineskip}
+\noindent\textbf{Human authors}: Penghaoren \&\& Fangmu\qquad\textbf{AI}: Gemini 4 Neon \&\& GPT-6.2 Astra $\to$ GPT-6.3 Astra\par
+\noindent\textbf{Edition and repository}: Fourth Edition, English (2026-12-17)\enspace\url{https://github.com/nbt0/udr-textbook-cn-}\par
+\noindent\textbf{Interactive atlas}: \url{https://nbt0.github.io/udr-textbook-cn-/}\par
+\noindent\textbf{Source and license}: The framework follows the UDR chart and paper of Leemis and McQueston \autocite{leemis-mcqueston-2008,leemis-mcqueston-udr}; all rights to the original chart and website remain with the authors and publisher. All prose, independent derivations, redrawn vector figures, and the companion web atlas in this project are strictly free, open-source, and non-commercial. The text and redrawn figures are licensed under CC~BY-NC-SA~4.0; the web frontend and MathTranslations template assets remain under the MIT License.\par}
+\endgroup

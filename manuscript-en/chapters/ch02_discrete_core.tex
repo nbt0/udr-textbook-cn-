@@ -1,0 +1,1426 @@
+\section{Fundamental Discrete Counting Families}
+\label{ch:ch02_discrete_core}
+
+\begin{figure}[!htbp]
+  \centering
+  \setlength{\XeTeXLinkMargin}{0pt}
+  \newcommand{\chTwoAtlasBox}[1]{%
+    \XeTeXLinkBox{\parbox[c][1.12cm][c]{2.82cm}{\centering
+      \adjustbox{max width=2.62cm,max totalheight=.94cm}{\shortstack[c]{#1}}}}}
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      core/.style={draw=blue!72!black, line width=1.1pt, fill=blue!8,
+        rounded corners=2pt, inner sep=0pt, font=\small},
+      ext/.style={draw=black!62, line width=0.8pt, fill=black!4,
+        rounded corners=2pt, inner sep=0pt, font=\small},
+      outbound/.style={draw=blue!76!black, line width=.95pt, -{Stealth[length=2mm]}},
+      inbound/.style={draw=black!55, line width=.75pt, -{Stealth[length=1.8mm]}},
+      btag/.style={solid, draw=blue!65!black, text=blue!55!black, fill=white, rounded corners=1.6pt,
+        line width=.55pt, inner xsep=1.7pt, inner ysep=1.3pt, font=\footnotesize\sffamily},
+      gtag/.style={solid, draw=black!45, text=black!80, fill=white, rounded corners=1.6pt,
+        line width=.55pt, inner xsep=1.7pt, inner ysep=1.3pt, font=\footnotesize\sffamily}]
+      \hypersetup{hidelinks}
+      \node[core] (bernoulli) at (-4.15,4.6)
+        {\distref{bernoulli}{\chTwoAtlasBox{\textbf{Bernoulli}\\[1pt]$\mathrm{Ber}(p)$~{\scriptsize[M,P,X]}}}};
+      \node[core] (binomial) at (-4.15,0)
+        {\distref{binomial}{\chTwoAtlasBox{\textbf{Binomial}\\[1pt]$\mathrm{Bin}(n,p)$~{\scriptsize[C]}}}};
+      \node[core] (geometric) at (4.15,4.6)
+        {\distref{geometric}{\chTwoAtlasBox{\textbf{Geometric}\\[1pt]$\mathrm{Geo}(p)$~{\scriptsize[F,M,V]}}}};
+      \node[core] (pascal) at (4.15,0)
+        {\distref{pascal}{\chTwoAtlasBox{\textbf{Pascal}\\[1pt]$\mathrm{Pascal}(r,p)$~{\scriptsize[C]}}}};
+      \node[core] (poisson) at (0,-5.7)
+        {\distref{poisson}{\chTwoAtlasBox{\textbf{Poisson}\\[1pt]$\mathrm{Pois}(\lambda)$~{\scriptsize[C]}}}};
+      \node[core] (discrete_uniform) at (.65,-8.9)
+        {\distref{discrete_uniform}{\chTwoAtlasBox{\textbf{Discrete Uniform}\\[1pt]$\mathrm{DU}(a,b)$~{\scriptsize[R,V]}}}};
+      \node[core] (rectangular) at (-4.15,-8.9)
+        {\distref{rectangular}{\chTwoAtlasBox{\textbf{Rectangular}\\[1pt]$\mathrm{Rect}(n)$~{\scriptsize[V]}}}};
+      \node[ext] (beta_binomial) at (-4.15,-5.7)
+        {\distref{beta_binomial}{\chTwoAtlasBox{Beta-Binomial\\[1pt]$\mathrm{BB}(a,b,n)$}}};
+      \node[ext] (normal) at (0,2.65)
+        {\distref{normal}{\chTwoAtlasBox{Normal\\[1pt]$N(\mu,\sigma^2)$}}};
+      \node[ext] (hypergeometric) at (-8.65,2.3)
+        {\distref{hypergeometric}{\chTwoAtlasBox{Hypergeometric\\[1pt]$\mathrm{HG}(n_1,n_2,n_3)$}}};
+      \node[ext] (negative_hypergeometric) at (-8.65,0)
+        {\distref{negative_hypergeometric}{\chTwoAtlasBox{Negative Hypergeometric\\[1pt]$\mathrm{NH}(n_1,n_2,n_3)$}}};
+      \node[ext] (polya) at (-8.65,-2.3)
+        {\distref{polya}{\chTwoAtlasBox{P\'olya\\[1pt]$\mathrm{Polya}(n,p,\beta)$}}};
+      \node[ext] (discrete_weibull) at (8.65,4.6)
+        {\distref{discrete_weibull}{\chTwoAtlasBox{Discrete Weibull\\[1pt]$\mathrm{DW}(p,\beta)$}}};
+      \node[ext] (beta_pascal) at (8.65,0)
+        {\distref{beta_pascal}{\chTwoAtlasBox{Beta-Pascal\\[1pt]$\mathrm{BP}(r,a,b)$}}};
+      \node[ext] (gamma_poisson) at (8.65,-5.7)
+        {\distref{gamma_poisson}{\chTwoAtlasBox{Gamma-Poisson\\[1pt]$\mathrm{GP}(\alpha,\beta)$}}};
+      \node[ext] (power_series) at (4.15,-2.85)
+        {\distref{power_series}{\chTwoAtlasBox{Power Series\\[1pt]$\mathrm{PS}(c,A)$}}};
+      \node[ext] (zipf) at (5.45,-8.9)
+        {\distref{zipf}{\chTwoAtlasBox{Zipf\\[1pt]$\mathrm{Zipf}(\alpha,n)$}}};
+
+      \draw[outbound, solid] ([xshift=-0.64cm]bernoulli.south) -- ([xshift=-0.64cm]binomial.north)
+        node[btag, midway] {\edgeref{BernoulliBinomial}{2.1-1}};
+      \draw[outbound, densely dotted] ([xshift=0.64cm]binomial.north) -- ([xshift=0.64cm]bernoulli.south)
+        node[btag, midway] {\edgeref{BinomialBernoulli}{2.2-1}};
+      \draw[outbound, dash dot] (binomial.south) -- (beta_binomial.north)
+        node[btag, midway] {\edgeref{BinomialBetabinomial}{2.2-2}};
+      \draw[outbound, dashed] ([yshift=.32cm]binomial.east) -- ([xshift=-.88cm]normal.south)
+        node[btag, midway] {\edgeref{BinomialNormal}{2.2-3}};
+      \draw[outbound, dashed] ([xshift=.86cm]binomial.south) -- ([xshift=-.86cm]poisson.north)
+        node[btag, midway] {\edgeref{BinomialPoisson}{2.2-4}};
+      \draw[outbound, solid] ([xshift=-0.64cm]geometric.south) -- ([xshift=-0.64cm]pascal.north)
+        node[btag, midway] {\edgeref{GeometricPascal}{2.3-1}};
+      \draw[outbound, dash dot] (pascal.east) -- (beta_pascal.west)
+        node[btag, pos=.45] {\edgeref{PascalBetapascal}{2.4-1}};
+      \draw[outbound, densely dotted] ([xshift=0.64cm]pascal.north) -- ([xshift=0.64cm]geometric.south)
+        node[btag, midway] {\edgeref{PascalGeometric}{2.4-2}};
+      \draw[outbound, dashed] ([yshift=.32cm]pascal.west) -- ([xshift=.88cm]normal.south)
+        node[btag, midway] {\edgeref{PascalNormal}{2.4-3}};
+      \draw[outbound, dashed] ([xshift=-.86cm]pascal.south) -- ([xshift=.86cm]poisson.north)
+        node[btag, midway] {\edgeref{PascalPoisson}{2.4-4}};
+      \draw[outbound, dash dot] (poisson.east) -- (gamma_poisson.west)
+        node[btag, midway] {\edgeref{PoissonGammapoisson}{2.5-1}};
+      \draw[outbound, dashed] (poisson.north) -- (normal.south)
+        node[btag, midway] {\edgeref{PoissonNormal}{2.5-2}};
+      \draw[outbound, densely dotted] (discrete_uniform.west) -- (rectangular.east)
+        node[btag, pos=.45] {\edgeref{DiscreteuniformRectangular}{2.6-1}};
+      \draw[inbound, dashed] (hypergeometric.east) -- ([yshift=.36cm]binomial.west)
+        node[gtag, midway] {\edgeref{HypergeometricBinomial}{I1}};
+      \draw[inbound, dashed] (negative_hypergeometric.east) -- (binomial.west)
+        node[gtag, midway] {\edgeref{NegativehypergeometricBinomial}{I2}};
+      \draw[inbound, densely dotted] (polya.east) -- ([yshift=-.36cm]binomial.west)
+        node[gtag, midway] {\edgeref{PolyaBinomial}{I3}};
+      \draw[inbound, densely dotted] (discrete_weibull.west) -- (geometric.east)
+        node[gtag, midway] {\edgeref{DiscreteweibullGeometric}{I4}};
+      \draw[inbound, densely dotted] ([xshift=-.64cm]gamma_poisson.north) -- ([xshift=.98cm]pascal.south)
+        node[gtag, midway] {\edgeref{GammapoissonPascal}{I5}};
+      \draw[inbound, densely dotted] (power_series.north) -- (pascal.south)
+        node[gtag, midway] {\edgeref{PowerseriesPascal}{I6}};
+      \draw[inbound, densely dotted] ([yshift=-.24cm]power_series.west) -- ([yshift=.26cm]poisson.east)
+        node[gtag, midway] {\edgeref{PowerseriesPoisson}{I7}};
+      \draw[inbound, densely dotted] (zipf.west) -- (discrete_uniform.east)
+        node[gtag, midway] {\edgeref{ZipfDiscreteuniform}{I8}};
+      \draw[inbound, densely dotted] (beta_binomial.south) -- (rectangular.north)
+        node[gtag, midway] {\edgeref{BetabinomialRectangular}{I9}};
+
+      \begin{scope}[xshift=-10.06cm,yshift=-12cm,font=\small]
+        \draw[rounded corners=3pt,draw=black!30,fill=black!2] (0,-.05) rectangle (20.12,1.94);
+        \draw[draw=blue!72!black,fill=blue!8,line width=1.1pt] (.42,1.15) rectangle (1.27,1.55);
+        \node[anchor=west] at (1.41,1.35) {This chapter (7)};
+        \draw[outbound,solid] (5.00,1.35) -- (6.88,1.35) node[btag,pos=.45] {2.x-k};
+        \node[anchor=west] at (6.99,1.35) {Outgoing (13)};
+        \draw[draw=black!62,fill=black!4,line width=.8pt] (10.20,1.15) rectangle (11.05,1.55);
+        \node[anchor=west] at (11.19,1.35) {Other chapter (10)};
+        \draw[inbound,solid] (15.20,1.35) -- (17.08,1.35) node[gtag,pos=.45] {I1--I9};
+        \node[anchor=west] at (17.19,1.35) {Incoming (9)};
+        \foreach \x/\pattern/\relationname in {.42/solid/Transformation,5.00/densely dotted/Special case,10.20/dashed/Limiting,15.20/dash dot/Bayesian}{
+          \draw[\pattern,line width=.95pt] (\x,.52) -- ++(1.20,0) node[right,solid] {\relationname};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{Fundamental discrete counting families in Chapter~2. Blue labels give the subsection number of the source distribution and the outgoing edge index; gray labels mark incoming edges from other chapters. Click any label to jump to its proof.}
+  \label{fig:ch02-map}
+\end{figure}
+
+\clearpage
+\subsection{Bernoulli Distribution}\label{dist:bernoulli}
+
+A single trial records only whether an event $A$ occurs. Setting $X=\mathbf1_A$, the random variable $X$ follows a \newterm{ch02bernoulli}{Bernoulli distribution}{Bernoulli distribution}. The UDR parameter $p$ is the success probability $\Pr(A)$, and throughout this chapter we write $q=1-p$. Denote the probability mass function by $f(k)=\Pr(X=k)$, with the convention that the mass vanishes outside the stated support:
+\begin{align*}
+ f(k)&=p^k q^{1-k},\qquad k\in\{0,1\},\quad 0<p<1.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.4cm,y=3.5cm,font=\small]
+  \draw[->] (-0.78,0) -- (1.58,0) node[right] {$k$};
+  \draw[->] (-0.78,0) -- (-0.78,0.78) node[above] {$f(k)$};
+  \draw (-0.78,{1/3}) -- ++(-2pt,0) node[left] {$\tfrac{1}{3}$};
+  \foreach \k/\mass in {0/{2/3},1/{1/3}}{
+    \draw[semithick] (\k,0) node[below] {$\k$} -- (\k,{\mass});
+    \fill (\k,{\mass}) circle[radius=1.4pt];
+  }
+\end{tikzpicture}
+\caption{Bernoulli distribution with $p=1/3$. The mass on the left is the failure probability $q=2/3$.}
+\end{figure}
+
+In Part~IV of his posthumously published \emph{Ars Conjectandi} (1713), Jacob Bernoulli asked how confident one can be that a proportion observed in repeated trials lies close to the true proportion. Encoding each observation as zero or one yields the single-trial distribution named after him today; the central theme of the original treatise is the stability of frequencies~\cite{ch02bernoulli1713}.
+
+Summing the masses over all lattice points not exceeding $x$ yields the distribution function $F(x)=\Pr(X\le x)$. For a two-point support, this accumulation has only two steps. Writing $M(t)=\mathbb E e^{tX}$ and $\varphi(u)=\mathbb E e^{iuX}$ for arbitrary real $u$, we have:
+\begin{align*}
+ f(0)+f(1)&=q+p=1,\\
+ F(x)&=q\,\mathbf1_{\{x\ge0\}}+p\,\mathbf1_{\{x\ge1\}},\\
+ M(t)&=q e^{0t}+pe^t=q+pe^t,\qquad t\in\mathbb R,\\
+ \varphi(u)&=q+pe^{iu}.
+\end{align*}
+Because the support is finite, all positive-order absolute moments are finite. In particular, $X^j=X$ gives $\mathbb E X^j=p$ for every integer $j\ge1$. Since $\Pr(X=0)>0$, every negative-order absolute moment diverges; the same remark applies to every distribution placing positive mass at zero.
+
+Under independent summation, the log-moment generating function $K=\log M$ adds directly. Its derivatives at zero, $\kappa_j=K^{(j)}(0)$, are the cumulants. Writing $a(t)=pe^t/(q+pe^t)$, we obtain:
+\begin{align*}
+ K'(t)&=a(t),\\
+ a'(t)&=a(t)\{1-a(t)\},\\
+ K''(t)&=a(1-a),\\
+ K'''(t)&=a(1-a)(1-2a),\\
+ K^{(4)}(t)&=a(1-a)\{1-6a(1-a)\}.
+\end{align*}
+Evaluating at $a(0)=p$, the mean and variance are the first two cumulants, while the skewness $\gamma_1$ and excess kurtosis $\gamma_2$ are obtained by standardizing the third and fourth cumulants:
+\begin{align*}
+ \mu&=\kappa_1=p,\qquad \sigma^2=\kappa_2=pq,\\
+ \gamma_1&=\kappa_3/\kappa_2^{3/2}=(q-p)/\sqrt{pq},\\
+ \gamma_2&=\kappa_4/\kappa_2^2=(1-6pq)/(pq),\\
+ \frac{\mathbb E[(X-\mu)^4]}{\sigma^4}
+ &=\frac{\kappa_4+3\kappa_2^2}{\kappa_2^2}=3+\gamma_2.
+\end{align*}
+Hereafter we write $3+\gamma_2$ for the kurtosis (as opposed to the excess kurtosis $\gamma_2$). To handle arbitrary real thresholds, we set $h=\lfloor x\rfloor$, take empty sums to be zero, and write $\mathbb N=\{1,2,\ldots\}$ and $\mathbb N_0=\{0,1,\ldots\}$.
+
+All estimation problems in this chapter are based on $m\ge1$ independent and identically distributed observations. Put $S=\sum_{j=1}^m x_j$, $\bar x=S/m$, and $v=m^{-1}\sum_j(x_j-\bar x)^2$. If all parameters are fixed by design, the distribution is completely specified and there are no unknowns to estimate. In the single-trial model, write $\eta=\log(p/q)\in\mathbb R$; the probability mass function and sample likelihood are:
+\begin{align*}
+ f(k)&=\exp\{\eta k-\log(1+e^\eta)\},\\
+ L(p)&=p^S q^{m-S},\\
+ \ell'(p)&=\frac{S-mp}{pq},\\
+ \ell''(p)&=-\frac S{p^2}-\frac{m-S}{q^2},\qquad \ell=\log L.
+\end{align*}
+Because the natural parameter ranges over the entire real line, this is a full-rank regular one-parameter exponential family. By the factorization theorem, $S$ is sufficient. When $0<S<m$, the unique zero of the score, $\hat p=S/m$, maximizes the likelihood and also solves the moment equation $\bar x=p$. All-zero or all-one samples push the moment solution to a boundary endpoint, where the likelihood over the open interval attains only a supremum. If degenerate distributions are admitted, the estimate is correspondingly $0$ or $1$, in which case the variance vanishes and the standardized shape measures are undefined.
+
+\textbf{Note.}\enspace When $p=1/2$, the two point masses are equal, so both zero and one are modes. For $0<u<1$, the generalized inverse $Q(u)=\min\{k:F(k)\ge u\}$ equals zero at $u=q$, differing from the value listed at that point in the quantile table on the UDR website.
+
+On the $\{0,1\}$ support, an intersection event can be written both as a \badgeref{BernoulliM}{minimum (M)} and as a \badgeref{BernoulliP}{product (P)}, whereas a union event corresponds to a \badgeref{BernoulliX}{maximum (X)}.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[Minimum of Independent Indicators]
+\refstepcounter{udrbadge}\label{badge:BernoulliM}
+If $X_j\sim\mathrm{Bernoulli}(p_j)$ ($1\le j\le m$) are mutually independent, then their minimum is again a Bernoulli random variable with success probability $\prod_j p_j$.
+\end{proposition*}
+\begin{proof}
+Write $Y=\min_j X_j$. Since $Y$ takes only the values zero and one, determining its success probability determines its distribution. For ${0<p_j<1}$:
+\begin{align*}
+ \{Y=1\}&=\bigcap_{j=1}^m\{X_j=1\},\\
+ \Pr(Y=1)&=\prod_{j=1}^m\Pr(X_j=1)=\prod_{j=1}^m p_j,\\
+ \Pr(Y=0)&=1-\prod_{j=1}^m p_j.
+\end{align*}
+The second step uses mutual independence. When the parameters are identical, the success probability is $p^m$.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[Product of Independent Indicators]
+\refstepcounter{udrbadge}\label{badge:BernoulliP}
+The product of mutually independent $\{0,1\}$-valued indicators follows a Bernoulli distribution with success probability $\prod_j p_j$.
+\end{proposition*}
+\begin{proof}
+On the $\{0,1\}$ lattice, if any factor equals zero then the product is zero. Writing $Y=\prod_j X_j$ and applying pointwise the criterion from the \badgeref{BernoulliM}{minimum proposition}, we obtain:
+\begin{align*}
+ Y&=\min_j X_j,\\
+ \Pr(Y=1)&=\Pr(X_1=\cdots=X_m=1)=\prod_j p_j,\\
+ \Pr(Y=0)&=1-\prod_j p_j.
+\end{align*}
+The masses at these two points give the stated Bernoulli distribution.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[Maximum of Independent Indicators]
+\refstepcounter{udrbadge}\label{badge:BernoulliX}
+Under the same independence assumption, $\max_j X_j$ has success probability $1-\prod_j(1-p_j)$.
+\end{proposition*}
+\begin{proof}
+Let $Z=\max_j X_j$. Consider first the event that all trials fail, and then take its complement:
+\begin{align*}
+ \{Z=0\}&=\bigcap_{j=1}^m\{X_j=0\},\\
+ \Pr(Z=0)&=\prod_j(1-p_j),\\
+ \Pr(Z=1)&=1-\prod_j(1-p_j).
+\end{align*}
+Because $Z$ has only these two possible values, this determines its distribution.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
+  \node[udrcenter,box] (c) at (0,0) {\distref{bernoulli}{\adjustbox{max width=2.75cm}{\shortstack[c]{Bernoulli\\[-1pt]$\mathrm{Ber}(p)$}}}};
+  \node[udrnode,box] (l1) at (-5.25,0) {\distref{binomial}{\adjustbox{max width=2.75cm}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}}}};
+  \draw[udrin,udrspecial] (l1.east) -- (c.west);
+  \node[udrnode,box] (r1) at (5.25,0) {\distref{binomial}{\adjustbox{max width=2.75cm}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}}}};
+  \draw[udrout,udrtrans] (c.east) -- (r1.west);
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source & Type & Derivation & Conditions and Result \\
+\midrule
+1 & \distref{binomial}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}} & Special case & \edgeref{BinomialBernoulli}{Proof} & Fixing $n=1$, the single-trial success indicator follows a Bernoulli distribution. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target & Type & Derivation & Conditions and Result \\
+\midrule
+1 & \distref{binomial}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}} & Transformation & \edgeref{BernoulliBinomial}{Proof} & The sum of $n\ge1$ mutually independent indicators with common success probability $p$ follows $\mathrm{Bin}(n,p)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\Needspace{3\baselineskip}
+\begin{proposition}[Outgoing Edge 1: From a Single Trial to a Fixed-Trial Count]
+\refstepcounter{udredge}\label{edge:BernoulliBinomial}
+Suppose $n\ge1$ trials are independent with common success probability $p$. Then the sum of their indicators follows $\mathrm{Bin}(n,p)$.
+\end{proposition}
+\begin{proof}
+Write $Y=\sum_{i=1}^n X_i$. Fix a subset $J$ of $k$ trial indices, and let $A_J$ be the event that successes occur precisely at the positions in $J$. Independence assigns every such path the same weight, and distinct subsets $J$ yield disjoint events:
+\begin{align*}
+ \Pr(A_J)&=\prod_{i\in J}p\prod_{i\notin J}q=p^kq^{n-k},\\
+ \Pr(Y=k)&=\sum_{|J|=k}\Pr(A_J)\\
+ &=\binom nk p^kq^{n-k},\qquad k=0,\ldots,n.
+\end{align*}
+All other integers are impossible. If the success probability varies by position, paths with the same count generally have different weights.
+\end{proof}
+
+\clearpage
+\subsection{Binomial Distribution}\label{dist:binomial}
+
+In $n$ mutually independent trials, each with success probability $p$, every path containing $k$ successes has the same probability. Summing the masses of all such paths yields the \newterm{ch02binomial}{binomial distribution}{binomial distribution}. The UDR parameters $(n,p)$ are, in order, the fixed number of trials and the single-trial success probability:
+\begin{align*}
+ f(k)&=\binom nk p^k q^{n-k},\qquad k=0,\ldots,n,\quad n\in\mathbb N,\quad 0<p<1.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.96cm,y=7.2cm,font=\small]
+  \draw[->] (-0.78,0) -- (6.58,0) node[right] {$k$};
+  \draw[->] (-0.78,0) -- (-0.78,0.39) node[above] {$f(k)$};
+  \draw (-0.78,{1/8}) -- ++(-2pt,0) node[left] {$\tfrac{1}{8}$};
+  \foreach \k/\mass in {0/{1/64},1/{6/64},2/{15/64},3/{20/64},4/{15/64},5/{6/64},6/{1/64}}{
+    \draw[semithick] (\k,0) node[below] {$\k$} -- (\k,{\mass});
+    \fill (\k,{\mass}) circle[radius=1.4pt];
+  }
+\end{tikzpicture}
+\caption{Binomial distribution with $n=6$ and $p=1/2$. Equal masses appear in symmetric pairs on either side of the center $3$.}
+\end{figure}
+
+In his 1665 treatise on the arithmetical triangle, Pascal used binomial coefficients to divide the stakes of an interrupted game fairly~\cite{ch02pascal1665}. The modern name ``binomial'' derives from the binomial expansion, whose terms in $(q+p)^n$ list the probabilities of the successive success counts term by term. In 1733, De Moivre investigated approximating sums of many binomial terms by a continuous curve~\cite{ch08moivre1733}, corresponding to the \edgeref{BinomialNormal}{normal limit} of the binomial distribution.
+
+To record both the masses and the lattice points on which they sit, it is most convenient to treat each mass as the coefficient of $z^k$. Summing by the binomial theorem and truncating at a real threshold $x$, we obtain:
+\begin{align*}
+ G(z)&=\sum_{k=0}^n\binom nk (pz)^k q^{n-k}=(q+pz)^n,\\
+ G(1)&=(q+p)^n=1,\\
+ F(x)&=\sum_{j=0}^{\min(n,h)}\binom nj p^j q^{n-j}.
+\end{align*}
+Setting $z=e^t$ or $z=e^{iu}$ gives the moment generating function and the characteristic function, respectively. Finite support guarantees that all positive-order absolute moments exist:
+\begin{align*}
+ M(t)&=(q+pe^t)^n,\qquad t\in\mathbb R,\\
+ \varphi(u)&=(q+pe^{iu})^n,\\
+ K(t)&=n\log(q+pe^t).
+\end{align*}
+The log-moment generating function of the binomial distribution is $n$ times that of the \distref{bernoulli}{Bernoulli distribution}. Differentiating at zero multiplies every cumulant by $n$ as well. Standardizing by the total variance gives:
+\begin{align*}
+ \mu&=np,\qquad \sigma^2=npq,\\
+ \kappa_3&=npq(q-p),\qquad \kappa_4=npq(1-6pq),\\
+ \gamma_1&=(q-p)/\sqrt{npq},\\
+ \gamma_2&=(1-6pq)/(npq).
+\end{align*}
+Consequently, as $n$ increases with $p$ fixed, the skewness tends to zero and the kurtosis tends to three.
+
+Usually $n$ is fixed by experimental design. The natural parameter $\eta=\log(p/q)$ ranges over the entire real line, with the binomial coefficient serving as the base measure. Absorbing factors independent of the parameter into $C(\boldsymbol x)$, we have:
+\begin{align*}
+ f(k)&=\binom nk \exp\{\eta k-n\log(1+e^\eta)\},\\
+ L(p)&=C(\boldsymbol x)p^S q^{mn-S},\\
+ \ell'(p)&=\frac{S-mnp}{pq},\\
+ \hat p&=\frac{S}{mn}=\frac{\bar x}{n}.
+\end{align*}
+This is a regular full-rank one-parameter exponential family with sufficient statistic $S$. When $0<S<mn$, the score changes sign from positive to negative at $\hat p$, and the resulting maximum likelihood estimate also satisfies the moment equation $np=\bar x$. When $S=0$ or $S=mn$, neither equation has an interior solution in the open model, whereas the closed model attains its maximum at the corresponding endpoint.
+
+If $n$ is also unknown, the support varies with $n$ and the regular exponential-family representation breaks down. Interior parameters satisfy $0<npq<np$, so matching both moments simultaneously is possible only when $0<v<\bar x$. Taking the variance-to-mean ratio first and then solving back for the number of trials yields:
+\begin{align*}
+ v/\bar x&=1-p,\\
+ p_*&=1-v/\bar x,\\
+ n_*&=\bar x/p_*=\bar x^2/(\bar x-v).
+\end{align*}
+A support-compatible exact moment solution further requires $n_*$ to be a positive integer at least as large as the sample maximum. An all-zero sample has no moment solution in the open model. For maximum likelihood estimation, fix each feasible integer $d\ge\max(1,\max_j x_j)$ and maximize over the success probability first:
+\begin{align*}
+ p_d&=\bar x/d,\\
+ L_d&=\left(\prod_j\binom d{x_j}\right)p_d^S(1-p_d)^{md-S},\\
+ \lim_{d\to\infty}L_d&=\prod_j e^{-\bar x}\bar x^{x_j}/x_j!,\qquad \bar x>0.
+\end{align*}
+Endpoint values are interpreted by passing to limits. The last identity applies the \edgeref{BinomialPoisson}{rare-success limit} factor by factor. This limit at infinity must also be included when comparing integer candidates; a joint maximum likelihood estimate exists in the open model only when the supremum is attained at a finite $d$ with an interior $p_d$. Because the unprofiled likelihood can be grouped by the observed counts of distinct values, the sample frequency table is sufficient when both parameters are unknown.
+
+Combining several groups of trials while keeping a common success probability yields the \badgeref{BinomialC}{convolution property (C)}.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[Convolution with Common Success Probability]
+\refstepcounter{udrbadge}\label{badge:BinomialC}
+The sum of independent random variables $X_j\sim\mathrm{Bin}(n_j,p)$ follows $\mathrm{Bin}(\sum_j n_j,p)$.
+\end{proposition*}
+\begin{proof}
+Set $Y=\sum_j X_j$ and $N=\sum_j n_j$. By independence, the probability generating function factors into a product:
+\begin{align*}
+ G_Y(z)&=\prod_j G_{X_j}(z)\\
+ &=\prod_j(q+pz)^{n_j}=(q+pz)^N,\\
+ \Pr(Y=k)&=\binom Nk p^kq^{N-k},\qquad k=0,\ldots,N.
+\end{align*}
+Comparing coefficients of $z^k$ gives the last line, with the support expanding alongside the total number of trials.
+
+\textbf{Note.}\enspace This property requires mutual independence. In the proof on the UDR website, each individual mass should carry the factor $q^{n_j-k}$; replacing it by $q^{1-k}$ fails to normalize in general when $n_j>1$.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
+  \node[udrcenter,box] (c) at (0,0) {\distref{binomial}{\adjustbox{max width=2.75cm}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}}}};
+  \node[udrnode,box] (l1) at (-5.25,1.905) {\distref{bernoulli}{\adjustbox{max width=2.75cm}{\shortstack[c]{Bernoulli\\[-1pt]$\mathrm{Ber}(p)$}}}};
+  \draw[udrin,udrtrans] (l1.east) -- ([yshift=.30cm]c.west);
+  \node[udrnode,box] (l2) at (-5.25,0.635) {\distref{hypergeometric}{\adjustbox{max width=2.75cm}{\shortstack[c]{Hypergeometric\\[-1pt]$\mathrm{HG}(n_1,n_2,n_3)$}}}};
+  \draw[udrin,udrlimit] (l2.east) -- ([yshift=.10cm]c.west);
+  \node[udrnode,box] (l3) at (-5.25,-0.635) {\distref{negative_hypergeometric}{\adjustbox{max width=2.75cm}{\shortstack[c]{Negative Hypergeometric\\[-1pt]$\mathrm{NH}(n_1,n_2,n_3)$}}}};
+  \draw[udrin,udrlimit] (l3.east) -- ([yshift=-.10cm]c.west);
+  \node[udrnode,box] (l4) at (-5.25,-1.905) {\distref{polya}{\adjustbox{max width=2.75cm}{\shortstack[c]{P\'olya\\[-1pt]$\mathrm{Polya}(n,p,\beta)$}}}};
+  \draw[udrin,udrspecial] (l4.east) -- ([yshift=-.30cm]c.west);
+  \node[udrnode,box] (r1) at (5.25,1.905) {\distref{bernoulli}{\adjustbox{max width=2.75cm}{\shortstack[c]{Bernoulli\\[-1pt]$\mathrm{Ber}(p)$}}}};
+  \draw[udrout,udrspecial] ([yshift=.30cm]c.east) -- (r1.west);
+  \node[udrnode,box] (r2) at (5.25,0.635) {\distref{beta_binomial}{\adjustbox{max width=2.75cm}{\shortstack[c]{Beta-Binomial\\[-1pt]$\mathrm{BB}(a,b,n)$}}}};
+  \draw[udrout,udrbayes] ([yshift=.10cm]c.east) -- (r2.west);
+  \node[udrnode,box] (r3) at (5.25,-0.635) {\distref{normal}{\adjustbox{max width=2.75cm}{\shortstack[c]{Normal\\[-1pt]$N(\mu,\sigma^2)$}}}};
+  \draw[udrout,udrlimit] ([yshift=-.10cm]c.east) -- (r3.west);
+  \node[udrnode,box] (r4) at (5.25,-1.905) {\distref{poisson}{\adjustbox{max width=2.75cm}{\shortstack[c]{Poisson\\[-1pt]$\mathrm{Pois}(\lambda)$}}}};
+  \draw[udrout,udrlimit] ([yshift=-.30cm]c.east) -- (r4.west);
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source & Type & Derivation & Conditions and Result \\
+\midrule
+1 & \distref{bernoulli}{\shortstack[c]{Bernoulli\\[-1pt]$\mathrm{Ber}(p)$}} & Transformation & \edgeref{BernoulliBinomial}{Proof} & The sum of $n\ge1$ mutually independent indicators with common success probability $p$ follows $\mathrm{Bin}(n,p)$. \\
+2 & \distref{hypergeometric}{\shortstack[c]{Hypergeometric\\[-1pt]$\mathrm{HG}(n_1,n_2,n_3)$}} & Limiting & \edgeref{HypergeometricBinomial}{Proof} & Fix the sample size $n_2=n$; as the population size $n_3\to\infty$ with success proportion $n_1/n_3\to p\in(0,1)$, the count converges to $\mathrm{Bin}(n,p)$. \\
+3 & \distref{negative_hypergeometric}{\shortstack[c]{Negative\\[-1pt]Hypergeometric\\[-1pt]$\mathrm{NH}(n_1,n_2,n_3)$}} & Limiting & \edgeref{NegativehypergeometricBinomial}{Proof} & With $0<n_1<n_3$ and $n_2$ fixed, as $n_3\to\infty$ and $n_1/n_3\to p\in(0,1)$, the count converges to $\mathrm{Bin}(n_2,p)$. \\
+4 & \distref{polya}{\shortstack[c]{P\'olya\\[-1pt]$\mathrm{Polya}(n,p,\beta)$}} & Special case & \edgeref{PolyaBinomial}{Proof} & Fixing $n$ and $p$ and letting the reinforcement parameter $\beta\downarrow0$, continuous extension to $\beta=0$ yields $\mathrm{Bin}(n,p)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\textbf{Note.}\enspace The UDR parameter table for the negative hypergeometric distribution writes $n_1\le n_2$. If $n_2$ were held fixed while $n_3\to\infty$, the success proportion could only tend to zero. From the probability mass function, the two shape parameters are $n_1$ and $n_3-n_1$, so the table adopts the integer condition $0<n_1<n_3$.
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target & Type & Derivation & Conditions and Result \\
+\midrule
+1 & \distref{bernoulli}{\shortstack[c]{Bernoulli\\[-1pt]$\mathrm{Ber}(p)$}} & Special case & \edgeref{BinomialBernoulli}{Proof} & Fixing $n=1$, the single-trial success indicator follows a Bernoulli distribution. \\
+2 & \distref{beta_binomial}{\shortstack[c]{Beta-Binomial\\[-1pt]$\mathrm{BB}(a,b,n)$}} & Bayesian & \edgeref{BinomialBetabinomial}{Proof} & Let $P\sim\mathrm{Beta}(a,b)$ with $a,b>0$. Given $P=s$, the $n$ trials are independent with common success probability $s$, so $X\mid P=s\sim\mathrm{Bin}(n,s)$, and the marginal distribution of $X$ is beta-binomial. \\
+3 & \distref{normal}{\shortstack[c]{Normal\\[-1pt]$N(\mu,\sigma^2)$}} & Limiting & \edgeref{BinomialNormal}{Proof} & Fix $0<p<1$; as $n\to\infty$, $(X_n-np)/\sqrt{npq}\Rightarrow N(0,1)$. \\
+4 & \distref{poisson}{\shortstack[c]{Poisson\\[-1pt]$\mathrm{Pois}(\lambda)$}} & Limiting & \edgeref{BinomialPoisson}{Proof} & As $n\to\infty$ with $np_n\to\lambda>0$, $X_n\Rightarrow\mathrm{Pois}(\lambda)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\Needspace{3\baselineskip}
+\begin{proposition}[Outgoing Edge 1: Single-Trial Special Case]
+\refstepcounter{udredge}\label{edge:BinomialBernoulli}
+Setting $n=1$ gives $\mathrm{Bin}(1,p)=\mathrm{Bernoulli}(p)$.
+\end{proposition}
+\begin{proof}
+Substituting $n=1$ leaves only two lattice points, both with binomial coefficient equal to one:
+\begin{align*}
+ f(0)&=\binom10 q=q,\\
+ f(1)&=\binom11 p=p,\\
+ f(k)&=p^kq^{1-k},\qquad k\in\{0,1\}.
+\end{align*}
+The resulting masses match those of a single trial with success probability $p$.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition}[Outgoing Edge 2: Shared Random Success Probability Within a Batch]
+\refstepcounter{udredge}\label{edge:BinomialBetabinomial}
+Let $P\sim\mathrm{Beta}(a,b)$ with $a,b>0$. Conditional on $P=s$, suppose $n$ independent trials share the common success probability $s$. Then the total number of successes $X$ follows the beta-binomial distribution with parameters $(a,b,n)$.
+\end{proposition}
+\begin{proof}
+Write $B(a,b)=\int_0^1 s^{a-1}(1-s)^{b-1}\,ds$. First fix the value $s$ shared by the batch, and then integrate the conditional probability against the density of $P$. For $k=0,\ldots,n$:
+\begin{align*}
+ \Pr(X=k)&=\int_0^1\Pr(X=k\mid P=s)f_P(s)\,ds\\
+ &=\binom nk\frac1{B(a,b)}\int_0^1 s^{a+k-1}(1-s)^{b+n-k-1}\,ds\\
+ &=\binom nk\,\frac{B(a+k,b+n-k)}{B(a,b)}.
+\end{align*}
+Since the conditional masses sum identically to one, the mixture remains normalized. For any two distinct trial indicators $I_i$ and $I_j$ in the same batch, conditional independence yields:
+\begin{align*}
+ \mathbb E(I_i I_j)&=\mathbb E[P^2],\\
+ \operatorname{Cov}(I_i,I_j)&=\mathbb E[P^2]-(\mathbb EP)^2=\operatorname{Var}(P).
+\end{align*}
+The shared parameter therefore induces dependence in the marginal distribution.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition}[Outgoing Edge 3: Normal Limit at Fixed Success Probability]
+\refstepcounter{udredge}\label{edge:BinomialNormal}
+Fix $0<p<1$. If $X_n\sim\mathrm{Bin}(n,p)$, then:
+\begin{align*}
+ (X_n-np)/\sqrt{npq}&\ \xrightarrow{\ \mathrm d\ }\ N(0,1) \qquad(n\to\infty).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Realize the count as a sum of independent and identically distributed indicators $Y_i$. Each term has mean $p$ and variance $pq>0$, so the Central Limit Theorem applies. For every real number $z$:
+\begin{align*}
+ \frac{X_n-np}{\sqrt{npq}}&=\frac1{\sqrt n}\sum_{i=1}^n\frac{Y_i-p}{\sqrt{pq}},\\
+ \Pr(X_n\le np+z\sqrt{npq})&=\Pr\!\left(\frac1{\sqrt n}\sum_{i=1}^n\frac{Y_i-p}{\sqrt{pq}}\le z\right)\\
+ &\longrightarrow\Phi(z),
+\end{align*}
+where $\Phi$ is the standard normal distribution function. Returning to the count scale, the approximating normal distribution has mean $np$ and variance $npq$.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition}[Outgoing Edge 4: Poisson Limit for Rare Successes]
+\refstepcounter{udredge}\label{edge:BinomialPoisson}
+If $n\to\infty$ and $np_n\to\lambda\in(0,\infty)$, then $\mathrm{Bin}(n,p_n)$ converges in distribution to $\mathrm{Pois}(\lambda)$.
+\end{proposition}
+\begin{proof}
+Each row consists of $n$ independent trials with common success probability $p_n$; independence across rows is not required. The hypothesis implies $p_n\to0$, and hence:
+\begin{align*}
+ n\log(1-p_n)&=-np_n+O(np_n^2)\longrightarrow-\lambda,\\
+ (1-p_n)^n&\longrightarrow e^{-\lambda}.
+\end{align*}
+Fix $k\in\mathbb N_0$, so that $n\ge k$ eventually. Writing the binomial coefficient via the falling factorial and factoring out $(1-p_n)^n$, we obtain:
+\begin{align*}
+ \Pr(X_n=k)&=\binom nk p_n^k(1-p_n)^{n-k}\\
+ &=\frac{(np_n)^k}{k!}\prod_{j=0}^{k-1}(1-j/n)(1-p_n)^n(1-p_n)^{-k}\\
+ &\longrightarrow e^{-\lambda}\lambda^k/k!.
+\end{align*}
+Because the limiting masses sum to one, pointwise convergence establishes convergence in distribution.
+\end{proof}
+
+\clearpage
+\subsection{Geometric Distribution}\label{dist:geometric}
+
+Starting from the first round, repeat independent trials each having success probability $p$. Stopping at the first success and counting only the number of failures $X$ prior to stopping gives the \newterm{ch02geometric}{geometric distribution}{geometric distribution}. UDR counts from zero, whereas APPL counts from one to record the total number of trials $T=X+1$; both conventions record the same trial path:
+\begin{align*}
+ f(k)&=pq^k,\qquad k\in\mathbb N_0,\quad 0<p<1,\\
+ \Pr(T=j)&=pq^{j-1},\qquad j=1,2,\ldots.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.86cm,y=5.2cm,font=\small]
+  \draw[->] (-0.78,0) -- (7.58,0) node[right] {$k$};
+  \draw[->] (-0.78,0) -- (-0.78,0.6) node[above] {$f(k)$};
+  \draw (-0.78,{1/4}) -- ++(-2pt,0) node[left] {$\tfrac{1}{4}$};
+  \foreach \k/\mass in {0/{1/2},1/{1/4},2/{1/8},3/{1/16},4/{1/32},5/{1/64},6/{1/128},7/{1/256}}{
+    \draw[semithick] (\k,0) node[below] {$\k$} -- (\k,{\mass});
+    \fill (\k,{\mass}) circle[radius=1.4pt];
+  }
+\end{tikzpicture}
+\caption{Geometric distribution with $p=1/2$. Masses are shown for $0$ through $7$; each additional failure halves the mass.}
+\end{figure}
+
+In his 1657 treatise, Huygens asked how many rolls of a die are needed for a wager on ``at least one six'' to be favorable (Proposition~X)~\cite{ch02huygens1657}. In modern notation, the probability of seeing no six in the first three rolls is $(5/6)^3>1/2$, whereas for the first four rolls it already falls below $1/2$. The name ``geometric'' refers to the fact that consecutive masses form a geometric progression; Huygens analyzed a specific gamble arising from this waiting problem.
+
+For $X\ge k$ to hold, the first $k$ trials must all fail. Independence yields the tail probability $q^k$, which both explains the geometric decay in the figure and lets us compute the distribution function without summing term by term:
+\begin{align*}
+ \sum_{k=0}^\infty pq^k&=\frac p{1-q}=1,\\
+ F(x)&=\begin{cases}0,&x<0,\\1-q^{h+1},&x\ge0,\end{cases}\\
+ G(z)&=\sum_{k=0}^{\infty}p(qz)^k=\frac p{1-qz},\qquad |qz|<1,\\
+ M(t)&=\frac p{1-qe^t},\qquad t<-\log q,\\
+ \varphi(u)&=\frac p{1-qe^{iu}},\qquad u\in\mathbb R.
+\end{align*}
+When $qe^t\ge1$, the terms of the series do not tend to zero, so even though the rational expression can be evaluated away from its pole, the moment generating function diverges there. Existence of exponential moments in a neighborhood of zero suffices to control all positive-order absolute moments.
+
+Put $w=qe^t$. Differentiating $K(t)=\log p-\log(1-w)$ once with respect to $t$ amounts to applying $w\,d/dw$ once in $w$:
+\begin{align*}
+ K'&=\frac{w}{1-w},\\
+ K''&=\frac{w}{(1-w)^2},\\
+ K'''&=\frac{w(1+w)}{(1-w)^3},\\
+ K^{(4)}&=\frac{w(1+4w+w^2)}{(1-w)^4}.
+\end{align*}
+Evaluating at $w=q$ and simplifying via $1+4q+q^2=p^2+6q$, we obtain:
+\begin{align*}
+ \mu&=q/p,\qquad \sigma^2=q/p^2,\\
+ \gamma_1&=(1+q)/\sqrt q,\\
+ \gamma_2&=6+p^2/q,\qquad 3+\gamma_2=9+p^2/q.
+\end{align*}
+
+The parameter $\eta=\log q$ ranges over the negative half-line, giving the probability mass function the form of a full-rank regular one-parameter exponential family. For a sample of failure counts:
+\begin{align*}
+ f(k)&=\exp\{\eta k-A(\eta)\},\qquad A(\eta)=-\log(1-e^\eta),\\
+ L(p)&=p^m q^S,\\
+ \ell'(p)&=m/p-S/q,\\
+ \hat p&=\frac{m}{m+S}=\frac1{1+\bar x}.
+\end{align*}
+Factorization shows that $S$ is sufficient. If $S>0$, the score changes sign from positive to negative at $\hat p$, which simultaneously solves the moment equation $\bar x=q/p$. For an all-zero sample, the likelihood strictly increases with $p$, and only the closure endpoint $p=1$ attains the maximum. If $T$ is recorded instead, $\bar T-1$ must be used as the average failure count.
+
+Viewing this model in terms of how much longer one must still wait leads to \badgeref{GeometricF}{memorylessness (F)}. The same tail probability also yields the \badgeref{GeometricM}{minimum of parallel waiting times (M)} and \badgeref{GeometricV}{constant-time variate generation (V)}.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[Memorylessness of Waiting]
+\refstepcounter{udrbadge}\label{badge:GeometricF}
+For all $s,t\in\mathbb N_0$, $\Pr(X-t\ge s\mid X\ge t)=\Pr(X\ge s)$.
+\end{proposition*}
+\begin{proof}
+A tail event requires precisely that the corresponding initial block of trials all fail. For nonnegative integers $s$ and $t$:
+\begin{align*}
+ \Pr(X\ge t)&=q^t>0,\\
+ \Pr(X-t\ge s\mid X\ge t)&=\frac{\Pr(X\ge s+t)}{\Pr(X\ge t)}\\
+ &=q^{s+t}/q^t=q^s=\Pr(X\ge s).
+\end{align*}
+Conversely, suppose a nonnegative integer-valued random variable satisfies this property. Write $H(k)=\Pr(X\ge k)$ and assume $0<H(1)<1$. Setting $s=1$ and iterating from $H(0)=1$:
+\begin{align*}
+ H(k+1)&=H(k)H(1),\\
+ H(k)&=H(1)^k,\\
+ \Pr(X=k)&=H(k)-H(k+1)=(1-H(1))H(1)^k.
+\end{align*}
+Hence the memoryless condition also characterizes the nondegenerate geometric distribution.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[Shortest Parallel Waiting Time]
+\refstepcounter{udrbadge}\label{badge:GeometricM}
+If $m$ failure counts are independent and identically distributed with the same geometric distribution, then their minimum is again geometric with success probability $1-q^m$.
+\end{proposition*}
+\begin{proof}
+The minimum $Y$ reaches at least $k$ only when every count is at least $k$. Independence therefore gives:
+\begin{align*}
+ \Pr(Y\ge k)&=\prod_{j=1}^m\Pr(X_j\ge k)=(q^k)^m,\\
+ \Pr(Y=k)&=\Pr(Y\ge k)-\Pr(Y\ge k+1)\\
+ &=(1-q^m)(q^m)^k,\qquad k\in\mathbb N_0.
+\end{align*}
+This is precisely the geometric mass function with success probability $1-q^m$.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[Generating a Waiting Time from One Uniform Draw]
+\refstepcounter{udrbadge}\label{badge:GeometricV}
+Let $U$ be continuously uniform on $(0,1)$. Then $\lfloor\log U/\log q\rfloor$ follows the zero-based geometric distribution.
+\end{proposition*}
+\begin{proof}
+Set $E=-\log U/(-\log q)$ and $Y=\lfloor E\rfloor$. For $y\ge0$, $\log q<0$ reverses the inequality, so $E$ has the exponential tail function with rate $-\log q$. Taking differences at consecutive integers gives the output masses:
+\begin{align*}
+ \Pr(E\ge y)&=\Pr(U\le q^y)=q^y,\\
+ \Pr(Y\ge k)&=\Pr(E\ge k)=q^k,\\
+ \Pr(Y=k)&=q^k-q^{k+1}=pq^k,\qquad k\in\mathbb N_0.
+\end{align*}
+Treating one uniform draw and elementary real functions as constant-time operations, the required work is $O(1)$.
+
+\textbf{Note.}\enspace Replacing $U$ by the equally uniform variable $1-U$ gives the variate-generation formula $\lfloor\log(1-U)/\log q\rfloor$ on the UDR website. For $0<u<1$, the left-continuous generalized inverse selects the smallest integer $k$ with $F(k)\ge u$. Since $\log q<0$:
+\begin{align*}
+ F(k)\ge u
+ &\iff 1-q^{k+1}\ge u
+ \iff q^{k+1}\le 1-u\\
+ &\iff (k+1)\log q\le\log(1-u)
+ \iff k+1\ge\frac{\log(1-u)}{\log q},\\
+ Q(u)&=\min\{k\in\mathbb N_0:F(k)\ge u\}
+      =\left\lceil\frac{\log(1-u)}{\log q}\right\rceil-1.
+\end{align*}
+When $u=F(m)=1-q^{m+1}$ ($m\in\mathbb N_0$), the ratio of logarithms equals $m+1$ exactly, so $Q(u)=m$, whereas the UDR website's generation formula returns $m+1$. At all other values of $u$, the two expressions agree.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
+  \node[udrcenter,box] (c) at (0,0) {\distref{geometric}{\adjustbox{max width=2.75cm}{\shortstack[c]{Geometric\\[-1pt]$\mathrm{Geo}(p)$}}}};
+  \node[udrnode,box] (l1) at (-5.25,0.635) {\distref{discrete_weibull}{\adjustbox{max width=2.75cm}{\shortstack[c]{Discrete Weibull\\[-1pt]$\mathrm{DW}(p,\beta)$}}}};
+  \draw[udrin,udrspecial] (l1.east) -- ([yshift=.10cm]c.west);
+  \node[udrnode,box] (l2) at (-5.25,-0.635) {\distref{pascal}{\adjustbox{max width=2.75cm}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}}}};
+  \draw[udrin,udrspecial] (l2.east) -- ([yshift=-.10cm]c.west);
+  \node[udrnode,box] (r1) at (5.25,0) {\distref{pascal}{\adjustbox{max width=2.75cm}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}}}};
+  \draw[udrout,udrtrans] (c.east) -- (r1.west);
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source & Type & Derivation & Conditions and Result \\
+\midrule
+1 & \distref{discrete_weibull}{\shortstack[c]{Discrete Weibull\\[-1pt]$\mathrm{DW}(p,\beta)$}} & Special case & \edgeref{DiscreteweibullGeometric}{Proof} & Setting $\beta=1$ with $0<p<1$ gives consecutive tail-probability differences $pq^k$ for $k\ge0$. \\
+2 & \distref{pascal}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}} & Special case & \edgeref{PascalGeometric}{Proof} & Setting $r=1$, the number of failures before the first success follows $\mathrm{Geo}(p)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target & Type & Derivation & Conditions and Result \\
+\midrule
+1 & \distref{pascal}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}} & Transformation & \edgeref{GeometricPascal}{Proof} & The sum of $r\ge1$ independent zero-based geometric waiting times with common parameter follows $\mathrm{Pascal}(r,p)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\Needspace{3\baselineskip}
+\begin{proposition}[Outgoing Edge 1: Waiting Until the \texorpdfstring{$r$}{r}th Success]
+\refstepcounter{udredge}\label{edge:GeometricPascal}
+Let $Y_1,\ldots,Y_r$ be independent and identically distributed zero-based geometric random variables, with $r$ a positive integer. Then their sum follows $\mathrm{Pascal}(r,p)$.
+\end{proposition}
+\begin{proof}
+Partition the total count $k$ among the $r$ waiting segments. Every tuple of nonnegative integers $(y_1,\ldots,y_r)$ satisfying $\sum_j y_j=k$ carries the same joint mass. Arranging $k$ failures and $r-1$ dividers in a row, allowing empty segments between adjacent dividers, we obtain:
+\begin{align*}
+ \Pr(Y_1=y_1,\ldots,Y_r=y_r)&=\prod_{j=1}^r pq^{y_j}=p^rq^k,\\
+ \Pr\!\left(\sum_{j=1}^r Y_j=k\right)&=\sum_{\substack{y_1+\cdots+y_r=k\\y_j\ge0}}p^rq^k\\
+ &=\binom{k+r-1}{r-1}p^rq^k=\binom{k+r-1}{k}p^rq^k,\qquad k\in\mathbb N_0.
+\end{align*}
+If each segment records the total number of trials including its final success, then $r$ must be added to the sum.
+\end{proof}
+
+\clearpage
+\subsection{Pascal Distribution}\label{dist:pascal}
+
+If we stop at the $r$th success, the final trial must be a success. Choosing $k$ failure positions among the preceding $r+k-1$ trials specifies a unique path. When the trials are independent with common success probability $p$, the failure count $X$ follows the \newterm{ch02pascal}{Pascal distribution}{Pascal distribution}, that is, the negative binomial distribution with integer shape parameter. The UDR parameter pair $(n,p)$ is written here as $(r,p)$, where $r=n$. In APPL, the total number of trials $T=X+r$ starts at $r$. When parametrized by the mean failure count $\mu$, one has $p=r/(r+\mu)$:
+\begin{align*}
+ f(k)&=\binom{r+k-1}{k}p^rq^k,\qquad k\in\mathbb N_0,\quad r\in\mathbb N,\quad 0<p<1.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.83cm,y=9cm,font=\small]
+  \draw[->] (-0.78,0) -- (8.58,0) node[right] {$k$};
+  \draw[->] (-0.78,0) -- (-0.78,0.32) node[above] {$f(k)$};
+  \draw (-0.78,{1/8}) -- ++(-2pt,0) node[left] {$\tfrac{1}{8}$};
+  \foreach \k/\mass in {0/{1/4},1/{2/8},2/{3/16},3/{4/32},4/{5/64},5/{6/128},6/{7/256},7/{8/512},8/{9/1024}}{
+    \draw[semithick] (\k,0) node[below] {$\k$} -- (\k,{\mass});
+    \fill (\k,{\mass}) circle[radius=1.4pt];
+  }
+\end{tikzpicture}
+\caption{Pascal distribution with $r=2$ and $p=1/2$. The first nine lattice points are shown; $k=0$ and $k=1$ tie as modes, and a nonzero right tail continues beyond.}
+\end{figure}
+
+Pascal used his arithmetical triangle to compute the fair shares of two gamblers each needing a specified number of further wins~\cite{ch02pascal1665}. The waiting distribution bearing his name today contains the same triangular coefficients: one simply arranges the preceding wins and losses before the final winning trial. The name ``negative binomial'' has an algebraic basis: the $k$th coefficient in the expansion of $(1-z)^{-r}$ is $\binom{r+k-1}{k}$.
+
+In the generating function, attach a factor of $z$ to each failure. Summing over all possible failure counts via the negative binomial expansion gives the $r$th power of the generating function of a single geometric waiting segment:
+\begin{align*}
+ G(z)&=p^r\sum_{k=0}^\infty\binom{r+k-1}{k}(qz)^k\\
+ &=p^r(1-qz)^{-r},\qquad |qz|<1,\\
+ G(1)&=p^r/(1-q)^r=1,\\
+ F(x)&=\sum_{j=0}^h\binom{r+j-1}{j}p^rq^j.
+\end{align*}
+Substituting exponentials yields the two transforms. The series diverges whenever $qe^t\ge1$, whereas it converges in a neighborhood of zero, so all positive-order absolute moments are finite:
+\begin{align*}
+ M(t)&=\left(\frac p{1-qe^t}\right)^r,\qquad t<-\log q,\\
+ \varphi(u)&=\left(\frac p{1-qe^{iu}}\right)^r,\\
+ K(t)&=r\{\log p-\log(1-qe^t)\}.
+\end{align*}
+Every cumulant is $r$ times that of a single waiting segment. After standardization, the skewness is divided by $\sqrt r$ and the excess kurtosis is divided by $r$:
+\begin{align*}
+ \mu&=rq/p,\qquad \sigma^2=rq/p^2=\mu+\mu^2/r,\\
+ \gamma_1&=(1+q)/\sqrt{rq},\\
+ \gamma_2&=(6+p^2/q)/r.
+\end{align*}
+
+\textbf{Note.}\enspace The UDR website labels both the distribution function and the quantile function as intractable. For any real number $x$, let $h=\lfloor x\rfloor$; then $F(x)=\sum_{j=0}^h\binom{r+j-1}{j}p^rq^j$, with the empty sum equal to zero when $h<0$. When $h\ge0$, the event $X\le h$ is equivalent to having already achieved at least $r$ successes in the first $r+h$ trials, so it can also be evaluated directly as a binomial tail probability.
+
+Writing $B_{r+h}$ for the number of successes in the first $r+h$ trials, we have for every integer $h\ge0$:
+\begin{align*}
+ \Pr(X\le h)&=\Pr(B_{r+h}\ge r)\\
+ &=\sum_{j=r}^{r+h}\binom{r+h}{j}p^jq^{r+h-j}.
+\end{align*}
+
+When $r$ is fixed by design, setting $\eta=\log q<0$ puts the negative binomial coefficient into the base measure:
+\begin{align*}
+ A(\eta)&=-r\log(1-e^\eta),\\
+ f(k)&=\binom{r+k-1}{k}\exp\{\eta k-A(\eta)\},\\
+ L(p)&\propto p^{mr}q^S,\\
+ \ell'(p)&=mr/p-S/q,\\
+ \hat p&=\frac{mr}{mr+S}=\frac r{r+\bar x}.
+\end{align*}
+This is a regular full-rank one-parameter exponential family with sufficient statistic $S$. If $S>0$, the score changes sign from positive to negative at $\hat p$, and $\hat p$ also satisfies the moment equation $\bar x=rq/p$. For an all-zero sample, there is no maximum inside the open model; one can only take $p=1$ in the closure.
+
+If the integer shape is estimated simultaneously, the excess of the variance over the mean determines $r$. When $v>\bar x>0$:
+\begin{align*}
+ v-\bar x&=\bar x^2/r,\\
+ r_*&=\bar x^2/(v-\bar x),\\
+ p_*&=r_*/(r_*+\bar x)=\bar x/v.
+\end{align*}
+An exact moment solution exists only when these two inequalities hold and $r_*$ is a positive integer. For the likelihood problem, substitute the optimal probability for each candidate $d\in\mathbb N$:
+\begin{align*}
+ p_d&=d/(d+\bar x),\\
+ L_d&=p_d^{md}(1-p_d)^S\prod_j\binom{d+x_j-1}{x_j},\\
+ \lim_{d\to\infty}L_d&=\prod_j e^{-\bar x}\bar x^{x_j}/x_j!,\qquad\bar x>0.
+\end{align*}
+The last line follows from the \edgeref{PascalPoisson}{Poisson limit}. When $\bar x>0$, a joint maximum likelihood estimate exists only if the supremum is attained at a finite integer. For an all-zero sample, every $d$ approaches the same supremum as $p\uparrow1$. When the shape is unknown, the frequency table remains sufficient, but the required statistics cannot be obtained from the single-parameter exponential-family representation above.
+
+Indeed, if a regular exponential-family representation of fixed finite dimension existed, then for any two parameter pairs the log-mass ratio would lie in the span of the constants and finitely many natural statistics. Fixing $p$ and taking adjacent integer shapes $d$ and $d+1$, the log-mass ratio contains the function below:
+\begin{align*}
+ \log\frac{f_{d+1}(k)}{f_d(k)}&=\log(k+d)-\log d+\log p,\\
+ \log(k+d)&=\log k+\sum_{j=1}^{\infty}\frac{(-1)^{j+1}d^j}{j k^j},\qquad k>d.
+\end{align*}
+Take any $D$ distinct positive integers $d_1,\ldots,d_D$. Suppose a linear combination of the corresponding functions equals a constant $C$ on $\mathbb N_0$, and set $S_j=\sum_{i=1}^D c_i d_i^j$. For integers $k>\max_i d_i$, the expansion yields:
+\begin{align*}
+ \sum_{i=1}^D c_i\log(k+d_i)&=C,\\
+ C&=S_0\log k+\sum_{j=1}^{D-1}\frac{(-1)^{j+1}S_j}{j k^j}+O(k^{-D}).
+\end{align*}
+Dividing both sides by $\log k$ and letting $k\to\infty$ gives $S_0=0$; taking the limit of the identity itself then gives $C=0$. For $\ell=1,\ldots,D-1$, once $S_0,\ldots,S_{\ell-1}$ are known to vanish, multiply the expansion by $k^\ell$ and take the limit:
+\begin{align*}
+ 0&=\lim_{k\to\infty} k^\ell\sum_{i=1}^D c_i\log(k+d_i)
+   =\frac{(-1)^{\ell+1}}{\ell}S_\ell,\\
+ \sum_{i=1}^D c_i d_i^j&=0,\qquad j=0,\ldots,D-1.
+\end{align*}
+The coefficient matrix of this homogeneous linear system is a Vandermonde matrix, so:
+\begin{align*}
+ \det\bigl(d_i^j\bigr)_{\substack{0\le j<D\\1\le i\le D}}
+ &=\prod_{1\le i<h\le D}(d_h-d_i)\ne0,\\
+ (c_1,\ldots,c_D)&=(0,\ldots,0).
+\end{align*}
+Hence these functions are linearly independent modulo constants. Because $D$ can be arbitrarily large, no fixed finite set of natural statistics can represent the entire unknown-shape family.
+
+Splitting the target number of successes into segments and merging them back gives the \badgeref{PascalC}{convolution property (C)}.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[Combining Waiting Times with the Same Success Probability]
+\refstepcounter{udrbadge}\label{badge:PascalC}
+The sum of mutually independent random variables $X_j\sim\mathrm{Pascal}(r_j,p)$ is again a Pascal random variable, with target success count $\sum_j r_j$ and success probability $p$.
+\end{proposition*}
+\begin{proof}
+Each variable takes values in $\mathbb N_0$. Let $R=\sum_j r_j$. By independence, the probability generating function of the sum factors on $|qz|<1$:
+\begin{align*}
+ G_{\sum_j X_j}(z)&=\prod_j G_{X_j}(z)\\
+ &=\prod_j\left(\frac p{1-qz}\right)^{r_j}\\
+ &=p^R(1-qz)^{-R}.
+\end{align*}
+Expanding both sides around zero, the coefficient of $z^k$ is $\binom{R+k-1}{k}p^R q^k$ on both sides, so the two distributions coincide.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
+  \node[udrcenter,box] (c) at (0,0) {\distref{pascal}{\adjustbox{max width=2.75cm}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}}}};
+  \node[udrnode,box] (l1) at (-5.25,1.27) {\distref{gamma_poisson}{\adjustbox{max width=2.75cm}{\shortstack[c]{Gamma-Poisson\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}}}};
+  \draw[udrin,udrspecial] (l1.east) -- ([yshift=.20cm]c.west);
+  \node[udrnode,box] (l2) at (-5.25,0) {\distref{geometric}{\adjustbox{max width=2.75cm}{\shortstack[c]{Geometric\\[-1pt]$\mathrm{Geo}(p)$}}}};
+  \draw[udrin,udrtrans] (l2.east) -- (c.west);
+  \node[udrnode,box] (l3) at (-5.25,-1.27) {\distref{power_series}{\adjustbox{max width=2.75cm}{\shortstack[c]{Power Series\\[-1pt]$\mathrm{PS}(c,A)$}}}};
+  \draw[udrin,udrspecial] (l3.east) -- ([yshift=-.20cm]c.west);
+  \node[udrnode,box] (r1) at (5.25,1.905) {\distref{beta_pascal}{\adjustbox{max width=2.75cm}{\shortstack[c]{Beta-Pascal\\[-1pt]$\mathrm{BP}(r,a,b)$}}}};
+  \draw[udrout,udrbayes] ([yshift=.30cm]c.east) -- (r1.west);
+  \node[udrnode,box] (r2) at (5.25,0.635) {\distref{geometric}{\adjustbox{max width=2.75cm}{\shortstack[c]{Geometric\\[-1pt]$\mathrm{Geo}(p)$}}}};
+  \draw[udrout,udrspecial] ([yshift=.10cm]c.east) -- (r2.west);
+  \node[udrnode,box] (r3) at (5.25,-0.635) {\distref{normal}{\adjustbox{max width=2.75cm}{\shortstack[c]{Normal\\[-1pt]$N(\mu,\sigma^2)$}}}};
+  \draw[udrout,udrlimit] ([yshift=-.10cm]c.east) -- (r3.west);
+  \node[udrnode,box] (r4) at (5.25,-1.905) {\distref{poisson}{\adjustbox{max width=2.75cm}{\shortstack[c]{Poisson\\[-1pt]$\mathrm{Pois}(\lambda)$}}}};
+  \draw[udrout,udrlimit] ([yshift=-.30cm]c.east) -- (r4.west);
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source & Type & Derivation & Conditions and Result \\
+\midrule
+1 & \distref{gamma_poisson}{\shortstack[c]{Gamma-Poisson\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}} & Special case & \edgeref{GammapoissonPascal}{Proof} & With integer shape $\beta=r\ge1$ and scale $\alpha=q/p$, the mixture mass reduces to that of $\mathrm{Pascal}(r,p)$. \\
+2 & \distref{geometric}{\shortstack[c]{Geometric\\[-1pt]$\mathrm{Geo}(p)$}} & Transformation & \edgeref{GeometricPascal}{Proof} & The sum of $r\ge1$ independent zero-based geometric waiting times with common parameter follows $\mathrm{Pascal}(r,p)$. \\
+3 & \distref{power_series}{\shortstack[c]{Power Series\\[-1pt]$\mathrm{PS}(c,A)$}} & Special case & \edgeref{PowerseriesPascal}{Proof} & Taking $c=q$, $a_k=\binom{r+k-1}{k}$, and $A(c)=(1-c)^{-r}$ yields $\mathrm{Pascal}(r,p)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target & Type & Derivation & Conditions and Result \\
+\midrule
+1 & \distref{beta_pascal}{\shortstack[c]{Beta-Pascal\\[-1pt]$\mathrm{BP}(r,a,b)$}} & Bayesian & \edgeref{PascalBetapascal}{Proof} & Given $P=s$, trials are independent, so the failure count before the $r$th success satisfies $X\mid P=s\sim\mathrm{Pascal}(r,s)$. Integrating over the shared $P\sim\mathrm{Beta}(a,b)$ ($a,b>0$) yields $X\sim\mathrm{BP}(r,a,b)$. \\
+2 & \distref{geometric}{\shortstack[c]{Geometric\\[-1pt]$\mathrm{Geo}(p)$}} & Special case & \edgeref{PascalGeometric}{Proof} & Setting $r=1$, the number of failures before the first success follows $\mathrm{Geo}(p)$. \\
+3 & \distref{normal}{\shortstack[c]{Normal\\[-1pt]$N(\mu,\sigma^2)$}} & Limiting & \edgeref{PascalNormal}{Proof} & Fix $0<p<1$; as $r\to\infty$, $(X_r-rq/p)/(\sqrt{rq}/p)\Rightarrow N(0,1)$. \\
+4 & \distref{poisson}{\shortstack[c]{Poisson\\[-1pt]$\mathrm{Pois}(\lambda)$}} & Limiting & \edgeref{PascalPoisson}{Proof} & As $r\to\infty$ with $r(1-p_r)/p_r\to\lambda>0$, $X_r\Rightarrow\mathrm{Pois}(\lambda)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\Needspace{3\baselineskip}
+\begin{proposition}[Outgoing Edge 1: Stopping Experiment with Random Success Probability]
+\refstepcounter{udredge}\label{edge:PascalBetapascal}
+Let $P\sim\mathrm{Beta}(a,b)$ with $a,b>0$. Conditional on $P=s$, perform independent trials with common probability $s$ until the $r$th success is achieved. Then the marginal distribution of the failure count is beta-Pascal.
+\end{proposition}
+\begin{proof}
+The entire sequence of trials shares a single draw $s$. For any $k\in\mathbb N_0$, multiply the conditional mass by the beta density and integrate over the full support of the success probability:
+\begin{align*}
+ \Pr(X=k)&=\int_0^1\Pr(X=k\mid P=s)f_P(s)\,ds\\
+ &=\frac{\binom{r+k-1}{k}}{B(a,b)}
+     \int_0^1 s^{r+a-1}(1-s)^{k+b-1}\,ds\\
+ &=\binom{r+k-1}{k}\frac{B(r+a,k+b)}{B(a,b)}.
+\end{align*}
+UDR writes the parameters in the order $(r,a,b)$: first the target number of successes, followed by the two shape parameters of the success-probability density. Since nonnegative integration may be interchanged with summation of the masses, the total probability equals one.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition}[Outgoing Edge 2: Single-Success Stopping Rule]
+\refstepcounter{udredge}\label{edge:PascalGeometric}
+Setting $r=1$ yields the zero-based geometric distribution with the same parameter $p$.
+\end{proposition}
+\begin{proof}
+For each integer $k\ge0$, replace the target number of successes by one:
+\begin{align*}
+ \Pr(X=k)&=\binom{1+k-1}{k}p^1q^k\\
+ &=\binom kk pq^k\\
+ &=pq^k.
+\end{align*}
+This is the number of failures before the first success. If total trials are observed instead, both random variables must be increased by one.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition}[Outgoing Edge 3: Cumulative Waiting Across Many Successes]
+\refstepcounter{udredge}\label{edge:PascalNormal}
+Fix $0<p<1$. For $X_r\sim\mathrm{Pascal}(r,p)$:
+\begin{align*}
+ \frac{X_r-rq/p}{\sqrt{rq}/p}&\ \xrightarrow{\ \mathrm d\ }\ N(0,1)
+ \qquad(r\to\infty).
+\end{align*}
+\end{proposition}
+\begin{proof}
+By the \edgeref{GeometricPascal}{sum of geometric waiting times}, we may write $X_r=\sum_{j=1}^r Y_j$, where the segments are independent and identically distributed. Each segment has finite positive variance, so the Central Limit Theorem applies:
+\begin{align*}
+ \mathbb E Y_j&=q/p,\qquad \operatorname{Var}(Y_j)=q/p^2,\\
+ \frac{X_r-rq/p}{\sqrt{rq}/p}
+ &=\frac1{\sqrt r}\sum_{j=1}^r\frac{Y_j-q/p}{\sqrt q/p}\\
+ &\xrightarrow{\ \mathrm d\ }N(0,1).
+\end{align*}
+
+\textbf{Remark.}\enspace Note that $r/p$ is the mean of the total number of trials $T$, whereas the Pascal variable here counts failures, so the centering must be $rq/p$. The two counts differ by the constant $r$ and share the same variance.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition}[Outgoing Edge 4: Rare Failures Among Many Successes]
+\refstepcounter{udredge}\label{edge:PascalPoisson}
+Let $r\to\infty$ with $0<p_r<1$ and $r(1-p_r)/p_r\to\lambda\in(0,\infty)$. Then the total failure count $X_r$ converges in distribution to $\mathrm{Pois}(\lambda)$.
+\end{proposition}
+\begin{proof}
+Write $q_r=1-p_r$. The hypothesis implies $p_r\to1$ and $rq_r\to\lambda$. Taking logarithms first, and then expanding the rising factorial for each fixed $k\in\mathbb N_0$, we obtain:
+\begin{align*}
+ r\log p_r&=-rq_r+O(rq_r^2)\longrightarrow-\lambda,\\
+ \Pr(X_r=k)&=\binom{r+k-1}{k}p_r^rq_r^k\\
+ &=p_r^r\,\frac{(rq_r)^k}{k!}\prod_{j=0}^{k-1}(1+j/r)\\
+ &\longrightarrow e^{-\lambda}\frac{\lambda^k}{k!}.
+\end{align*}
+The limiting masses sum to one. This argument uses only independence of the trials within each row and requires no independence assumption across counts for different $r$.
+
+\textbf{Remark.}\enspace Letting $r$ grow alone does not yield a Poisson limit with finite mean. Choosing $p_r=r/(r+\lambda)$ keeps the mean failure count in every row strictly equal to $\lambda$.
+\end{proof}
+
+\clearpage
+\subsection{Poisson Distribution}\label{dist:poisson}
+
+If an observation window contains many independent opportunities for an event to occur, each with very small probability, the total event count can be approximated by a \newterm{ch02poisson}{Poisson distribution}{Poisson distribution}. The parameter is the expected count over the entire window, denoted $\mu$ in UDR and $\lambda=\mu$ in this section. In a homogeneous Poisson process of unit-time rate $\rho$, the count over a window of length $\tau>0$ has this exact distribution with $\lambda=\rho\tau$:
+\begin{align*}
+ f(k)&=e^{-\lambda}\frac{\lambda^k}{k!},\qquad k\in\mathbb N_0,\quad \lambda>0.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.83cm,y=9cm,font=\small]
+  \draw[->] (-0.78,0) -- (8.58,0) node[right] {$k$};
+  \draw[->] (-0.78,0) -- (-0.78,0.34) node[above] {$f(k)$};
+  \draw (-0.78,{1/8}) -- ++(-2pt,0) node[left] {$\tfrac{1}{8}$};
+  \foreach \k/\mass in {0/{exp(-2)},1/{2*exp(-2)},2/{2*exp(-2)},3/{4*exp(-2)/3},4/{2*exp(-2)/3},5/{4*exp(-2)/15},6/{4*exp(-2)/45},7/{8*exp(-2)/315},8/{2*exp(-2)/315}}{
+    \draw[semithick] (\k,0) node[below] {$\k$} -- (\k,{\mass});
+    \fill (\k,{\mass}) circle[radius=1.4pt];
+  }
+\end{tikzpicture}
+\caption{Poisson distribution with $\lambda=2$. Masses are shown for $0$ through $8$; positive mass persists for all integers $k>8$.}
+\end{figure}
+
+In his 1837 book on the probability of judgments in criminal and civil matters, Poisson studied approximations for low-probability events in a large number of trials~\cite{ch02poisson1837}, focusing on computing binomial probabilities and assessing the reliability of verdicts. The distribution named after him today treats the probabilities emerging from this rare-event approximation as a family indexed by its mean.
+
+Collecting the masses at all lattice points into a power series, the exponential function supplies both the normalizing constant and the transforms simultaneously. For every complex number $z$:
+\begin{align*}
+ G(z)&=e^{-\lambda}\sum_{k=0}^\infty(\lambda z)^k/k!\\
+ &=\exp\{\lambda(z-1)\},\\
+ G(1)&=1,\\
+ F(x)&=e^{-\lambda}\sum_{j=0}^h\lambda^j/j!.
+\end{align*}
+An unbounded support and an everywhere-convergent moment generating function do not conflict here; the factorial in the denominator dominates any fixed exponential weight, giving:
+\begin{align*}
+ M(t)&=\exp\{\lambda(e^t-1)\},\qquad t\in\mathbb R,\\
+ \varphi(u)&=\exp\{\lambda(e^{iu}-1)\},\\
+ K(t)&=\lambda(e^t-1),\\
+ K^{(j)}(0)&=\lambda,\qquad j\in\mathbb N.
+\end{align*}
+All positive-order absolute moments are finite. From this sequence of identical cumulants we read off:
+\begin{align*}
+ \mu&=\sigma^2=\lambda,\\
+ \gamma_1&=1/\sqrt\lambda,\\
+ \gamma_2&=1/\lambda,\qquad 3+\gamma_2=3+1/\lambda.
+\end{align*}
+
+Take the natural parameter $\eta=\log\lambda\in\mathbb R$. With natural statistic $k$, base measure $1/k!$, and log-partition function $e^\eta$, this is a full-rank regular one-parameter exponential family:
+\begin{align*}
+ f(k)&=\frac1{k!}\exp\{\eta k-e^\eta\},\\
+ L(\lambda)&=\frac{\lambda^S e^{-m\lambda}}{\prod_j x_j!},\\
+ \ell'(\lambda)&=S/\lambda-m,\\
+ \hat\lambda&=S/m=\bar x.
+\end{align*}
+The sample enters the parameter-dependent factor of the likelihood solely through the sufficient statistic $S$. If $S>0$, the score changes sign from positive to negative at $\bar x$, and the maximum likelihood estimate also solves the moment equation $\bar x=\lambda$. An all-zero sample has no maximum inside the open model; the closure estimate is zero. To estimate a unit-time rate across equal-length windows, one further divides $\hat\lambda$ by $\tau$.
+
+\textbf{Note.}\enspace The UDR documentation calls $\mu$ a scale parameter. In a counting model, changing the window length alters the mean and variance, whereas multiplying an existing count directly by a constant changes the lattice spacing, so $\mu$ cannot be interpreted as a scale-family parameter on that basis.
+
+Different observation windows may have different mean counts. Whenever the counts are mutually independent, the \badgeref{PoissonC}{convolution property (C)} allows them to be added directly.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[Superposition of Independent Counts]
+\refstepcounter{udrbadge}\label{badge:PoissonC}
+The sum of mutually independent random variables $X_j\sim\mathrm{Pois}(\lambda_j)$ is again a Poisson random variable with mean $\sum_j\lambda_j$.
+\end{proposition*}
+\begin{proof}
+Write $\lambda_*=\sum_j\lambda_j$. Mutual independence factors the probability generating function of the sum, and combining the exponentials adds the window means:
+\begin{align*}
+ G_{\sum_j X_j}(z)&=\prod_j G_{X_j}(z)\\
+ &=\prod_j e^{\lambda_j(z-1)}=e^{\lambda_*(z-1)},\\
+ \Pr\!\left(\sum_j X_j=k\right)&=e^{-\lambda_*}\lambda_*^k/k!,\qquad k\in\mathbb N_0.
+\end{align*}
+Extracting the coefficient of $z^k$ gives the final line.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
+  \node[udrcenter,box] (c) at (0,0) {\distref{poisson}{\adjustbox{max width=2.75cm}{\shortstack[c]{Poisson\\[-1pt]$\mathrm{Pois}(\lambda)$}}}};
+  \node[udrnode,box] (l1) at (-5.25,1.27) {\distref{binomial}{\adjustbox{max width=2.75cm}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}}}};
+  \draw[udrin,udrlimit] (l1.east) -- ([yshift=.20cm]c.west);
+  \node[udrnode,box] (l2) at (-5.25,0) {\distref{pascal}{\adjustbox{max width=2.75cm}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}}}};
+  \draw[udrin,udrlimit] (l2.east) -- (c.west);
+  \node[udrnode,box] (l3) at (-5.25,-1.27) {\distref{power_series}{\adjustbox{max width=2.75cm}{\shortstack[c]{Power Series\\[-1pt]$\mathrm{PS}(c,A)$}}}};
+  \draw[udrin,udrspecial] (l3.east) -- ([yshift=-.20cm]c.west);
+  \node[udrnode,box] (r1) at (5.25,0.635) {\distref{gamma_poisson}{\adjustbox{max width=2.75cm}{\shortstack[c]{Gamma-Poisson\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}}}};
+  \draw[udrout,udrbayes] ([yshift=.10cm]c.east) -- (r1.west);
+  \node[udrnode,box] (r2) at (5.25,-0.635) {\distref{normal}{\adjustbox{max width=2.75cm}{\shortstack[c]{Normal\\[-1pt]$N(\mu,\sigma^2)$}}}};
+  \draw[udrout,udrlimit] ([yshift=-.10cm]c.east) -- (r2.west);
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source & Type & Derivation & Conditions and Result \\
+\midrule
+1 & \distref{binomial}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}} & Limiting & \edgeref{BinomialPoisson}{Proof} & As $n\to\infty$ with $np_n\to\lambda>0$, $X_n\Rightarrow\mathrm{Pois}(\lambda)$. \\
+2 & \distref{pascal}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}} & Limiting & \edgeref{PascalPoisson}{Proof} & As $r\to\infty$ with $r(1-p_r)/p_r\to\lambda>0$, $X_r\Rightarrow\mathrm{Pois}(\lambda)$. \\
+3 & \distref{power_series}{\shortstack[c]{Power Series\\[-1pt]$\mathrm{PS}(c,A)$}} & Special case & \edgeref{PowerseriesPoisson}{Proof} & Taking $c=\lambda>0$, $a_k=1/k!$, and $A(c)=e^c$ yields $\mathrm{Pois}(\lambda)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target & Type & Derivation & Conditions and Result \\
+\midrule
+1 & \distref{gamma_poisson}{\shortstack[c]{Gamma-Poisson\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}} & Bayesian & \edgeref{PoissonGammapoisson}{Proof} & Let the conditional mean $\Lambda$ be gamma with scale $\alpha>0$ and shape $\beta>0$, and let $X\mid\Lambda=y\sim\mathrm{Pois}(y)$; the marginal distribution of $X$ is $\mathrm{GP}(\alpha,\beta)$. \\
+2 & \distref{normal}{\shortstack[c]{Normal\\[-1pt]$N(\mu,\sigma^2)$}} & Limiting & \edgeref{PoissonNormal}{Proof} & As $\lambda\to\infty$, $(X_\lambda-\lambda)/\sqrt\lambda\Rightarrow N(0,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\Needspace{3\baselineskip}
+\begin{proposition}[Outgoing Edge 1: Gamma Mixture of the Window Mean]
+\refstepcounter{udredge}\label{edge:PoissonGammapoisson}
+Let the random mean $\Lambda$ follow a gamma distribution with shape $\beta>0$ and scale $\alpha>0$, and suppose that given $\Lambda=y$, $X\sim\mathrm{Pois}(y)$. Then $X$ follows the UDR gamma-Poisson distribution with parameters $\alpha,\beta$ in that order.
+\end{proposition}
+\begingroup\setlength{\emergencystretch}{2em}
+\begin{proof}
+One may first draw the mean independently of the counting process and then sample the count using that mean. The gamma density has rate parameter $1/\alpha$. Setting $c=1+1/\alpha$ and substituting $v=cy$ for each $k\in\mathbb N_0$, we obtain:
+\begin{align*}
+ \Pr(X=k)&=\int_0^\infty \frac{y^ke^{-y}}{k!}\frac{y^{\beta-1}e^{-y/\alpha}}{\Gamma(\beta)\alpha^\beta}\,dy\\
+ &=\frac1{k!\Gamma(\beta)\alpha^\beta}\int_0^\infty y^{k+\beta-1}e^{-cy}\,dy\\
+ &=\frac{c^{-(k+\beta)}}{k!\Gamma(\beta)\alpha^\beta}\int_0^\infty v^{k+\beta-1}e^{-v}\,dv\\
+ &=\frac{\Gamma(k+\beta)}{\Gamma(\beta)k!}\frac{\alpha^k}{(1+\alpha)^{k+\beta}}.
+\end{align*}
+Since every conditional distribution is normalized, the mixture of nonnegative masses remains normalized. Moreover, because $\mathbb E(X\mid\Lambda)=\Lambda$, we have $\operatorname{Cov}(X,\Lambda)=\operatorname{Var}(\Lambda)$. Taking $\beta=r$ to be a positive integer and $\alpha=q/p$ recovers the \edgeref{GammapoissonPascal}{Pascal special case}.
+\end{proof}
+\endgroup
+
+\Needspace{3\baselineskip}
+\begin{proposition}[Outgoing Edge 2: Normal Limit as the Window Mean Grows]
+\refstepcounter{udredge}\label{edge:PoissonNormal}
+If $X_\lambda\sim\mathrm{Pois}(\lambda)$ and $\lambda\to\infty$, then $(X_\lambda-\lambda)/\sqrt{\lambda}$ converges in distribution to $N(0,1)$.
+\end{proposition}
+\begin{proof}
+Write $Z_\lambda$ for the standardized count. For each fixed real number $u$, absorb the centering factor into the exponent of the characteristic function and expand to second order:
+\begin{align*}
+ \varphi_{Z_\lambda}(u)
+ &=\exp\{\lambda(e^{iu/\sqrt{\lambda}}-1-iu/\sqrt{\lambda})\},\\
+ \lambda(e^{iu/\sqrt{\lambda}}-1-iu/\sqrt{\lambda})
+ &=-u^2/2+O(\lambda^{-1/2}),\\
+ \varphi_{Z_\lambda}(u)&\longrightarrow e^{-u^2/2}.
+\end{align*}
+The limit is the standard normal characteristic function, which is continuous at zero, so L\'evy's continuity theorem establishes the result. Here $\lambda$ may tend to infinity along any sequence of positive real numbers, with no joint distribution assumed across different means.
+\end{proof}
+
+\clearpage
+\subsection{Discrete Uniform Distribution}\label{dist:discrete_uniform}
+
+When a draw has $d$ equally likely outcomes labeled by consecutive integers, the result follows a \newterm{ch02discreteuniform}{discrete uniform distribution}{discrete uniform distribution}. UDR specifies the parameters by the two closed endpoints $a$ and $b$, giving $d=b-a+1$ points. The shifted variable $X-a$ is uniform on $0,\ldots,d-1$. If an integer-sampling interface excludes its right endpoint, the upper bound $b+1$ should be passed instead:
+\begin{align*}
+ f(k)&=\frac1{b-a+1}=\frac1d,\qquad k=a,\ldots,b,\quad a,b\in\mathbb Z,\quad a<b.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.06cm,y=13cm,font=\small]
+  \draw[->] (0.21999999999999997,0) -- (6.58,0) node[right] {$k$};
+  \draw[->] (0.21999999999999997,0) -- (0.21999999999999997,0.22) node[above] {$f(k)$};
+  \draw (0.21999999999999997,{1/6}) -- ++(-2pt,0) node[left] {$\tfrac{1}{6}$};
+  \foreach \k/\mass in {1/{1/6},2/{1/6},3/{1/6},4/{1/6},5/{1/6},6/{1/6}}{
+    \draw[semithick] (\k,0) node[below] {$\k$} -- (\k,{\mass});
+    \fill (\k,{\mass}) circle[radius=1.4pt];
+  }
+\end{tikzpicture}
+\caption{Discrete uniform distribution with $a=1$ and $b=6$. The six vertical bars of equal height correspond to the six faces of a fair die.}
+\end{figure}
+
+When discussing dice in 1657, Huygens first treated the six faces of each die as equally likely and then counted the ordered outcomes of two dice~\cite{ch02huygens1657}. This also illustrates why the face of a single fair die is uniform while the sum of two dice is generally not. The phrase ``discrete uniform'' simply describes how probability mass is assigned on a finite set; this classical model should not be attributed to any single independent discovery.
+
+There are $d$ lattice points in total, so the distribution function merely counts how many of them do not exceed $h$. For real $x$ and complex $s$, counting and summing a finite geometric series yield:
+\begin{align*}
+ \sum_{k=a}^b f(k)&=d/d=1,\\
+ F(x)&=\frac{\min\{d,\max(0,h-a+1)\}}{d},\\
+ H(s)&=\frac1d\sum_{j=0}^{d-1}e^{(a+j)s}\\
+ &=e^{as}\frac{e^{ds}-1}{d(e^s-1)},\qquad e^s\ne1.
+\end{align*}
+If $e^s=1$, every term equals one because all support points are integers, so $H(s)=1$. The moment generating function $M(t)=H(t)$ is finite for all real $t$, and the characteristic function $\varphi(u)=H(iu)$ equals one whenever $u\in2\pi\mathbb Z$. Finite support guarantees that all positive-order absolute moments exist; negative-order absolute moments exist if and only if $0\notin[a,b]$.
+
+Factor out the center $\mu=(a+b)/2$ from $M(t)$. Applying the Taylor expansions of $\sinh$ and the logarithm gives:
+\begin{align*}
+ \log(\sinh y/y)&=y^2/6-y^4/180+O(y^6),\\
+ K(t)&=\mu t+\log\frac{\sinh(dt/2)}{dt/2}-\log\frac{\sinh(t/2)}{t/2}\\
+ &=\mu t+\frac{d^2-1}{24}t^2-\frac{d^4-1}{2880}t^4+O(t^6).
+\end{align*}
+Reading off the coefficients and multiplying by the corresponding factorials yields:
+\begin{align*}
+ \sigma^2&=(d^2-1)/12,\qquad \kappa_3=0,\\
+ \kappa_4&=-(d^4-1)/120,\\
+ \gamma_1&=0,\qquad \gamma_2=-\frac{6(d^2+1)}{5(d^2-1)}.
+\end{align*}
+
+\textbf{Note.}\enspace The UDR website's discrete uniform entry lists $6(d^2+1)/[5(d^2-1)]$ as the kurtosis. That expression is the negative of the excess kurtosis; the actual kurtosis is $3-6(d^2+1)/[5(d^2-1)]$. When $d=2$, centering leaves two points of equal absolute value, so the kurtosis is indeed one.
+
+When the endpoints are unknown, the support varies with the parameters, so there is no regular exponential-family representation with a common positive support. Writing $l=\min_j x_j$ and $u=\max_j x_j$, independent sampling gives:
+\begin{align*}
+ L(a,b)&=\prod_{j=1}^m\frac{\mathbf1_{\{a\le x_j\le b\}}}{b-a+1}\\
+ &=(b-a+1)^{-m}\mathbf1_{\{a\le l,\ b\ge u\}}.
+\end{align*}
+Hence $(l,u)$ is sufficient. Among all integer intervals covering the entire sample, the shortest maximizes the likelihood. If $l<u$, the unique solution is $[l,u]$. If $l=u=c$, the UDR requirement $a<b$ causes $[c-1,c]$ and $[c,c+1]$ to tie for optimal. If a single point is permitted, the optimal interval becomes $[c,c]$, whose variance is zero.
+
+The method of moments first determines the number of points from the variance and then locates the interval center from the mean:
+\begin{align*}
+ v&=(d^2-1)/12,\qquad \bar x=(a+b)/2,\\
+ d_*&=\sqrt{12v+1},\\
+ a_*&=\bar x-(d_*-1)/2,\qquad b_*=\bar x+(d_*-1)/2.
+\end{align*}
+An exact moment solution requires $d_*\ge2$ and both endpoints to be integers. If the fitted distribution must also be able to generate the observed sample, one must verify $a_*\le l\le u\le b_*$. Rounding the endpoints generally breaks the moment equations.
+
+Equally spaced lattice points make both \badgeref{DiscreteuniformR}{conditional masses after truncation (R)} and \badgeref{DiscreteuniformV}{direct variate generation (V)} straightforward.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[Left-Truncated Lattice]
+\refstepcounter{udrbadge}\label{badge:DiscreteuniformR}
+Conditional on $X>c$, assuming this event has positive probability, the distribution is uniform on $L,\ldots,b$, where $L=\max(a,\lfloor c\rfloor+1)$.
+\end{proposition*}
+\begin{proof}
+The smallest feasible integer strictly exceeding $c$ is $L$. For $L\le k\le b$, the denominator must count all remaining points, including $b$:
+\begin{align*}
+ \Pr(X>c)&=\sum_{j=L}^{b}\frac1d=\frac{b-L+1}{d},\\
+ \Pr(X=k\mid X>c)&=\frac{\Pr(X=k)}{\Pr(X>c)}\\
+ &=\frac1{b-L+1}.
+\end{align*}
+If the conditioning event is changed to $X\ge c$, the lower endpoint becomes $\max(a,\lceil c\rceil)$. When only one point remains, this hits the degenerate boundary; at least two points must remain to stay within the strict UDR parameter space.
+
+\textbf{Note.}\enspace Under the condition $X>c$, the UDR website uses $\Pr(X\ge c)$ in the denominator and omits the right endpoint. In particular, when $c$ is an integer in the support with $c<b$, strict truncation leaves $b-c$ points, whereas $X\ge c$ leaves $b-c+1$ points.
+\end{proof}
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[Equal-Width Binning Generation]
+\refstepcounter{udrbadge}\label{badge:DiscreteuniformV}
+Let $U\sim\mathrm{Unif}(0,1)$. Then $a+\lfloor dU\rfloor$ is uniform on $a,\ldots,b$.
+\end{proposition*}
+\begin{proof}
+Set $Y=a+\lfloor dU\rfloor$. For $j=0,\ldots,d-1$, pull the output event back to the unit interval:
+\begin{align*}
+ \{Y=a+j\}&=\{j\le dU<j+1\},\\
+ \Pr(Y=a+j)&=\Pr(j/d\le U<(j+1)/d)\\
+ &=(j+1)/d-j/d=1/d.
+\end{align*}
+A single scaling and floor operation selects one of the equal-length subintervals, so the computational work is independent of $d$.
+
+\textbf{Note.}\enspace The floor expression on the UDR website works directly for variate generation. For $0<u<1$, the quantile selects the first lattice point whose cumulative probability reaches $u$. For $j=0,\ldots,d-1$:
+\begin{align*}
+ F(a+j)\ge u &\iff \frac{j+1}{d}\ge u \iff j+1\ge du,\\
+ Q(u)&=a+\min\{j:j+1\ge du,\ j=0,\ldots,d-1\}
+      =a+\lceil du\rceil-1.
+\end{align*}
+At $u=m/d$ ($1\le m<d$, $m$ an integer), the quantile equals $a+m-1$, whereas the generation formula gives $a+m$. These interior division points are the only places where the two formulas differ, and a continuous uniform draw hits them with probability zero.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
+  \node[udrcenter,box] (c) at (0,0) {\distref{discrete_uniform}{\adjustbox{max width=2.75cm}{\shortstack[c]{Discrete Uniform\\[-1pt]$\mathrm{DU}(a,b)$}}}};
+  \node[udrnode,box] (l1) at (-5.25,0) {\distref{zipf}{\adjustbox{max width=2.75cm}{\shortstack[c]{Zipf\\[-1pt]$\mathrm{Zipf}(\alpha,n)$}}}};
+  \draw[udrin,udrspecial] (l1.east) -- (c.west);
+  \node[udrnode,box] (r1) at (5.25,0) {\distref{rectangular}{\adjustbox{max width=2.75cm}{\shortstack[c]{Rectangular\\[-1pt]$\mathrm{Rect}(n)$}}}};
+  \draw[udrout,udrspecial] (c.east) -- (r1.west);
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source & Type & Derivation & Conditions and Result \\
+\midrule
+1 & \distref{zipf}{\shortstack[c]{Zipf\\[-1pt]$\mathrm{Zipf}(\alpha,n)$}} & Special case & \edgeref{ZipfDiscreteuniform}{Proof} & Setting the exponent to zero makes $1,\ldots,n$ equally likely for $n\ge2$, giving $\mathrm{DU}(1,n)$; when $n=1$, the distribution is degenerate at $1$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target & Type & Derivation & Conditions and Result \\
+\midrule
+1 & \distref{rectangular}{\shortstack[c]{Rectangular\\[-1pt]$\mathrm{Rect}(n)$}} & Special case & \edgeref{DiscreteuniformRectangular}{Proof} & Setting $a=0$ and $b=n\ge1$ yields $\mathrm{Rect}(n)$ on $0,\ldots,n$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\Needspace{3\baselineskip}
+\begin{proposition}[Outgoing Edge 1: Fixing the Left Endpoint]
+\refstepcounter{udredge}\label{edge:DiscreteuniformRectangular}
+Setting $a=0$ and $b=n$, where $n$ is a positive integer, in the discrete uniform family yields the UDR rectangular distribution.
+\end{proposition}
+\begin{proof}
+Once the endpoints are fixed, the number of points exceeds the maximum label by one:
+\begin{align*}
+ d&=b-a+1=n+1,\\
+ \Pr(X=k)&=1/d=1/(n+1),\qquad k=0,\ldots,n.
+\end{align*}
+This gives the rectangular mass function. For general endpoints one can also shift via $Y=X-a$ to obtain a rectangular random variable with parameter $n=b-a$; the special-case arrow on the chart corresponds to fixing the left endpoint directly at zero.
+\end{proof}
+
+\clearpage
+\subsection{Rectangular Distribution}\label{dist:rectangular}
+
+If equally likely outcomes are labeled starting from zero and parametrized by the maximum label $n$, we obtain the UDR \newterm{ch02rectangular}{rectangular distribution}{rectangular distribution}. This is the discrete uniform distribution with endpoints $(a,b)=(0,n)$; when parametrized by the number of points $d$, one takes $d=n+1$:
+\begin{align*}
+ f(k)&=\frac1{n+1},\qquad k=0,\ldots,n,\quad n\in\mathbb N.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.06cm,y=13cm,font=\small]
+  \draw[->] (-0.78,0) -- (5.58,0) node[right] {$k$};
+  \draw[->] (-0.78,0) -- (-0.78,0.22) node[above] {$f(k)$};
+  \draw (-0.78,{1/6}) -- ++(-2pt,0) node[left] {$\tfrac{1}{6}$};
+  \foreach \k/\mass in {0/{1/6},1/{1/6},2/{1/6},3/{1/6},4/{1/6},5/{1/6}}{
+    \draw[semithick] (\k,0) node[below] {$\k$} -- (\k,{\mass});
+    \fill (\k,{\mass}) circle[radius=1.4pt];
+  }
+\end{tikzpicture}
+\caption{Rectangular distribution with $n=5$. Starting from zero still yields six lattice points, each carrying mass $1/6$.}
+\end{figure}
+
+Subtracting one from each face label of the fair die discussed by Huygens in 1657 gives the example $n=5$~\cite{ch02huygens1657}. The relationship chart of Leemis and McQueston lists this zero-based, equal-mass family separately under the name ``rectangular''~\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}, and we retain the atlas's name here. Early treatises on dice document the equiprobable model, but they cannot establish who first coined the term ``rectangular distribution.''
+
+Counting from zero to $n$ gives exactly $n+1$ points. For a real threshold $x$, count up to $h$ and clamp to the two endpoints. To compute the transforms, simply substitute $a=0$ and $d=n+1$ into the finite sum for the discrete uniform distribution:
+\begin{align*}
+ \sum_{k=0}^n f(k)&=(n+1)/(n+1)=1,\\
+ F(x)&=\frac{\min\{n+1,\max(0,h+1)\}}{n+1},\\
+ H_n(s)&=\frac1{n+1}\sum_{k=0}^n e^{ks}\\
+ &=\begin{cases}
+ (e^{(n+1)s}-1)/[(n+1)(e^s-1)],&e^s\ne1,\\
+ 1,& e^s=1.
+ \end{cases}
+\end{align*}
+Thus $M(t)=H_n(t)$ is finite for all real $t$, and $\varphi(u)=H_n(iu)$. All positive-order absolute moments are finite. Substituting $d=n+1$ into the log-moment generating function expansion of the \distref{discrete_uniform}{discrete uniform distribution} yields:
+\begin{align*}
+ K(t)&=\frac n2t+\frac{n(n+2)}{24}t^2-\frac{(n+1)^4-1}{2880}t^4+O(t^6),\\
+ \mu&=n/2,\qquad \sigma^2=n(n+2)/12,\\
+ \gamma_1&=0,\qquad \gamma_2=-\frac{6[(n+1)^2+1]}{5n(n+2)},\\
+ 3+\gamma_2&=\frac{3(3n^2+6n-4)}{5n(n+2)}.
+\end{align*}
+
+\textbf{Note.}\enspace The rational expression for the characteristic function on the UDR website must be assigned the value one at every $u\in2\pi\mathbb Z$. The median can also be verified directly from symmetry and cumulative mass: when $n$ is even, the unique median is $n/2$; when $n$ is odd, the real numbers placing probability at least one-half on each side form the interval $[(n-1)/2,(n+1)/2]$.
+
+If $n$ is unknown, the support depends on $n$, so this is not a regular exponential family with a common positive support. Setting $u=\max_j x_j$, for a sample of nonnegative integers:
+\begin{align*}
+ L(n)&=\prod_{j=1}^m\frac{\mathbf1_{\{x_j\le n\}}}{n+1}\\
+ &=(n+1)^{-m}\mathbf1_{\{n\ge u\}},\qquad n\ge1,\\
+ \hat n&=\max(1,u).
+\end{align*}
+Factorization shows that $u$ is sufficient. Because the likelihood is strictly decreasing over feasible integers, the smallest feasible integer is the maximum likelihood estimate; even when the sample is all zeros, this formula gives the valid estimate $1$. The moment equation $n/2=\bar x$ has formal solution $2\bar x$, which is an exact moment solution only when it is a positive integer, and covering the sample further requires $2\bar x\ge u$. If the number of faces on a die is known, then $n$ is known, and the sample can be used to test the equiprobability hypothesis without fitting an endpoint.
+
+Partitioning the unit interval into $n+1$ equal-length subintervals yields the \badgeref{RectangularV}{variate-generation formula for the rectangular distribution (V)}.
+
+\Needspace{3\baselineskip}
+\begin{proposition*}[Sampling with a Known Maximum Label]
+\refstepcounter{udrbadge}\label{badge:RectangularV}
+If $U\sim\mathrm{Unif}(0,1)$, then $Y=\lfloor(n+1)U\rfloor$ follows the rectangular distribution.
+\end{proposition*}
+\begin{proof}
+For $k=0,\ldots,n$, intersect the preimage of $\{Y=k\}$ with $(0,1)$ and take its length:
+\begin{align*}
+ \{Y=k\}&=\{k\le(n+1)U<k+1\},\\
+ \Pr(Y=k)&=\Pr\!\left(\frac{k}{n+1}\le U<\frac{k+1}{n+1}\right)\\
+ &=\frac{k+1}{n+1}-\frac{k}{n+1}=\frac1{n+1}.
+\end{align*}
+The number of operations does not depend on the maximum label, so the work is $O(1)$.
+
+\textbf{Note.}\enspace As in \badgeref{DiscreteuniformV}{general equal-width binning}, set $d=n+1$. For $0<u<1$ and $j=0,\ldots,n$:
+\begin{align*}
+ F(j)\ge u &\iff \frac{j+1}{d}\ge u \iff j+1\ge du,\\
+ Q(u)&=\min\{j:j+1\ge du,\ j=0,\ldots,n\}
+      =\lceil(n+1)u\rceil-1.
+\end{align*}
+At the interior division points $u=m/d$ ($m=1,\ldots,n$), the quantile equals $m-1$, whereas the generation formula gives $m$. Everywhere else the two formulas coincide, so this difference does not affect the sampling distribution.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
+  \node[udrcenter,box] (c) at (0,0) {\distref{rectangular}{\adjustbox{max width=2.75cm}{\shortstack[c]{Rectangular\\[-1pt]$\mathrm{Rect}(n)$}}}};
+  \node[udrnode,box] (l1) at (-5.25,0.635) {\distref{beta_binomial}{\adjustbox{max width=2.75cm}{\shortstack[c]{Beta-Binomial\\[-1pt]$\mathrm{BB}(a,b,n)$}}}};
+  \draw[udrin,udrspecial] (l1.east) -- ([yshift=.10cm]c.west);
+  \node[udrnode,box] (l2) at (-5.25,-0.635) {\distref{discrete_uniform}{\adjustbox{max width=2.75cm}{\shortstack[c]{Discrete Uniform\\[-1pt]$\mathrm{DU}(a,b)$}}}};
+  \draw[udrin,udrspecial] (l2.east) -- ([yshift=-.10cm]c.west);
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source & Type & Derivation & Conditions and Result \\
+\midrule
+1 & \distref{beta_binomial}{\shortstack[c]{Beta-Binomial\\[-1pt]$\mathrm{BB}(a,b,n)$}} & Special case & \edgeref{BetabinomialRectangular}{Proof} & Setting both beta shape parameters to $a=b=1$ with $n\ge1$ fixed assigns mass $1/(n+1)$ to every point in $0,\ldots,n$. \\
+2 & \distref{discrete_uniform}{\shortstack[c]{Discrete Uniform\\[-1pt]$\mathrm{DU}(a,b)$}} & Special case & \edgeref{DiscreteuniformRectangular}{Proof} & Setting $a=0$ and $b=n\ge1$ yields $\mathrm{Rect}(n)$ on $0,\ldots,n$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\clearpage
+\subsection{Synthesis of the Family and Two Counting Rules}
+
+In a single sequence of mutually independent tests each with success probability $p$, let $B_j$ be the number of positives among the first $j$ tests, and let $T_r$ be the trial index at which the $r$th positive appears. Observing at least $r$ positives in the first $j$ tests is equivalent to the $r$th positive appearing no later than test $j$. For integers $j\ge r$, this pathwise event identity gives:
+\begin{align*}
+ \{T_r\le j\}&=\{B_j\ge r\},\\
+ \Pr(T_r-r\le j-r)&=\sum_{k=r}^j\binom jk p^kq^{j-k}\\
+ &=\sum_{k=0}^{j-r}\binom{r+k-1}{k}p^r q^k.
+\end{align*}
+For example, with $p=1/4$, the probability that the second positive occurs within the first four tests is both the upper tail of a four-trial binomial count and the Pascal cumulative probability of at most two failures before the second positive:
+\begin{align*}
+ \Pr(B_4\ge2)&=1-(3/4)^4-4(1/4)(3/4)^3=67/256,\\
+ \Pr(T_2-2\le2)&=(1/4)^2\{1+2(3/4)+3(3/4)^2\}=67/256.
+\end{align*}
+In this example, the variance of the success count $B_4$ in the first four trials is $4pq=3/4$, whereas the variance of the failure count $T_2-2$ before the second success is $2q/p^2=24$. When the number of trials is fixed, the variance-to-mean ratio of the success count is $q$; when the number of successes is fixed, this ratio for the failure count is $1/p$. In both the \edgeref{BinomialPoisson}{rare-success} and \edgeref{PascalPoisson}{rare-failure} Poisson limits, the corresponding ratio approaches one, matching the equality of mean and variance for a Poisson count. When many independent fluctuations accumulate and the variance grows, the three normal limits in this chapter show that deviations should be centered and measured in units of the standard deviation.
+
+\paragraph{From Trial Records to Distributions}
+\begin{enumerate}
+\item Roll a fair die and call a six a success. Whether the third six appears within the first twelve rolls can be checked either by scanning the total number of sixes in the first twelve rolls or by stopping as soon as the third six appears. The two corresponding finite sums are:
+\begin{align*}
+ \Pr(T_3\le12)&=\sum_{k=3}^{12}\binom{12}{k}(1/6)^k(5/6)^{12-k}\\
+ &=\sum_{j=0}^9\binom{2+j}{j}(1/6)^3(5/6)^j.
+\end{align*}
+Equality follows from the event identity above. Given that exactly one six occurs in the first five rolls, all future rolls remain independent and fair; two further successes are needed, and counting those two successful rolls as well gives a conditional expected number of remaining rolls equal to $2/(1/6)=12$.
+
+\item Two devices have per-round success probabilities $p_i\in(0,1)$; set $q_i=1-p_i$. Within each round the two devices are independent, and the outcome pairs across rounds are independent as well. The number $Y$ of completely failed rounds before at least one device succeeds follows $\mathrm{Geo}(1-q_1q_2)$. To wait until both devices have succeeded at least once, let $Z$ be the index of the final completing round minus one. Then $Z<k$ holds precisely when each device succeeds at least once in the first $k$ rounds, so:
+\begin{align*}
+ \Pr(Y\ge k)&=(q_1q_2)^k,\qquad k\in\mathbb N_0,\\
+ \Pr(Z\ge k)&=1-(1-q_1^k)(1-q_2^k),\qquad k\in\mathbb N_0.
+\end{align*}
+For example, when $q_1=q_2=1/2$, we have $\Pr(Z\ge2)=7/16$ whereas $\Pr(Z\ge1)^2=9/16$, so the latter waiting time is not memoryless in general.
+
+\item Given $P\sim\mathrm{Beta}(a,b)$, run $n$ independent trials. Write $\pi=\mathbb E P=a/(a+b)$; each indicator has marginal variance $\pi(1-\pi)$. When $P$ is shared, every pair of distinct indicators has covariance $\operatorname{Var}(P)$. Let $X$ denote the count under the shared-$P$ scheme, and let $X'$ denote the count when $P$ is redrawn independently before each trial. Under the second scheme, the trials together with their respective parameters are mutually independent, so:
+\begin{align*}
+ \mathbb E X&=\mathbb E X'=n\pi,\\
+ \operatorname{Var}(X)&=n\pi(1-\pi)+n(n-1)\operatorname{Var}(P),\\
+ \operatorname{Var}(X')&=n\pi(1-\pi),\\
+ \Pr(X=0)&=\mathbb E(1-P)^n=B(a,b+n)/B(a,b),\\
+ \Pr(X'=0)&=(1-\pi)^n.
+\end{align*}
+When $n>1$, the map $s\mapsto(1-s)^n$ is strictly convex on $(0,1)$, so the shared scheme also places strictly larger probability at zero. The same variance mechanism appears in Poisson mixtures; conditional on $\Lambda$, both the conditional mean and conditional variance equal $\Lambda$, so:
+\begin{align*}
+ \operatorname{Var}(X_{\rm mix})
+ &=\mathbb E[\operatorname{Var}(X_{\rm mix}\mid\Lambda)]
+    +\operatorname{Var}[\mathbb E(X_{\rm mix}\mid\Lambda)]\\
+ &=\mathbb E\Lambda+\operatorname{Var}(\Lambda).
+\end{align*}
+Thus, even when two batches of counts share the same overall mean, between-batch heterogeneity changes the dispersion.
+\end{enumerate}
+
+\paragraph{Limits and Finite Samples}
+\begin{enumerate}
+\item Fix $\lambda>0$ and take an integer $n>\lambda$. Let $B_n\sim\mathrm{Bin}(n,\lambda/n)$ and $D_n\sim\mathrm{Pascal}(n,n/(n+\lambda))$. Both have mean $\lambda$, while their variances are $\lambda(1-\lambda/n)$ and $\lambda(1+\lambda/n)$, respectively. At zero one can also see from which side each approaches the Poisson mass. Taking logarithms and then exponentiating gives:
+\begin{align*}
+ \log\Pr(B_n=0)&=n\log(1-\lambda/n)=-\lambda-\lambda^2/(2n)+O(n^{-2}),\\
+ \log\Pr(D_n=0)&=-n\log(1+\lambda/n)=-\lambda+\lambda^2/(2n)+O(n^{-2}),\\
+ \Pr(B_n=0)&=e^{-\lambda}\{1-\lambda^2/(2n)+O(n^{-2})\},\\
+ \Pr(D_n=0)&=e^{-\lambda}\{1+\lambda^2/(2n)+O(n^{-2})\}.
+\end{align*}
+Hence, for all sufficiently large $n$, the fixed-trial model puts less mass at zero than $e^{-\lambda}$, whereas the fixed-success model puts more mass at zero than $e^{-\lambda}$.
+
+\item Draw $m$ independent uniform samples from $0,\ldots,n$. For each integer $0\le k\le n$, the sample maximum $U_m$ is at most $k$ precisely when every draw falls among the first $k+1$ lattice points, so:
+\begin{align*}
+ \Pr(U_m\le k)&=\left(\frac{k+1}{n+1}\right)^m,\\
+ \Pr(U_m<n)&=\left(\frac n{n+1}\right)^m\longrightarrow0.
+\end{align*}
+For fixed $n\ge1$, the probability that the restricted estimator $\max(1,U_m)$ takes the wrong value is at most the expression above, so it converges in probability to $n$. If a single observation equals zero, the maximum likelihood estimate is $1$, whereas the moment equation yields $0$, which lies outside the parameter space.
+
+\item For the sample $0,0,1,3$, we have $\bar x=1$ and $v=3/2$. The first-moment equation for the Poisson model gives $\hat\lambda=1$, which fixes the model variance at one as well. Both moment equations for the Pascal model hold simultaneously at $r=2$ and $p=2/3$. To examine the likelihood, substitute $p_r=r/(r+1)$ at each integer $r$:
+\begin{align*}
+ L_1&=(1/2)^8=1/256,\\
+ L_2&=\binom21\binom43(2/3)^8(1/3)^4=2048/3^{12},\\
+ \lim_{r\to\infty}L_r&=e^{-4}/6.
+\end{align*}
+These three numbers compare only two finite shapes and one limit; determining the global maximum also requires bounding the likelihood over the remaining integer shapes.
+\end{enumerate}
+
+\Needspace{\dimexpr7.3cm+10\baselineskip\relax}
+\paragraph{Choosing Operations Along the Chart}
+Figure~\ref{fig:ch02-map} preserves the arrow directions of the original paper~\cite{leemis-mcqueston-2008} and online atlas~\cite{leemis-mcqueston-udr}. Along the solid arrow on the left, summing independent and identically distributed Bernoulli indicators yields the success count in a fixed number of trials. Along the solid arrow on the right, summing independent and identically distributed geometric waiting times yields the failure count before the $r$th success. The reverse dotted arrows correspond to setting $n=1$ and $r=1$, respectively.
+
+The diagram below shows only the thirteen outgoing edges of this chapter. Both the binomial and Pascal distributions carry a dash-dotted edge representing a beta mixture over a success probability shared across a batch of trials, as well as two dashed edges leading to the Poisson and normal limits, respectively. The dotted arrow at the lower left fixes the left endpoint of the discrete uniform distribution at zero to produce the rectangular distribution.
+
+\begin{udrgraph}
+  \begin{scope}[box/.style={text width=2.55cm,minimum height=1.04cm,align=center,font=\footnotesize}]
+    \node[udrcenter,box] (bernoulli) at (2.8,3.85) {\distref{bernoulli}{\adjustbox{max width=2.45cm}{\shortstack[c]{Bernoulli\\[-1pt]$\mathrm{Ber}(p)$}}}};
+    \node[udrcenter,box] (binomial) at (2.8,1.45) {\distref{binomial}{\adjustbox{max width=2.45cm}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}}}};
+    \node[udrcenter,box] (geometric) at (9.8,3.85) {\distref{geometric}{\adjustbox{max width=2.45cm}{\shortstack[c]{Geometric\\[-1pt]$\mathrm{Geo}(p)$}}}};
+    \node[udrcenter,box] (pascal) at (9.8,1.45) {\distref{pascal}{\adjustbox{max width=2.45cm}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}}}};
+    \node[udrcenter,box] (poisson) at (6.3,-.25) {\distref{poisson}{\adjustbox{max width=2.45cm}{\shortstack[c]{Poisson\\[-1pt]$\mathrm{Pois}(\lambda)$}}}};
+    \node[udrcenter,box] (discrete_uniform) at (-1.25,-2.35) {\distref{discrete_uniform}{\adjustbox{max width=2.45cm}{\shortstack[c]{Discrete Uniform\\[-1pt]$\mathrm{DU}(a,b)$}}}};
+    \node[udrcenter,box] (rectangular) at (2.8,-2.35) {\distref{rectangular}{\adjustbox{max width=2.45cm}{\shortstack[c]{Rectangular\\[-1pt]$\mathrm{Rect}(n)$}}}};
+    \node[udrnode,box] (beta_binomial) at (-1.25,1.45) {\distref{beta_binomial}{\adjustbox{max width=2.45cm}{\shortstack[c]{Beta-Binomial\\[-1pt]$\mathrm{BB}(a,b,n)$}}}};
+    \node[udrnode,box] (normal) at (6.3,3.15) {\distref{normal}{\adjustbox{max width=2.45cm}{\shortstack[c]{Normal\\[-1pt]$N(\mu,\sigma^2)$}}}};
+    \node[udrnode,box] (beta_pascal) at (13.85,1.45) {\distref{beta_pascal}{\adjustbox{max width=2.45cm}{\shortstack[c]{Beta-Pascal\\[-1pt]$\mathrm{BP}(r,a,b)$}}}};
+    \node[udrnode,box] (gamma_poisson) at (6.3,-2.35) {\distref{gamma_poisson}{\adjustbox{max width=2.45cm}{\shortstack[c]{Gamma-Poisson\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}}}};
+    \draw[udrout,udrtrans] ([xshift=-0.64cm]bernoulli.south) -- ([xshift=-0.64cm]binomial.north);
+    \draw[udrout,udrspecial] ([xshift=0.64cm]binomial.north) -- ([xshift=0.64cm]bernoulli.south);
+    \draw[udrout,udrbayes] (binomial) -- (beta_binomial);
+    \draw[udrout,udrlimit] (binomial) -- (normal);
+    \draw[udrout,udrlimit] (binomial) -- (poisson);
+    \draw[udrout,udrtrans] ([xshift=-0.64cm]geometric.south) -- ([xshift=-0.64cm]pascal.north);
+    \draw[udrout,udrbayes] (pascal) -- (beta_pascal);
+    \draw[udrout,udrspecial] ([xshift=0.64cm]pascal.north) -- ([xshift=0.64cm]geometric.south);
+    \draw[udrout,udrlimit] (pascal) -- (normal);
+    \draw[udrout,udrlimit] (pascal) -- (poisson);
+    \draw[udrout,udrbayes] (poisson) -- (gamma_poisson);
+    \draw[udrout,udrlimit] (poisson) -- (normal);
+    \draw[udrout,udrspecial] (discrete_uniform) -- (rectangular);
+  \end{scope}
+\end{udrgraph}

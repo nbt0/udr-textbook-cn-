@@ -1,0 +1,1429 @@
+\section{Reliability, Weibull, and Extreme-Value Families for Survival Analysis}
+\label{ch:ch10_reliability_extreme}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      box/.style={inner sep=0pt, outer sep=.6pt, rounded corners=3pt, font=\small},
+      core/.style={box, draw=blue!72!black, line width=1.1pt, fill=blue!8},
+      ext/.style={box, draw=black!62, line width=.8pt, fill=black!4, font=\footnotesize},
+      outbound/.style={draw=blue!76!black, line width=.95pt,
+        -{Stealth[length=2.2mm,width=1.6mm]}},
+      inbound/.style={draw=black!55, line width=.72pt,
+        -{Stealth[length=2mm,width=1.4mm]}},
+      btag/.style={solid, draw=blue!65!black, fill=white, rounded corners=1.8pt,
+        line width=.55pt, inner sep=1.5pt, font=\scriptsize\bfseries, text=blue!75!black},
+      gtag/.style={solid, draw=black!45, fill=white, rounded corners=1.5pt,
+        line width=.5pt, inner sep=1.4pt, font=\scriptsize, text=black!75}]
+      \hypersetup{hidelinks}
+      \setlength{\XeTeXLinkMargin}{0pt}
+      \newcommand{\atlasbox}[1]{\XeTeXLinkBox{%
+        \parbox[c][1.05cm][c]{4.65cm}{\centering\shortstack[c]{#1}}}}
+      \node[core] (w) at (0,4) {\distref{weibull}{\atlasbox{\textbf{Weibull}\\[-1pt]$\mathrm{W}(\alpha,\beta)$~{\scriptsize[MSV]}}}};
+      \node[core] (r) at (6.6,8) {\distref{rayleigh}{\atlasbox{\textbf{Rayleigh}\\[-1pt]$\mathrm{Ray}(\alpha)$~{\scriptsize[MSV]}}}};
+      \node[core] (v) at (0,8) {\distref{extreme_value}{\atlasbox{\textbf{Extreme Value (Min.)}\\[-1pt]$\mathrm{EV}(\alpha,\beta)$~{\scriptsize[MV]}}}};
+      \node[core] (p) at (13.2,-2) {\distref{exponential_power}{\atlasbox{\textbf{Exponential Power}\\[-1pt]$\mathrm{EP}(\lambda,\kappa)$~{\scriptsize[V]}}}};
+      \node[core] (g) at (0,-2) {\distref{gompertz}{\atlasbox{\textbf{Gompertz}\\[-1pt]$\mathrm{Gom}(\delta,\kappa)$~{\scriptsize[V]}}}};
+      \node[core] (a) at (0,1) {\distref{makeham}{\atlasbox{\textbf{Makeham}\\[-1pt]$\mathrm{Mak}(\delta,\kappa,\gamma)$}}};
+      \node[core] (i) at (13.2,8) {\distref{idb}{\atlasbox{\textbf{IDB}\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}}};
+      \node[core] (m) at (13.2,4) {\distref{muth}{\atlasbox{\textbf{Muth}\\[-1pt]$\mathrm{Muth}(\kappa)$}}};
+      \node[core] (l) at (6.6,1) {\distref{logistic_exponential}{\atlasbox{\textbf{Logistic--Exponential}\\[-1pt]$\mathrm{LE}(\alpha,\beta)$~{\scriptsize[SV]}}}};
+      \node[ext] (e) at (6.6,4) {\distref{exponential}{\atlasbox{Exponential\\[-1pt]$\mathrm{Exp}(m)$}}};
+      \node[ext] (u) at (6.6,-2) {\distref{standard_uniform}{\atlasbox{Standard Uniform\\[-1pt]$U(0,1)$}}};
+      \draw[outbound, densely dotted] ([yshift=-0.25cm]w.east) -- ([yshift=-0.25cm]e.west)
+        node[btag,midway] {\edgeref{WeibullExponential}{7.1-1}};
+      \draw[outbound, solid] (w.north) -- (v.south)
+        node[btag,midway] {\edgeref{WeibullExtremevalue}{7.1-2}};
+      \draw[outbound, densely dotted] ([xshift=0.85cm]w.north) -- ([xshift=-1.08cm]r.south)
+        node[btag,midway] {\edgeref{WeibullRayleigh}{7.1-3}};
+      \draw[outbound, solid] ([xshift=0.5cm]r.south) -- ([xshift=0.5cm]e.north)
+        node[btag,midway] {\edgeref{RayleighExponential}{7.2-1}};
+      \draw[outbound, densely dotted] (a.south) -- (g.north)
+        node[btag,midway] {\edgeref{MakehamGompertz}{7.6-1}};
+      \draw[outbound, densely dotted] ([xshift=-0.85cm]i.south) -- ([xshift=1.08cm]e.north)
+        node[btag,midway] {\edgeref{IDBExponential}{7.7-1}};
+      \draw[outbound, densely dotted] (i.west) -- (r.east)
+        node[btag,midway] {\edgeref{IDBRayleigh}{7.7-2}};
+      \draw[outbound, dashed] (m.west) -- (e.east)
+        node[btag,midway] {\edgeref{MuthExponential}{7.8-1}};
+      \draw[outbound, densely dotted] (l.north) -- (e.south)
+        node[btag,midway] {\edgeref{LogisticexponentialExponential}{7.9-1}};
+      \draw[inbound, solid] ([yshift=0.25cm]e.west) -- ([yshift=0.25cm]w.east)
+        node[gtag,midway] {\edgeref{ExponentialWeibull}{I1}};
+      \draw[inbound, solid] ([xshift=-0.5cm]e.north) -- ([xshift=-0.5cm]r.south)
+        node[gtag,midway] {\edgeref{ExponentialRayleigh}{I2}};
+      \draw[inbound, solid] (u.east) -- (p.west)
+        node[gtag,midway] {\edgeref{StandarduniformExponentialpower}{I3}};
+      \draw[inbound, solid] (u.west) -- (g.east)
+        node[gtag,midway] {\edgeref{StandarduniformGompertz}{I4}};
+      \draw[inbound, solid] (u.north) -- (l.south)
+        node[gtag,midway] {\edgeref{StandarduniformLogisticexponential}{I5}};
+      \begin{scope}[font=\footnotesize, every node/.style={inner sep=0pt}]
+        \draw[rounded corners=3pt, draw=black!30, fill=black!2, line width=.55pt]
+          (-2.35,-4.55) rectangle (15.55,-3.03);
+        \draw[black!16, line width=.35pt] (-2.15,-3.79) -- (15.35,-3.79);
+        \draw[rounded corners=1.6pt, draw=blue!72!black, fill=blue!8, line width=1.1pt]
+          (-2.00,-3.55) rectangle (-1.38,-3.25);
+        \node[anchor=west] at (-1.19,-3.40) {This chapter};
+        \draw[rounded corners=1.6pt, draw=black!62, fill=black!4, line width=.8pt]
+          (2.65,-3.55) rectangle (3.27,-3.25);
+        \node[anchor=west] at (3.46,-3.40) {Other chapter};
+        \draw[outbound] (7.20,-3.40) -- (8.70,-3.40)
+          node[btag,pos=.44] {\texttt{7.x-k}};
+        \node[anchor=west] at (8.89,-3.40) {Outgoing};
+        \draw[inbound] (11.15,-3.40) -- (12.65,-3.40)
+          node[gtag,pos=.44] {\texttt{I1}--\texttt{I5}};
+        \node[anchor=west] at (12.84,-3.40) {Incoming};
+        \foreach \leftx/\rightx/\labelx/\pattern/\words in {
+          -2.00/-1.20/-1.02/solid/{Solid\enspace Transformation},
+          2.65/3.45/3.63/densely dotted/{Dotted\enspace Special case},
+          7.20/8.00/8.18/dashed/{Dashed\enspace Limiting},
+          11.15/11.95/12.13/dash dot/{Dash-dot\enspace Bayesian}} {
+          \draw[black!75, line width=.85pt, \pattern] (\leftx,-4.17) -- (\rightx,-4.17);
+          \node[anchor=west] at (\labelx,-4.17) {\words};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{Relationships among the lifetime distributions in Chapter~\ref{ch:ch10_reliability_extreme}. Blue labels identify the subsection and the outgoing-edge row number. Edges 7.6-1 and 7.7-1 are special cases in the closure of the parameter space. The symbol $m$ denotes the mean of the exponential distribution.}
+  \label{fig:ch10-map}
+\end{figure}
+
+\clearpage
+\subsection{Weibull Distribution}
+\label{dist:weibull}
+If failure of the weakest component causes the entire piece of material to fracture, the lifetime model should be able to describe the operation of taking a minimum. The \newterm{ch10weibull}{Weibull distribution}{Weibull distribution} expresses the cumulative hazard as a power function.
+Let $\eta$ denote the time scale and $k$ the shape. The UDR notation is $\mathrm W(\alpha,\beta)$, where $\beta=k>0$ and $\alpha=\eta^k>0$. The density is:
+\begin{align*}
+ f(x)&=\frac{\beta}{\alpha}x^{\beta-1}\exp(-x^\beta/\alpha),\qquad x>0 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.42cm,y=2.42cm,font=\footnotesize]
+  \draw[->] (0,0) -- (3.70,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.24) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \v in {1,2,3} \draw (\v,0) -- +(0,-2pt) node[below] {$\v$};
+  \foreach \v in {0.5,1} \draw (0,\v) -- +(-2pt,0) node[left] {$\v$};
+  \draw[black,thick,smooth,domain=0:3.3,samples=100] plot (\x,{exp(-\x)});
+  \draw[black,dashed,smooth,domain=0:3.3,samples=100] plot (\x,{2*\x*(exp(-.5*\x*\x)^2)});
+\end{tikzpicture}
+\caption{Weibull density with $\alpha=1$. The solid curve uses $\beta=1$ and the dashed curve uses $\beta=2$. The latter peaks at $x=1/\sqrt2$.}
+\end{figure}
+
+In his 1939 study of material strength, Waloddi Weibull used the weakest link to explain the size effect\cite{ch10weibull1939}. In his 1951 paper, he used the same form to fit several kinds of data, and the family was later named after him. Here the lower threshold is fixed at zero\cite{ch10weibull1951}.
+
+For a continuous lifetime $X$, write $S(x)=P(X>x)$ and call $H(x)=-\log S(x)$ the \newterm{ch10cumhaz}{cumulative hazard}{cumulative hazard}. At an interior point $x$ of the support, if $S(x)>0$ and $S$ is differentiable at $x$, call $h(x)=H'(x)=f(x)/S(x)$ the \newterm{ch10hazard}{hazard rate}{hazard rate}. Conditional on survival to $x$, the probability of failure in the next short interval of length $\Delta x$ is $1-S(x+\Delta x)/S(x)=h(x)\Delta x+o(\Delta x)$, where $\Delta x\downarrow0$. In this chapter, positive lifetimes have closed support $[0,\infty)$, and we set $F=f=0$ for $x\le0$ (the density at a single point is arbitrary). At zero, we use $h(0)=-S'_+(0)/S(0)$ in this expansion only if $S$ has a finite right derivative there. Density plots show the right-hand limit at zero. Log lifetimes, in contrast, are supported on the entire real line. All the models are univariate continuous distributions.
+
+Provided $H$ increases continuously and strictly from zero to infinity and has the continuous derivative used here, the cumulative hazard itself can serve as a clock. Denote the left endpoint of the support by $x_0$ and set $v=H(x)$. Then:
+\begin{align*}
+ S(x)&=e^{-H(x)},\\
+ f(x)&=H'(x)e^{-H(x)},\\
+ \int_{x_0}^\infty f(x)\,dx&=\int_0^\infty e^{-v}\,dv=1,\\
+ P(H(X)>v)&=S(H^{-1}(v))=e^{-v},\qquad v>0 .
+\end{align*}
+Throughout, let $E$ be an exponential random variable with mean $1$, let $U$ be a standard uniform random variable, and set $L(u)=-\log(1-u)$ ($0<u<1$), so $L(U)\overset d=E$. A deterministic transformation of a single variable requires no additional independence assumption. Generating independent samples by such a transformation requires independent inputs.
+
+To compare lifetime distributions, write $m_j=\mathbb E X^j$ and $D=m_2-m_1^2$. Expanding the central moments gives the ordered tuple $\mathcal C(m)=(\mu,\sigma^2,g_1,g_2)$ of mean, variance, skewness, and ordinary kurtosis, where:
+\begin{align*}
+ \mu&=m_1,\qquad \sigma^2=D,\\
+ g_1&=(m_3-3m_1m_2+2m_1^3)/D^{3/2},\\
+ g_2&=(m_4-4m_1m_3+6m_1^2m_2-3m_1^4)/D^2 .
+\end{align*}
+Ordinary kurtosis is the standardized fourth central moment, and excess kurtosis is $g_2-3$. For positive lifetimes, we can also integrate the survival function directly. Interchanging the order of integration in the following absolutely convergent integrals gives:
+\begin{align*}
+ \mathbb E X^j&=\mathbb E\int_0^X jx^{j-1}dx
+      =j\int_0^\infty x^{j-1}S(x)\,dx=:I_j(S),\qquad j>0,\\
+ T(z):=\mathbb E e^{zX}&=1+\mathbb E\int_0^X ze^{zx}dx\\
+      &=1+z\int_0^\infty e^{zx}S(x)\,dx=:B_S(z).
+\end{align*}
+Thus on the real axis, $M(t)=T(t)$ gives the moment generating function, and on the imaginary axis, $\varphi(s)=T(is)$ gives the characteristic function, with $s\in\mathbb R$. Below we give the full real domain on which $M$ is finite. In some cases zero is an endpoint.
+
+In the Weibull model, using the cumulative hazard as the integration variable reduces the lifetime moments to gamma integrals:
+\begin{align*}
+ H(x)&=x^\beta/\alpha,\qquad h(x)=(\beta/\alpha)x^{\beta-1},\\
+ F(x)&=1-e^{-x^\beta/\alpha},\\
+ X&\overset d=\eta E^{1/\beta},\\
+ m_r&=\eta^r\int_0^\infty v^{r/\beta}e^{-v}\,dv\\
+    &=\eta^r\Gamma(1+r/\beta),\qquad r>-\beta .
+\end{align*}
+The conditions $H(0)=0$ and $H(\infty)=\infty$ ensure normalization. The integral converges at zero if and only if $r>-\beta$. Writing $G_j=\Gamma(1+j/\beta)$ and expanding the central moments to cancel the scale where appropriate gives:
+\begin{align*}
+ \mu&=\eta G_1,\qquad \sigma^2=\eta^2(G_2-G_1^2),\\
+ g_1&=\frac{G_3-3G_1G_2+2G_1^3}{(G_2-G_1^2)^{3/2}},\\
+ g_2&=\frac{G_4-4G_1G_3+6G_1^2G_2-3G_1^4}{(G_2-G_1^2)^2}.
+\end{align*}
+\textbf{Note.}\quad \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/Weibull.pdf#page=2}{Page 2 of the UDR Weibull sheet} uses the factors $\alpha$ and $\alpha^2$ in the mean and variance, respectively. The density gives the time scale as $\eta=\alpha^{1/\beta}$, so the two factors should be $\alpha^{1/\beta}$ and $\alpha^{2/\beta}$, respectively. For example, taking $\alpha=4,\ \beta=2$, the original mean formula gives $4\Gamma(3/2)=2\sqrt{\pi}$, whereas integrating against the density gives $2\Gamma(3/2)=\sqrt{\pi}$.
+
+The same change of variable also shows why the existence of moments is not enough to determine the domain of the moment generating function:
+\begin{align*}
+ T(z)&=\int_0^\infty\exp(z\eta v^{1/\beta}-v)\,dv,\qquad \varphi(s)=T(is),\\
+ \{t:M(t)<\infty\}
+ &=\begin{cases}
+ \mathbb R,&\beta>1,\\
+ (-\infty,1/\alpha),&\beta=1,\\
+ (-\infty,0],&0<\beta<1.
+ \end{cases}
+\end{align*}
+For $t>0$, comparing $t\eta v^{1/\beta}$ with $v$ determines convergence at infinity. When $\beta=1$ and $t=1/\alpha$, the integrand is identically $1$.
+\textbf{Note.}\quad The condition $t>0$ next to the moment generating function on the original site does not specify its domain. When the shape is less than $1$, all positive integer moments exist, but the moment generating function is not finite on any open neighborhood of zero.
+
+\paragraph{Samples and Parameters}
+Unless otherwise specified, $x_1,\ldots,x_n$ are exact, uncensored, independent and identically distributed observations, $\overline{g(x)}=n^{-1}\sum_i g(x_i)$, and $s_n^2=\overline{x^2}-\bar x^2$. The method of moments matches sample moments to population moments that identify the parameters and accepts only solutions in the parameter space. The likelihood is obtained by multiplying the densities $f=h e^{-H}$. At interior points:
+\begin{align*}
+ \ell(\theta)&=\sum_i\{\log h_\theta(x_i)-H_\theta(x_i)\},\\
+ \partial_j\ell&=\sum_i\{\partial_j h_\theta(x_i)/h_\theta(x_i)-\partial_j H_\theta(x_i)\}.
+\end{align*}
+When solving the score equations numerically, compare the likelihood at all candidate points and admissible endpoints, as well as its limits toward excluded boundaries. If the supremum is attained only in a limit at an excluded boundary, no maximum likelihood estimate exists in the original parameter space. Hereafter, an exponential family means one admitting a representation with a fixed finite number of natural statistics. In such a representation, all single-observation log densities must lie in the finite-dimensional space spanned by the base log density, the constant function, and those statistics. This necessary condition can be used to rule out membership in an exponential family. For every independent and identically distributed model considered here, the sorted sample is sufficient because the joint likelihood is symmetric in the observations\cite{casella-berger-2002}.
+
+For fixed $\beta$, the joint density factors as:
+\begin{align*}
+ L(\alpha)&=\left(\beta^n\prod_i x_i^{\beta-1}\right)
+             \alpha^{-n}\exp\!\left[-\alpha^{-1}\sum_i x_i^\beta\right].
+\end{align*}
+The natural parameter is $-1/\alpha<0$, so $\sum_i x_i^\beta$ is sufficient. When both parameters are unknown, the difference between log densities obtained by varying $\alpha$ contains $x^\beta$. Distinct positive powers are linearly independent on the positive half-line (let $x\to\infty$ after dividing by the highest power, then repeat). Thus the full family is not a finite-dimensional exponential family.
+
+For two samples of size $n$ with positive observations, write $A_x(\beta)=\sum_i x_i^\beta$ and define $A_y(\beta)$ analogously. If the likelihood ratio is independent of both parameters, then for any fixed $\beta>0$:
+\begin{align*}
+ \log\frac{L(\alpha,\beta;x)}{L(\alpha,\beta;y)}
+   &=(\beta-1)\sum_i\log(x_i/y_i)-\frac{A_x(\beta)-A_y(\beta)}{\alpha},\\
+ 0&=\frac{\partial}{\partial\alpha}\log\frac{L(\alpha,\beta;x)}{L(\alpha,\beta;y)}
+   =\frac{A_x(\beta)-A_y(\beta)}{\alpha^2},\\
+ A_x(\beta)&=A_y(\beta)\qquad(\beta>0).
+\end{align*}
+Let $M=\max_i x_i$ and let $k$ be its multiplicity. The power sum determines both $M$ and $k$, since:
+\begin{align*}
+ M\le A_x(\beta)^{1/\beta}&\le n^{1/\beta}M,
+ &M&=\lim_{\beta\to\infty}A_x(\beta)^{1/\beta},\\
+ \frac{A_x(\beta)}{M^\beta}&=k+\sum_{i:x_i<M}(x_i/M)^\beta,
+ &k&=\lim_{\beta\to\infty}\frac{A_x(\beta)}{M^\beta}.
+\end{align*}
+Thus the maximum of $y$ and its multiplicity are also $M,k$. Subtract $kM^\beta$ from each power sum and repeat these two steps on the remaining observations until none remain. The two sets of order statistics then agree term by term. Conversely, identical order statistics make the likelihood ratio identically $1$. By the likelihood-ratio criterion, the sorted sample is minimal sufficient.
+
+For method-of-moments estimation, first eliminate $\eta$. Writing $p=1/\beta$, use $m_2/m_1^2$ to solve:
+\begin{align*}
+ \frac{\Gamma(1+2p)}{\Gamma(1+p)^2}
+ &=\frac{\overline{x^2}}{\bar x^2},\\
+ \widehat\eta&=\frac{\bar x}{\Gamma(1+p)}.
+\end{align*}
+The logarithmic derivative of the left-hand side is $2[\psi(1+2p)-\psi(1+p)]>0$, where $\psi=(\log\Gamma)'$ is increasing because $\log\Gamma$ is strictly convex. By Stirling's formula, the left-hand side increases from $1$ to infinity. A nonconstant sample gives a unique positive root, whereas a constant sample gives only the limit $p=0$. If the shape is known, only the first moment needs to be matched. In both cases, convert back to the UDR parameter using $\widehat\alpha=\widehat\eta^{\,\beta}$, substituting $1/\widehat p$ when $\beta$ is unknown.
+
+For the likelihood, first solve for $\alpha$ with $\beta$ fixed, then differentiate with respect to $\beta$ to obtain:
+\begin{align*}
+ \ell&=n\log(\beta/\alpha)+(\beta-1)\sum_i\log x_i-\alpha^{-1}\sum_i x_i^\beta,\\
+ \widehat\alpha(\beta)&=\overline{x^\beta},\\
+ \ell_p'(\beta)/n&=\beta^{-1}+\overline{\log x}
+       -\frac{\sum_i x_i^\beta\log x_i}{\sum_i x_i^\beta}.
+\end{align*}
+The derivative of this profile score is $-1/\beta^2$ minus the variance of $\log x_i$ under the weights $x_i^\beta/\sum_j x_j^\beta$. The score tends to positive infinity at the lower endpoint and to $\overline{\log x}-\max_i\log x_i$ at the upper endpoint, so a nonconstant sample gives a unique maximum. When all observations are equal, the profile likelihood increases without bound as $\beta$ increases.
+
+The time to the first component failure, a change of time units, and random variate generation correspond to \badgeref{WeibullM}{\badgetag{M}}, \badgeref{WeibullS}{\badgetag{S}}, and \badgeref{WeibullV}{\badgetag{V}}, respectively.
+
+\begin{proposition*}[M: Minimum of Lifetimes with a Common Shape]
+\refstepcounter{udrbadge}\label{badge:WeibullM}
+The independent $X_i$ have common shape $\beta$ and individual parameters $\alpha_i$. Their minimum still has shape $\beta$, with parameter $\alpha_*=(\sum_i\alpha_i^{-1})^{-1}$.
+\end{proposition*}
+\begin{proof}
+Let $Y=\min_iX_i$. For $x>0$, every component survives past $x$ if and only if $Y>x$. By independence:
+\begin{align*}
+ P(Y>x)&=\prod_iP(X_i>x)\\
+       &=\exp\!\left[-x^\beta\sum_i\alpha_i^{-1}\right]\\
+       &=\exp(-x^\beta/\alpha_*).
+\end{align*}
+For identically distributed lifetimes, $\alpha_*=\alpha/n$ and the time scale is $\eta n^{-1/\beta}$.
+\end{proof}
+
+\begin{proposition*}[S: Changing Time Units]
+\refstepcounter{udrbadge}\label{badge:WeibullS}
+If $c>0$, then $cX$ has parameters $(c^\beta\alpha,\beta)$.
+\end{proposition*}
+\begin{proof}
+Since $c>0$, changing units preserves the positive half-line and the order. For $y>0$:
+\begin{align*}
+ H_{cX}(y)&=-\log P(X>y/c)\\
+          &=(y/c)^\beta/\alpha\\
+          &=y^\beta/(c^\beta\alpha).
+\end{align*}
+The time scale becomes $c\eta$.
+\end{proof}
+
+\begin{proposition*}[V: Generation by Quantiles]
+\refstepcounter{udrbadge}\label{badge:WeibullV}
+$Q(u)=[\alpha L(u)]^{1/\beta}$ is the quantile function.
+\end{proposition*}
+\begin{proof}
+For $0<u<1$, solve step by step:
+\begin{align*}
+ F(x)=u&\iff e^{-x^\beta/\alpha}=1-u\\
+       &\iff x^\beta=\alpha L(u)\\
+       &\iff x=[\alpha L(u)]^{1/\beta}.
+\end{align*}
+The positive root is unique. For $x>0$, $P(Q(U)\le x)=P(U\le F(x))=F(x)$.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+  \tikzset{udrnode/.append style={text width=4.60cm, inner xsep=0pt, minimum height=1.05cm}}
+  \node[udrcenter] (c) at (0,0) {\distref{weibull}{\shortstack[c]{Weibull\\[-1pt]$\mathrm{W}(\alpha,\beta)$}}};
+  \node[udrnode] (l0) at (-6.2,0) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+  \draw[udrin,udrtrans] (l0.east) -- (c.west);
+  \node[udrnode] (r0) at (6.2,1.48) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+  \draw[udrout,udrspecial] ([yshift=0.3cm]c.east) -- (r0.west);
+  \node[udrnode] (r1) at (6.2,0) {\distref{extreme_value}{\shortstack[c]{Extreme Value (Min.)\\[-1pt]$\mathrm{EV}(\alpha,\beta)$}}};
+  \draw[udrout,udrtrans] (c.east) -- (r1.west);
+  \node[udrnode] (r2) at (6.2,-1.48) {\distref{rayleigh}{\shortstack[c]{Rayleigh\\[-1pt]$\mathrm{Ray}(\alpha)$}}};
+  \draw[udrout,udrspecial] ([yshift=-0.3cm]c.east) -- (r2.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+No. & Source Distribution & Type & Conditions and Result & Proof \\
+\midrule
+1 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}} & Transformation & The source mean is $\alpha>0$. For $\beta>0$, $X^{1/\beta}$ has a Weibull distribution with parameters $(\alpha,\beta)$. & \edgeref{ExponentialWeibull}{Proposition} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+No. & Target Distribution & Type & Conditions and Result & Proof \\
+\midrule
+1 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}} & Special case & For $\alpha>0$, set $\beta=1$. The exponential mean is $\alpha$ and the rate is $1/\alpha$. & \edgeref{WeibullExponential}{Proposition} \\
+2 & \distref{extreme_value}{\shortstack[c]{Extreme Value (Min.)\\[-1pt]$\mathrm{EV}(\alpha,\beta)$}} & Transformation & For $\alpha,\beta>0$, the location of $Y=\log X$ is $(\log\alpha)/\beta$ and its scale is $1/\beta$. & \edgeref{WeibullExtremevalue}{Proposition} \\
+3 & \distref{rayleigh}{\shortstack[c]{Rayleigh\\[-1pt]$\mathrm{Ray}(\alpha)$}} & Special case & Fix $\beta=2$ and retain $\alpha>0$. The Rayleigh scale is $\sqrt{\alpha/2}$. & \edgeref{WeibullRayleigh}{Proposition} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\begin{proposition*}[Outgoing Edge 1: Shape One Gives a Constant Hazard Rate]
+\refstepcounter{udredge}\label{edge:WeibullExponential}
+A Weibull lifetime with $\beta=1$ has an exponential distribution with mean $\alpha$.
+\end{proposition*}
+\begin{proof}
+Fix $\alpha>0$ and substitute the shape parameter on the positive half-line:
+\begin{align*}
+ H(x)&=x^1/\alpha=x/\alpha,\\
+ S(x)&=e^{-x/\alpha},\\
+ f(x)&=-S'(x)=\alpha^{-1}e^{-x/\alpha}.
+\end{align*}
+The exponential mean is $\alpha$ and the rate is $1/\alpha$.
+\end{proof}
+
+\begin{proposition*}[Outgoing Edge 2: Log Lifetimes Give a Minimum Extreme-Value Law]
+\refstepcounter{udredge}\label{edge:WeibullExtremevalue}
+$Y=\log X$ has an extreme-value distribution on the entire real line with UDR parameters $(\alpha,\beta)$, location $a=\log(\alpha)/\beta$, and scale $b=1/\beta$.
+\end{proposition*}
+\begin{proof}
+The logarithm maps the positive half-line bijectively onto the entire real line, and the inverse transformation $x=e^y$ has Jacobian $e^y$. Thus:
+\begin{align*}
+ S_Y(y)&=P(X>e^y)\\
+       &=\exp[-e^{\beta y}/\alpha],\\
+ f_Y(y)&=f_X(e^y)e^y\\
+       &=(\beta/\alpha)e^{\beta y}\exp[-e^{\beta y}/\alpha].
+\end{align*}
+The identity $e^{\beta y}/\alpha=e^{(y-a)/b}$ gives the location and scale. \textbf{Note.}\quad The range of the log lifetime should be $-\infty<y<\infty$.
+\end{proof}
+
+\begin{proposition*}[Outgoing Edge 3: Shape Two Gives a Linear Hazard Rate]
+\refstepcounter{udredge}\label{edge:WeibullRayleigh}
+When $\beta=2$, the lifetime follows a Rayleigh law with UDR parameter $\alpha$.
+\end{proposition*}
+\begin{proof}
+Setting $\beta=2$ on the positive half-line gives:
+\begin{align*}
+ S(x)&=\exp(-x^2/\alpha),\\
+ f(x)&=-S'(x)\\
+     &=(2x/\alpha)e^{-x^2/\alpha}.
+\end{align*}
+Comparison with $e^{-x^2/(2\sigma^2)}$ gives $\sigma=\sqrt{\alpha/2}$.
+\end{proof}
+
+\clearpage
+
+\subsection{Rayleigh Distribution}
+\label{dist:rayleigh}
+The \newterm{ch10rayleigh}{Rayleigh distribution}{Rayleigh distribution} describes the nonnegative length obtained from two independent, centered normal components of equal variance in the plane.
+If each component has standard deviation $\sigma>0$, the UDR parameter is $\alpha=2\sigma^2$; conversely, $\sigma=\sqrt{\alpha/2}$. The density of the length is:
+\begin{align*}
+ f(x)&=\frac{2x}{\alpha}\exp(-x^2/\alpha),\qquad x>0,\quad\alpha>0 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.42cm,y=2.83cm,font=\footnotesize]
+  \draw[->] (0,0) -- (3.70,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.06) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \v in {1,2,3} \draw (\v,0) -- +(0,-2pt) node[below] {$\v$};
+  \foreach \v in {0.5,1} \draw (0,\v) -- +(-2pt,0) node[left] {$\v$};
+  \draw[black,thick,smooth,domain=0:3.3,samples=100] plot (\x,{2*\x*(exp(-.5*\x*\x)^2)});
+  \draw[black,dashed,smooth,domain=0:3.3,samples=100] plot (\x,{\x*exp(-\x*\x/2)});
+\end{tikzpicture}
+\caption{Rayleigh density. From $\alpha=1$ (solid) to $\alpha=2$ (dashed), the standard scale increases by a factor of $\sqrt2$.}
+\end{figure}
+
+In 1880, Lord Rayleigh studied the resultant amplitude of many superposed oscillations of the same frequency and arbitrary phases. The modern representation in terms of normal components retains the planar geometry of the original problem, and the amplitude distribution bears his name \cite{ch10rayleigh1880}.
+
+Suppose the two coordinates are independent and both follow $N(0,\sigma^2)$. The polar coordinate transformation has area element $r\,dr\,d\theta$. Integrating out the angle gives the amplitude density:
+\begin{align*}
+ f_R(r)&=\int_0^{2\pi}\frac{r}{2\pi\sigma^2}e^{-r^2/(2\sigma^2)}d\theta\\
+       &=r\sigma^{-2}e^{-r^2/(2\sigma^2)},\qquad r>0 .
+\end{align*}
+Let $v=x^2/\alpha$, so that $f(x)dx=e^{-v}dv$. Different upper limits of integration give the total mass and the distribution function, respectively; the same substitution also gives the power moments:
+\begin{align*}
+ \int_0^\infty f(x)dx&=\int_0^\infty e^{-v}dv=1,\\
+ F(x)&=\int_0^{x^2/\alpha}e^{-v}dv=1-e^{-x^2/\alpha},\\
+ m_r&=\alpha^{r/2}\int_0^\infty v^{r/2}e^{-v}dv
+     =\alpha^{r/2}\Gamma(1+r/2).
+\end{align*}
+The power moment is finite if and only if $r>-2$. Substituting the first four moments into $\mathcal C(m)$ gives:
+\begin{align*}
+ \mu&=\sqrt{\pi\alpha}/2,\qquad \sigma_X^2=\alpha(4-\pi)/4,\\
+ g_1&=2\sqrt\pi(\pi-3)/(4-\pi)^{3/2},\\
+ g_2&=(32-3\pi^2)/(4-\pi)^2 .
+\end{align*}
+Completing the square for real $z$ and then using analytic continuation yields:
+\begin{align*}
+ T(z)&=1+z\int_0^\infty e^{zx-x^2/\alpha}\,dx\\
+     &=1+z e^{\alpha z^2/4}\int_0^\infty e^{-(x-\alpha z/2)^2/\alpha}\,dx\\
+     &=1+\tfrac12 z\sqrt{\pi\alpha}\,e^{\alpha z^2/4}
+       \operatorname{erfc}(-z\sqrt\alpha/2).
+\end{align*}
+On the real axis, $\operatorname{erfc}(w)=(2/\sqrt\pi)\int_w^\infty e^{-v^2}dv$. The Gaussian tail provides an integrable bound on every bounded set of complex parameters, so $M(t)$ exists for all real $t$, and $\varphi(s)=T(is)$.
+\textbf{Note.}\quad The site describes the transform as difficult to compute, but this entire function gives both the moment generating function and the characteristic function. The expression $[6\pi(4-\pi)-16]/(4-\pi)^2$, labeled as the fourth standardized moment on the original page, is in fact the excess kurtosis. Adding $3$ gives the ordinary kurtosis above.
+
+For an independent sample, multiplying the densities and collecting the terms involving the parameter and the data gives:
+\begin{align*}
+ L(\alpha)&=\left(\prod_i2x_i\right)\alpha^{-n}\exp[-\alpha^{-1}\sum_i x_i^2],\\
+ \ell'(\alpha)&=(\sum_i x_i^2-n\alpha)/\alpha^2,\\
+ \widehat\alpha_{\rm ML}&=\overline{x^2}.
+\end{align*}
+The score changes from positive to negative at this point. This is a full-rank one-parameter exponential family with natural parameter $-1/\alpha<0$. The likelihood ratio for two samples is constant if and only if their sums of squares agree, so the sum of squares is minimal sufficient. The method of moments, applied to the first and second moments, respectively, gives:
+\begin{align*}
+ \sqrt{\pi\alpha}/2=\bar x&\ \Longrightarrow\ \widehat\alpha_{\rm MM}=4\bar x^2/\pi,\\
+ \mathbb E X^2=\alpha&\ \Longrightarrow\ \widetilde\alpha_{\rm MM}=\overline{x^2}.
+\end{align*}
+The latter estimator coincides with the maximum likelihood estimator.
+
+For minima, rescaling, and quantile inversion, see \badgeref{RayleighM}{\badgetag{M}}, \badgeref{RayleighS}{\badgetag{S}}, and \badgeref{RayleighV}{\badgetag{V}}, respectively.
+
+\begin{proposition*}[M: The First Component to Fail]
+\refstepcounter{udrbadge}\label{badge:RayleighM}
+The minimum of independent Rayleigh lifetimes is again a Rayleigh lifetime, with parameter $(\sum_i1/\alpha_i)^{-1}$.
+\end{proposition*}
+\begin{proof}
+Let $Y=\min_i X_i$. By independence, for every $x>0$:
+\begin{align*}
+ P(Y>x)&=\prod_iP(X_i>x)\\
+       &=\exp\!\left[-x^2\sum_i1/\alpha_i\right]\\
+       &=\exp(-x^2/\alpha_*),\qquad \alpha_*=(\textstyle\sum_i1/\alpha_i)^{-1}.
+\end{align*}
+In the identically distributed case, $\alpha_*=\alpha/n$.
+\end{proof}
+
+\begin{proposition*}[S: Scale]
+\refstepcounter{udrbadge}\label{badge:RayleighS}
+For $c>0$, the UDR parameter of $cX$ is $c^2\alpha$.
+\end{proposition*}
+\begin{proof}
+For $x>0$, converting the threshold back to the original units gives:
+\begin{align*}
+ P(cX>x)&=P(X>x/c)\\
+        &=e^{-(x/c)^2/\alpha}\\
+        &=e^{-x^2/(c^2\alpha)} .
+\end{align*}
+Thus the standard scale changes from $\sigma$ to $c\sigma$.
+\end{proof}
+
+\begin{proposition*}[V: Quantile Function]
+\refstepcounter{udrbadge}\label{badge:RayleighV}
+$Q(u)=\sqrt{\alpha L(u)}$.
+\end{proposition*}
+\begin{proof}
+From the survival function, for $0<u<1$:
+\begin{align*}
+ F(x)=u&\iff e^{-x^2/\alpha}=1-u\\
+       &\iff x^2=\alpha L(u)\\
+       &\iff x=\sqrt{\alpha L(u)}.
+\end{align*}
+The positive square root is strictly increasing in $u$, so $Q(U)$ has the desired distribution.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+  \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
+  \node[udrcenter] (c) at (0,0) {\distref{rayleigh}{\shortstack[c]{Rayleigh\\[-1pt]$\mathrm{Ray}(\alpha)$}}};
+  \node[udrnode] (l0) at (-5,1.48) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+  \draw[udrin,udrtrans] (l0.east) -- ([yshift=0.3cm]c.west);
+  \node[udrnode] (l1) at (-5,0) {\distref{idb}{\shortstack[c]{IDB\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}}};
+  \draw[udrin,udrspecial] (l1.east) -- (c.west);
+  \node[udrnode] (l2) at (-5,-1.48) {\distref{weibull}{\shortstack[c]{Weibull\\[-1pt]$\mathrm{W}(\alpha,\beta)$}}};
+  \draw[udrin,udrspecial] (l2.east) -- ([yshift=-0.3cm]c.west);
+  \node[udrnode] (r0) at (5,0) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+  \draw[udrout,udrtrans] (c.east) -- (r0.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+No. & Source Distribution & Type & Conditions and Result & Proof \\
+\midrule
+1 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}} & Transformation & If the source mean is $\alpha>0$, then $\sqrt X$ has a Rayleigh distribution with parameter $\alpha$. & \edgeref{ExponentialRayleigh}{Proposition} \\
+2 & \distref{idb}{\shortstack[c]{IDB\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}} & Special case & With $\gamma=0,\ \delta=2/\alpha>0$, any $\kappa>0$ gives the same Rayleigh distribution. & \edgeref{IDBRayleigh}{Proposition} \\
+3 & \distref{weibull}{\shortstack[c]{Weibull\\[-1pt]$\mathrm{W}(\alpha,\beta)$}} & Special case & Fix $\beta=2$ and retain $\alpha>0$; the Rayleigh scale is $\sqrt{\alpha/2}$. & \edgeref{WeibullRayleigh}{Proposition} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+No. & Target Distribution & Type & Conditions and Result & Proof \\
+\midrule
+1 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}} & Transformation & For $\alpha>0$, $Y=X^2$ is exponential with mean $\alpha$. & \edgeref{RayleighExponential}{Proposition} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\begin{proposition*}[Outgoing Edge 1: Squared Amplitude]
+\refstepcounter{udredge}\label{edge:RayleighExponential}
+$X^2$ is exponential with mean $\alpha$ and rate $1/\alpha$.
+\end{proposition*}
+\begin{proof}
+Squaring is a bijection on the positive half-line. For $y>0$:
+\begin{align*}
+ P(X^2>y)&=P(X>\sqrt y)\\
+         &=e^{-y/\alpha},\\
+ f_{X^2}(y)&=-\frac{d}{dy}e^{-y/\alpha}
+             =\alpha^{-1}e^{-y/\alpha}.
+\end{align*}
+In the amplitude model, intensity is proportional to this square.
+\end{proof}
+
+\clearpage
+\subsection{Extreme Value Distribution}
+\label{dist:extreme_value}
+The \newterm{ch10mingumbel}{minimum Gumbel distribution}{minimum Gumbel distribution} considered here describes log lifetimes and is also known as the type I minimum extreme value distribution.
+The UDR parameters $\alpha,\beta>0$ correspond to location $a=(\log\alpha)/\beta\in\mathbb R$ and scale $b=1/\beta>0$; conversely, $\alpha=e^{a/b}$ and $\beta=1/b$. Writing $w=\exp((y-a)/b)$ gives:
+\begin{align*}
+ f(y)&=\frac{1}{b}w e^{-w},\qquad -\infty<y<\infty .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.29cm,y=5.56cm,font=\footnotesize]
+  \draw[->] (-4,0) -- (2.94,0) node[right] {$y$};
+  \draw[->] (0,0) -- (0,0.54) node[above] {$f(y)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \v in {-4,-3,-2,-1,1,2} \draw (\v,0) -- +(0,-2pt) node[below] {$\v$};
+  \foreach \v in {0.2,0.4} \draw (0,\v) -- +(-2pt,0) node[left] {$\v$};
+  \draw[black,thick,smooth,domain=-4:2.2,samples=100] plot (\x,{exp(\x-exp(\x))});
+\end{tikzpicture}
+\caption{Standard minimum Gumbel density, $a=0,b=1$ ($\alpha=\beta=1$). The left tail is longer than the right, and the mode is at the origin.}
+\end{figure}
+
+In 1928, Fisher and Tippett studied the limiting forms of normalized maxima and minima of independent samples \cite{fisher-tippett-1928}. In his 1958 monograph, Gumbel gave a systematic account of the type I extreme value law and its applications, including floods \cite{ch10gumbel1958}. Reflection interchanges the two forms that bear his name. Whether one records the earliest failure or the highest water level, the direction must be specified first.
+
+With $w=e^{(y-a)/b}$, we have $f(y)dy=e^{-w}dw$. The two endpoints correspond to $w=0,\infty$, respectively, so the total mass is $1$, and:
+\begin{align*}
+ F(y)&=\int_0^{e^{(y-a)/b}}e^{-w}dw=1-e^{-e^{(y-a)/b}},\\
+ Y&\overset d=a+b\log E,\\
+ T(z)&=e^{az}\int_0^\infty w^{bz}e^{-w}dw\\
+     &=e^{az}\Gamma(1+bz),\qquad \Re z>-1/b .
+\end{align*}
+Integrability at zero gives the real domain $t>-1/b$, and the characteristic function is $e^{ias}\Gamma(1+ibs)$. The left and right tails decay exponentially and doubly exponentially, respectively, and $f(0)>0$. Thus $\mathbb E|Y|^r$ is finite if and only if $r>-1$; in particular, all nonnegative integer-order moments exist. Euler's product for the gamma function gives, for $|bt|<1$:
+\begin{align*}
+ \log T(t)&=(a-b\gamma_{\rm E})t+
+ \sum_{j=2}^\infty\frac{(-1)^j\zeta(j)}{j}(bt)^j .
+\end{align*}
+Here $\gamma_{\rm E}$ is Euler's constant. Comparing coefficients of $t^j/j!$ and simplifying with $\zeta(2)=\pi^2/6$ and $\zeta(4)=\pi^4/90$ gives:
+\begin{align*}
+ \mathbb EY&=a-b\gamma_{\rm E},\\
+ \kappa_2&=b^2\zeta(2)=b^2\pi^2/6=\operatorname{Var}Y,\\
+ \kappa_3&=-2b^3\zeta(3),\qquad \kappa_4=6b^4\zeta(4),\\
+ g_1&=\kappa_3/\kappa_2^{3/2}=-12\sqrt6\,\zeta(3)/\pi^3,\\
+ g_2&=3+\kappa_4/\kappa_2^2=27/5 .
+\end{align*}
+\textbf{Note.}\quad The original site states that these quantities have no closed forms. The results above also show that reflection reverses the sign of skewness.
+
+\begin{example*}[From a Sequence of Extremes to a Limiting Curve]
+Let $E_1,\ldots,E_n$ be independent exponential variables with unit mean, and record the longest lifetime $M_n=\max_i E_i$. In the reversed coordinate $Y_n=\log n-M_n$, for each fixed $y$ and all sufficiently large $n$:
+\begin{align*}
+ P(Y_n>y)&=P(M_n<\log n-y)
+          \\
+          &=(1-e^y/n)^n\longrightarrow \exp(-e^y).
+\end{align*}
+Thus the limiting distribution of $Y_n$ is the minimum Gumbel law with $a=0,b=1$. Compare \edgeref{WeibullExtremevalue}{the logarithmic transformation of a Weibull lifetime}: the example describes a limit as the sample size grows, whereas the transformation edge gives an exact distribution for a single lifetime.
+\end{example*}
+
+For fixed $\beta$, the natural parameter $-1/\alpha$ is paired with the statistic $\sum_i e^{\beta y_i}$, giving a one-parameter exponential family. When $\beta$ is also unknown, the functions $e^{\beta y}$ for distinct values of $\beta$ are linearly independent, ruling out a finite-dimensional exponential representation. Since $e^Y$ is a Weibull variable and the Jacobian of the sample transformation is independent of the parameters, the ordered sample remains minimal sufficient. The method of moments uses the sample variance and mean to give:
+
+\begin{align*}
+ \widehat b&=\sqrt{6s_n^2}/\pi,\\
+ \widehat a&=\bar y+\gamma_{\rm E}\widehat b .
+\end{align*}
+Here $s_n^2=\overline{y^2}-\bar y^2$. A zero variance yields only the boundary value $b=0$.
+The log-likelihood differs from the Weibull log-likelihood evaluated at $x_i=e^{y_i}$ only by $\sum_i y_i$. Thus:
+\begin{align*}
+ \widehat\alpha(\beta)&=\overline{e^{\beta y}},\\
+ 0&=\beta^{-1}+\bar y-\frac{\sum_i y_i e^{\beta y_i}}{\sum_i e^{\beta y_i}} .
+\end{align*}
+The score is strictly decreasing. For a nonconstant sample its unique positive root gives the maximum, whereas a constant sample has no finite maximizer.
+
+For the minimum form, closure under a common scale and generation by quantiles are established in \badgeref{ExtremevalueM}{\badgetag{M}} and \badgeref{ExtremevalueV}{\badgetag{V}}, respectively.
+
+\begin{proposition*}[M: Minima and a Common Scale]
+\refstepcounter{udrbadge}\label{badge:ExtremevalueM}
+If independent minimum Gumbel variables $Y_i$ have a common scale $b$, their minimum still has scale $b$, with location:
+\begin{align*}
+ a_*=-b\log\sum_i e^{-a_i/b}.
+\end{align*}
+In particular, in the identically distributed case, $a_*=a-b\log n$.
+\end{proposition*}
+\begin{proof}
+For any real $y$, independence and the common scale give:
+\begin{align*}
+ -\log P(\min_iY_i>y)&=-\log\prod_iP(Y_i>y)\\
+                     &=\sum_i e^{(y-a_i)/b}\\
+                     &=e^{(y-a_*)/b}.
+\end{align*}
+If the scales differ, write $H_*$ for the resulting cumulative hazard. Factoring out the fastest-growing term at one end and the slowest-decaying term at the other gives:
+\begin{align*}
+ \lim_{y\to+\infty}\frac{\log H_*(y)}{y}&=\max_i b_i^{-1},\\
+ \lim_{y\to-\infty}\frac{\log H_*(y)}{y}&=\min_i b_i^{-1}.
+\end{align*}
+A single Gumbel law has the same slope at both ends, so the common-scale condition cannot simply be dropped. For the maximum form obtained by reflection, the same reflection turns minima into maxima.
+\end{proof}
+
+\begin{proposition*}[V: Log-Exponential Quantile]
+\refstepcounter{udrbadge}\label{badge:ExtremevalueV}
+$Q(u)=a+b\log L(u)$.
+\end{proposition*}
+\begin{proof}
+For $0<u<1$, invert the distribution function on the entire real line:
+\begin{align*}
+ F(y)=u&\iff \exp[-e^{(y-a)/b}]=1-u\\
+       &\iff e^{(y-a)/b}=L(u)\\
+       &\iff y=a+b\log L(u).
+\end{align*}
+Thus $Q(U)\overset d=a+b\log E$.
+
+\textbf{Note.}\quad \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/Extremevalue.pdf#page=1}{Page 1 of the UDR Extreme Value distribution sheet} lists the range of log lifetimes, $-\infty<x<\infty$, alongside the inverse distribution function. The domain of the quantile function $Q$ is the probability interval $0<u<1$, and its range is $\mathbb R$.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+  \tikzset{udrnode/.append style={text width=4.60cm, inner xsep=0pt, minimum height=1.05cm}}
+  \node[udrcenter] (c) at (0,0) {\distref{extreme_value}{\shortstack[c]{Minimum Extreme Value\\[-1pt]$\mathrm{EV}(\alpha,\beta)$}}};
+  \node[udrnode] (l0) at (-6.2,0) {\distref{weibull}{\shortstack[c]{Weibull\\[-1pt]$\mathrm{W}(\alpha,\beta)$}}};
+  \draw[udrin,udrtrans] (l0.east) -- (c.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+No. & Source Distribution & Type & Conditions and Result & Proof \\
+\midrule
+1 & \distref{weibull}{\shortstack[c]{Weibull\\[-1pt]$\mathrm{W}(\alpha,\beta)$}} & Transformation & For $\alpha,\beta>0$, $Y=\log X$ has location $(\log\alpha)/\beta$ and scale $1/\beta$. & \edgeref{WeibullExtremevalue}{Proposition} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\clearpage
+\subsection{Exponential Power Distribution}
+\label{dist:exponential_power}
+Applying an additional exponential to the Weibull power function gives the \newterm{ch10exppower}{exponential power life-testing distribution}{exponential power life-testing distribution}.
+Let $\lambda,\kappa>0$ be the parameters used in the chart. The time scale is $\eta=\lambda^{-1/\kappa}$, so $\lambda=\eta^{-\kappa}$, and the shape parameter remains $\kappa$. Set $w=\lambda x^\kappa$. The density is:
+\begin{align*}
+ f(x)&=\lambda\kappa x^{\kappa-1}\exp(w+1-e^w),\qquad x>0 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=5.00cm,y=1.46cm,font=\footnotesize]
+  \draw[->] (0,0) -- (1.79,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.05) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \v in {0.5,1,1.5} \draw (\v,0) -- +(0,-2pt) node[below] {$\v$};
+  \foreach \v in {0.5,1,1.5} \draw (0,\v) -- +(-2pt,0) node[left] {$\v$};
+  \draw[black,thick,smooth,domain=0:1.6,samples=100] plot (\x,{exp(1+\x-exp(\x))});
+  \draw[black,dashed,smooth,domain=0:1.6,samples=100] plot (\x,{2*\x*(exp((1+\x*\x-exp(\x*\x))/2)^2)});
+\end{tikzpicture}
+\caption{Exponential power density ($\lambda=1$). The values of $f(0+)$ for the solid curve ($\kappa=1$) and the dashed curve ($\kappa=2$) are $1$ and $0$, respectively.}
+\end{figure}
+
+Smith and Bain studied this model for life testing in 1975 under the name ``exponential power.'' One aim was to accommodate U-shaped hazard rates with two parameters \cite{ch10smith1975}. For the symmetric error model of the same name, see Subbotin's error law \cite{ch06subbotin1923}. Here the model is defined through the cumulative hazard of a nonnegative lifetime.
+
+Set $v=H(x)=e^{\lambda x^\kappa}-1$. The endpoints correspond to $v=0,\infty$, and $f(x)dx=e^{-v}dv$, so:
+\begin{align*}
+ F(x)&=\int_0^{H(x)}e^{-v}dv=1-\exp(1-e^{\lambda x^\kappa}),\\
+ X&\overset d=\eta[\log(1+E)]^{1/\kappa},\\
+ m_r&=\eta^r A_{r/\kappa},\qquad
+ A_p=\int_0^\infty[\log(1+v)]^p e^{-v}dv .
+\end{align*}
+Near zero, $\log(1+v)\sim v$, so the power moment is finite if and only if $r>-\kappa$. The first four integrals give $\mathcal C(m)$, with mean $\mu=\eta A_{1/\kappa}$ and variance $\eta^2(A_{2/\kappa}-A_{1/\kappa}^2)$. At infinity, $H(x)/x\to\infty$, so $T(z)=B_S(z)$ exists on the entire complex plane, the real domain of $M$ is $\mathbb R$, and $\varphi(s)=B_S(is)$. Integrating the density gives total mass $1$. The effect of the shape parameter on the hazard rate follows from:
+\begin{align*}
+ h(x)&=H'(x)=\lambda\kappa x^{\kappa-1}e^{\lambda x^\kappa},\\
+ (\log h)'(x)&=(\kappa-1+\kappa\lambda x^\kappa)/x .
+\end{align*}
+For $\kappa\ge1$ the hazard rate is increasing. For $0<\kappa<1$ it switches from decreasing to increasing at $x=[(1-\kappa)/(\kappa\lambda)]^{1/\kappa}$, giving a \newterm{ch10bathtub}{bathtub-shaped hazard rate}{bathtub-shaped hazard rate}.
+
+To estimate the parameters by moments of the lifetimes themselves, first eliminate $\eta$ by taking a moment ratio. With $p=1/\kappa$:
+\begin{align*}
+ A_{2p}/A_p^2&=\overline{x^2}/\bar x^2,\\
+ \widehat\eta&=\bar x/A_p .
+\end{align*}
+Let $W=\log(1+E)$, so $A_p=\mathbb E W^p$. By H\"older's inequality, $\log A_p$ is finite and strictly convex for $p>-1$. Thus $R(p)=A_{2p}/A_p^2$ is continuous for $p\ge0$ and strictly increasing for $p>0$. Since $A_0=1$, we have $R(0)=1$. If $R$ has a finite upper bound $C$, then $A_{2p}\le C A_p^2$. For fixed $p>0$, repeatedly doubling the order gives:
+\begin{align*}
+ A_{2^jp}^{1/(2^jp)}
+   &\le C^{(1-2^{-j})/p} A_p^{1/p}
+    \le C^{1/p} A_p^{1/p}.
+\end{align*}
+On the other hand, $W$ has unbounded support, so $P(W>b)>0$ for every $b>0$. From $A_q^{1/q}\ge b\,P(W>b)^{1/q}$ we get $\liminf_{q\to\infty}A_q^{1/q}\ge b$. Taking $b>C^{1/p}A_p^{1/p}$ contradicts the upper bound on the subsequence above. Hence $R(p)\to\infty$, and its range for $p>0$ is $(1,\infty)$. For a nonconstant positive sample, $\overline{x^2}/\bar x^2>1$, so the raw-moment equation has exactly one positive root. A constant positive sample has moment ratio $1$ and no positive root.
+
+Using log lifetimes instead avoids even the one-dimensional moment equation. Let $Z=\log\log(1+E)$. Its mean $d$ and variance $v$ can be obtained by integrating against the standard exponential density. The singularity of $Z$ at zero is only logarithmic, and the exponential density gives integrability at infinity. Thus both quantities are finite and $v>0$. The location-scale representation gives:
+\begin{align*}
+ \log X&\overset d=\log\eta+Z/\kappa,\\
+ \widehat\kappa&=\sqrt{v/\operatorname{Var}_n(\log x)},\\
+ \log\widehat\eta&=\overline{\log x}-d/\widehat\kappa .
+\end{align*}
+The sample variance here has denominator $n$. A nonconstant sample gives a unique solution, whereas for a constant sample the two moments can be matched only in the limit $\kappa\to\infty$.
+
+Let $a=\log\lambda$, $q_i=a+\kappa\log x_i$, and $G(q)=q+e^q+1-\exp(e^q)$. The density gives:
+\begin{align*}
+ \ell&=n\log\kappa-\sum_i\log x_i+\sum_i G(q_i),\\
+ 0&=\sum_i G'(q_i),\\
+ 0&=n/\kappa+\sum_i G'(q_i)\log x_i .
+\end{align*}
+Since $G''(q)=e^q[1-(1+e^q)\exp(e^q)]<0$, $\ell$ is strictly concave. At both ends $G$ tends to negative infinity, decreasing at least linearly as one moves toward either end. For a nonconstant sample, as $\kappa\to\infty$ the gap between the largest and smallest $q_i$ is proportional to $\kappa$, and the loss outweighs $n\log\kappa$. Also, $\ell\to-\infty$ when $\kappa\downarrow0$, or when $|a|\to\infty$ with $\kappa$ bounded. Thus the unique solution to the simultaneous equations gives the maximum. When all observations are equal, keeping the $q_i$ fixed while increasing $\kappa$ makes the likelihood unbounded. Even with $\kappa$ fixed, varying $\lambda$ generates a family of functions $e^{\lambda x^\kappa}$. Comparing their growth rates one by one at infinity shows that they are linearly independent, so the log-densities cannot lie in a finite-dimensional space. The ordered sample is sufficient.
+
+The double exponential can still be inverted one layer at a time; see \badgeref{ExponentialpowerV}{\badgetag{V}}.
+
+\begin{proposition*}[V: Undoing the Two Exponentials]
+\refstepcounter{udrbadge}\label{badge:ExponentialpowerV}
+The quantile function and median are:
+\begin{align*}
+ Q(u)&=[\log(1+L(u))/\lambda]^{1/\kappa},&
+ Q(1/2)&=[\log(1+\log 2)/\lambda]^{1/\kappa}.
+\end{align*}
+\end{proposition*}
+\begin{proof}
+Set $F(x)=u$, with $0<u<1$. The cumulative hazard is strictly increasing, so each step has a unique solution:
+\begin{align*}
+ e^{\lambda x^\kappa}-1&=L(u),\\
+ \lambda x^\kappa&=\log(1+L(u)),\\
+ x&=[\lambda^{-1}\log(1+L(u))]^{1/\kappa}.
+\end{align*}
+Substituting a uniform variable generates the desired lifetime, and setting $u=1/2$ gives the median. \textbf{Note.}\quad The exponent or reciprocal in the median on the original site should be read as in this formula, with $\lambda$ in the denominator inside the brackets.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+  \tikzset{udrnode/.append style={text width=4.60cm, inner xsep=0pt, minimum height=1.05cm}}
+  \node[udrcenter] (c) at (0,0) {\distref{exponential_power}{\shortstack[c]{Exponential Power\\[-1pt]$\mathrm{EP}(\lambda,\kappa)$}}};
+  \node[udrnode] (l0) at (-6.2,0) {\distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}}};
+  \draw[udrin,udrtrans] (l0.east) -- (c.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+No. & Source Distribution & Type & Conditions and Result & Proof \\
+\midrule
+1 & \distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}} & Transformation & For $\lambda,\kappa>0$, set $X=[\log(1+L(U))/\lambda]^{1/\kappa}$. & \edgeref{StandarduniformExponentialpower}{Proposition} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\clearpage
+
+\subsection{Gompertz Distribution}
+\label{dist:gompertz}
+In actuarial science, the instantaneous force of mortality is the age-specific hazard rate. Let the initial force of mortality be:
+\begin{align*}
+ h(0+)&=\lim_{x\downarrow0}\frac{f(x)}{S(x)}=\delta>0 ,
+\end{align*}
+and suppose that at every age $x>0$, the relative growth rate of the force of mortality is the same constant $(\log h)'(x)=c>0$. Integration gives $h(x)=\delta e^{cx}$, and the corresponding lifetime follows a \newterm{ch10gompertz}{Gompertz distribution}{Gompertz distribution}.
+UDR orders the parameters as $(\delta,\kappa)$, where $\kappa=e^c>1$. Using the time scale $1/c$ and the dimensionless shape parameter $a=\delta/c$, we have $\delta=ac$, and the density is:
+\begin{align*}
+ f(x)&=\delta e^{cx}\exp[-a(e^{cx}-1)],\qquad x>0,\quad \delta,c>0 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.54cm,y=2.42cm,font=\footnotesize]
+  \draw[->] (0,0) -- (3.53,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.24) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \v in {1,2,3} \draw (\v,0) -- +(0,-2pt) node[below] {$\v$};
+  \foreach \v in {0.5,1} \draw (0,\v) -- +(-2pt,0) node[left] {$\v$};
+  \draw[black,thick,smooth,domain=0:3.15,samples=100] plot (\x,{exp((.693147*\x+(1-exp(.693147*\x))/.693147)/2)^2});
+  \draw[black,dashed,smooth,domain=0:3.15,samples=100] plot (\x,{.5*exp(.693147*\x+.5*(1-exp(.693147*\x))/.693147)});
+\end{tikzpicture}
+\caption{Gompertz density with $\kappa=2$. The initial force of mortality is $\delta=1$ for the solid curve and $\delta=1/2$ for the dashed curve.}
+\end{figure}
+
+In 1825, motivated by life tables and life insurance valuation, Benjamin Gompertz studied how the force of mortality increases geometrically with age \cite{ch10gompertz1825}. In the lifetime model named after him, time can be measured from a specified adult age. Then $\delta$ is the force of mortality at that starting age.
+
+Integrating the force of mortality and using $v=H(x)$ as the time variable gives:
+\begin{align*}
+ H(x)&=\int_0^x\delta e^{cu}du=a(e^{cx}-1),\\
+ S(x)&=\exp[-a(e^{cx}-1)],\qquad F(x)=1-S(x),\\
+ X&\overset d=c^{-1}\log(1+E/a),\\
+ m_r&=c^{-r}\int_0^\infty[\log(1+v/a)]^r e^{-v}dv .
+\end{align*}
+The conditions $H(0)=0$ and $H(\infty)=\infty$ ensure normalization. The density tends to $\delta$ at zero, and its right tail decays faster than any exponential, so real-power moments are finite exactly when $r>-1$. Taking $r=1,2,3,4$ above and applying $\mathcal C(m)$ gives the mean, variance, skewness, and ordinary kurtosis. In the transform, make the further substitution $w=a+v$:
+\begin{align*}
+ T(z)&=\int_0^\infty(1+v/a)^{z/c}e^{-v}dv\\
+     &=e^a a^{-z/c}\int_a^\infty w^{z/c}e^{-w}dw\\
+     &=e^a a^{-z/c}\Gamma(1+z/c,a).
+\end{align*}
+The lower limit of integration is strictly positive, so the upper incomplete gamma function in the last expression is defined for all complex parameter values here. Thus the real domain of $M$ is $\mathbb R$, and $\varphi(s)=T(is)$.
+\textbf{Note.}\quad The transform on the original site can be expressed using the special function above, and the time-dependent factor in the hazard rate is $\kappa^x$.
+
+\begin{example*}[Survival to a Given Age]
+The initial force of mortality at the time origin is $\delta$. If an individual has survived to age $t$, the conditional probability of surviving a further $x$ time units is:
+\begin{align*}
+ J_c(x)&=\int_0^x e^{cu}du,\\
+ P(X>t+x\mid X>t)&=S(t+x)/S(t)\\
+     &=\exp[-\delta e^{ct}J_c(x)].
+\end{align*}
+The conditional remaining lifetime belongs to the same family, with the initial force of mortality reset to $\delta e^{ct}$ and the growth rate still equal to $c$. For example, if the force of mortality doubles every ten years, then $c=\log(2)/10$ with time measured in years. For an individual who has survived twenty years, the subsequent survival function is the fourth power of the survival function at the original starting age.
+\end{example*}
+
+Let $d_j(a)=\int_0^\infty [\log(1+v/a)]^j e^{-v}dv$. Eliminating the time scale from $m_j=c^{-j}d_j(a)$ gives:
+\begin{align*}
+ d_2(a)/d_1(a)^2&=\overline{x^2}/\bar x^2,\\
+ c&=d_1(a)/\bar x .
+\end{align*}
+Whether the moment equations have a solution depends on the range of the left-hand side of the first equation. Let $W=\log(1+E/a)$. Then $-a\partial_a W/W=(1-e^{-W})/W$ is strictly decreasing in $W$. Write $g(w)=(1-e^{-w})/w$ and $\mathbb E_j g=\mathbb E[W^jg(W)]/d_j$. In a neighborhood of any positive $a$, differentiation under the integral is justified ($0<g\le1$), so:
+\begin{align*}
+ a\,\partial_a\log d_j&=-j\mathbb E_j g,\\
+ a\,\partial_a\log(d_2/d_1^2)&=2(\mathbb E_1 g-\mathbb E_2 g)>0 .
+\end{align*}
+The last step uses the fact that multiplying the weight by an additional factor of $W$ strictly lowers the weighted mean of $g(W)$, since $g(W)$ decreases as $W$ increases. As $a\to\infty$, $aW\to E$ and $aW\le E$, so the ratio tends to $2$. As $a\downarrow0$, $W=-\log a+\log(E+a)$, and the second moment of the latter term remains bounded, so the ratio tends to $1$. Thus the solution is unique when the sample ratio is in $(1,2)$; the endpoints are attained only in the limit, and there is no solution outside the interval.
+
+Write $\dot J_c(x)$ for the derivative of $J_c(x)$ with respect to $c$. From $\ell=n\log\delta+c\sum x_i-\delta\sum J_c(x_i)$, we obtain:
+\begin{align*}
+ \widehat\delta(c)&=n/\sum_i J_c(x_i),\\
+ \ell_p'(c)/n&=\bar x-\sum_i\dot J_c(x_i)/\sum_i J_c(x_i).
+\end{align*}
+The ratio in the last term is the mean under the measure $\sum_i\mathbf1_{[0,x_i]}(u)du$ tilted by $e^{cu}$ and normalized. Its derivative is the variance under that normalized measure and is strictly positive. Thus the score is strictly decreasing, with value $\bar x-\overline{x^2}/(2\bar x)$ at $c=0$ and limit $\bar x-\max x_i$ at infinity. For a nonconstant sample, there is a unique interior maximum if the former is positive. If the former is nonpositive, the supremum occurs at the exponential boundary as $c\downarrow0$. If $x_i=x_0>0$ for all $i$, then:
+\begin{align*}
+ \widehat\delta(c)&=\frac{1}{J_c(x_0)}=\frac{c}{e^{cx_0}-1},\\
+ \ell_p(c)/n&=\log\widehat\delta(c)+cx_0-1\\
+   &=\log c-\log(1-e^{-cx_0})-1\longrightarrow\infty
+      \qquad(c\to\infty).
+\end{align*}
+Thus the likelihood is unbounded for a constant sample, and there is no finite maximum likelihood estimate.
+
+For fixed $c$, $\sum J_c(x_i)$ is sufficient, and the natural parameter is $-\delta<0$. When both parameters are unknown, the functions $e^{cx}$ for distinct $c$ are linearly independent, so the family is not a finite-dimensional exponential family. The ordered sample is sufficient.
+
+Both the growth rate and the initial force of mortality appear in the generation formula; see \badgeref{GompertzV}{\badgetag{V}}.
+
+\begin{proposition*}[V: Converting the Growth Rate of the Force of Mortality]
+\refstepcounter{udrbadge}\label{badge:GompertzV}
+$Q(u)=c^{-1}\log[1+(c/\delta)L(u)]$.
+\end{proposition*}
+\begin{proof}
+For $0<u<1$, solve for age by inverting the cumulative hazard:
+\begin{align*}
+ H(x)=L(u)&\iff \delta(e^{cx}-1)/c=L(u)\\
+          &\iff e^{cx}=1+(c/\delta)L(u)\\
+          &\iff x=c^{-1}\log[1+(c/\delta)L(u)].
+\end{align*}
+This is an increasing bijection from $(0,1)$ to the positive half-line. \textbf{Note.}\quad The incoming edge from the uniform distribution sometimes lists the parameters in the order $(\kappa,\delta)$. Identify the parameters by $h(0+)=\lim_{x\downarrow0}f(x)/S(x)=\delta$ and $(\log h)'=\log\kappa$. Replacing $L(U)$ with $-\log U$ generates the same law, but the resulting function of $U$ is decreasing.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+  \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
+  \node[udrcenter] (c) at (0,0) {\distref{gompertz}{\shortstack[c]{Gompertz\\[-1pt]$\mathrm{Gom}(\delta,\kappa)$}}};
+  \node[udrnode] (l0) at (-5,0.74) {\distref{makeham}{\shortstack[c]{Makeham\\[-1pt]$\mathrm{Mak}(\delta,\kappa,\gamma)$}}};
+  \draw[udrin,udrspecial] (l0.east) -- ([yshift=0.15cm]c.west);
+  \node[udrnode] (l1) at (-5,-0.74) {\distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}}};
+  \draw[udrin,udrtrans] (l1.east) -- ([yshift=-0.15cm]c.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+No. & Source Distribution & Type & Conditions and Result & Proof \\
+\midrule
+1 & \distref{makeham}{\shortstack[c]{Makeham\\[-1pt]$\mathrm{Mak}(\delta,\kappa,\gamma)$}} & Special case & Fix $\delta>0,\ \kappa>1$. Setting $\gamma=0$ in the closure gives Gompertz $(\delta,\kappa)$; within the original domain, let $\gamma\downarrow0$. & \edgeref{MakehamGompertz}{Proposition} \\
+2 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & Transformation & For $\delta>0,\ c=\log\kappa>0$, take $X=c^{-1}\log[1+cL(U)/\delta]$. & \edgeref{StandarduniformGompertz}{Proposition} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\clearpage
+\subsection{Makeham Distribution}
+\label{dist:makeham}
+Adding a constant hazard to a force of mortality that increases with age yields the \newterm{ch10makeham}{Makeham distribution}{Makeham distribution}.
+UDR orders the parameters as $(\delta,\kappa,\gamma)$, where $\delta,\gamma>0$ and $\kappa>1$. In terms of the time scale $1/c$ and two shape parameters $a,b>0$, we have $c=\log\kappa$, $\delta=ac$, and $\gamma=bc$. The density is:
+\begin{align*}
+ f(x)&=(\gamma+\delta e^{cx})\exp[-\gamma x-a(e^{cx}-1)],\qquad x>0 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.54cm,y=2.42cm,font=\footnotesize]
+  \draw[->] (0,0) -- (3.53,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.24) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \v in {1,2,3} \draw (\v,0) -- +(0,-2pt) node[below] {$\v$};
+  \foreach \v in {0.5,1} \draw (0,\v) -- +(-2pt,0) node[left] {$\v$};
+  \draw[black,thick,smooth,domain=0:3.15,samples=100] plot (\x,{(.5+.5*exp(.693147*\x))*exp(-.5*\x+.5*(1-exp(.693147*\x))/.693147)});
+\end{tikzpicture}
+\caption{Makeham density with $\delta=\gamma=1/2,\ \kappa=2$. As $x$ approaches zero from the right, the density tends to $1$, the sum of the two initial forces of mortality.}
+\end{figure}
+
+In 1860, William Matthew Makeham studied the law of mortality and the construction of annuity tables \cite{ch10makeham1860}. Adding an age-independent force of mortality to the Gompertz term allows the two risks to be interpreted separately. In the literature, this model is also known as the Gompertz--Makeham law.
+
+Let $X_1$ be an exponential lifetime with rate $\gamma$, and $X_2$ a Gompertz lifetime with initial force of mortality $\delta$ and growth rate $c$. When the two are independent, their minimum $X$ gives the Makeham model:
+\begin{align*}
+ S(x)&=P(X_1>x)P(X_2>x)\\
+     &=e^{-\gamma x}\exp[-a(e^{cx}-1)],\\
+ H(x)&=\gamma x+a(e^{cx}-1),\\
+ f(x)&=-S'(x)=(\gamma+\delta e^{cx})S(x),\qquad F(x)=1-S(x).
+\end{align*}
+The survival probability decreases from $1$ to $0$, so the density is normalized. The density tends to $\gamma+\delta$ at zero and decays faster than exponentially at infinity, so real-power moments are finite exactly when $r>-1$. For positive-order moments, take $m_j=I_j(S)$; the first four give $\mathcal C(m)$. Substituting $w=ae^{cx}$ into the survival integral gives:
+\begin{align*}
+ B_S(z)&=1+ze^a\int_0^\infty e^{(z-\gamma)x}e^{-ae^{cx}}dx\\
+       &=1+\frac zc e^a a^{-(z-\gamma)/c}\int_a^\infty w^{(z-\gamma)/c-1}e^{-w}dw\\
+       &=1+\frac zc e^a a^{-(z-\gamma)/c}\Gamma((z-\gamma)/c,a).
+\end{align*}
+Even when $z=\gamma$, the lower limit is still $a>0$. Hence $M(t)=B_S(t)$ is finite on the entire real line, and $\varphi(s)=B_S(is)$.
+\textbf{Note.}\quad The cumulative hazard can be found by integrating term by term. The quantile can also be expressed in terms of the Lambert $W$ function: $v=e^{cQ}$ satisfies $av+b\log v=a+L(u)$, so:
+\begin{align*}
+ v&=\frac b a W_0\!\left(\frac a b e^{(a+L(u))/b}\right),&
+ Q(u)&=c^{-1}\log v .
+\end{align*}
+$W_0$ is the inverse of $w\mapsto we^w$ on the nonnegative real axis. Its argument here is positive.
+
+Set $v=cx$ in the tail integral and write:
+\begin{align*}
+ d_j(a,b)&=j\int_0^\infty v^{j-1}\exp[-bv-a(e^v-1)]dv,\\
+ m_j&=c^{-j}d_j(a,b).
+\end{align*}
+First solve for the two shape parameters, then determine the time scale:
+\begin{align*}
+ d_j/d_1^j&=\overline{x^j}/\bar x^j,\qquad j=2,3,\\
+ c&=d_1/\bar x .
+\end{align*}
+The positive roots give all feasible moment solutions. If the sample moments lie outside the image of the moment map, there is no exact moment solution; for example, a constant sample requires zero variance.
+
+For fixed $c$ and ratio $\gamma/\delta=\rho$, the hazard rate is $\delta(\rho+e^{cx})$, and $\sum_i(\rho x_i+J_c(x_i))$ is a natural statistic. In the full model, even if $c,\delta$ are fixed and only $\gamma$ varies, the parameter derivative contains $1/(\gamma+\delta e^{cx})$. As functions of $v=e^{cx}$, these rational functions have distinct poles, and any finite collection is linearly independent (clear the denominators and evaluate at each pole). Subtracting the common $x$ term in the scores does not make the function space finite-dimensional, so the full family is not a finite-dimensional exponential family. The ordered sample is sufficient.
+
+For complete, exactly observed samples, this three-parameter model has a property that numerical optimization can easily obscure. Write the joint log-likelihood:
+\begin{align*}
+ \ell&=\sum_i\log(\gamma+\delta e^{cx_i})-\gamma\sum_i x_i-\delta\sum_i J_c(x_i).
+\end{align*}
+Let $x_*=\max_i x_i>0$, fix $\gamma>0$, and consider the path $\delta=c e^{-cx_*}$ as $c\to\infty$. Along this path, the exponentially increasing component of the cumulative hazard is bounded, but the log hazard rate at the largest observation is unbounded above:
+\begin{align*}
+ \delta J_c(x_i)&=e^{-c(x_*-x_i)}-e^{-cx_*}\le1,\\
+ \log(\gamma+\delta e^{cx_*})&=\log(\gamma+c)\longrightarrow\infty,\\
+ \log(\gamma+\delta e^{cx_i})&\ge\log\gamma .
+\end{align*}
+Thus the likelihood is unbounded, and the full model has no global maximum likelihood estimate for such a sample. If the growth rate $c$ is specified in advance, then $\ell$ is concave in $(\gamma,\delta)$, and an interior solution satisfies:
+\begin{align*}
+ \sum_i h_i^{-1}&=\sum_i x_i,\\
+ \sum_i e^{cx_i}/h_i&=\sum_i J_c(x_i),\qquad h_i=\gamma+\delta e^{cx_i}.
+\end{align*}
+These two equations follow by termwise differentiation. The value at the interior solution must still be compared with the boundary values at $\gamma=0$ or $\delta=0$.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+  \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
+  \node[udrcenter] (c) at (0,0) {\distref{makeham}{\shortstack[c]{Makeham\\[-1pt]$\mathrm{Mak}(\delta,\kappa,\gamma)$}}};
+  \node[udrnode] (r0) at (5,0) {\distref{gompertz}{\shortstack[c]{Gompertz\\[-1pt]$\mathrm{Gom}(\delta,\kappa)$}}};
+  \draw[udrout,udrspecial] (c.east) -- (r0.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+No. & Target Distribution & Type & Conditions and Result & Proof \\
+\midrule
+1 & \distref{gompertz}{\shortstack[c]{Gompertz\\[-1pt]$\mathrm{Gom}(\delta,\kappa)$}} & Special case & Fix $\delta>0,\ \kappa>1$. Setting $\gamma=0$ in the closure gives Gompertz $(\delta,\kappa)$; within the original domain, let $\gamma\downarrow0$. & \edgeref{MakehamGompertz}{Proposition} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\begin{proposition*}[Outgoing Edge 1: Removing the Constant Force of Mortality]
+\refstepcounter{udredge}\label{edge:MakehamGompertz}
+Fix $\delta>0,\ \kappa>1$. As $\gamma\downarrow0$, the lifetime converges in distribution to UDR Gompertz $(\delta,\kappa)$. If $\gamma=0$ is allowed, the two laws are equal.
+\end{proposition*}
+\begin{proof}
+For each $x>0$, separate the two hazard components:
+\begin{align*}
+ S_\gamma(x)&=\exp[-\gamma x-\delta J_c(x)]\\
+            &= e^{-\gamma x}\exp[-\delta J_c(x)]\\
+            &\longrightarrow\exp[-\delta J_c(x)]\qquad(\gamma\downarrow0).
+\end{align*}
+For $x\le0$, all the distribution functions are zero, and the limiting distribution function is continuous everywhere. After extending the parameter domain, substituting $\gamma=0$ directly gives the same survival function. \textbf{Note.}\quad The parameter domain on the original one-page sheet is $\gamma>0$, so the ``special case'' must be interpreted in the closure. Enter the target parameters in the order initial force of mortality, then growth base.
+\end{proof}
+
+\clearpage
+\subsection{IDB Distribution}
+\label{dist:idb}
+The \newterm{ch10idb}{IDB distribution}{IDB distribution} adds two hazard components, one increasing linearly and the other decreasing hyperbolically.
+UDR writes $\mathrm{IDB}(\delta,\kappa,\gamma)$, where $\delta,\kappa>0$ and $\gamma\ge0$. In Hjorth's original formula, $(\delta,\beta,\theta)$ corresponds to $(\delta,\kappa,\gamma)$. If $s=1/\sqrt{\delta}$ is used as the unit of time, the two dimensionless parameters are $k=\kappa s$ and $d=\gamma s$. The density is:
+\begin{align*}
+ f(x)&=\left(\delta x+\frac{\gamma}{1+\kappa x}\right)
+             e^{-\delta x^2/2}(1+\kappa x)^{-\gamma/\kappa},\qquad x>0 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.54cm,y=1.30cm,font=\footnotesize]
+  \draw[->] (0,0) -- (3.53,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.3) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \v in {1,2,3} \draw (\v,0) -- +(0,-2pt) node[below] {$\v$};
+  \foreach \v in {0.5,1,1.5,2} \draw (0,\v) -- +(-2pt,0) node[left] {$\v$};
+  \draw[black,thick,smooth,domain=0:3.15,samples=100] plot (\x,{(\x+2/(1+\x))*exp(-.5*\x*\x)/((1+\x)*(1+\x))});
+  \draw[black,dashed,smooth,domain=0:3.15,samples=100] plot (\x,{\x*exp(-.5*\x*\x)});
+\end{tikzpicture}
+\caption{IDB density with $\delta=\kappa=1$. The solid curve uses $\gamma=2$, and the dashed curve uses $\gamma=0$, giving the Rayleigh density.}
+\end{figure}
+
+In 1980, Hjorth studied wear and early failure in mechanical components, seeking a single model that could fit increasing, decreasing, constant, and bathtub-shaped hazard rates. He named it IDB after the initial letters of increasing, decreasing, and bathtub, and explicitly used continuous extension to include zero parameter values \cite{ch10hjorth1980}.
+
+Integrate the two hazard components separately and denote the integrated factor for the decreasing component by $K_\kappa$:
+\begin{align*}
+ K_\kappa(x)&=\int_0^x(1+\kappa u)^{-1}du=\log(1+\kappa x)/\kappa,\\
+ H(x)&=\delta x^2/2+\gamma K_\kappa(x),\\
+ S(x)&=e^{-\delta x^2/2}(1+\kappa x)^{-\gamma/\kappa},\\
+ F(x)&=1-S(x),\qquad f(x)=-S'(x).
+\end{align*}
+The survival probabilities at the two endpoints are $1,0$, so the density is normalized. Positive-order moments are given by $m_j=I_j(S)$, and the first four give $\mathcal C(m)$. When $\delta>0$, $T(z)=B_S(z)$ exists throughout the complex plane, the real domain of $M$ is $\mathbb R$, and $\varphi(s_0)=B_S(is_0)$ at every real frequency. If $\gamma>0$, real-power moments are finite exactly for $r>-1$; if $\gamma=0$, they are finite exactly for $r>-2$.
+\textbf{Note.}\quad The \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/IDB.pdf}{UDR one-page sheet for IDB} lists the survival function and cumulative hazard as difficult to obtain, but direct integration gives the expressions above. Its density formula misprints the exponential factor as $e^{-1/(2\delta x^2)}$. Setting $\gamma=0$ in the printed density gives $\delta x e^{-1/(2\delta x^2)}$, which is asymptotic to $\delta x$ as $x\to\infty$, so its integral diverges. In this case, integrating $h(x)=\delta x$ gives $H(x)=\delta x^2/2$. The corresponding factor in the density should therefore be $e^{-\delta x^2/2}$, in agreement with the APPL code on the same page.
+
+Near zero, the density is asymptotic to $\gamma$ or $\delta x$, respectively. The Gaussian upper bound $S\le e^{-\delta x^2/2}$ ensures convergence of the transforms and power moments at infinity. Since:
+\begin{align*}
+ h'(x)&=\delta-\gamma\kappa/(1+\kappa x)^2,
+\end{align*}
+the hazard rate increases when $\delta\ge\gamma\kappa$, and decreases before increasing when $0<\delta<\gamma\kappa$. A monotonically decreasing hazard rate occurs only on the boundary $\delta=0,\gamma\kappa>0$. On that boundary, $S=(1+\kappa x)^{-\gamma/\kappa}$, the condition for real-power moments becomes $-1<r<\gamma/\kappa$, and the moment generating function is finite only for $t\le0$. The case $\delta=\gamma=0$ does not define a finite lifetime.
+
+Set $x=sv$ and write $D_j=D_j(k,d)$. The tail integral and the equations obtained by eliminating the scale are:
+\begin{align*}
+ D_j&=j\int_0^\infty v^{j-1}e^{-v^2/2}(1+kv)^{-d/k}dv,\\
+ m_j&=s^j D_j,\\
+ D_j/D_1^j&=\overline{x^j}/\bar x^j,\qquad j=2,3.
+\end{align*}
+First solve the moment-ratio equations for $j=2,3$ to find $k>0,d\ge0$, then take $s=\bar x/D_1$. The corresponding UDR parameters are $\delta=s^{-2},\kappa=k/s,\gamma=d/s$. If there is no feasible root, there is no exact estimate based on the three moments. On the face $d=0$, the moments do not depend on $k$, so this redundant parameter cannot be estimated from any sample.
+
+Maximum likelihood estimation reduces to one-dimensional profile optimization, with comparison to the limit at the boundary at infinity. Write $A=\sum_i x_i^2/2$, $B_\kappa=\sum_i K_\kappa(x_i)$, denote the total cumulative hazard by $\tau=\delta A+\gamma B_\kappa$, and let $p=\gamma B_\kappa/\tau$. In the UDR parameter domain, $\tau>0,\ 0\le p<1$. Then:
+\begin{align*}
+ u_i&=x_i/A,& v_i(\kappa)&=1/[(1+\kappa x_i)B_\kappa],\\
+ \ell&=n\log\tau-\tau+\sum_i\log[(1-p)u_i+p v_i(\kappa)] .
+\end{align*}
+Differentiating with respect to $\tau$ gives $\widehat\tau=n$. For fixed $\kappa$, the remaining term is concave in $p$, with score:
+\begin{align*}
+ \sum_i \frac{v_i(\kappa)-u_i}{(1-p)u_i+p v_i(\kappa)} .
+\end{align*}
+This expression is decreasing (and identically zero if the two sets of weights coincide), so one can compare the endpoints or find an interior zero. When maximizing this profile over $\kappa$, place $\kappa/(1+\kappa)$ in the closed interval $[0,1]$: as $\kappa\downarrow0$, $v_i\to1/\sum_jx_j$; as $\kappa\to\infty$, $B_\kappa\sim n\log(\kappa)/\kappa$ and each $v_i\to0$. With this extension, the product $\prod_i[(1-p)u_i+p v_i]$ is continuous on a compact rectangle, accounting for all sequences approaching the boundary. If the maximum is attained at an admissible $(p,\kappa)$, recover $\widehat\delta=n(1-p)/A$ and $\widehat\gamma=np/B_\kappa$. Here $p=0$ is the admissible Rayleigh face, on which $\kappa$ can be chosen arbitrarily. If the maximum is attained only on an excluded boundary, such as $p=1$ or $\kappa=0$, there is no maximum in the original family.
+
+For fixed $\kappa$ and $q=\gamma/\delta$, the term in $\ell$ that couples the data and $\delta$ is $-\delta(A+qB_\kappa)$. This is therefore a one-parameter exponential family, with $A+qB_\kappa$ sufficient. The full model is not a finite-dimensional exponential family: fixing $\delta,\kappa$ and differentiating with respect to $\gamma$ gives $1/[\delta x(1+\kappa x)+\gamma]-K_\kappa(x)$. The first term, viewed as a rational function of $x(1+\kappa x)$, has a pole that moves with $\gamma$. Clearing the denominators shows that the resulting linear space is infinite-dimensional. The ordered sample is sufficient.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+  \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
+  \node[udrcenter] (c) at (0,0) {\distref{idb}{\shortstack[c]{IDB\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}}};
+  \node[udrnode] (r0) at (5,0.74) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(1/\gamma)$}}};
+  \draw[udrout,udrspecial] ([yshift=0.15cm]c.east) -- (r0.west);
+  \node[udrnode] (r1) at (5,-0.74) {\distref{rayleigh}{\shortstack[c]{Rayleigh\\[-1pt]$\mathrm{Ray}(\alpha)$}}};
+  \draw[udrout,udrspecial] ([yshift=-0.15cm]c.east) -- (r1.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+No. & Target Distribution & Type & Conditions and Result & Proof \\
+\midrule
+1 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(1/\gamma)$}} & Special case & Fix $\gamma>0$. Continuous extension to $\delta=\kappa=0$ gives the exponential law with mean $1/\gamma$, which is also the limit as both parameters tend to zero together. & \edgeref{IDBExponential}{Proposition} \\
+2 & \distref{rayleigh}{\shortstack[c]{Rayleigh\\[-1pt]$\mathrm{Ray}(\alpha)$}} & Special case & For $\gamma=0,\ \delta=2/\alpha>0$, any $\kappa>0$ gives the same Rayleigh law. & \edgeref{IDBRayleigh}{Proposition} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\begin{proposition*}[Outgoing Edge 1: Removing Both Age Effects]
+\refstepcounter{udredge}\label{edge:IDBExponential}
+Fix $\gamma>0$ and let $(\delta,\kappa)\to(0,0)$ from $\delta,\kappa>0$. The limit is the exponential law with mean $\alpha=1/\gamma$.
+\end{proposition*}
+\begin{proof}
+On each fixed interval $[0,x]$, the integrand is bounded above by $1$. Thus:
+\begin{align*}
+ K_\kappa(x)&=\int_0^x(1+\kappa u)^{-1}du\ \longrightarrow\ x,\\
+ H(x)&=\delta x^2/2+\gamma K_\kappa(x)\ \longrightarrow\ \gamma x,\\
+ F(x)&=1-e^{-H(x)}\ \longrightarrow\ 1-e^{-\gamma x}.
+\end{align*}
+This holds for $x\ge0$, and the distribution functions are identically zero on the negative half-line, so weak convergence follows. \textbf{Note.}\quad The original formula contains $\gamma/\kappa$, so zero cannot be substituted directly into the exponent. The identity in the closure holds once the integral definition is used to set $K_0=x$.
+\end{proof}
+
+\begin{proposition*}[Outgoing Edge 2: Removing the Decreasing Hazard Component]
+\refstepcounter{udredge}\label{edge:IDBRayleigh}
+Set $\gamma=0$ and $\delta=2/\alpha>0$. Any $\kappa>0$ gives the Rayleigh law with parameter $\alpha$.
+\end{proposition*}
+\begin{proof}
+For $x>0$, substitute into the hazard expression:
+\begin{align*}
+ H(x)&=\delta x^2/2+0\cdot K_\kappa(x)\\
+     &=x^2/\alpha,\\
+ F(x)&=1-e^{-x^2/\alpha}.
+\end{align*}
+This is an equality in distribution at admissible parameter values; it involves neither a limit nor an additional independent lifetime.
+\end{proof}
+
+\clearpage
+\subsection{Muth Distribution}
+\label{dist:muth}
+Given that a product is still working, how does its mean remaining lifetime decrease over time? The \newterm{ch10muth}{Muth distribution}{Muth distribution} answers this question with a family of fixed mean and variable shape.
+If the general scale model is written as $X=sY$, UDR measures time in units of the mean lifetime, taking $s=1$ and retaining only the shape parameter $0<\kappa\le1$. The density is then:
+\begin{align*}
+ f(x)&=(e^{\kappa x}-\kappa)
+       \exp\!\left[\kappa x-\frac{e^{\kappa x}-1}{\kappa}\right],\qquad x>0 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=3.20cm,y=2.59cm,font=\footnotesize]
+  \draw[->] (0,0) -- (2.80,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.16) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \v in {1,2} \draw (\v,0) -- +(0,-2pt) node[below] {$\v$};
+  \foreach \v in {0.5,1} \draw (0,\v) -- +(-2pt,0) node[left] {$\v$};
+  \draw[black,thick,smooth,domain=0:2.5,samples=100] plot (\x,{(exp(\x)-1)*exp(1+\x-exp(\x))});
+  \draw[black,dashed,smooth,domain=0:2.5,samples=100] plot (\x,{(exp(.5*\x)-.5)*exp(.5*\x+2*(1-exp(.5*\x)))});
+\end{tikzpicture}
+\caption{Muth density. The solid curve uses $\kappa=1$, and the dashed curve uses $\kappa=1/2$. Both have mean lifetime $1$.}
+\end{figure}
+
+In 1977, E. J. Muth constructed reliability models with memory from mean residual life functions \cite{ch10muth1977}. Jodr\'a et al.\ studied the moments, quantiles, and estimation of the distribution in a paper titled for the Muth distribution \cite{ch10jodra2015}. We use that name here for the fixed-mean version, without taking the name to establish priority for the more general model.
+
+Set $G(x)=\exp[-(e^{\kappa x}-1)/\kappa]$. Starting from the candidate survival function, successive differentiation recovers the density, and the mean residual life can be calculated as follows:
+\begin{align*}
+ S(x)&=e^{\kappa x}G(x)=-G'(x),\qquad F(x)=1-S(x),\\
+ H(x)&=(e^{\kappa x}-1)/\kappa-\kappa x,\\
+ h(x)&=e^{\kappa x}-\kappa,\qquad f(x)=h(x)S(x),\\
+ \int_x^\infty S(u)du&=G(x),\\
+ \mathbb E[X-x\mid X>x]&=G(x)/S(x)=e^{-\kappa x}.
+\end{align*}
+On the positive half-line, $h>0$, and $H(0)=0,\ H(\infty)=\infty$, so the density is normalized. Evaluating the conditional mean at $x=0$ gives $m_1=1$. For $j=2,3,4$, integration by parts gives:
+\begin{align*}
+ m_j&=-j\int_0^\infty x^{j-1}G'(x)dx\\
+    &=j(j-1)\int_0^\infty x^{j-2}G(x)dx .
+\end{align*}
+Thus the variance in $\mathcal C(m)$ is $m_2-1$, and the skewness and ordinary kurtosis can be obtained from the same three integrals. When $\kappa<1$, $f(0+)=1-\kappa$, and $m_r<\infty$ exactly when $r>-1$. When $\kappa=1$, $f(x)\sim x$ ($x\downarrow0$), and the condition becomes $r>-2$. Both cases have a doubly exponential right tail. Let $v=(e^{\kappa x}-1)/\kappa$. Then:
+\begin{align*}
+ S(x)dx&=e^{-v}dv,\\
+ T(z)&=1+z\int_0^\infty (1+\kappa v)^{z/\kappa}e^{-v}dv .
+\end{align*}
+This is an entire function, so the real domain of $M$ is $\mathbb R$, and the characteristic function is $\varphi(s)=T(is)$.
+\textbf{Note.}\quad The quantile can also be found by inversion using a special function: $y=e^{\kappa Q}$ satisfies $y e^{-y/\kappa}=(1-u)e^{-1/\kappa}$, so:
+\begin{align*}
+ Q(u)&=\kappa^{-1}\log\!\left[-\kappa W_{-1}\!\left(-\frac{1-u}{\kappa}e^{-1/\kappa}\right)\right].
+\end{align*}
+The $W_{-1}$ branch must be used because $-y/\kappa<-1$.
+
+Matching the first moment does not identify $\kappa$. The second moment has a form better suited to estimation. Making the substitution above in $2\int G(x)dx$ gives:
+\begin{align*}
+ m_2(\kappa)&=2\int_0^\infty G(x)dx\\
+             &=2\int_0^\infty \frac{e^{-v}}{1+\kappa v}dv.
+\end{align*}
+Pointwise comparison shows that it is strictly decreasing, and dominated convergence gives its range as $[m_2(1),2)$. Thus, when $\overline{x^2}$ lies in this interval, the second-moment equation has a unique solution, with $1$ included as an admissible endpoint. Otherwise there is no solution. Write $w_i=e^{\kappa x_i}$. The log-likelihood and its interior score are:
+\begin{align*}
+ \ell(\kappa)&=\sum_i[\log(w_i-\kappa)+\kappa x_i-(w_i-1)/\kappa],\\
+ \ell'(\kappa)&=\sum_i\left[\frac{x_iw_i-1}{w_i-\kappa}
+     +x_i-\frac{x_iw_i}{\kappa}+\frac{w_i-1}{\kappa^2}\right].
+\end{align*}
+Extend $\ell$ continuously to the closed interval $[0,1]$ by defining $\ell(0)=-\sum_i x_i$, so a maximum exists. Compare all interior roots and both endpoints. If the maximum is attained only at zero, there is no maximum in the original family. The value $\kappa=1$ is an admissible estimate. The leading term of the log-density at infinity is $-e^{\kappa x}/\kappa$. Different values of $\kappa$ give different growth rates, and comparing any finite collection in descending order of growth rate shows linear independence. Thus even this one-parameter family is not a finite-dimensional exponential family. The joint likelihood is determined by the ordered sample.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+  \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
+  \node[udrcenter] (c) at (0,0) {\distref{muth}{\shortstack[c]{Muth\\[-1pt]$\mathrm{Muth}(\kappa)$}}};
+  \node[udrnode] (r0) at (5,0) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(1)$}}};
+  \draw[udrout,udrlimit] (c.east) -- (r0.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+No. & Target Distribution & Type & Conditions and Result & Proof \\
+\midrule
+1 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(1)$}} & Limiting & With the mean fixed at $1$, the lifetime converges in distribution to the unit-rate exponential law as $\kappa\downarrow0$. & \edgeref{MuthExponential}{Proposition} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\begin{proposition*}[Outgoing Edge 1: The Limit as Memory Vanishes]
+\refstepcounter{udredge}\label{edge:MuthExponential}
+If the shape parameter satisfies $\kappa\downarrow0$, the lifetime converges in distribution to the exponential distribution with mean $1$.
+\end{proposition*}
+\begin{proof}
+Fix $x\ge0$. From the derivative of the exponential function at zero:
+\begin{align*}
+ (e^{\kappa x}-1)/\kappa&\longrightarrow x,\\
+ H_\kappa(x)&=(e^{\kappa x}-1)/\kappa-\kappa x\longrightarrow x,\\
+ S_\kappa(x)&=\exp[-H_\kappa(x)]\longrightarrow e^{-x}.
+\end{align*}
+The distribution functions are identically zero on the negative half-line, and the limiting distribution function is continuous everywhere. The value $\kappa=0$ is outside the original parameter domain, and since the mean is one throughout the family, the limiting scale cannot be chosen freely.
+\end{proof}
+
+\clearpage
+
+\subsection{Logistic--Exponential Distribution}
+\label{dist:logistic_exponential}
+Raising the exponential failure odds $e^{\alpha x}-1$ to a positive power yields the \newterm{ch10logisticexponential}{logistic--exponential distribution}{logistic--exponential distribution}.
+The UDR parameters $(\alpha,\beta)$ correspond to $(\lambda,\kappa)$ in the original paper, and both are positive. Here $1/\alpha$ has units of time, and $\beta$ is a dimensionless shape parameter. Set $w=e^{\alpha x}-1$. The density is:
+\begin{align*}
+ f(x)&=\frac{\alpha\beta e^{\alpha x}w^{\beta-1}}{(1+w^\beta)^2},\qquad x>0 .
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.22cm,y=2.40cm,font=\footnotesize]
+  \draw[->] (0,0) -- (4.03,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.25) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \v in {1,2,3} \draw (\v,0) -- +(0,-2pt) node[below] {$\v$};
+  \foreach \v in {0.5,1} \draw (0,\v) -- +(-2pt,0) node[left] {$\v$};
+  \draw[black,thick,smooth,domain=0:3.6,samples=100] plot (\x,{exp(-\x)});
+  \draw[black,dashed,smooth,domain=0:3.6,samples=100] plot (\x,{2*exp(-2*\x)*(1-exp(-\x))/((1-2*exp(-\x)+2*exp(-2*\x))^2)});
+\end{tikzpicture}
+\caption{Logistic--exponential densities ($\alpha=1$). The solid curve ($\beta=1$) and the dashed curve ($\beta=2$) both have median $\log 2$.}
+\end{figure}
+
+In 2008, Lan and Leemis studied how to distinguish hazard rate shapes using lifetime data and presented two- and three-parameter models. They explained the origin of the name: in the log-logistic survival function, the base of the power is replaced by an exponential function minus one. Here we use the two-parameter form from their paper \cite{ch10lan2008}.
+
+Starting from the odds $F/(1-F)=w^\beta$, we obtain:
+\begin{align*}
+ F(x)&=\frac{w^\beta}{1+w^\beta},\qquad S(x)=\frac{1}{1+w^\beta},\\
+ \frac{dw}{dx}&=\alpha e^{\alpha x},\\
+ \frac{dF}{dx}&=\frac{\beta w^{\beta-1}}{(1+w^\beta)^2}\frac{dw}{dx}.
+\end{align*}
+As $w$ increases from zero to infinity, $F$ increases from $0$ to $1$, so the density is normalized.
+\textbf{Note.}\quad The cumulative hazard on the diagram page can be written directly as $\log(1+w^\beta)$.
+Let $u=F(x)$, so that $du=f(x)dx$. Inverting this relation gives both the moments and the transform as integrals over a finite interval:
+\begin{align*}
+ A_\beta(u)&=\log[1+(u/(1-u))^{1/\beta}],\\
+ x&=A_\beta(u)/\alpha,\\
+ m_r&=\alpha^{-r}\int_0^1 A_\beta(u)^rdu,\\
+ T(z)&=\int_0^1\exp[z A_\beta(u)/\alpha]du .
+\end{align*}
+Substituting the first four moments into $\mathcal C(m)$ gives the mean, variance, skewness, and ordinary kurtosis. Near zero, $f(x)\sim\beta\alpha^\beta x^{\beta-1}$, and in the right tail, $f(x)\sim\alpha\beta e^{-\alpha\beta x}$. Thus the power moments are finite exactly for $r>-\beta$, and $M(t)$ is finite exactly for $t<\alpha\beta$; it diverges at the endpoint $t=\alpha\beta$ as well. For every real frequency $s$, $\varphi(s)=T(is)$.
+
+Let $d_j(\beta)=\int_0^1A_\beta(u)^jdu$. A moment ratio eliminates the time scale, and each positive root gives a parameter pair:
+\begin{align*}
+ d_2/d_1^2&=\overline{x^2}/\bar x^2,\\
+ \widehat\alpha&=d_1/\bar x .
+\end{align*}
+To determine whether a positive root exists, let $p=1/\beta$, $Z=\log[U/(1-U)]$, and $A(t)=\log(1+e^t)$, so that $A_\beta(U)=A(pZ)$. Write $g(t)=tA'(t)/A(t)$. For $t<0$, since $\log(1+e^t)<e^t$, we have $(A'/A)'<0$, and hence $g'=A'/A+t(A'/A)'>0$. For $t\ge0$, we have $A-tA'>0$ (because $A>t$ and $A'<1$) and $A''>0$, so the quotient rule gives:
+\begin{align*}
+ g'(t)&=[A'(A-tA')+tAA'']/A^2>0 .
+\end{align*}
+Denote expectation weighted by $A(pZ)^j$ by $\mathbb E_j$. Differentiating the integrals with respect to $\log p$ gives:
+\begin{align*}
+ p\,\partial_p\log d_j&=j\mathbb E_j g(pZ),\\
+ p\,\partial_p\log(d_2/d_1^2)&=2[\mathbb E_2 g(pZ)-\mathbb E_1 g(pZ)]>0 .
+\end{align*}
+Both $A(pZ)$ and $g(pZ)$ are strictly increasing in $Z$, so weighting by one more factor of $A(pZ)$ strictly increases the mean. Both tails of $Z$ decay exponentially, which suffices to control these derivatives on any compact interval of positive parameter values. Next, we find the two endpoints of the range. The bound $A(t)\le\log2+\max(t,0)$ allows us to apply the dominated convergence theorem. As $p\downarrow0$, $A(pZ)\to\log2$, and as $p\to\infty$, $A(pZ)/p\to Z_+=\max(Z,0)$. Using $P(Z>z)=1/(1+e^z)$ and integrating over the positive half-line gives:
+\begin{align*}
+ \mathbb E Z_+&=\int_0^\infty(1+e^z)^{-1}dz=\log2,\\
+ \mathbb E Z_+^2&=2\int_0^\infty z(1+e^z)^{-1}dz\\
+    &=2\sum_{j=1}^\infty(-1)^{j-1}/j^2=\pi^2/6 .
+\end{align*}
+In the second formula, the reciprocal of the denominator is expanded as an alternating series of exponentials, and the sum of the absolute values of the termwise integrals is finite. Thus the moment equation has a unique positive root if and only if:
+\begin{align*}
+ 1<\overline{x^2}/\bar x^2<\pi^2/[6(\log2)^2].
+\end{align*}
+Equality at either end corresponds only to a boundary value of the shape parameter. If the shape is known, only the first moment needs to be matched.
+
+When estimating both parameters, write $y_i=\log(e^{\alpha x_i}-1)$ and $g_i=\partial y_i/\partial x_i=\alpha/(1-e^{-\alpha x_i})$. Since $\beta y_i$ has the standard logistic distribution, the log-likelihood and its shape score are:
+\begin{align*}
+ \ell&=\sum_i\{\log g_i+\log\beta-2\log[2\cosh(\beta y_i/2)]\},\\
+ \partial_\beta\ell&=n/\beta-\sum_i y_i\tanh(\beta y_i/2).
+\end{align*}
+If any $y_i\ne0$, the score decreases from positive infinity to $-\sum_i|y_i|$, and its derivative is strictly negative. First fix $\alpha$ and find the unique $\widehat\beta(\alpha)$, then maximize the profile likelihood. An interior maximum satisfies:
+\begin{align*}
+ 0=\partial_\alpha\ell
+ &=\sum_i\left[\frac1\alpha-\frac{x_i}{e^{\alpha x_i}-1}
+ -\frac{\beta x_i\tanh(\beta y_i/2)}{1-e^{-\alpha x_i}}\right].
+\end{align*}
+A nonconstant sample always yields an interior maximum. Indeed, as $\alpha\downarrow0$, $g_i\to1/x_i$ and $y_i\to-\infty$, and for sufficiently small $\alpha$:
+\begin{align*}
+ f(x_i)&\le g_i\beta e^{-\beta|y_i|}\\
+       &\le g_i/(e|y_i|)\longrightarrow0 .
+\end{align*}
+Thus the profile likelihood tends to zero. When $\alpha\ge\log(2)/\min_i x_i$, reparameterize with $p=\alpha\beta$ and examine each density term with $p$ held fixed. Since $y_i/\alpha=x_i+\alpha^{-1}\log(1-e^{-\alpha x_i})$ is nonnegative and strictly increasing, and $g_i/\alpha$ is decreasing, the density $p(g_i/\alpha)/[2\cosh(p y_i/(2\alpha))]^2$ decreases with $\alpha$. The strictly negative score derivative ensures that the profiled shape root varies continuously with $\alpha$, so the profile maximum is attained on a finite interval. If all observations equal $x_0$, set $\alpha=\log(2)/x_0$ and let $\beta\to\infty$; the likelihood is unbounded.
+
+The full family is not a finite-dimensional exponential family. Fix $\alpha$ and use $y=\log(e^{\alpha x}-1)$ as a coordinate transformation independent of $\beta$. On the side $y>0$, after removing the constant and linear terms, the log-density is $-2\log(1+e^{-\beta y})$. As $y\to\infty$, the leading term is $-2e^{-\beta y}$. Comparing the slowest-decaying terms and eliminating them one at a time shows that the functions corresponding to distinct $\beta$ are linearly independent. The ordered sample is sufficient. Fixing $\beta=1$ recovers a one-parameter exponential family, for which the total lifetime alone is sufficient.
+
+Changing the time unit and inverting the failure odds give \badgeref{LogisticexponentialS}{\badgetag{S}} and \badgeref{LogisticexponentialV}{\badgetag{V}}.
+
+\begin{proposition*}[S: The rate scales inversely under a change of units]
+\refstepcounter{udrbadge}\label{badge:LogisticexponentialS}
+For $c>0$, the UDR parameters of $cX$ are $(\alpha/c,\beta)$.
+\end{proposition*}
+\begin{proof}
+For $y>0$, multiplication by a positive constant preserves order. Comparing the failure odds gives:
+\begin{align*}
+ F_{cX}(y)&=F_X(y/c),\\
+ \frac{F_{cX}(y)}{1-F_{cX}(y)}
+   &=\big(e^{\alpha(y/c)}-1\big)^\beta\\
+   &=\big(e^{(\alpha/c)y}-1\big)^\beta .
+\end{align*}
+The shape remains unchanged, and the time scale is multiplied by $c$.
+\end{proof}
+
+\begin{proposition*}[V: Generation from standard uniform odds]
+\refstepcounter{udrbadge}\label{badge:LogisticexponentialV}
+For $0<u<1$, the quantile is:
+\begin{align*}
+ Q(u)&=\alpha^{-1}\log\!\left[1+\left(\frac{u}{1-u}\right)^{1/\beta}\right].
+\end{align*}
+\end{proposition*}
+\begin{proof}
+Substituting $F=u$ into the odds equation gives, for $0<u<1$:
+\begin{align*}
+ (e^{\alpha x}-1)^\beta&=u/(1-u),\\
+ e^{\alpha x}&=1+[u/(1-u)]^{1/\beta},\\
+ x&=\alpha^{-1}\log\!\left[1+[u/(1-u)]^{1/\beta}\right].
+\end{align*}
+The function $Q$ maps $(0,1)$ onto the positive half-line and is strictly increasing, so $F(Q(U))=U$. \textbf{Note.}\quad The online errata identify a parameter issue with the incoming edge from the standard uniform distribution \cite{ch08about}. If the generation formula is written as $\lambda^{-1}\log[1+(U/(1-U))^{1/\kappa}]$, the target parameters must be $(\alpha,\beta)=(\lambda,\kappa)$. The median is $\log(2)/\lambda$, which provides a check on the prefactor. For the proof of the incoming edge, see the \edgeref{StandarduniformLogisticexponential}{corresponding proposition for the standard uniform distribution}.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+  \tikzset{udrnode/.append style={text width=4.60cm, inner xsep=0pt, minimum height=1.05cm}}
+  \node[udrcenter] (c) at (0,0) {\distref{logistic_exponential}{\shortstack[c]{Logistic--Exponential\\[-1pt]$\mathrm{LE}(\alpha,\beta)$}}};
+  \node[udrnode] (l0) at (-6.2,0) {\distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}}};
+  \draw[udrin,udrtrans] (l0.east) -- (c.west);
+  \node[udrnode] (r0) at (6.2,0) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(1/\alpha)$}}};
+  \draw[udrout,udrspecial] (c.east) -- (r0.west);
+\end{udrgraph}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+No. & Source Distribution & Type & Conditions and Result & Proof \\
+\midrule
+1 & \distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}} & Transformation & For $\alpha,\beta>0$, set $X=\alpha^{-1}\log[1+(U/(1-U))^{1/\beta}]$. & \edgeref{StandarduniformLogisticexponential}{Proposition} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+No. & Target Distribution & Type & Conditions and Result & Proof \\
+\midrule
+1 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(1/\alpha)$}} & Special case & Set $\beta=1$. The exponential rate is $\alpha>0$, and the exponential mean is $1/\alpha$. & \edgeref{LogisticexponentialExponential}{Proposition} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\begin{proposition*}[Outgoing Edge 1: Recovering the exponential odds]
+\refstepcounter{udredge}\label{edge:LogisticexponentialExponential}
+When $\beta=1$, the lifetime has an exponential distribution with rate $\alpha$ and mean $1/\alpha$.
+\end{proposition*}
+\begin{proof}
+Substituting $\beta=1$ for $x>0$ gives:
+\begin{align*}
+ S(x)&=[1+(e^{\alpha x}-1)]^{-1}\\
+     &=e^{-\alpha x},\\
+ f(x)&=-S'(x)=\alpha e^{-\alpha x}.
+\end{align*}
+This edge only fixes the shape; it does not transform the input variable.
+\end{proof}
+
+\clearpage
+\subsection{Family Synthesis: Changing Hazards, Changing Time, and Taking Limits}
+
+In Figure~\ref{fig:ch10-map}, starting from the Weibull distribution, \edgeref{WeibullRayleigh}{fixing the shape at $\beta=2$} gives the Rayleigh distribution, and \edgeref{WeibullExtremevalue}{taking the logarithm of the lifetime} gives the minimum-type extreme value distribution. Squaring a Rayleigh lifetime gives an exponential lifetime; conversely, taking the square root of an exponential lifetime gives a Rayleigh lifetime.
+
+Arrows pointing to the same node can represent different operations. For example, both the \edgeref{IDBExponential}{boundary special case of the IDB distribution} and the \edgeref{MuthExponential}{limit of the Muth distribution} lead to the exponential distribution. To obtain the Gompertz distribution, one can either \edgeref{MakehamGompertz}{remove the constant force of mortality from the Makeham model} or substitute a standard uniform variable into the \edgeref{StandarduniformGompertz}{Gompertz quantile function}. The \edgeref{StandarduniformExponentialpower}{exponential power life-testing distribution} and the \edgeref{StandarduniformLogisticexponential}{logistic--exponential distribution} can also be generated by applying their respective quantile functions to a standard uniform variable.
+
+See the original paper for the meanings of the arrows \cite{leemis-mcqueston-2008} and the online diagram for the nodes and their properties \cite{leemis-mcqueston-udr}. To distinguish the three operations when reading the diagram, first look at how the observations and the parameters change:
+\begin{enumerate}
+ \item If the instrument readings remain unchanged, compare the survival functions of the two models and find the parameters that make them equal everywhere.
+ \item If the instrument instead reports $g(X)$, first invert the event on the new support, then determine which Jacobian factor must multiply the density.
+ \item If the parameters can only approach their target values, take the limit of the survival probability at each fixed time, then check whether the limit gives a proper lifetime distribution.
+\end{enumerate}
+
+\paragraph{Time and Cause of the First Failure}
+Three independent components are connected in series, so the failure of any one shuts down the system. Let component $i$ have time scale $\eta_i$, with common shape $\beta$. Write $a_i=\eta_i^{-\beta}$, $A=\sum_{i=1}^3a_i$, and $T=\min_i X_i$, and let $J$ be the index of the first component to fail. Continuity and independence make the probability of a tie for first failure zero. Multiplying the density for the first component to fail by the survival probabilities of the remaining components gives:
+\begin{align*}
+ S_T(t)&=\prod_i e^{-a_it^\beta}=e^{-At^\beta},\\
+ f_{T,J}(t,j)&=f_j(t)\prod_{i\ne j}S_i(t)\\
+             &=\beta a_j t^{\beta-1}e^{-At^\beta}\\
+             &=(a_j/A)f_T(t),\qquad t>0 .
+\end{align*}
+Thus $P(J=j)=a_j/A$, and $J$ and $T$ are independent. If the shapes are instead $\beta_i$, the probability of a given cause conditional on the failure time $t$ becomes $h_j(t)/\sum_i h_i(t)$, and the differing powers make this ratio time-dependent. If only the marginal distributions of the components are known, multiplying their survival functions to obtain the system survival function also requires assuming that the failure times are independent. If one component has a constant hazard and the other has an exponentially increasing hazard, the same product argument yields the Makeham distribution.
+
+\paragraph{Changing the Instrument's Time Scale}
+If a Weibull lifetime is recorded as $y=\log x$, the survival function becomes $S_X(e^y)$, and the density must also be multiplied by the Jacobian factor $e^y$. When $\beta=2$, $X^2$ has an exponential distribution with scale $\alpha$, and $\log X$ has a minimum Gumbel distribution with scale $1/2$. When $\alpha=1/2$, the two scales are numerically equal. For any $\alpha>0$, the former has closed support $[0,\infty)$ and positive skewness, whereas the latter has support $\mathbb R$ and negative skewness. Let $u$ denote the failure probability, and set $a=\log\eta$ and $b=1/\beta$. The probability plot coordinates satisfy:
+\begin{align*}
+ Q_Y(u)&=a+b\log[-\log(1-u)],\\
+ \log[-\log(1-u)]&=\beta y-\beta\log\eta,\\
+ Q_{-Y}(u)&=-Q_Y(1-u)=-a-b\log[-\log u].
+\end{align*}
+Thus, when log time is marked on the horizontal axis and probabilities on the vertical axis are marked on the $\log[-\log(1-u)]$ scale, the line has slope $\beta$ and intercept $-\beta\log\eta$. Reflection gives the maximum form and changes the skewness from negative to positive.
+
+\paragraph{Boundary Limits Change Which Moments Exist}
+Both the Weibull and logistic--exponential families recover a constant hazard rate by setting the shape to one within the parameter space. For the Muth family, one must instead let $\kappa\downarrow0$. For the IDB distribution, approaching the boundary from different directions yields different lifetime tails. Fix $\gamma=3,\kappa=2$ and let $\delta\downarrow0$ to obtain:
+\begin{align*}
+ S_\delta(x)&=e^{-\delta x^2/2}(1+2x)^{-3/2}\uparrow (1+2x)^{-3/2},\\
+ \lim_{\delta\downarrow0}\mathbb E_\delta X
+   &=\int_0^\infty(1+2x)^{-3/2}dx=1,\\
+ \lim_{\delta\downarrow0}\mathbb E_\delta X^2
+   &=2\int_0^\infty x(1+2x)^{-3/2}dx=\infty .
+\end{align*}
+Both interchanges of limit and integral follow from the monotone convergence theorem. For every positive $\delta$, the Gaussian tail makes every positive exponential tilt integrable. At the boundary, the polynomial tail cannot offset $e^{tx}$ for any $t>0$.
+
+\paragraph{Exact Samples and Nonexistent Estimates}
+For the three failure times $1,2,9$, fitting both the initial force of mortality and its growth rate starts with computing the dimensionless sample moment ratio. In the Gompertz model:
+\begin{align*}
+ \bar x&=4,\qquad \overline{x^2}=86/3,\\
+ \overline{x^2}/\bar x^2&=43/24,\\
+ \ell_p'(0)/n&=4-\frac{86/3}{8}=\frac5{12}.
+\end{align*}
+The moment ratio lies in $(1,2)$, and the profile score is positive at zero and tends to $4-9$ at infinity. Thus the moment equation and the likelihood equation each have a unique interior solution. If the Makeham constant force of mortality is added, fix $\gamma>0$ and let $\delta=c e^{-9c}$ with $c\to\infty$. The log-hazard at the largest observation is $\log(\gamma+c)$, which tends to infinity, while the sum of the cumulative hazards at the three observations remains bounded. The new model has no global maximum likelihood estimate.
+
+\paragraph{Conditional Lifetimes and Shared Quantiles}
+Given that a Muth lifetime has exceeded $t$, the probability of operating for another $x$ time units and the conditional mean remaining lifetime are, respectively:
+\begin{align*}
+ P(X>t+x\mid X>t)&=S(t+x)/S(t)\\
+   &=\exp[\kappa x-e^{\kappa t}(e^{\kappa x}-1)/\kappa],\\
+ \mathbb E[X-t\mid X>t]&=e^{-\kappa t}.
+\end{align*}
+Thus the mean remaining lifetime is halved at $t=(\log2)/\kappa$. The mean lifetime itself is always $1$, so even increasing the sample size does not enable the first moment to identify the shape. If the second sample moment is used instead, the admissible endpoint $\kappa=1$ is obtained exactly when $\overline{x^2}=m_2(1)$; if the second sample moment is below that value or is at least $2$, the equation has no solution.
+
+Now use the same $U$ to generate two logistic--exponential lifetimes with the same time parameter $\alpha$ and shapes satisfying $\beta_1<\beta_2$. When $u<1/2$, the odds $u/(1-u)<1$, and decreasing the exponent increases the power. When $u>1/2$, the order is reversed. Since the logarithm is increasing:
+\begin{align*}
+ Q_{\beta_2}(u)&>Q_{\beta_1}(u),\qquad 0<u<1/2,\\
+ Q_{\beta_2}(1/2)&=Q_{\beta_1}(1/2)=(\log2)/\alpha,\\
+ Q_{\beta_2}(u)&<Q_{\beta_1}(u),\qquad 1/2<u<1 .
+\end{align*}
+The two quantile curves cross at their common median, so neither lifetime dominates the other in first-order stochastic order. In Figure~\ref{fig:ch10-synthesis}, the subscript of $Q$ identifies the quantile function used, and the exponential node is parameterized by its mean. See the corresponding propositions for the exact conversion along each arrow.
+
+\par\medskip\Needspace{13cm}\refstepcounter{figure}\label{fig:ch10-synthesis}
+\noindent\textbf{Figure~\thefigure\quad From Hazard Models to Observable Lifetimes}\par\nobreak
+\begin{udrgraph}
+  \begin{scope}[box/.style={align=center,text width=4.65cm,inner xsep=0pt,minimum height=1.05cm},
+                op/.style={solid,font=\scriptsize,fill=white,inner sep=1pt}]
+    \node[udrcenter,box] (w) at (0,4) {\distref{weibull}{\shortstack[c]{Weibull\\[-1pt]$\mathrm{W}(\alpha,\beta)$}}};
+    \node[udrcenter,box] (r) at (6.6,8) {\distref{rayleigh}{\shortstack[c]{Rayleigh\\[-1pt]$\mathrm{Ray}(\alpha)$}}};
+    \node[udrcenter,box] (v) at (0,8) {\distref{extreme_value}{\shortstack[c]{Minimum Extreme Value\\[-1pt]$\mathrm{EV}(\alpha,\beta)$}}};
+    \node[udrcenter,box] (p) at (13.2,-2) {\distref{exponential_power}{\shortstack[c]{Exponential Power\\[-1pt]$\mathrm{EP}(\lambda,\kappa)$}}};
+    \node[udrcenter,box] (g) at (0,-2) {\distref{gompertz}{\shortstack[c]{Gompertz\\[-1pt]$\mathrm{Gom}(\delta,\kappa)$}}};
+    \node[udrcenter,box] (a) at (0,1) {\distref{makeham}{\shortstack[c]{Makeham\\[-1pt]$\mathrm{Mak}(\delta,\kappa,\gamma)$}}};
+    \node[udrcenter,box] (i) at (13.2,8) {\distref{idb}{\shortstack[c]{IDB\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}}};
+    \node[udrcenter,box] (m) at (13.2,4) {\distref{muth}{\shortstack[c]{Muth\\[-1pt]$\mathrm{Muth}(\kappa)$}}};
+    \node[udrcenter,box] (l) at (6.6,1) {\distref{logistic_exponential}{\shortstack[c]{Logistic--Exponential\\[-1pt]$\mathrm{LE}(\alpha,\beta)$}}};
+    \node[udrnode,box] (e) at (6.6,4) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(m)$}}};
+    \node[udrnode,box] (u) at (6.6,-2) {\distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}}};
+    \draw[udrout,udrspecial] ([yshift=-0.25cm]w.east) -- ([yshift=-0.25cm]e.west) node[op,midway]{\edgeref{WeibullExponential}{$\beta=1$}};
+    \draw[udrout,udrtrans] (w.north) -- (v.south) node[op,midway]{\edgeref{WeibullExtremevalue}{$\log X$}};
+    \draw[udrout,udrspecial] ([xshift=0.85cm]w.north) -- ([xshift=-1.08cm]r.south) node[op,midway]{\edgeref{WeibullRayleigh}{$\beta=2$}};
+    \draw[udrout,udrtrans] ([xshift=0.5cm]r.south) -- ([xshift=0.5cm]e.north) node[op,midway]{\edgeref{RayleighExponential}{$X^2$}};
+    \draw[udrout,udrspecial] (a.south) -- (g.north) node[op,midway]{\edgeref{MakehamGompertz}{$\gamma\downarrow0$}};
+    \draw[udrout,udrspecial] ([xshift=-0.85cm]i.south) -- ([xshift=1.08cm]e.north) node[op,midway]{\edgeref{IDBExponential}{\shortstack[c]{$(\delta,\kappa)\to(0,0)$\\fixed $\gamma>0$}}};
+    \draw[udrout,udrspecial] (i.west) -- (r.east) node[op,midway]{\edgeref{IDBRayleigh}{$\gamma=0$}};
+    \draw[udrout,udrlimit] (m.west) -- (e.east) node[op,midway]{\edgeref{MuthExponential}{$\kappa\downarrow0$}};
+    \draw[udrout,udrspecial] (l.north) -- (e.south) node[op,midway]{\edgeref{LogisticexponentialExponential}{$\beta=1$}};
+    \draw[udrin,udrtrans] ([yshift=0.25cm]e.west) -- ([yshift=0.25cm]w.east) node[op,midway]{\edgeref{ExponentialWeibull}{$X^{1/\beta}$}};
+    \draw[udrin,udrtrans] ([xshift=-0.5cm]e.north) -- ([xshift=-0.5cm]r.south) node[op,midway]{\edgeref{ExponentialRayleigh}{$\sqrt X$}};
+    \draw[udrin,udrtrans] (u.east) -- (p.west) node[op,midway]{\edgeref{StandarduniformExponentialpower}{$Q_{\rm EP}(U)$}};
+    \draw[udrin,udrtrans] (u.west) -- (g.east) node[op,midway]{\edgeref{StandarduniformGompertz}{$Q_{\rm Gom}(U)$}};
+    \draw[udrin,udrtrans] (u.north) -- (l.south) node[op,midway]{\edgeref{StandarduniformLogisticexponential}{$Q_{\rm LE}(U)$}};
+  \end{scope}
+\end{udrgraph}

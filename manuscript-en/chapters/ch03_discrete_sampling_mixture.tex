@@ -1,0 +1,1185 @@
+\section{Finite Sampling, Bayesian Discrete Mixtures, and the Power Series Family}
+\label{ch:ch03_discrete_sampling_mixture}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      box/.style={rounded corners=3pt, minimum width=3cm, minimum height=1.1cm,
+        inner sep=3pt, align=center, font=\small},
+      core/.style={box, draw=blue!72!black, line width=1.1pt, fill=blue!8},
+      ext/.style={box, draw=black!62, line width=.8pt, fill=black!4},
+      outbound/.style={draw=blue!76!black, line width=.95pt, -{Stealth[length=2.2mm]}},
+      inbound/.style={draw=black!55, line width=.8pt, -{Stealth[length=2mm]}},
+      btag/.style={solid, draw=blue!65!black, text=blue!65!black, line width=.55pt,
+        fill=white, rounded corners=2pt, inner sep=2pt, font=\scriptsize\bfseries},
+      gtag/.style={solid, draw=black!50, text=black!80, line width=.55pt,
+        fill=white, rounded corners=2pt, inner sep=2pt, font=\scriptsize}]
+      \hypersetup{hidelinks}
+      \node[core] (hypergeometric) at (0,9.6)
+        {\distref{hypergeometric}{\shortstack[c]{\textbf{Hypergeometric}\\[-1pt]$\mathrm{HG}(K,n,N)$}}};
+      \node[ext] (binomial) at (5.5,9.6)
+        {\distref{binomial}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+      \node[core] (beta_binomial) at (11,9.6)
+        {\distref{beta_binomial}{\shortstack[c]{\textbf{Beta-binomial}\\[-1pt]$\mathrm{BB}(n,a,b)$}}};
+      \node[core] (polya) at (0,6.6)
+        {\distref{polya}{\shortstack[c]{\textbf{P\'olya urn}\\[-1pt]$\mathrm{Polya}(n,p,\delta)$}}};
+      \node[core] (negative_hypergeometric) at (5.5,6.6)
+        {\distref{negative_hypergeometric}{\shortstack[c]{\textbf{Negative hypergeometric}\\[-1pt]$\mathrm{NH}(r,n,s)$}}};
+      \node[ext] (rectangular) at (11,6.6)
+        {\distref{rectangular}{\shortstack[c]{Rectangular\\[-1pt]$\mathrm{Rect}(n)$}}};
+      \node[core] (power_series) at (0,3)
+        {\distref{power_series}{\shortstack[c]{\textbf{Power series}\\[-1pt]$\mathrm{PS}(c_{\mathrm{PS}},A)$}}};
+      \node[ext] (poisson) at (5.5,3)
+        {\distref{poisson}{\shortstack[c]{Poisson\\[-1pt]$\mathrm{Pois}(\lambda)$}}};
+      \node[core] (gamma_poisson) at (11,3)
+        {\distref{gamma_poisson}{\shortstack[c]{\textbf{Gamma-Poisson}\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}}};
+      \node[core] (logarithm) at (0,0)
+        {\distref{logarithm}{\shortstack[c]{\textbf{Logarithmic series}\\[-1pt]$\mathrm{Log}(1-c_{\mathrm{PS}})$}}};
+      \node[ext] (pascal) at (5.5,0)
+        {\distref{pascal}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}}};
+      \node[core] (beta_pascal) at (11,0)
+        {\distref{beta_pascal}{\shortstack[c]{\textbf{Beta-Pascal}\\[-1pt]$\mathrm{BP}(r,a,b)$}}};
+
+      \draw[outbound, dashed] (hypergeometric.east) -- (binomial.west)
+        node[btag,midway] {\edgeref{HypergeometricBinomial}{10.1-1}};
+      \draw[outbound, densely dotted] (beta_binomial) -- (negative_hypergeometric)
+        node[btag,midway] {\edgeref{BetabinomialNegativehypergeometric}{10.2-1}};
+      \draw[outbound, densely dotted] (beta_binomial.south) -- (rectangular.north)
+        node[btag,midway] {\edgeref{BetabinomialRectangular}{10.2-2}};
+      \draw[outbound, densely dotted] (gamma_poisson) -- (pascal)
+        node[btag,midway] {\edgeref{GammapoissonPascal}{10.3-1}};
+      \draw[outbound, dashed] (negative_hypergeometric.north) -- (binomial.south)
+        node[btag,midway] {\edgeref{NegativehypergeometricBinomial}{10.4-1}};
+      \draw[outbound, densely dotted] (polya) -- (binomial)
+        node[btag,midway] {\edgeref{PolyaBinomial}{10.5-1}};
+      \draw[outbound, densely dotted] (power_series.south) -- (logarithm.north)
+        node[btag,midway] {\edgeref{PowerseriesLogarithm}{10.7-1}};
+      \draw[outbound, densely dotted] (power_series) -- (pascal)
+        node[btag,midway] {\edgeref{PowerseriesPascal}{10.7-2}};
+      \draw[outbound, densely dotted] (power_series.east) -- (poisson.west)
+        node[btag,midway] {\edgeref{PowerseriesPoisson}{10.7-3}};
+      \draw[inbound, dash dot] (binomial.east) -- (beta_binomial.west)
+        node[gtag,midway] {\edgeref{BinomialBetabinomial}{I1}};
+      \draw[inbound, dash dot] (pascal.east) -- (beta_pascal.west)
+        node[gtag,midway] {\edgeref{PascalBetapascal}{I2}};
+      \draw[inbound, dash dot] (poisson.east) -- (gamma_poisson.west)
+        node[gtag,midway] {\edgeref{PoissonGammapoisson}{I3}};
+
+      \begin{scope}[font=\footnotesize]
+        \draw[rounded corners=3pt, draw=black!30, fill=black!2]
+          (-1.75,-2.65) rectangle (12.75,-1.1);
+        \draw[draw=blue!72!black, line width=1.1pt, fill=blue!8, rounded corners=1pt]
+          (-1.35,-1.68) rectangle (-.65,-1.32);
+        \node[anchor=west] at (-.50,-1.5) {This chapter};
+        \draw[draw=black!62, line width=.8pt, fill=black!4, rounded corners=1pt]
+          (2.20,-1.68) rectangle (2.90,-1.32);
+        \node[anchor=west] at (3.05,-1.5) {Other chapter};
+        \node[btag] at (6.65,-1.5) {10.$x$-$k$};
+        \node[anchor=west] at (7.35,-1.5) {Outgoing};
+        \node[gtag] at (9.95,-1.5) {I$j$};
+        \node[anchor=west] at (10.35,-1.5) {Incoming};
+        \foreach \x/\pattern/\word in {-.95/solid/Transformation,3.15/densely dotted/Special case,
+                                       6.95/dashed/Limiting,10.05/dash dot/Bayesian}{
+          \draw[black!75,\pattern,thick] ([xshift=-.40cm]\x,-2.25) -- ++(.80,0);
+          \node[anchor=west] at ([xshift=.55cm]\x,-2.25) {\word};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{Distribution relationships in Chapter 10. Blue labels give the subsection number and outgoing edge number; gray labels point to the mixture proofs in Chapter~\ref{ch:ch02_discrete_core}. None of the eight distributions in this chapter has a UDR property badge.}
+  \label{fig:ch03-map}
+\end{figure}
+
+\clearpage
+\subsection{Hypergeometric Distribution}
+\label{dist:hypergeometric}
+If $n$ items are selected uniformly at random from $N$ items for inspection, how many of them are defective? If exactly $K$ items in the lot are defective, the count follows a \newterm{ch03hyper}{hypergeometric distribution}{hypergeometric distribution}.
+The number of defectives $K$, the sample size $n$, and the lot size $N$ correspond, in that order, to the UDR parameters $(n_1,n_2,n_3)$, where $0\le K,n\le N$ and all three are integers. In the convention that puts the population size first, the parameter order is $(N,K,n)$. Let $l=\max(0,n+K-N)$ and $h=\min(n,K)$. The proportion of equally likely subsets containing exactly $x$ defectives is:
+\begin{align*}
+ f_x=\Pr(X=x)&=\frac{\binom Kx\binom{N-K}{n-x}}{\binom Nn},
+       \qquad x=l,l+1,\ldots,h .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.82cm,y=6.50cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (8.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.468) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.1,0.2,0.3,0.4} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{3/8398},1/{40/4199},2/{315/4199},3/{1008/4199},4/{1470/4199},5/{1008/4199},6/{315/4199},7/{40/4199},8/{3/8398}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{The hypergeometric count is concentrated around four defectives ($N=20,K=10,n=8$).}
+\end{figure}
+
+In this inspection experiment, the composition of the lot is fixed in advance; the subset selected is random. The distribution relationships in Figure~\ref{fig:ch03-map} are taken from the paper by Leemis and McQueston \cite{leemis-mcqueston-2008} and their online chart \cite{leemis-mcqueston-udr}. Hypergeometric sampling fixes the number of draws in advance, whereas \distref{negative_hypergeometric}{negative hypergeometric sampling} stops when a specified number of white balls has been drawn. Both limiting edges lead to the \distref{binomial}{binomial distribution} in Chapter~\ref{ch:ch02_discrete_core}.
+
+In 1738, de Moivre considered a lottery with two winning tickets among eighty. The probability of buying twenty tickets and winning nothing is $\binom{78}{20}/\binom{80}{20}=177/316$, the case $x=0$ of the formula in this section \cite{ch08moivre1738}. In 1935, Fisher used the example of distinguishing whether milk or tea was poured first. Of the eight cups, four were prepared each way, and the subject also had to select four cups. Under pure guessing, the probability that all four selections are correct is $1/\binom84$. This is hypergeometric counting in an exact randomization test \cite{ch03fisher1935}. The ratio of successive probability masses is a rational function of the index and matches the recurrence for the coefficients of a hypergeometric series, which explains the name ``hypergeometric.''
+
+Classifying the subsets by all possible values of $x$ counts each of the $\binom Nn$ subsets exactly once. In the sums below, masses outside the support are zero, and an empty sum is zero. For real $y$, we have:
+\begin{align*}
+ \sum_{x=l}^h\binom Kx\binom{N-K}{n-x}&=\binom Nn,\\
+ F(y)&=\sum_{x=l}^{\min(h,\lfloor y\rfloor)} f_x,\\
+ G(z)=\mathbb E z^X&=\sum_{x=l}^h f_xz^x .
+\end{align*}
+The generating function $G$ is a polynomial, so the moment generating function $M(t)=G(e^t)$ and the characteristic function $\varphi(t)=G(e^{it})$ are defined for every real $t$, and all positive-order moments are finite.
+
+\textbf{Note.} In the moment generating function formula on \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/Hypergeometric.pdf}{page 1 of the UDR hypergeometric distribution entry}, when $N=4,\ K=n=3$, the prefactor is $\binom13/\binom43=0$, but the denominator in the quadratic term of \({}_2F_1(-3,-3;-1;e^t)\) contains $(-1)\cdot0$, so the series is undefined. In this case, the support consists only of $2,3$, and the finite sum gives directly:
+\begin{align*}
+ M(t)&=\frac{\binom32\binom11 e^{2t}+\binom33\binom10 e^{3t}}{\binom43}
+      =\frac{3e^{2t}+e^{3t}}{4} .
+\end{align*}
+
+This chapter uses the falling factorial $u^{\underline j}=\prod_{i=0}^{j-1}(u-i)$ to count ordered selections and the rising factorial $u^{\overline j}=\prod_{i=0}^{j-1}(u+i)$ to account for reinforcement or mixing. An empty product equals one. Number the $n$ sampled items by position. Then $X^{\underline j}$ counts exactly the ordered $j$-tuples of positions occupied entirely by defectives. When $1\le j\le h$, each tuple has the same probability, so:
+\begin{align*}
+ \Pr(\text{all $j$ specified positions contain defectives})&=\frac{K^{\underline j}}{N^{\underline j}},\\
+ d_j:=\mathbb E X^{\underline j}&=n^{\underline j}\frac{K^{\underline j}}{N^{\underline j}} .
+\end{align*}
+Set $d_0=1$ and $d_j=0$ for $j>h$. To reuse this calculation, write $m_j=\mathbb E X^j$. Expanding $X^j$ in falling factorials and then expanding the central moments gives:
+\begin{align}
+ m_1&=d_1,\qquad m_2=d_2+d_1,\nonumber\\
+ m_3&=d_3+3d_2+d_1,\nonumber\\
+ m_4&=d_4+6d_3+7d_2+d_1,\nonumber\\
+ \mu&=m_1,\qquad v=m_2-\mu^2,\nonumber\\
+ S(d)&=\frac{m_3-3\mu m_2+2\mu^3}{v^{3/2}},\nonumber\\
+ K_4(d)&=\frac{m_4-4\mu m_3+6\mu^2m_2-3\mu^4}{v^2}. \label{eq:ch03-shape}
+\end{align}
+The last two formulas give the skewness and ordinary kurtosis, respectively; the excess kurtosis is $K_4(d)-3$. Both require $v>0$ and finite moments of the corresponding orders. In the hypergeometric case, set $p=K/N$. When $N>1$, the first two orders simplify to:
+\begin{align*}
+ \mu&=np,\\
+ v&=d_2+d_1-d_1^2\\
+  &=\frac{n(n-1)K(K-1)}{N(N-1)}+np-n^2p^2\\
+  &=np(1-p)\frac{N-n}{N-1}.
+\end{align*}
+The last factor reflects the change in the composition of the remaining lot after an item is drawn. When $N\le1$, the count has a point-mass distribution; in particular, $X=0$ when $N=0$. The same factorial moments show directly where the asymmetry comes from. When $N>2$ and $v>0$:
+\begin{align*}
+ \mathbb E[(X-\mu)^3]
+ &=d_3+3d_2+d_1-3\mu(d_2+d_1)+2\mu^3\\
+ &=v(1-2p)\frac{N-2n}{N-2},\\
+ S(d)&=\frac{(1-2p)(N-2n)}{(N-2)\sqrt v}.
+\end{align*}
+Thus the skewness is zero if the two types of item are equally numerous in the population or if the sample consists of exactly half the population. In the former case, the item types can be interchanged; in the latter, the sample and its complement can be interchanged. The only nondegenerate case for $N=2$ is $K=n=1$, which is also symmetric.
+
+\paragraph{Inferring Lot Composition from Repeated Inspections}
+In this chapter, the sample $x_1,\ldots,x_m$ consists of the counts from $m$ independent repetitions. Here the full lot is restored before each draw of a sample. Write $\bar x=m^{-1}\sum_i x_i$, $v_m=m^{-1}\sum_i(x_i-\bar x)^2$, and $H_j=\#\{i:x_i=j\}$. With $N,n$ known and $n>0$, the moment equation $\bar x=nK/N$ gives the solution $N\bar x/n$. If this is not an integer, there is no exact moment solution in the integer parameter space. For the likelihood, the support condition gives $\max_i x_i\le K\le N-n+\min_i x_i$. On this integer interval:
+\begin{align*}
+L(K)&=\binom Nn^{-m}\prod_i\binom K{x_i}\binom{N-K}{n-x_i},\\
+\frac{L(K+1)}{L(K)}
+ &=\prod_i\frac{K+1}{K+1-x_i}\frac{N-K-n+x_i}{N-K}.
+\end{align*}
+The ratio between adjacent feasible points is nonincreasing in $K$. Starting at the left endpoint, the first $K$ for which $L(K+1)/L(K)\le1$ is a maximizer; equality means that $K+1$ also attains the maximum. If no such ratio is encountered before the right endpoint, take the largest feasible value $K=N-n+\min_i x_i$. Alternatively, compare the likelihoods over the entire interval. When $n=N$, a single observation determines $K$. When $n=0$, the likelihood is constant. When $K$ is unknown and $n>0$, the support can vary with $K$, so the family cannot be treated as a regular natural exponential family on a common support. By the factorization of the likelihood, the frequencies $(H_j)$ are sufficient. If $N,K,n$ are all specified by design, the distribution is known and there are no parameters to estimate.
+
+In mark--recapture, $K>0$ can instead denote the number of marked individuals released after the first capture, and $n>0$ the number caught in the second capture. The parameter to be estimated is $N$. Assume that the population is closed, marks are not lost, and all capture subsets are equally likely. For a single recapture observation $X=x$, the feasible integers are $N\ge K+n-x$. When $x>0$, the moment equation $x=Kn/N$ has solution $Kn/x$. Since $Kn/x-(K+n-x)=(K-x)(n-x)/x\ge0$, an exact integer moment solution exists if and only if $x\mid Kn$. When $x=0$, every finite $N$ gives $Kn/N>0$, so the moment equation has no finite solution. Holding $K,n,x$ fixed and comparing adjacent population sizes gives:
+\begin{align*}
+\frac{L(N+1)}{L(N)}
+  &=\frac{(N+1-K)(N+1-n)}{(N+1)(N+1-K-n+x)}.
+\end{align*}
+Subtracting the denominator from the numerator, the difference between the products simplifies to:
+\begin{align*}
+ &(N+1-K)(N+1-n)-(N+1)(N+1-K-n+x)\\
+ &\qquad=Kn-(N+1)x .
+\end{align*}
+Thus the ratio exceeds one if and only if $Kn>(N+1)x$. When $x>0$, $\lfloor Kn/x\rfloor$ is a maximizer. If $Kn/x$ is an integer and the preceding integer is feasible, the two points tie. For example, when $K=n=3,\ x=2$, the moment equation has solution $9/2$, whereas the integer maximum likelihood estimate is $4$. When $x=0$, the ratio always exceeds one, so observing no marked individuals on recapture gives only a likelihood supremum approached as $N\to\infty$.
+
+\begin{example*}[Three Inspections with the Full Lot Restored]
+A lot of $20$ items contains $K$ defectives. At each inspection, $5$ items are sampled, and the full lot is restored afterward. Three independent samples yield $0,2,3$ defectives, respectively, so $3\le K\le15$. The moment equation gives $20(5/3)/5=20/3$, so there is no integer solution. Using the formula above to compare adjacent likelihoods near the mean gives:
+\begin{align*}
+ L(7)/L(6)&=297/280>1,\\
+ L(8)/L(7)&=5632/6591<1 .
+\end{align*}
+The ratios are nonincreasing, so the unique maximizer is $7$. If instead $15$ items are drawn in a single sample and $5$ defectives are observed, the likelihood is:
+\begin{align*}
+ L&=\frac{\binom{K}{5}\binom{20-K}{10}}{\binom{20}{15}} .
+\end{align*}
+The original experiment allows the same item to be inspected in different samples, so the two likelihoods correspond to different sample spaces.
+\end{example*}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{hypergeometric}{\shortstack[c]{Hypergeometric\\[-1pt]$\mathrm{HG}(K,n,N)$}}};
+  \node[udrnode] (r0) at (1,0) {\distref{binomial}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+  \draw[udrout,udrlimit] (c.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target distribution & Type & Conditions, result, and proof \\
+\midrule
+1 & \distref{binomial}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}} & Limiting & With $n$ fixed, if $N\to\infty$ and $K/N\to p\in[0,1]$, the count converges in distribution to $\mathrm{Bin}(n,p)$. \edgeref{HypergeometricBinomial}{Proof} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[Outgoing Edge 1: Binomial Limit for a Fixed Number of Draws]
+\refstepcounter{udredge}\label{edge:HypergeometricBinomial}
+Fix $n$ and let $N\to\infty$ with $K/N\to p\in[0,1]$. The number of defectives in sampling without replacement converges in distribution to $\mathrm{Bin}(n,p)$.
+\end{proposition*}
+\begin{proof}
+Draw $n$ items in order and specify a sequence of indicators with exactly $x$ defectives. Because the draws are made without replacement, they are not independent; the factors multiplied at successive steps are conditional probabilities. The same numerator factors each occur once in every such sequence, so:
+\begin{align*}
+ f_x&=\binom nx\frac{K^{\underline x}(N-K)^{\underline{n-x}}}{N^{\underline n}}\\
+ &=\binom nx\frac{\prod_{i=0}^{x-1}(K/N-i/N)
+                 \prod_{j=0}^{n-x-1}(1-K/N-j/N)}
+                 {\prod_{k=0}^{n-1}(1-k/N)}\\
+ &\longrightarrow\binom nx p^x(1-p)^{n-x},\qquad 0\le x\le n .
+\end{align*}
+The limiting masses are those of the sum of $n$ independent Bernoulli variables, including the point masses for $p=0,1$ (zeroth powers are taken to be one). On a common finite set, pointwise convergence of the masses also gives convergence in total variation.
+\end{proof}
+
+\clearpage
+\subsection{Beta-Binomial Distribution}
+\label{dist:beta_binomial}
+Suppose a value of $P$ is first drawn for each group, and conditional on $P$, the $n$ Bernoulli trials within that group are independent, each with success probability $P$. Taking $P\sim\mathrm{Beta}(a,b)$ gives the \newterm{ch03betabin}{beta-binomial distribution}{beta-binomial distribution}.
+The UDR puts the two shape parameters first, writing $(a,b,n)$; the convention that puts the number of trials first gives $(n,a,b)$. In what follows, $n\ge1$ is an integer, $a,b>0$, and we write $s=a+b$ and $p=a/s$. Averaging over the group's success probability gives:
+\begin{align*}
+ f_x&=\binom nx\frac{B(a+x,b+n-x)}{B(a,b)},\qquad x=0,1,\ldots,n .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.82cm,y=13.00cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (8.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.234) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.05,0.1,0.15,0.2} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{1/11},1/{8/55},2/{28/165},3/{28/165},4/{5/33},5/{4/33},6/{14/165},7/{8/165},8/{1/55}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{The beta-binomial law ($n=8,a=2,b=3$) agrees pointwise with the example in Section~\ref{dist:negative_hypergeometric}.}
+\end{figure}
+
+In 1948, Skellam proposed allowing the success probability to vary across groups of trials to explain between-group variation in counts, and discussed chromosome data \cite{ch03skellam1948}. The name ``beta-binomial'' identifies the mixing law and the conditional count law, in that order. The earlier Eggenberger--P\'olya model had already produced the same mass function through urn reinforcement \cite{ch03eggenberger1923}.
+
+Write $B(a,b)=\int_0^1 u^{a-1}(1-u)^{b-1}\,du$. For a randomly selected group, first condition on its success probability, then integrate the conditional mass against the beta density:
+\begin{align*}
+ f_x&=\int_0^1\Pr(X=x\mid P=u)\frac{u^{a-1}(1-u)^{b-1}}{B(a,b)}\,du\\
+ &=\frac{\binom nx}{B(a,b)}\int_0^1u^{a+x-1}(1-u)^{b+n-x-1}\,du\\
+ &=\binom nx\frac{B(a+x,b+n-x)}{B(a,b)} .
+\end{align*}
+The distribution function is $F(y)=\sum_{0\le x\le\min(n,\lfloor y\rfloor)}f_x$. Averaging the conditional binomial generating function yields all the factorial moments in a single calculation:
+\begin{align*}
+ G(z)&=\mathbb E\bigl[(1+(z-1)P)^n\bigr]\\
+ &=\sum_{j=0}^n\binom nj(z-1)^j\frac{B(a+j,b)}{B(a,b)},\\
+ d_j=G^{(j)}(1)&=n^{\underline j}\frac{a^{\overline j}}{s^{\overline j}}\qquad (0\le j\le n).
+\end{align*}
+The beta function recurrence gives the last ratio, and the derivatives are zero for $j>n$. The identity $G(1)=1$ verifies normalization, while $M(t)=G(e^t)$ and $\varphi(t)=G(e^{it})$ are finite on the entire real line. All positive-order moments exist, and the skewness and ordinary kurtosis are computed using $S(d),K_4(d)$ in Equation~\eqref{eq:ch03-shape}.
+
+The success indicators at two distinct positions are independent given $P$, but their marginal covariance is $\operatorname{Var}P$. Their correlation is therefore $\rho=1/(s+1)$. By the laws of total expectation and total variance:
+\begin{align*}
+ \mu&=n\mathbb EP=np,\\
+ v&=n\mathbb E[P(1-P)]+n^2\operatorname{Var}P\\
+  &=np(1-p)+n(n-1)\frac{p(1-p)}{s+1}\\
+  &=np(1-p)\frac{s+n}{s+1}.
+\end{align*}
+This is $np(1-p)[1+(n-1)\rho]$. If $P$ is redrawn independently for each trial, the success indicators are marginally independent, and the total follows the ordinary binomial law. For a shared $P$, substituting the first three factorial moments into the central moment gives:
+\begin{align*}
+ \mathbb E[(X-\mu)^3]
+ &=d_3+3d_2+d_1-3np(d_2+d_1)+2(np)^3\\
+ &=v(1-2p)\frac{s+2n}{s+2},\\
+ S(d)&=\frac{(1-2p)(s+2n)}{(s+2)\sqrt v}.
+\end{align*}
+The sign of the skewness is determined by $b-a$. In particular, when $a=b$, interchanging success and failure shows that the entire mass function is symmetric about $n/2$.
+
+\paragraph{Inference for the Shape Parameters}
+The groups are independent. A success probability $P_i$ is drawn for each group, and every group has $n$ trials. When $n>1$, the sample mean gives $\hat p=\bar x/n$, and the variance equation $v_m=n\hat p(1-\hat p)[1+(n-1)\hat\rho]$ can then be solved for $\hat\rho$. The corresponding shape parameter estimates are:
+\begin{align*}
+ \hat s&=1/\hat\rho-1,\\
+ \hat a&=\hat p\hat s,\qquad \hat b=(1-\hat p)\hat s .
+\end{align*}
+A finite interior solution exists if and only if both $\hat p$ and $\hat\rho$ lie in $(0,1)$. When $n=1$, only $p$ can be estimated.
+
+Write $D_k(u)=\sum_{j=0}^{k-1}1/(u+j)$, with $D_0(u)=0$. This is the derivative of $\log u^{\overline k}$. Using $B(a+x,b+n-x)/B(a,b)=a^{\overline x}b^{\overline{n-x}}/s^{\overline n}$, the log-likelihood with constants dropped and its derivatives are:
+\begin{align}
+\ell&=\sum_i\{\log a^{\overline{x_i}}+\log b^{\overline{n-x_i}}-\log s^{\overline n}\},\nonumber\\
+U_a&=\sum_i D_{x_i}(a)-mD_n(s),\nonumber\\
+U_b&=\sum_i D_{n-x_i}(b)-mD_n(s). \label{eq:ch03-bb-score}
+\end{align}
+Find the simultaneous zeros of the scores for $a,b>0$ and compare their likelihoods. Also compare the binomial likelihood as $s\to\infty$ and the two-endpoint likelihood as $s\downarrow0$. With $p$ fixed and $s$ tending to zero, the masses at $0,n$ tend to $1-p,p$, respectively, as can be seen by canceling a factor of $s$ in the rising factorials. The limits $p\to0,1$ give point masses. If the supremum is reached only in these limits, there is no finite interior maximum likelihood estimate.
+
+For example, suppose $n>1$ and the sample contains only the two endpoints, with $H_0,H_n>0$ and $m=H_0+H_n$. Since every intermediate cell has positive mass, $u=f_0+f_n<1$. Set $t=f_n/u$, so $0<t<1$. The derivative of $H_0\log(1-t)+H_n\log t$ is $(H_n-mt)/[t(1-t)]$, so the function attains its maximum at $t=H_n/m$. Thus:
+\begin{align*}
+ L&=f_0^{H_0}f_n^{H_n}=u^m(1-t)^{H_0}t^{H_n}\\
+  &<(1-t)^{H_0}t^{H_n}
+   \le \left(\frac{H_0}{m}\right)^{H_0}\left(\frac{H_n}{m}\right)^{H_n}.
+\end{align*}
+Fixing $p=H_n/m$ and letting $s\downarrow0$ gives $f_0\to H_0/m$ and $f_n\to H_n/m$, so $L$ approaches the right-hand side. This is the supremum of the likelihood, and no positive $a,b$ attain it.
+
+The frequencies are sufficient because the likelihood is $\prod_{j=0}^n f_j^{H_j}$. More precisely, for the categorical model with $n+1$ cells of positive mass, the $n$ adjacent log mass ratios are a linear transformation of the natural coordinates. The ratios for this family are:
+\begin{align*}
+\frac{f_{j+1}}{f_j}=\frac{n-j}{j+1}\frac{a+j}{b+n-j-1},\qquad 0\le j<n.
+\end{align*}
+Holding $b$ fixed and taking the logarithmic derivative with respect to $a$ gives $1/(a+j)$. These functions have distinct poles, so a linear combination can vanish identically only if all its coefficients are zero. Thus the affine hull in natural coordinates has dimension $n$. For $n>2$, this is a two-dimensional curved exponential family within the saturated exponential family. For $n=2$, the mean and within-group correlation give an invertible parameterization, and the parameter image is a two-dimensional open subset. For $n=1$, the family reduces to the Bernoulli family.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5.8cm,y=1cm,
+  udrnode/.append style={text width=4.1cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{beta_binomial}{\shortstack[c]{Beta-binomial\\[-1pt]$\mathrm{BB}(n,a,b)$}}};
+  \node[udrnode] (l0) at (-1,0) {\distref{binomial}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+  \draw[udrin,udrbayes] (l0.east) -- (c.west);
+  \node[udrnode] (r0) at (1,0.76) {\distref{negative_hypergeometric}{\shortstack[c]{Negative hypergeometric\\[-1pt]$\mathrm{NH}(r,n,s)$}}};
+  \draw[udrout,udrspecial] ([yshift=2mm]c.east) -- (r0.west);
+  \node[udrnode] (r1) at (1,-0.76) {\distref{rectangular}{\shortstack[c]{Rectangular\\[-1pt]$\mathrm{Rect}(n)$}}};
+  \draw[udrout,udrspecial] ([yshift=-2mm]c.east) -- (r1.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Incoming Edges}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source distribution & Type & Conditions, result, and proof \\
+\midrule
+1 & \distref{binomial}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}} & Bayesian & For each group, draw $P\sim\mathrm{Beta}(a,b)$, with $a,b>0$, and perform $n$ independent trials conditional on $P$. The number of successes in the group follows the beta-binomial law. \edgeref{BinomialBetabinomial}{Proof} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target distribution & Type & Conditions, result, and proof \\
+\midrule
+1 & \distref{negative_hypergeometric}{\shortstack[c]{Negative hypergeometric\\[-1pt]$\mathrm{NH}(r,n,s)$}} & Special case & For positive integers $r<s$ and $n\ge1$, take $a=r,\ b=s-r$. The count has the negative hypergeometric distribution with parameters $(r,n,s)$. \edgeref{BetabinomialNegativehypergeometric}{Proof} \\
+2 & \distref{rectangular}{\shortstack[c]{Rectangular\\[-1pt]$\mathrm{Rect}(n)$}} & Special case & Fix an integer $n\ge1$ and take $a=b=1$. Each integer $0,\ldots,n$ has mass $1/(n+1)$. \edgeref{BetabinomialRectangular}{Proof} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[Outgoing Edge 1: Integer Shape Parameters and Sampling with a Stopping Rule]
+\refstepcounter{udredge}\label{edge:BetabinomialNegativehypergeometric}
+Let $1\le n_1<n_3$ and $n_2\ge1$, all integers. In the beta-binomial distribution, take:
+\begin{align*}
+(a,b,n)=(n_1,n_3-n_1,n_2).
+\end{align*}
+Then its count has the UDR negative hypergeometric distribution with parameters $(n_1,n_2,n_3)$.
+\end{proposition*}
+\begin{proof}
+Write $r=n_1,\ s=n_3,\ n=n_2$. Both counts have support $0,\ldots,n$, and $r,s-r$ are positive integers. Expressing the beta function ratio first in rising factorials and then in ordinary factorials gives:
+\begin{align*}
+ f_x&=\binom nx\frac{r^{\overline x}(s-r)^{\overline{n-x}}}{s^{\overline n}}\\
+ &=\frac{n!}{x!(n-x)!}\frac{(r+x-1)!}{(r-1)!}
+   \frac{(s-r+n-x-1)!}{(s-r-1)!}\frac{(s-1)!}{(s+n-1)!}\\
+ &=\frac{\binom{r+x-1}{x}\binom{s-r+n-x-1}{n-x}}{\binom{s+n-1}{n}} .
+\end{align*}
+The last expression gives the mass for the number of black balls preceding the $r$th white ball in a uniformly random ordering. The mixture experiment uses trials that are independent conditional on the same $P$, whereas the random ordering uses sampling without replacement. The two counts have identical masses at every point.
+\end{proof}
+\textbf{Note.} The parameter labels on this edge in the original chart are incorrect, as Jean Peyhardi pointed out in 2017. The site's errata and proof of the relationship use $b=n_3-n_1$ and $n=n_2$ as above \cite{ch08about}. To obtain the total number of draws at stopping, add $n_1$.
+
+\begin{proposition*}[Outgoing Edge 2: A Binomial Count with Uniform Mixing]
+\refstepcounter{udredge}\label{edge:BetabinomialRectangular}
+Fix $n\ge1$ and take $a=b=1$. The beta-binomial count follows the rectangular distribution on $\{0,\ldots,n\}$.
+\end{proposition*}
+\begin{proof}
+When $a=b=1$, $P$ is uniform on the unit interval. Given $P$, the $n$ trials are conditionally independent. For $x=0,\ldots,n$, the beta integral at integer arguments reduces to factorials:
+\begin{align*}
+ f_x&=\binom nx B(1+x,1+n-x)\\
+    &=\binom nx\frac{x!(n-x)!}{(n+1)!}\\
+    &=\frac1{n+1}.
+\end{align*}
+There are exactly $n+1$ such integer values, and the support agrees with that of the UDR $\mathrm{rectangular}(n)$.
+\end{proof}
+
+\clearpage
+
+\subsection{Gamma-Poisson Distribution}
+\label{dist:gamma_poisson}
+Suppose the observation periods have equal lengths, but the event intensity varies from period to period. Given the intensity $\Lambda$, the count in one period follows a Poisson law. If $\Lambda$ follows a gamma law, the marginal count follows a \newterm{ch03gammapois}{gamma-Poisson distribution}{gamma-Poisson distribution}.
+UDR gives the parameters $(\alpha,\beta)$ in scale--shape order, with $\alpha,\beta>0$. In shape--rate order, they should be written as $(\beta,1/\alpha)$. Let $p=1/(1+\alpha)$ and $q=1-p$. The count in one period has probability mass:
+\begin{align*}
+ f_x&=\frac{\Gamma(x+\beta)\alpha^x}{x!\,\Gamma(\beta)(1+\alpha)^{x+\beta}}
+     =\frac{\beta^{\overline x}}{x!}\,p^\beta q^x,\qquad x=0,1,\ldots .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.67cm,y=8.67cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (10.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.351) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.1,0.2,0.3} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{1/4},1/{1/4},2/{3/16},3/{1/8},4/{5/64},5/{3/64},6/{7/256},7/{1/64},8/{9/1024},9/{5/1024},10/{11/4096}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{The first eleven masses of the gamma-Poisson distribution, whose support is unbounded to the right ($\alpha=1,\beta=2$).}
+\end{figure}
+
+In 1920, Greenwood and Yule studied counts of recurrent illnesses or accidents in the same individual, considering how differences in individual propensities affect the frequency curve\cite{ch03greenwood1920}. In modern parameterization, their classic heterogeneity model places a gamma mixing distribution on the Poisson mean. ``Gamma-Poisson'' identifies the generating mechanism, whereas ``negative binomial'' describes the resulting marginal mass function.
+
+Multiply the conditional Poisson mass by the \distref{gamma}{gamma density} from Chapter~\ref{ch:ch07_gamma_family} and integrate over the positive half-line. With $u=(1+1/\alpha)\lambda$, this gives:
+\begin{align*}
+ f_x&=\frac1{x!\Gamma(\beta)\alpha^\beta}
+        \int_0^\infty \lambda^{x+\beta-1}e^{-(1+1/\alpha)\lambda}\,d\lambda\\
+    &=\frac{(1+1/\alpha)^{-x-\beta}}{x!\Gamma(\beta)\alpha^\beta}
+        \int_0^\infty u^{x+\beta-1}e^{-u}\,du\\
+    &=\frac{\Gamma(x+\beta)\alpha^x}{x!\Gamma(\beta)(1+\alpha)^{x+\beta}} .
+\end{align*}
+Thus $F(y)=\sum_{0\le x\le\lfloor y\rfloor}f_x$. Applying the same integration to the conditional generating function yields:
+\begin{align*}
+ G(z)&=\mathbb E\bigl[\exp\{\Lambda(z-1)\}\bigr]\\
+     &=[1+\alpha(1-z)]^{-\beta},\qquad |z|<1+1/\alpha,\\
+ G(1)&=1 .
+\end{align*}
+The last equality verifies normalization. At $z=e^t$, the integral converges precisely when $z-1<1/\alpha$; at equality, the integrand is no longer integrable at infinity. Hence $M(t)=G(e^t)$ is finite for $t<\log(1+1/\alpha)$, and all positive-order moments are finite. The identity $\varphi(t)=G(e^{it})$ holds for all real $t$, with the branch of the complex power chosen continuously from $z=1$.
+
+Write $C(t)=\log M(t)$ and set $w=\alpha(e^t-1)$ in a neighborhood of zero. Expanding $\log(1-w)$ and extracting the coefficients of $t^j/j!$ gives:
+\begin{align*}
+ C(t)&=-\beta\log(1-w)\\
+     &=\beta(w+w^2/2+w^3/3+w^4/4)+O(t^5),\\
+ \kappa_1&=\beta\alpha=\mu,\\
+ \kappa_2&=\beta\alpha(1+\alpha)=v,\\
+ \kappa_3&=v(1+2\alpha),\\
+ \kappa_4&=v(1+6\alpha+6\alpha^2).
+\end{align*}
+The skewness is $(1+2\alpha)/\sqrt v$, and the kurtosis is $3+(1+6\alpha+6\alpha^2)/v$. The two terms in the variance $v=\mathbb E\Lambda+\operatorname{Var}\Lambda$ arise, respectively, from count fluctuations at a given intensity and from variation in intensity across periods.
+
+\textbf{Note.} The original distribution page gives too broad a real domain for the moment generating function. The positive endpoint is determined by the exponential decay in the gamma integral. The characteristic function, by contrast, exists at every real frequency.
+
+\paragraph{Heterogeneity Across Observation Periods}
+The intensities are drawn independently for each period. When the shape is known, $\eta=\log q<0$ is the natural parameter, and $f_x=(\beta^{\overline x}/x!)\exp[x\eta+\beta\log(1-e^\eta)]$. This is a regular one-parameter exponential family, and the total $T=\sum_i x_i$ is sufficient. When $\bar x>0$, the log-likelihood is maximized at $\hat\alpha=\bar x/\beta$, which agrees with the estimate obtained by matching the mean. If all $m$ observations are zero, then $L(\alpha)=(1+\alpha)^{-m\beta}$ is strictly decreasing on $\alpha>0$ and approaches its supremum of $1$ only as $\alpha\downarrow0$. In this case, no maximum likelihood estimate exists, and the mean equation $\beta\alpha=0$ also has no solution in the parameter space.
+
+If the shape $\beta$ is also unknown and $m=1$, then $T=X_1$ is the entire sample and remains sufficient. When $m\ge2$, compare two samples whose first two entries are $(0,2)$ and $(1,1)$, respectively, with all remaining entries zero. Both totals are $2$, but the likelihood ratio is:
+\begin{align*}
+ \frac{f_0 f_2}{f_1^2}
+ &=\frac{\beta(\beta+1)}{2\beta^2}=\frac{\beta+1}{2\beta}.
+\end{align*}
+If $T$ were sufficient, the factorization theorem would require the likelihood ratio for samples with the same total to be independent of the parameters. The ratio above varies with $\beta$, so $T$ is not sufficient. The frequency counts are sufficient. Differentiating the logarithm of the adjacent mass ratio $q(x+\beta)/(x+1)$ with respect to $\beta$ gives $1/(x+\beta)$. The poles are distinct for different $x$, so the full family does not belong to a fixed finite-dimensional natural exponential family.
+
+The two-parameter method-of-moments solution follows from $v/\mu=1+\alpha$:
+\begin{align*}
+\hat\alpha&=v_m/\bar x-1,\\
+\hat\beta&=\bar x/\hat\alpha .
+\end{align*}
+It requires $v_m>\bar x>0$. When $v_m=\bar x>0$, the solution is at the fixed-mean Poisson boundary. When $v_m<\bar x$, there is no interior method-of-moments solution. For a sample with positive mean, the log-likelihood up to an additive constant is:
+\begin{align*}
+\ell&=\sum_i\log\beta^{\overline{x_i}}+T\log\alpha-(m\beta+T)\log(1+\alpha).
+\end{align*}
+For fixed $\beta$, the change in sign of the scale score gives a unique conditional maximizer. Profiling over the scale then gives the score for the shape:
+\begin{align*}
+ \partial_\alpha\ell&=\frac{T-m\beta\alpha}{\alpha(1+\alpha)},\\
+ \hat\alpha(\beta)&=\bar x/\beta,\\
+ \frac{d}{d\beta}\ell(\hat\alpha(\beta),\beta)
+   &=\sum_i D_{x_i}(\beta)-m\log(1+\bar x/\beta).
+\end{align*}
+Setting the last expression to zero gives the profile score equation.
+Compare the profile likelihood at its positive roots with the Poisson likelihood as $\beta\to\infty$, obtained from $G(z)\to\exp[\bar x(z-1)]$. As $\beta\downarrow0$, the profiled mass at zero tends to one, and the likelihood of any positive observation tends to zero. If the maximum is attained only at the Poisson boundary, there is no finite estimate of the shape. If all observations are zero, taking $\alpha\downarrow0$ already makes the likelihood tend to one, so the shape cannot be determined by this boundary fit.
+
+\begin{example*}[Same Mean, Different Joint Count Distributions]
+When the shape $\beta=2$ is known and $\bar x>0$, independent periods give $\hat\alpha=\bar x/2$, corresponding to the Pascal parameters $r=2,\ \hat p=2/(2+\bar x)$. If the periods share a single $\Lambda$ and are independent only conditional on it, the one-period masses are the same, but the joint mass must be found by multiplying the conditional masses and then integrating. Write $T=\sum_i x_i$. Then:
+\begin{align*}
+ \Pr(X_1=x_1,\ldots,X_m=x_m)
+ &=\frac{\int_0^\infty\lambda^{T+\beta-1}e^{-(m+1/\alpha)\lambda}\,d\lambda}
+        {\Gamma(\beta)\alpha^\beta\prod_i x_i!}\\
+ &=\frac{\Gamma(T+\beta)\alpha^T}
+        {\Gamma(\beta)(1+m\alpha)^{T+\beta}\prod_i x_i!},\\
+ \operatorname{Cov}(X_i,X_j)&=\operatorname{Var}\Lambda=\beta\alpha^2,\qquad i\ne j .
+\end{align*}
+The positive covariance induced by the shared intensity shows why the joint mass can no longer be written as a product of marginal masses.
+\end{example*}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{gamma_poisson}{\shortstack[c]{Gamma-Poisson\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}}};
+  \node[udrnode] (l0) at (-1,0) {\distref{poisson}{\shortstack[c]{Poisson\\[-1pt]$\mathrm{Pois}(\lambda)$}}};
+  \draw[udrin,udrbayes] (l0.east) -- (c.west);
+  \node[udrnode] (r0) at (1,0) {\distref{pascal}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}}};
+  \draw[udrout,udrspecial] (c.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Incoming Edges}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source Distribution & Type & Conditions, Result, and Proof \\
+\midrule
+1 & \distref{poisson}{\shortstack[c]{Poisson\\[-1pt]$\mathrm{Pois}(\lambda)$}} & Bayesian & If $\Lambda$ is gamma with shape $\beta>0$ and scale $\alpha>0$, the conditional Poisson count given $\Lambda$ has a gamma-Poisson marginal law. \edgeref{PoissonGammapoisson}{Proof} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target Distribution & Type & Conditions, Result, and Proof \\
+\midrule
+1 & \distref{pascal}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}} & Special case & If $\beta=r$ is a positive integer and $\alpha=(1-p)/p$, with $0<p<1$, the result is the distribution of the number of failures before the $r$th success. \edgeref{GammapoissonPascal}{Proof} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[Outgoing Edge 1: Gamma-Poisson Mixture with Integer Shape]
+\refstepcounter{udredge}\label{edge:GammapoissonPascal}
+Take an integer $\beta=r\ge1$ and let $\alpha=(1-p)/p$, with $0<p<1$. The gamma-Poisson count then follows the UDR Pascal distribution with parameters $(r,p)$.
+\end{proposition*}
+\begin{proof}
+Substituting $\alpha=(1-p)/p$ gives $1/(1+\alpha)=p$ and $\alpha/(1+\alpha)=1-p$. Since $r$ is a positive integer, the pointwise masses are:
+\begin{align*}
+ f_x&=\frac{\Gamma(x+r)}{\Gamma(r)x!}
+       \left(\frac1{1+\alpha}\right)^r
+       \left(\frac{\alpha}{1+\alpha}\right)^x\\
+ &=\frac{(r+x-1)!}{(r-1)!x!}p^r(1-p)^x\\
+ &=\binom{r+x-1}{x}p^r(1-p)^x,\qquad x=0,1,\ldots .
+\end{align*}
+In independent trials with fixed success probability $p$, having $x$ failures before the $r$th success requires exactly $x$ failures in the first $r+x-1$ trials and success on the final trial. The probability is precisely the expression above. The counts in both constructions start at zero; one adds $r$ only when recording the total number of trials. In particular, $\alpha=\beta=1$ gives the geometric mass $2^{-x-1}$ starting at zero.
+\end{proof}
+
+\clearpage
+\subsection{Negative Hypergeometric Distribution}
+\label{dist:negative_hypergeometric}
+Randomly arrange $s-1$ white balls and $n$ black balls, and count the number $X$ of black balls before the $r$th white ball. This is the \newterm{ch03neghyper}{negative hypergeometric distribution}{negative hypergeometric distribution}. The actual number of draws is $T=r+X$.
+UDR's parameters $(n_1,n_2,n_3)=(r,n,s)$ are all integers, with $1\le r<s$ and $n\ge1$. In the order population size, number of successes in the population, and number of successes required to stop, the parameters are $(n+s-1,s-1,r)$. Reserving position $r+x$ for a white ball and choosing the black-ball positions before and after it separately gives:
+\begin{align*}
+ f_x&=\frac{\binom{r+x-1}{x}\binom{s-r+n-x-1}{n-x}}{\binom{s+n-1}{n}},
+        \qquad x=0,1,\ldots,n .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.82cm,y=13.00cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (8.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.234) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.05,0.1,0.15,0.2} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{1/11},1/{8/55},2/{28/165},3/{28/165},4/{5/33},5/{4/33},6/{14/165},7/{8/165},8/{1/55}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{The number of black balls before stopping in negative hypergeometric sampling ($r=2,n=8,s=5$).}
+\end{figure}
+
+In 1950, Gumbel and von Schelling studied the number of new observations exceeding observations in an existing sample\cite{ch03gumbel1950}. Draw two independent samples from the same continuous distribution, pool them, and sort them in descending order. Label the old observations white and the new ones black. The number of new observations exceeding the $r$th largest value in the old sample is then $X$. In 1975, Guenther used the ``inverse hypergeometric'' distribution to study sampling from a finite population under a stopping rule and established its relationship to the ordinary hypergeometric distribution\cite{ch03guenther1975}. ``Inverse'' or ``negative'' reflects the stopping rule: given a target number of successes, find how many draws are needed to reach it. When the literature reports the stopping position, it differs from the count in this section by the constant $r$.
+
+Each color sequence is uniquely determined by the positions of the $n$ black balls, and all sequences have the same probability. Grouping them by the position of the $r$th white ball gives mutually exclusive and exhaustive classes, verifying normalization. For example, stopping within $r+k$ draws requires only that at least $r$ white balls be drawn in the first $r+k$ draws. For integer $0\le k\le n$, let $Y_{r+k}$ denote the number of white balls in this fixed-size sample. Then:
+\begin{align*}
+ F(k)&=\sum_{x=0}^k f_x\\
+     &=\Pr(Y_{r+k}\ge r)\\
+     &=\sum_{j=r}^{\min(s-1,r+k)}
+       \frac{\binom{s-1}{j}\binom n{r+k-j}}{\binom{n+s-1}{r+k}} .
+\end{align*}
+Infeasible binomial coefficients are taken to be zero. For any real $y$, $F(y)=\sum_{0\le x\le\min(n,\lfloor y\rfloor)}f_x$. The finite sum $G(z)=\sum_{x=0}^n f_xz^x$ gives $M(t)=G(e^t)$ and $\varphi(t)=G(e^{it})$, both with real parameter domain $\mathbb R$.
+
+Mark $j$ distinct black balls, with $1\le j\le n$. After the remaining black balls are removed, the marked balls are still uniformly positioned relative to the $s-1$ white balls. All marked balls precede the $r$th white ball exactly when all $j$ of them fall in the first $r+j-1$ positions. Hence:
+\begin{align*}
+ \Pr(\text{all marked balls precede stopping})&=\binom{r+j-1}{j}\bigg/\binom{s+j-1}{j}\\
+  &=r^{\overline j}/s^{\overline j},\\
+ d_j&=n^{\underline j}r^{\overline j}/s^{\overline j}.
+\end{align*}
+For $j>n$, $d_j=0$. Set $p=r/s$ and substitute into the expressions for the first two orders to obtain:
+\begin{align*}
+ \mu&=np,\\
+ v&=\frac{n(n-1)r(r+1)}{s(s+1)}+np-(np)^2\\
+  &=np(1-p)\frac{s+n}{s+1}.
+\end{align*}
+All positive-order moments exist. The skewness is $S(d)$, and the kurtosis is $K_4(d)$, where the $d_j$ are given by the ordered counts of marked balls above; see Equation~\eqref{eq:ch03-shape}.
+
+\textbf{Note.} The parameter restrictions on the original distribution page are inconsistent with its mass function. The stopping index must satisfy $r\le s-1$, with no restriction relating it to the number $n$ of black balls. For example, $r=3,n=1,s=4$ defines a valid stopping experiment. Setting $r=s$ in the continuous extension of the beta-binomial mass function gives a point mass at $X=n$, but there is no $s$th white ball in the original urn.
+
+\paragraph{Unknown Number of White Balls}
+Fix the design quantities $r,n$ and treat $s-1$ as the unknown population component. When $\bar x>0$, the mean equation gives $s=nr/\bar x$, which must be an integer greater than $r$ for an exact method-of-moments solution. The case $\bar x=0$ corresponds to $s\to\infty$. Taking ratios of the binomial coefficients for successive population sizes gives:
+\begin{align*}
+L(s)&=\prod_{i=1}^m\left[\binom n{x_i}
+ \frac{r^{\overline{x_i}}(s-r)^{\overline{n-x_i}}}{s^{\overline n}}\right],\\
+\frac{L(s+1)}{L(s)}
+ &=\left(\frac{s}{s+n}\right)^m
+   \prod_{i=1}^m\frac{s-r+n-x_i}{s-r},\qquad s\ge r+1.
+\end{align*}
+Compare the likelihood at the integer candidates and at the starting point. If there is at least one positive observation, then $L(s)\to0$ (the probability of a positive count is at most $\mathbb EX=nr/s$), so the maximum must be attained at a finite point. When comparing points in order, the search can stop as soon as $nr/s$ falls below the largest likelihood found so far. If all observations are zero, then $f_0=(s-r)^{\overline n}/s^{\overline n}$ increases monotonically to one, and there is only a boundary supremum. The likelihood depends on the data only through the frequency counts, so they are sufficient. The integer-parameter family is embedded in an $(n+1)$-cell multinomial model. Its parameter space is discrete, so it is not a regular exponential family with an open parameter space.
+
+\begin{example*}[Probability of Stopping Within Five Draws]
+Randomly arrange seven white balls and five black balls, and wait until the third white ball appears. Here $r=3,n=5,s=8$, and the stopping position is $T=3+X$. One can count either the white balls in the first five positions or the black balls before stopping:
+\begin{align*}
+ \Pr(T\le5)&=\sum_{j=3}^5\binom7j\binom5{5-j}\bigg/\binom{12}{5}\\
+ &=\sum_{x=0}^2\binom{2+x}{x}\binom{9-x}{5-x}\bigg/\binom{12}{5}\\
+ &=91/132 .
+\end{align*}
+The count $X$ also follows the beta-binomial law with UDR parameters $(a,b,n)=(3,5,5)$; add three to obtain $T$.
+\end{example*}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5.8cm,y=1cm,
+  udrnode/.append style={text width=4.1cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{negative_hypergeometric}{\shortstack[c]{Negative Hypergeometric\\[-1pt]$\mathrm{NH}(r,n,s)$}}};
+  \node[udrnode] (l0) at (-1,0) {\distref{beta_binomial}{\shortstack[c]{Beta-Binomial\\[-1pt]$\mathrm{BB}(n,a,b)$}}};
+  \draw[udrin,udrspecial] (l0.east) -- (c.west);
+  \node[udrnode] (r0) at (1,0) {\distref{binomial}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+  \draw[udrout,udrlimit] (c.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Incoming Edges}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source Distribution & Type & Conditions, Result, and Proof \\
+\midrule
+1 & \distref{beta_binomial}{\shortstack[c]{Beta-Binomial\\[-1pt]$\mathrm{BB}(n,a,b)$}} & Special case & For positive integers $r<s$ and $n\ge1$, set $a=r,\ b=s-r$. The count then follows the negative hypergeometric distribution with parameters $(r,n,s)$. \edgeref{BetabinomialNegativehypergeometric}{Proof} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target Distribution & Type & Conditions, Result, and Proof \\
+\midrule
+1 & \distref{binomial}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}} & Limiting & Fix the number $n$ of black balls. As $s\to\infty$, with $1\le r<s$ and $r/s\to p\in[0,1]$, the number of black balls before stopping converges in distribution to $\mathrm{Bin}(n,p)$. \edgeref{NegativehypergeometricBinomial}{Proof} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[Outgoing Edge 1: Binomial Limit with a Fixed Number of Black Balls]
+\refstepcounter{udredge}\label{edge:NegativehypergeometricBinomial}
+Fix $n$ and let $s\to\infty$ along an integer sequence with $1\le r<s$ and $r/s\to p\in[0,1]$. Then $X$ converges in distribution to $\mathrm{Bin}(n,p)$.
+\end{proposition*}
+\begin{proof}
+Write the binomial coefficients in the mass function as rising factorials. For each $x=0,\ldots,n$, divide both numerator and denominator by $s^n$ to obtain:
+\begin{align*}
+ f_x&=\binom nx\frac{r^{\overline x}(s-r)^{\overline{n-x}}}{s^{\overline n}}\\
+ &=\binom nx\frac{\prod_{i=0}^{x-1}(r/s+i/s)
+               \prod_{j=0}^{n-x-1}(1-r/s+j/s)}
+              {\prod_{k=0}^{n-1}(1+k/s)}\\
+ &\longrightarrow \binom nx p^x(1-p)^{n-x}.
+\end{align*}
+Since $n$ is fixed, the limit can be taken factor by factor. The argument also covers both endpoints. If the black balls are individually labeled, the first line divided by $\binom nx$ is the probability of a specified pattern of labels, that is, of which black balls precede the stopping position. The limit factors as the probability of a pattern of independent Bernoulli outcomes. Convergence of the finitely many masses proves the result.
+\end{proof}
+
+\clearpage
+\subsection{Pólya Urn Distribution}
+\label{dist:polya}
+Set the initial weights of red and white in an urn to $p,q=1-p$. On each draw, select a color with probability proportional to its weight, replace the ball, and add $\delta$ units of weight to the selected color. The number of red draws among the first $n$ draws follows the \newterm{ch03polya}{Pólya urn distribution}{Pólya urn distribution}.
+UDR's $(n,p,\beta)$ is written here as $(n,p,\delta)$, where $n$ is a positive integer, $0<p<1$, and $\delta>0$. If there are initially $R,W$ red and white balls, respectively, and $c$ balls of the selected color are added after each draw, then $p=R/(R+W)$ and $\delta=c/(R+W)$. Let $a=p/\delta,\ b=q/\delta,\ s=a+b=1/\delta$. In terms of rising factorials, the number of red draws has probability mass:
+\begin{align*}
+ f_x&=\binom nx\frac{a^{\overline x}b^{\overline{n-x}}}{s^{\overline n}},
+       \qquad x=0,1,\ldots,n .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.82cm,y=6.50cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (8.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.468) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.1,0.2,0.3,0.4} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{34/3105},1/{32/621},2/{77/621},3/{616/3105},4/{143/621},5/{616/3105},6/{77/621},7/{32/621},8/{34/3105}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{Reinforcement increases the probability of drawing all red or all white ($n=8,p=1/2,\delta=1/20$).}
+\end{figure}
+
+In 1923, Eggenberger and Pólya studied dependence between successive events, describing it through an urn mechanism in which an occurrence changes the probability of later occurrences\cite{ch03eggenberger1923}. The Pólya distribution here is the count law for this urn model with a fixed number of draws, and it is often named after both authors.
+
+Consider a specified path with $x$ red draws. At the $(j+1)$st appearance of red, the weight in the numerator must be $p+j\delta$; the same pattern holds for white. Multiplying the successive conditional probabilities gives:
+\begin{align*}
+ w_x&=\frac{\prod_{j=0}^{x-1}(p+j\delta)\prod_{k=0}^{n-x-1}(q+k\delta)}
+                 {\prod_{i=0}^{n-1}(1+i\delta)}\\
+    &=\frac{a^{\overline x}b^{\overline{n-x}}}{s^{\overline n}},\\
+ f_x&=\binom nx w_x .
+\end{align*}
+The path probability depends only on the color counts, so the draws are exchangeable. The probabilities of the two possible next draws sum to one at every node. Summing backward one level at a time from the last draw gives $\sum_{x=0}^n f_x=1$. The distribution function is $F(y)=\sum_{0\le x\le\min(n,\lfloor y\rfloor)}f_x$.
+
+Let $I_i$ indicate that draw $i$ is red. By exchangeability, the probability that any $j$ distinct positions are all red is the probability that the first $j$ draws are all red. Thus, for $j\le n$:
+\begin{align*}
+ d_j&=n^{\underline j}\Pr(I_1=\cdots=I_j=1)\\
+    &=n^{\underline j}a^{\overline j}/s^{\overline j},\\
+ G(z)&=\mathbb E\bigl[(1+(z-1))^X\bigr]\\
+     &=\sum_{j=0}^n d_j(z-1)^j/j! .
+\end{align*}
+Here $d_0=1$, and $d_j=0$ for $j>n$. It follows that $M(t)=G(e^t)$ and $\varphi(t)=G(e^{it})$ hold for all real $t$, and all positive-order moments are finite. The skewness and kurtosis are obtained from $S(d),K_4(d)$. The mean and variance also have direct interpretations in terms of the draws. Since $\mathbb E I_i=p$, for two distinct positions ($n\ge2$) we have:
+\begin{align*}
+ \operatorname{Cov}(I_i,I_j)&=p\frac{p+\delta}{1+\delta}-p^2\\
+  &=\frac{pq\delta}{1+\delta},\\
+ \mathbb EX&=np,\\
+ \operatorname{Var}X&=npq+n(n-1)\frac{pq\delta}{1+\delta}\\
+  &=npq\frac{1+n\delta}{1+\delta}.
+\end{align*}
+The second term in the variance of the count directly accounts for the dependence induced by adding balls of the drawn color.
+
+\textbf{Note.} The original distribution page uses a trigonometric expression for the mean that gives zero divided by zero at some valid parameter values. The expression $np$, obtained directly from the one-draw marginal probability, applies to all parameter values.
+
+\paragraph{Estimating Reinforcement from Multiple Urns}
+Each independent urn starts afresh with the same initial composition, and the total number of red draws in $n$ draws is observed. Let $\rho=\delta/(1+\delta)$. Then $v=npq[1+(n-1)\rho]$. When $n>1$, solving the first two moment equations gives:
+\begin{align*}
+\hat p&=\bar x/n,\\
+\hat\rho&=\frac{v_m/[n\hat p(1-\hat p)]-1}{n-1},\\
+\hat\delta&=\hat\rho/(1-\hat\rho).
+\end{align*}
+The estimates must satisfy $0<\hat p,\hat\rho<1$. Zero correlation corresponds to no reinforcement, and as $\rho\uparrow1$, the mass concentrates at $0,n$. If $\hat\rho<0$, there is no method-of-moments solution with positive reinforcement. When $n=1$, $\delta$ is not identifiable.
+
+The likelihood for independent urns is $\prod_i\binom n{x_i}w_{x_i}$, so the frequency counts are sufficient. For $\delta>0$, the map $(p,\delta)\leftrightarrow(a,b)$ is a bijection. If $U_a,U_b$ are the scores in Equation~\eqref{eq:ch03-bb-score}, the chain rule gives:
+\begin{align*}
+U_p&=(U_a-U_b)/\delta,\\
+U_\delta&=-(pU_a+qU_b)/\delta^2.
+\end{align*}
+Thus one can solve the same score equations, compare the interior and boundary likelihoods, and then transform back using $p=a/(a+b),\ \delta=1/(a+b)$. The two-parameter family's exponential-family classification is also inherited through this bijection; see the \distref{beta_binomial}{beta-binomial distribution}.
+
+\begin{example*}[Predicting the Seventh Color from the First Six Draws]
+The initial red and white weights are $2,3$, and each draw adds one unit of weight to the selected color. Suppose a specified path for the first six draws has $x$ red draws, and denote this history by $\mathcal H$. Extending the same path by one draw gives:
+\begin{align*}
+ \Pr(I_7=1\mid\mathcal H)&=\frac{2^{\overline{x+1}}3^{\overline{6-x}}/5^{\overline7}}
+                                    {2^{\overline{x}}3^{\overline{6-x}}/5^{\overline6}}\\
+ &=\frac{2+x}{11}.
+\end{align*}
+In another experiment, first draw $P\sim\mathrm{Beta}(2,3)$ and then draw colors independently conditional on $P$. Multiplying the prior by the path likelihood $P^x(1-P)^{6-x}$ gives the posterior $\mathrm{Beta}(2+x,9-x)$, whose mean is also $(2+x)/11$. For two distinct positions, $\operatorname{Cov}(I_i,I_j)=(2/5)(3/5)/6=1/25$; the variance of the total over six draws is $6(2/5)(3/5)+30/25=66/25$.
+\end{example*}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{polya}{\shortstack[c]{Pólya Urn\\[-1pt]$\mathrm{Polya}(n,p,\delta)$}}};
+  \node[udrnode] (r0) at (1,0) {\distref{binomial}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+  \draw[udrout,udrspecial] (c.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target Distribution & Type & Conditions, Result, and Proof \\
+\midrule
+1 & \distref{binomial}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}} & Special case & Fix $n,p$ and extend the reinforcement parameter to $\delta=0$. The number of red draws then follows $\mathrm{Bin}(n,p)$. \edgeref{PolyaBinomial}{Proof} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[Outgoing Edge 1: No-Reinforcement Boundary]
+\refstepcounter{udredge}\label{edge:PolyaBinomial}
+Fix $n,p$ and extend the reinforcement rule to $\delta=0$. Then $X\sim\mathrm{Bin}(n,p)$. This is also the limit as $\delta\downarrow0$.
+\end{proposition*}
+\begin{proof}
+Once $\delta=0$ is specified, the conditional probability of drawing red after any history is $p$, so the path probability factors into probabilities for independent trials. For $x=0,\ldots,n$:
+\begin{align*}
+ w_x(0)&=\frac{\prod_{j=0}^{x-1}p\prod_{k=0}^{n-x-1}q}{\prod_{i=0}^{n-1}1}\\
+       &=p^xq^{n-x},\\
+ f_x(0)&=\binom nx p^x(1-p)^{n-x}.
+\end{align*}
+The product of the total weights equals one at $\delta=0$, so the path formula for positive $\delta$ extends continuously to this point, and each mass converges to the expression above.
+\end{proof}
+\textbf{Note.} The diagram's ``Special case'' uses $\beta=0$, whereas the distribution page specifies $\beta>0$. Equality belongs to the extended parameter space; within the open parameter space, the relationship should be read as a limit.
+
+\clearpage
+\subsection{Beta-Pascal Distribution}
+\label{dist:beta_pascal}
+Draw a success probability $P$ for each group of trials and use it throughout that group. Record the accumulated number of failures when the $r$th success occurs. When $P$ follows a beta law, this count follows a \newterm{ch03betapascal}{beta-Pascal distribution}{beta-Pascal distribution}.
+Use UDR's parameter order $(n,a,b)=(r,a,b)$, where $r$ is a positive integer and $a,b>0$ are the shape parameters associated with the success and failure probabilities, respectively, in the beta density. Given $P$, the trials are independent. To report the total number of trials, add $r$ to the number of failures. The number of failures itself has probability mass:
+\begin{align*}
+ f_x&=\binom{r+x-1}{x}\frac{B(a+r,b+x)}{B(a,b)},\qquad x=0,1,\ldots .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.67cm,y=5.20cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (10.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.585) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.1,0.2,0.3,0.4,0.5} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{2/5},1/{8/35},2/{9/70},3/{8/105},4/{1/21},5/{12/385},6/{7/330},7/{32/2145},8/{54/5005},9/{8/1001},10/{11/1820}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{The first eleven masses of the beta-Pascal distribution, whose support is unbounded to the right ($r=2,a=3,b=2$).}
+\end{figure}
+
+In 1968, Irwin used the generalized Waring distribution to analyze counts of recurrent accidents, distinguishing random fluctuations from different sources of individual variation\cite{ch03irwin1968}. Its mass can be written as a constant times $r^{\overline x}b^{\overline x}/[x!(a+b+r)^{\overline x}]$. When $r$ is an integer, it has the stopping-trial interpretation of this section. Both ``beta-negative binomial'' and ``beta-Pascal'' emphasize the mixture representation. The latter follows UDR's convention of an integer stopping parameter\cite{leemis-mcqueston-udr}.
+
+Given $P=u$, trial $r+x$ must be a success, preceded by $x$ failures. Multiply by the \distref{beta}{beta density} from Chapter~\ref{ch:ch05_uniform_bounded} and integrate:
+\begin{align*}
+ \Pr(X=x\mid P=u)&=\binom{r+x-1}{x}u^r(1-u)^x,\\
+ f_x&=\frac{\binom{r+x-1}{x}}{B(a,b)}
+             \int_0^1u^{a+r-1}(1-u)^{b+x-1}\,du\\
+    &=\binom{r+x-1}{x}\frac{B(a+r,b+x)}{B(a,b)} .
+\end{align*}
+Summing through $\lfloor y\rfloor$ gives $F(y)=\sum_{0\le x\le\lfloor y\rfloor}f_x$. On $|z|\le1$, the negative binomial series gives the conditional generating function, which is then averaged over $P$:
+\begin{align*}
+ \mathbb E[z^X\mid P=u]&=\left(\frac{u}{1-(1-u)z}\right)^r,\\
+ G(z)&=\frac1{B(a,b)}\int_0^1
+       \frac{u^{a+r-1}(1-u)^{b-1}}{[1-(1-u)z]^r}\,du,\\
+ G(1)&=B(a,b)/B(a,b)=1 .
+\end{align*}
+The absolute value of the integrand, including the normalization factor, is bounded by the beta density at $z=1$, so $\varphi(t)=G(e^{it})$ exists for every real $t$. To obtain factorial moments, first differentiate the conditional generating function for real $0<z<1$, and then let $z\uparrow1$. The coefficients are nonnegative, so monotone convergence gives:
+\begin{align*}
+ d_j&=r^{\overline j}\mathbb E[(1-P)^j/P^j]\\
+    &=r^{\overline j}\frac{B(a-j,b+j)}{B(a,b)}\\
+    &=\frac{r^{\overline j}b^{\overline j}}{(a-1)^{\underline j}},\qquad 1\le j<a .
+\end{align*}
+When $a\le j$, the integral diverges at zero. From $d_1$ and $d_2$ we obtain:
+\begin{align*}
+ \mu&=\frac{rb}{a-1}\qquad(a>1),\\
+ v&=\frac{r(r+1)b(b+1)}{(a-1)(a-2)}+\mu-\mu^2\\
+  &=\frac{rb(a+r-1)(a+b-1)}{(a-1)^2(a-2)}\qquad(a>2).
+\end{align*}
+The skewness $S(d)$ requires $a>3$, and the kurtosis $K_4(d)$ requires $a>4$. To determine whether a moment of arbitrary positive real order $h$ exists, apply $\Gamma(x+c)/\Gamma(x+d)\sim x^{c-d}$ to the two gamma ratios in the mass function:
+\begin{align*}
+ f_x&=\frac{\Gamma(a+r)}{\Gamma(r)B(a,b)}
+     \frac{\Gamma(x+r)}{\Gamma(x+1)}\frac{\Gamma(x+b)}{\Gamma(x+a+b+r)}\\
+ &\sim \frac{\Gamma(a+r)}{\Gamma(r)B(a,b)}\,x^{-a-1}.
+\end{align*}
+Thus $\sum x^hf_x$ converges exactly when $h<a$; at equality, it diverges as a harmonic series. For $t>0$, the terms $e^{tx}f_x$ do not even tend to zero, so $M(t)=G(e^t)$ is finite only for $t\le0$. The moment generating function is therefore not finite on any open neighborhood of the origin. Very small values of $P$ are uncommon but can produce very large failure counts.
+
+\textbf{Note.} The original distribution page lists the moments and transforms as difficult to obtain. The conditional integrals above give the characteristic function, the one-sided Laplace transform, and the existence condition for each moment order.
+
+\paragraph{Estimation with a Known Stopping Target}
+Suppose each independent group draws a fresh $P_i$, with $r$ fixed. If the model assumes $a>2$, let $u=\bar x/r$ and $w=m^{-1}\sum_i x_i(x_i-1)/[r(r+1)]$. The first two factorial moment equations reduce to:
+\begin{align*}
+u&=b/(a-1),\\
+ w&=\frac{b(b+1)}{(a-1)(a-2)}\\
+  &=u^2+(u^2+u)/(a-2).
+\end{align*}
+Thus $\hat a=2+(u^2+u)/(w-u^2)$ and $\hat b=u(\hat a-1)$, with $u>0,w>u^2$ required. If $a\le2$, the second-order method of moments lacks a finite population moment. Likelihood methods can still be used. Write $s=a+b$ and $\psi=(\log\Gamma)'$. Differentiating $\sum_i[\log B(a+r,b+x_i)-\log B(a,b)]$ gives the interior equations:
+\begin{align*}
+0&=m[\psi(a+r)-\psi(a)+\psi(s)]-\sum_i\psi(s+r+x_i),\\
+0&=\sum_i[\psi(b+x_i)-\psi(s+r+x_i)]+m[\psi(s)-\psi(b)].
+\end{align*}
+After solving numerically, compare likelihoods using the original mass function. Also check the ordinary Pascal limit as $s\to\infty,\ a/s\to p$ (the variance of the mixing probability tends to zero), as well as cases in which the probability degenerates at an endpoint. At the boundary $s\downarrow0$, fix $0<p<1$ and let $a=ps,\ b=(1-p)s$. The rising-factorial form of the mass function gives:
+\begin{align*}
+ f_0&=\frac{a^{\overline r}}{s^{\overline r}}
+     =p\prod_{j=1}^{r-1}\frac{ps+j}{s+j}\longrightarrow p,\\
+ f_x&=f_0\binom{r+x-1}{x}\frac{b^{\overline x}}{(s+r)^{\overline x}}
+       =O(s)\longrightarrow0\qquad (\text{fixed }x\ge1).
+\end{align*}
+In the second expression, $b^{\overline x}\sim(1-p)s(x-1)!$, and the denominator tends to $r^{\overline x}>0$. Thus if the sample contains any positive count, the likelihood tends to zero along this boundary. For every fixed integer $k\ge0$, $\Pr(X>k)=1-\sum_{x=0}^k f_x\to1-p$; that is, the remaining probability $1-p$ escapes to infinity.
+
+If all observations are zero, $L=[a^{\overline r}/s^{\overline r}]^m<1$ and tends to one as $b\downarrow0$. There is no maximizer in the positive parameter space.
+
+Factorization gives the sufficient statistic $(H_j)_{j\ge0}$, of which only finitely many entries are nonzero. To determine the dimension of an exponential-family representation, fix $s$. The adjacent mass ratio is then $(r+x)(b+x)/[(x+1)(s+r+x)]$, and its logarithmic derivative with respect to $b$ is $1/(b+x)$. Any finite collection of these functions is linearly independent because their poles are distinct. Thus there is no upper bound on the dimension of the affine hull of the log mass ratios, and this family has no fixed finite-dimensional exponential-family representation. If $r$ is also treated as unknown, the rising factorial factors in the mass are symmetric in $r,b$. The remaining constant has the same symmetry, since:
+\begin{align*}
+ f_x&=\frac{\Gamma(a+r)\Gamma(a+b)}{\Gamma(a)\Gamma(a+b+r)}
+       \frac{r^{\overline x}b^{\overline x}}{x!(a+b+r)^{\overline x}} .
+\end{align*}
+When both are integers, the failure counts alone cannot distinguish the two after they are interchanged.
+
+\begin{example*}[Tail Probabilities for Accident Counts]
+Take $r=2,b=3$. Summing the asymptotic equivalent of the mass over the tail and using an integral comparison for the decreasing function $x^{-a-1}$ gives:
+\begin{align*}
+ \Pr(X\ge k)&\sim\frac{\Gamma(a+2)}{\Gamma(2)B(a,3)}\sum_{x=k}^\infty x^{-a-1}\\
+ &\sim\frac{\Gamma(a+2)}{a\,B(a,3)}k^{-a}.
+\end{align*}
+When $a=2$, the mean exists but the variance is not finite. When $a=5/2$, both the mean and the variance are finite. In neither case is the skewness finite. An empirical variance from a finite sample uses only finitely many finite observations and cannot determine whether the population second moment converges.
+\end{example*}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{beta_pascal}{\shortstack[c]{Beta-Pascal\\[-1pt]$\mathrm{BP}(r,a,b)$}}};
+  \node[udrnode] (l0) at (-1,0) {\distref{pascal}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}}};
+  \draw[udrin,udrbayes] (l0.east) -- (c.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Incoming Edges}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source Distribution & Type & Conditions, Result, and Proof \\
+\midrule
+1 & \distref{pascal}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}} & Bayesian & If $P\sim\mathrm{Beta}(a,b)$, with $a,b>0$, and the trials within each group are independent given $P$, the number of failures before the $r$th success follows a beta-Pascal law. \edgeref{PascalBetapascal}{Proof} \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+
+\subsection{Power Series Distribution}
+\label{dist:power_series}
+First assign a nonnegative weight $a_x$ to each count, then use $c^x$ to alter the relative weights of larger and smaller counts. Normalizing gives the \newterm{ch03powerseries}{power series distribution}{power series distribution}. The coefficient sequence specifies the family, and the scalar $c$ selects a member of that family.
+We use the UDR parameters $(c,A)$, where $A(c)=\sum_{x\ge0}a_xc^x$, the coefficients are fixed and nonnegative, and $c>0$ must satisfy $0<A(c)<\infty$. The natural parameter is $\eta=\log c$. Retaining only the nonnegative integers with positive coefficients gives the exact support:
+\begin{align*}
+ J&=\{x\in\mathbb Z_{\ge0}:a_x>0\}\ne\varnothing,\\
+ f_x&=\frac{a_xc^x}{A(c)},\qquad x\in J .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=1.48cm,y=4.33cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (4.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.702) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.2,0.4,0.6} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {0/{16/31},1/{8/31},2/{4/31},3/{2/31},4/{1/31}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{Each successive probability is half the preceding one ($a_0=\cdots=a_4=1$, all other coefficients are zero, and $c=1/2$).}
+\end{figure}
+
+In 1950, Noack represented several discrete distributions by a common class of power series and studied how the series could be used to treat their properties in a unified way\cite{ch03noack1950}. The term ``power series'' refers to the normalizing series $A$. Varying the coefficients reveals the common structure of these count distributions more clearly than memorizing their moment formulas one at a time.
+
+The normalizing constant includes the weights of all support points. Summing only over $x\le y$ gives the distribution function; multiplying each weight by $z^x$ gives the probability generating function. Thus:
+\begin{align*}
+ F(y)&=\frac{1}{A(c)}\sum_{\substack{x\in J\\x\le y}} a_xc^x,\\
+ G(z)&=\frac{1}{A(c)}\sum_{x\in J}a_x(cz)^x\\
+     &=A(cz)/A(c),\\
+ G(1)&=1 .
+\end{align*}
+On the unit circle, $|a_x(cz)^x|=a_xc^x$ implies absolute convergence, so $\varphi(t)=A(ce^{it})/A(c)$ holds for every real $t$. For real exponential weights, the domain is determined by convergence:
+\begin{align*}
+ M(t)&=A(ce^t)/A(c),\qquad t\in\{u:A(ce^u)<\infty\}.
+\end{align*}
+Let $R$ be the radius of convergence of the series. The expression above is finite when $ce^t<R$ and diverges when $ce^t>R$; when $ce^t=R<\infty$, it depends on $A(R)$. If $0<c<R$, then for any $c<c'<R$ we have $x^hc^x=O((c')^x)$, so all moments of positive order are finite. When $c=R$ and normalization is possible, no $t>0$ is admissible. In this case the moment of order $h$ is finite if and only if $\sum_{x\in J}x^ha_xR^x<\infty$.
+
+At an interior point, let $D=c\,d/dc$. Differentiation with respect to $\eta=\log c$ then amounts to applying $D$. The logarithm of the moment generating function gives:
+\begin{align*}
+ C(t)&=\log A(e^{\eta+t})-\log A(e^\eta),\\
+ \kappa_j&=C^{(j)}(0)=D^j\log A(c),\\
+ \mu&=D\log A(c),\qquad v=D^2\log A(c),\\
+ S&=\kappa_3/v^{3/2},\qquad K_4=3+\kappa_4/v^2 .
+\end{align*}
+The last line requires $v>0$. These expressions can also be checked directly using derivatives of the probability generating function at one:
+\begin{align*}
+ \mathbb E X^{\underline j}&=\frac{c^j A^{(j)}(c)}{A(c)},\\
+ v&=\frac{c^2A''(c)+cA'(c)}{A(c)}
+          -\left(\frac{cA'(c)}{A(c)}\right)^2 .
+\end{align*}
+At an admissible finite right endpoint, the left-hand limit of the nonnegative numerator of a factorial moment can be taken term by term. At each order, provided the resulting moment is finite, the corresponding moment characteristics can be recovered using Equation~\eqref{eq:ch03-shape}.
+
+\textbf{Note.} The original website's distribution page states $a_x>0$ and gives $t>0$ for the moment generating function. To include the outgoing edge to the logarithmic series distribution, we must allow $a_0=0$. Only the coefficients on the support need be positive. The criterion for the real transform is convergence at $ce^t$, and all negative $t$ are admissible.
+
+\paragraph{Inference with Known Coefficients}
+In the interior of the convergence domain, the probability mass is $a_x\exp[\eta x-\log A(e^\eta)]$, which belongs to a one-parameter natural exponential family. Up to an additive constant, the log-likelihood for an independent sample is $\ell(\eta)=\eta T-m\log A(e^\eta)$, and $T=\sum_i x_i$ is sufficient. The likelihood ratio for two data sets varies with $\eta$ if and only if their totals differ, so $T$ is also minimal sufficient in the nondegenerate family with an open parameter space.
+\begin{align*}
+\ell'(\eta)&=T-mD\log A(c)=m[\bar x-\mu(c)],\\
+\frac{d\mu}{d\eta}&=D^2\log A(c)=v(c),\\
+\ell''(\eta)&=-m v(c).
+\end{align*}
+When $J$ contains at least two points, the variance is strictly positive, so $\mu(c)=\bar x$ is both the method-of-moments equation and the maximum likelihood equation. If $\bar x$ lies in the open range of the mean function, there is a unique interior solution. If $\bar x=\min J$, the point mass at the lower endpoint is approached only as $c\downarrow0$. If $\bar x$ reaches or exceeds the upper limit of the mean, the likelihood approaches its supremum as the parameter increases. If $R$ is finite, $A(R)<\infty$, and the model includes $R$, the maximum is attained at $R$; otherwise there is only a limiting value. The same rule gives $c\to\infty$ when the support is finite and all observations equal its largest point. For a singleton support, the parameter is not identifiable. If the coefficient sequence itself is unrestricted and unknown, then $(a_x,c)$ and $(a_x h^{-x},hc)$ yield the same probability masses for any $h>0$, so they cannot be estimated separately.
+
+\begin{example*}[An Admissible Endpoint of Convergence]
+Take $a_0=0$ and $a_x=x^{-3}$ ($x\ge1$). The radius of convergence is one and $A(1)$ is finite, so $0<c\le1$. The condition $ce^t\le1$ for the real transform gives $t\le-\log c$. At an interior point the domain contains a neighborhood of zero; at the endpoint it consists only of the nonpositive half-line. At $c=1$:
+\begin{align*}
+ \mu(1)&=\frac{\sum_{x\ge1}x^{-2}}{\sum_{x\ge1}x^{-3}},\\
+ \mathbb E_{c=1}X^2&=\frac{\sum_{x\ge1}x^{-1}}{\sum_{x\ge1}x^{-3}}=\infty .
+\end{align*}
+If $\bar x>\mu(1)$, the interior score $m[\bar x-\mu(c)]$ is always positive, and the likelihood is maximized at the right endpoint, which is included in the model. The normalizing series of the \distref{logarithm}{logarithmic series distribution} diverges at its right endpoint, and the mean tends to infinity as the series parameter approaches that endpoint.
+\end{example*}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{power_series}{\shortstack[c]{Power series\\[-1pt]$\mathrm{PS}(c_{\mathrm{PS}},A)$}}};
+  \node[udrnode] (r0) at (1,1.52) {\distref{logarithm}{\shortstack[c]{Logarithmic series\\[-1pt]$\mathrm{Log}(1-c_{\mathrm{PS}})$}}};
+  \draw[udrout,udrspecial] ([yshift=3mm]c.east) -- (r0.west);
+  \node[udrnode] (r1) at (1,0) {\distref{pascal}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}}};
+  \draw[udrout,udrspecial] (c.east) -- (r1.west);
+  \node[udrnode] (r2) at (1,-1.52) {\distref{poisson}{\shortstack[c]{Poisson\\[-1pt]$\mathrm{Pois}(\lambda)$}}};
+  \draw[udrout,udrspecial] ([yshift=-3mm]c.east) -- (r2.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target Distribution & Type & Conditions, Result, and Proof \\
+\midrule
+1 & \distref{logarithm}{\shortstack[c]{Logarithmic series\\[-1pt]$\mathrm{Log}(1-c_{\mathrm{PS}})$}} & Special case & $a_0=0,\ a_x=1/x$ ($x\ge1$); the series parameter $c_{\mathrm{PS}}=c\in(0,1)$ corresponds to the UDR logarithmic series parameter $1-c_{\mathrm{PS}}$. \edgeref{PowerseriesLogarithm}{Proof} \\
+2 & \distref{pascal}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}} & Special case & For a positive integer $r$, $a_x=\binom{r+x-1}{x}$ and $c_{\mathrm{PS}}=1-p\in(0,1)$ give the Pascal $(r,p)$ distribution after normalization. \edgeref{PowerseriesPascal}{Proof} \\
+3 & \distref{poisson}{\shortstack[c]{Poisson\\[-1pt]$\mathrm{Pois}(\lambda)$}} & Special case & $a_x=1/x!$ and $c_{\mathrm{PS}}=\lambda>0$ give the Poisson distribution with mean $\lambda$ after normalization. \edgeref{PowerseriesPoisson}{Proof} \\
+\bottomrule
+\end{tabularx}
+
+\begin{proposition*}[Outgoing Edge 1: Using the Logarithmic Series]
+\refstepcounter{udredge}\label{edge:PowerseriesLogarithm}
+Let $a_0=0$, $a_x=1/x$ ($x\ge1$), and $0<c<1$. The resulting logarithmic series distribution has UDR parameter $c_{\rm UDR}=1-c$.
+\end{proposition*}
+\begin{proof}
+The geometric series converges uniformly on $[0,c]$, so termwise integration gives the normalizing constant. Write $c_{\rm UDR}=1-c$. Then:
+\begin{align*}
+ A(c)&=\sum_{x=1}^\infty c^x/x\\
+     &=\int_0^c(1-u)^{-1}\,du=-\log(1-c),\\
+ f_x&=\frac{c^x}{x[-\log(1-c)]}\\
+    &=-\frac{(1-c_{\rm UDR})^x}{x\log c_{\rm UDR}},\qquad x=1,2,\ldots .
+\end{align*}
+The constant coefficient is zero, so the support starts at one after reparameterization. Only the coefficients have been chosen; no additional random variable has been introduced.
+\end{proof}
+
+\begin{proposition*}[Outgoing Edge 2: Using the Negative Binomial Series]
+\refstepcounter{udredge}\label{edge:PowerseriesPascal}
+Fix an integer $r\ge1$ and let $a_x=\binom{r+x-1}{x}$, $c=1-p$, and $0<p<1$. This power series distribution is Pascal $(r,p)$.
+\end{proposition*}
+\begin{proof}
+For $|c|<1$, multiply $r$ copies of the geometric series. The coefficient of $c^x$ in the product is the number of ways to write $x$ as a sum of $r$ nonnegative integers. Hence:
+\begin{align*}
+ A(c)&=\left(\sum_{j\ge0}c^j\right)^r\\
+     &=(1-c)^{-r}=p^{-r},\\
+ f_x&=\frac{\binom{r+x-1}{x}(1-p)^x}{p^{-r}}\\
+    &=\binom{r+x-1}{x}p^r(1-p)^x,\qquad x=0,1,\ldots .
+\end{align*}
+This is the probability mass function for the number of failures before the $r$th success in independent Bernoulli trials.
+\end{proof}
+
+\begin{proposition*}[Outgoing Edge 3: Using the Exponential Series]
+\refstepcounter{udredge}\label{edge:PowerseriesPoisson}
+Take $a_x=1/x!$ and $c=\lambda>0$. The power series distribution is Poisson $(\lambda)$.
+\end{proposition*}
+\begin{proof}
+The Taylor series of the exponential function has infinite radius of convergence, so any $\lambda>0$ can serve as the series parameter. Normalizing each term gives:
+\begin{align*}
+ A(c)&=\sum_{x=0}^\infty c^x/x!=e^c,\\
+ f_x&=\frac{c^x}{x!A(c)}\\
+    &=e^{-\lambda}\frac{\lambda^x}{x!},\qquad x=0,1,\ldots .
+\end{align*}
+This is precisely the Poisson probability mass function. The derivation uses only a particular choice of coefficients; it requires neither an assumption of independent trials nor a limiting argument.
+\end{proof}
+
+\clearpage
+\subsection{Logarithmic Series Distribution}
+\label{dist:logarithm}
+In a species survey, a species can be drawn only from among those already recorded. If the relative frequency of species with $x$ recorded individuals is proportional to $\theta^x/x$, this positive count follows a \newterm{ch03logseries}{logarithmic series distribution}{logarithmic series distribution}.
+The usual series parameter $\theta$ and the UDR parameter $c$ are complements: $\theta=1-c$, where $0<c<1$. Write $L=-\log c$. Because only species that have been observed are counted, the first possible value is one, and the probability mass function is:
+\begin{align*}
+ f_x&=\frac{\theta^x}{xL}=-\frac{(1-c)^x}{x\log c},\qquad x=1,2,\ldots .
+\end{align*}
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}[x=0.82cm,y=3.25cm,font=\footnotesize]
+    \draw[->] (-0.65,0) -- (8.85,0) node[right] {$x$};
+    \draw[->] (-0.65,0) -- (-0.65,0.936) node[above] {$\Pr(X=x)$};
+    \foreach \v in {0.2,0.4,0.6,0.8} {
+      \draw (-0.65,\v) -- ++(-2pt,0) node[left] {$\v$};
+    }
+    \foreach \k/\mass in {1/{1/(2*1*ln(2))},2/{1/(4*2*ln(2))},3/{1/(8*3*ln(2))},4/{1/(16*4*ln(2))},5/{1/(32*5*ln(2))},6/{1/(64*6*ln(2))},7/{1/(128*7*ln(2))},8/{1/(256*8*ln(2))}} {
+      \draw[thin] (\k,0) -- (\k,{\mass});
+      \fill (\k,{\mass}) circle[radius=1.45pt];
+      \node[below] at (\k,0) {$\k$};
+    }
+  \end{tikzpicture}
+  \caption{The first eight terms of the logarithmic series distribution. The support begins at one and extends to the right ($c=1/2$, $\theta=1/2$).}
+\end{figure}
+
+In 1943, Fisher, Corbet, and Williams studied the numbers of species and individuals in animal samples, analyzing records of insects including Malayan butterflies. They used $\alpha\theta^x/x$ for the expected number of species observed exactly $x$ times. Normalizing by the expected total number of species observed cancels the constant $\alpha$ and yields the probability mass function in this section\cite{ch03fisher1943}. The word ``logarithmic'' in the name comes from the logarithmic series obtained by summation.
+
+Starting from the geometric series and integrating term by term from $0$ to $\theta$ gives:
+\begin{align*}
+ \sum_{x=1}^\infty\theta^x/x&=\int_0^\theta \frac{du}{1-u}\\
+      &=-\log(1-\theta)=L,\\
+ F(y)&=\frac{1}{L}\sum_{1\le x\le\lfloor y\rfloor}\frac{\theta^x}{x}.
+\end{align*}
+The first equation verifies that the probability masses sum to one. Replacing the argument of the numerator series with $\theta z$ gives:
+\begin{align*}
+ G(z)&=-\log(1-\theta z)/L,\qquad |\theta z|<1,\\
+ M(t)&=G(e^t),\qquad t<-\log\theta,\\
+ \varphi(t)&=G(e^{it}),\qquad t\in\mathbb R .
+\end{align*}
+At $\theta e^t=1$, the series for the real transform is a constant multiple of the harmonic series. To the right of this endpoint, its terms do not tend to zero. On the unit circle, $1-\theta e^{it}$ has strictly positive real part, so the principal logarithm can be used. The moment generating function is finite in a neighborhood of the origin, and all moments of positive order exist. Differentiating for $j\ge1$ gives, successively:
+\begin{align*}
+ G^{(j)}(z)&=\frac{(j-1)!\theta^j}{L(1-\theta z)^j},\\
+ d_j&=\frac{(j-1)!}{L}\left(\frac{\theta}{c}\right)^j,\\
+ \mu&=d_1=\theta/(cL),\\
+ m_2&=d_2+d_1=\theta/(c^2L),\\
+ v&=\theta/(c^2L)-\mu^2 .
+\end{align*}
+Substituting $d_1,\ldots,d_4$ into $S(d)$ and $K_4(d)$ in Equation~\eqref{eq:ch03-shape} gives the skewness and ordinary kurtosis of the logarithmic series distribution.
+
+\textbf{Note.} The original website omits the upper endpoint restriction for the real moment generating function. The logarithmic expression comes from the series and must retain the condition $\theta e^t<1$. The support must likewise retain $x\ge1$, since the formula is undefined at zero.
+
+\paragraph{Estimating the Parameter from Recorded Species}
+Suppose the data can be treated as $m$ independent and identically distributed logarithmic series counts. With $\eta=\log\theta<0$, the log-likelihood is:
+\begin{align*}
+\ell(\eta)&=\eta\sum_i x_i-m\log[-\log(1-e^\eta)]-\sum_i\log x_i .
+\end{align*}
+This is a regular one-parameter natural exponential family with minimal sufficient statistic $T=\sum_i x_i$. The score formula for the power series family gives:
+\begin{align*}
+ \ell'(\eta)&=m(\bar x-\mu),\\
+ \ell''(\eta)&=-m v<0 .
+\end{align*}
+Thus the method of moments and maximum likelihood both require solving the same equation:
+\begin{align*}
+ \bar x&=\frac{\theta}{(1-\theta)[-\log(1-\theta)]}.
+\end{align*}
+The right-hand side is strictly increasing, tends to one as $\theta\downarrow0$, and tends to infinity as $\theta\uparrow1$. When $\bar x>1$, bisection on $(0,1)$ gives the unique root. To report the estimate in the UDR parameterization, take $\hat c=1-\hat\theta$. If all observations equal one, the likelihood supremum corresponds to the point mass obtained as $\theta\downarrow0$, and no maximum is attained in the open parameter space.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[x=5cm,y=1cm,
+  udrnode/.append style={text width=2.8cm,minimum height=1cm,font=\footnotesize}]
+  \hypersetup{hidelinks}
+  \node[udrcenter] (c) at (0,0) {\distref{logarithm}{\shortstack[c]{Logarithmic series\\[-1pt]$\mathrm{Log}(1-c_{\mathrm{PS}})$}}};
+  \node[udrnode] (l0) at (-1,0) {\distref{power_series}{\shortstack[c]{Power series\\[-1pt]$\mathrm{PS}(c_{\mathrm{PS}},A)$}}};
+  \draw[udrin,udrspecial] (l0.east) -- (c.west);
+\end{scope}
+\end{udrgraph}
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Incoming Edges}\par\nobreak
+\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source Distribution & Type & Conditions, Result, and Proof \\
+\midrule
+1 & \distref{power_series}{\shortstack[c]{Power series\\[-1pt]$\mathrm{PS}(c_{\mathrm{PS}},A)$}} & Special case & $a_0=0,\ a_x=1/x$ ($x\ge1$); the series parameter $c_{\mathrm{PS}}=c\in(0,1)$ corresponds to the UDR logarithmic series parameter $1-c_{\mathrm{PS}}$. \edgeref{PowerseriesLogarithm}{Proof} \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\subsection{Connections Across Families and How to Distinguish Count Mechanisms}
+
+Let $X$ be the number of red draws in eight trials, with marginal probability $1/2$ of drawing red on each trial. To predict $X$, we also need to know how drawing red on one trial affects the chance of drawing red on another. When drawing without replacement from an urn containing ten red balls and ten white balls, a red draw reduces the probability of red on the next draw to $9/19$. With replacement alone, the probability remains $1/2$. If the ball is replaced and another of the same color is added, the probability increases to $11/21$.
+
+Let $I_j$ indicate a red draw on trial $j$. In all three experiments, the indicators are exchangeable. Let $u=\Pr(I_2=1\mid I_1=1)$. Then:
+\begin{align*}
+ \operatorname{Cov}(I_1,I_2)&=\tfrac12 u-\tfrac14,\\
+ \mathbb EX&=8\mathbb EI_1=4,\\
+ \operatorname{Var}X&=8\operatorname{Var} I_1+8\cdot7\operatorname{Cov}(I_1,I_2)\\
+ &=2+28(u-1/2).
+\end{align*}
+Thus the three variances, in order, are:
+\begin{align*}
+ v_{\text{without replacement}}&=2\cdot12/19,\\
+ v_{\text{replacement only}}&=2,\\
+ v_{\text{one ball added}}&=2\cdot28/21 .
+\end{align*}
+To obtain the same count distribution as in the experiment with an added ball, we can instead draw $P\sim\mathrm{Beta}(10,10)$ at the start of each group and then perform eight independent trials conditional on $P$. For a specified sequence containing $x$ red draws, the probabilities assigned by the two mechanisms are:
+\begin{align*}
+ w_{\text{ball addition}}&=\frac{10^{\overline x}10^{\overline{8-x}}}{20^{\overline8}},\\
+ w_{\text{mixture}}&=\frac{B(10+x,18-x)}{B(10,10)}=w_{\text{ball addition}} .
+\end{align*}
+Thus even if the full color sequence is recorded for each group, those data alone cannot distinguish ball addition from a shared probability within each group.
+
+For unbounded counts, which parameter is mixed also determines how heavy the tail is. Randomizing the intensity and randomizing the success probability in trials governed by a stopping rule produce different limits for the ratios of successive probability masses:
+\begin{align*}
+ \frac{f_{x+1}^{\text{gamma-Poisson}}}{f_x^{\text{gamma-Poisson}}}
+   &=q\frac{x+\beta}{x+1}\longrightarrow q<1,\\
+ \frac{f_{x+1}^{\text{beta-Pascal}}}{f_x^{\text{beta-Pascal}}}
+   &=\frac{(r+x)(b+x)}{(x+1)(a+b+r+x)}\longrightarrow1 .
+\end{align*}
+The former has an exponentially decaying tail, whereas the probability mass of the latter is of order $x^{-a-1}$. In a power series family with fixed coefficients, changing $c$ adjusts the weight of count $x$ only through $c^x$. In an independent sample, the product of these factors is $c^{\sum_i x_i}$, so the total count retains all the likelihood information about $c$.
+
+\Needspace{.92\linewidth}
+\refstepcounter{figure}\label{fig:ch03-synthesis}
+\noindent\textbf{Figure~\thefigure\quad Reading Parameter Conditions from Count Mechanisms}\par\nobreak
+The two dashed lines in the upper half show the binomial limits for two types of sampling without replacement when $n$ is fixed. The dotted lines mark special cases such as adding no balls or having an integer shape parameter. In the lower half, three normalizing series yield three count distributions. In both halves, the dash-dotted lines indicate the parameter distributions used for mixing.
+\begin{udrgraph}
+\begin{scope}[
+  box/.style={rounded corners=2pt,draw,align=center,minimum width=2.7cm,
+    minimum height=1cm,font=\footnotesize},
+  op/.style={midway,fill=white,inner sep=1.5pt,font=\scriptsize}]
+  \hypersetup{hidelinks}
+  \node[box,fill=blue!6] (hypergeometric) at (0,8.55) {\distref{hypergeometric}{\shortstack[c]{Hypergeometric\\[-1pt]$\mathrm{HG}(K,n,N)$}}};
+  \node[box] (binomial) at (5.5,8.55) {\distref{binomial}{\shortstack[c]{Binomial\\[-1pt]$\mathrm{Bin}(n,p)$}}};
+  \node[box,fill=blue!6] (beta_binomial) at (11,8.55) {\distref{beta_binomial}{\shortstack[c]{Beta-binomial\\[-1pt]$\mathrm{BB}(n,a,b)$}}};
+  \node[box,fill=blue!6] (polya) at (0,5.85) {\distref{polya}{\shortstack[c]{P\'olya urn\\[-1pt]$\mathrm{Polya}(n,p,\delta)$}}};
+  \node[box,fill=blue!6] (negative_hypergeometric) at (5.5,5.85) {\distref{negative_hypergeometric}{\shortstack[c]{Negative hypergeometric\\[-1pt]$\mathrm{NH}(r,n,s)$}}};
+  \node[box] (rectangular) at (11,5.85) {\distref{rectangular}{\shortstack[c]{Rectangular\\[-1pt]$\mathrm{Rect}(n)$}}};
+  \node[box,fill=blue!6] (power_series) at (0,2.7) {\distref{power_series}{\shortstack[c]{Power series\\[-1pt]$\mathrm{PS}(c_{\mathrm{PS}},A)$}}};
+  \node[box] (poisson) at (5.5,2.7) {\distref{poisson}{\shortstack[c]{Poisson\\[-1pt]$\mathrm{Pois}(\lambda)$}}};
+  \node[box,fill=blue!6] (gamma_poisson) at (11,2.7) {\distref{gamma_poisson}{\shortstack[c]{Gamma-Poisson\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}}};
+  \node[box,fill=blue!6] (logarithm) at (0,0) {\distref{logarithm}{\shortstack[c]{Logarithmic series\\[-1pt]$\mathrm{Log}(1-c_{\mathrm{PS}})$}}};
+  \node[box] (pascal) at (5.5,0) {\distref{pascal}{\shortstack[c]{Pascal\\[-1pt]$\mathrm{Pascal}(r,p)$}}};
+  \node[box,fill=blue!6] (beta_pascal) at (11,0) {\distref{beta_pascal}{\shortstack[c]{Beta-Pascal\\[-1pt]$\mathrm{BP}(r,a,b)$}}};
+
+  \draw[udrout,udrlimit] (hypergeometric.east) -- node[op,above] {\shortstack{Fixed $n$, $N\to\infty$\\$K/N\to p$}} (binomial.west);
+  \draw[udrout,udrspecial] (beta_binomial) -- node[op] {$a=r,\ b=s-r$} (negative_hypergeometric);
+  \draw[udrout,udrspecial] (beta_binomial.south) -- node[op] {$a=b=1$} (rectangular.north);
+  \draw[udrout,udrspecial] (gamma_poisson) -- node[op] {\shortstack{$\beta=r$\\$p=1/(1+\alpha)$}} (pascal);
+  \draw[udrout,udrlimit] (negative_hypergeometric.north) -- node[op] {\shortstack{Fixed $n$, $s\to\infty$\\$r/s\to p$}} (binomial.south);
+  \draw[udrout,udrspecial] (polya) -- node[op] {$\delta=0$} (binomial);
+  \draw[udrout,udrspecial] (power_series.south) -- node[op] {$-\log(1-c_{\mathrm{PS}})$} (logarithm.north);
+  \draw[udrout,udrspecial] (power_series) -- node[op] {\shortstack{$(1-c_{\mathrm{PS}})^{-r}$\\$p=1-c_{\mathrm{PS}}$}} (pascal);
+  \draw[udrout,udrspecial] (power_series.east) -- node[op,above] {\shortstack{$e^{c_{\mathrm{PS}}}$\\$\lambda=c_{\mathrm{PS}}$}} (poisson.west);
+  \draw[udrin,udrbayes] (binomial.east) -- node[op,above] {$P\sim\mathrm{Beta}(a,b)$} (beta_binomial.west);
+  \draw[udrin,udrbayes] (pascal.east) -- node[op,above] {Beta mixing} (beta_pascal.west);
+  \draw[udrin,udrbayes] (poisson.east) -- node[op,above] {Gamma mixing} (gamma_poisson.west);
+\end{scope}
+\end{udrgraph}

@@ -6,7 +6,7 @@
 
 **一元概率分布及其关系网络教程**
 
-Fourth Edition · Full-Vector Textbook & Reference Handbook (615 pages · 76 distributions · 124 directed relationships · 77 property badges)
+Fourth Edition · Full-Vector Bilingual Textbook & Reference Handbook (English 687 pp · Simplified Chinese 615 pp · 76 distributions · 124 directed relationships · 77 property badges)
 
 [**Interactive Web Atlas (English)**](https://nbt0.github.io/udr-textbook-cn-/en/) · [**中文版图谱**](https://nbt0.github.io/udr-textbook-cn-/) · [**Download Full PDF (Releases)**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**Download Offline Web Bundle**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**Bilingual Glossary**](GLOSSARY.md)
 
@@ -26,13 +26,13 @@ Fourth Edition · Full-Vector Textbook & Reference Handbook (615 pages · 76 dis
 Built around Lawrence M. Leemis and Jacquelyn T. McQueston's *Univariate Distribution Relationships* (UDR) chart, this project reorganizes the system along the **Central Limit Theorem (CLT)** into 13 progressive chapters and 3 quick-reference appendices. It is designed both as a readable textbook and as a day-to-day lookup handbook, strictly open-source, free, and non-commercial.
 
 - **Complete coverage**: 76 univariate probability distributions, 124 directed relationships (transformations, special cases, limiting cases, and Bayesian mixtures), and 77 property badges.
-- **Pure-vector PDF**: 615 pages with no raster figures. Chapters 2–13 each open with a full-color vector relationship map whose numbered badges jump directly to the matching proofs.
+- **Pure-vector PDF**: 687 pages in English and 615 pages in Simplified Chinese, with no raster figures. Chapters 2–13 each open with a full-color vector relationship map whose numbered badges jump directly to the matching proofs.
 - **Standalone sections & two-way derivations**: Every distribution starts on a new page with a PDF/PMF plot, historical background, step-by-step derivations, a local relationship diagram, and clickable incoming/outgoing edge tables.
 - **Three reference appendices**: Appendix A (summary table of core formulas and moments for all 76 distributions), Appendix B (two-way index of all 124 edges plus shortest paths between any two distributions), and Appendix C (summary of the 10 property-badge classes and supplementary proofs).
 - **Bilingual glossary & index**: 118 core terms registered via `\newterm`, mapped 1:1 to [GLOSSARY.md](GLOSSARY.md), with a clickable page index at the end of the book.
 - **Companion interactive atlas**: Browse live on GitHub Pages in [English](https://nbt0.github.io/udr-textbook-cn-/en/) or [Simplified Chinese](https://nbt0.github.io/udr-textbook-cn-/) (with an in-page `EN / 中文` switcher that preserves the current distribution or edge), with all 124 edge derivations, all 76 distribution notes, and live parameter sliders.
 
-*Language note: The interactive web atlas is now available in full **English** (UI, all 76 distribution notes, and all 124 edge derivations) alongside Simplified Chinese. The `v1.0.0` Release PDF and offline ZIP remain in Simplified Chinese; the English textbook PDF is in progress (Chapters 2–13, front matter, and Appendix B translated; Chapter 1, Appendices A and C, and the full PDF build remain — see [Roadmap](#roadmap)).*
+*Language note: Both the interactive web atlas and the full 687-page English PDF (with `manuscript-en/` XeLaTeX source) are now available in `v1.1.0`, alongside the unchanged 615-page Simplified Chinese PDF from `v1.0.0` and updated bilingual offline ZIP bundles. The stray "third edition" wording in Chapter 1 (PDF p. 24 in the Chinese edition) is fixed in the English PDF and remains a minor erratum in the Chinese PDF.*
 
 </td>
 </tr>
@@ -56,7 +56,7 @@ The diagram below corresponds to **Figure 1.2** in Chapter 1, redrawn as pure ve
 
 Live site: **[English](https://nbt0.github.io/udr-textbook-cn-/en/)** (<https://nbt0.github.io/udr-textbook-cn-/en/>) · **[简体中文](https://nbt0.github.io/udr-textbook-cn-/)**
 
-The web atlas focuses on **connections and lookup** rather than acting as a passive dictionary. It supports light/dark themes and an animated pulse / static toggle (respecting the system `prefers-reduced-motion` setting). The `v1.0.0` offline archive `UDR_Interactive_Atlas_v4_Offline.zip` (~548 KB, Simplified Chinese) contains only two self-contained plaintext HTML files (`index.html` and `relation.html`, with all CSS and JS inlined). Unzip and double-click to run offline; when online, KaTeX loads automatically for sharp formula rendering.
+The web atlas focuses on **connections and lookup** rather than acting as a passive dictionary. It supports light/dark themes and an animated pulse / static toggle (respecting the system `prefers-reduced-motion` setting). Two standalone offline archives are provided in `v1.1.0`: `UDR_Interactive_Atlas_v4_EN_Offline.zip` (~566 KB, English) and `UDR_Interactive_Atlas_v4_Offline.zip` (~556 KB, Simplified Chinese). Each archive contains only two self-contained plaintext HTML files (`index.html` and `relation.html`, with all CSS and JS inlined). Unzip and double-click `index.html` to run offline; to enable the in-page `EN / 中文` switcher offline, unzip the English archive into an `en/` subfolder inside the Chinese directory. When online, KaTeX loads automatically for sharp formula rendering.
 
 ### 1. Global Interactive Relationship Map
 
@@ -134,12 +134,17 @@ Large compiled binaries (the full PDF and offline web archive) are distributed t
 
 ```text
 .
-├── manuscript/                          # Full XeLaTeX source (ready to clone and build)
+├── manuscript/                          # Full Chinese XeLaTeX source (ready to clone and build)
 │   ├── main.tex                         # Entry point (preamble, metadata, chapter order)
 │   ├── mathtranslations-translation-template.cls  # Upstream template (unmodified)
 │   ├── references.bib                   # BibLaTeX bibliography (102 entries)
 │   ├── chapters/                        # Front matter, Chapters 1–13, Appendices A–C
 │   └── graphics/                        # Vector cover PDF, template logo, and figures
+├── manuscript-en/                       # Full English XeLaTeX source (article class, no ctex/xeCJK)
+│   ├── main.tex                         # Entry point (preamble, metadata, chapter order)
+│   ├── references.bib                   # BibLaTeX bibliography (102 entries)
+│   ├── chapters/                        # Front matter, Chapters 1–13, Appendices A–C (17 .tex files)
+│   └── graphics/                        # English S1 cover PDF and Chapter 1 vector figure sources/PDFs
 ├── docs/                                # GitHub Pages root (self-contained HTML)
 │   ├── index.html                       # Interactive master atlas & lab (Chinese)
 │   ├── relation.html                    # Derivation detail & local network (Chinese)
@@ -179,7 +184,7 @@ LC_ALL=C xelatex -interaction=nonstopmode -output-directory=generated main.tex
 
 The output is written to `manuscript/generated/main.pdf`. Because the book contains extensive pure-vector TikZ diagrams, a full three-pass build takes roughly 20–30 minutes on a typical laptop CPU. When editing a single chapter, write a directive such as `\includeonly{chapters/ch08_normal_sampling}` into `generated/only.tex` for a fast partial rebuild. *(Note: several chapter filenames in `manuscript/chapters/` retain their earlier numbering; the actual reading order is defined by the `\include` sequence in `main.tex`.)*
 
-### Verification Record (`v1.0.0`, Fourth Edition)
+### Verification Record (`v1.0.0`, Chinese Fourth Edition)
 
 - Strict audit (`audit_latex.py --strict`): `0` errors, `0` warnings
 - Build log (`main.log`): `0` warnings, `0` `Overfull \hbox`, `0` missing characters
@@ -187,22 +192,45 @@ The output is written to `manuscript/generated/main.pdf`. Because the book conta
 - Glossary alignment: `GLOSSARY.md` covers all `118 / 118` `\newterm` entries
 - Web export: `124 / 124` edge derivations and `76 / 76` distribution entries exported cleanly with zero leaked raw TeX macros
 
+### Requirements & Build Commands (English Fourth Edition)
+
+- TeX Live or TinyTeX with `xelatex`, `biber`, `fontspec`, `biblatex`, `tikz`, `tikz-cd`, `tabularx`, `adjustbox`, and `needspace` (standard `article` class; `ctex` and `xeCJK` are not required)
+- Font: `CMUSerif` (Computer Modern Unicode)
+
+```bash
+cd manuscript-en
+mkdir -p generated/chapters
+: > generated/only.tex
+
+LC_ALL=C xelatex -interaction=nonstopmode -output-directory=generated main.tex
+biber --output-directory=generated generated/main
+LC_ALL=C xelatex -interaction=nonstopmode -output-directory=generated main.tex
+LC_ALL=C xelatex -interaction=nonstopmode -output-directory=generated main.tex
+```
+
+The output is written to `manuscript-en/generated/main.pdf`, and single-chapter partial builds work via `generated/only.tex` in the same way as the Chinese edition.
+
+### Verification Record (`v1.1.0`, English Fourth Edition)
+
+- Output size & structure: `687` pages (`5,187,413` B), `17/17 PASS` unit validation, `118/118` `\newterm` glossary alignment
+- Strict audit (`audit_latex.py --strict`): `0` errors, `0` warnings
+- Build log (`main.log`): `0` errors, `0` warnings, `0` missing characters, `0` `Overfull \hbox`, `0` `Overfull \vbox`
+- Embedded fonts & navigation: `64` embedded subset fonts (`0` Fandol), `68,547` GoTo links, `138` bookmarks
+
 ---
 
 ## Roadmap
 
-This first release was put online shortly after finishing the Chinese fourth edition, and there is still plenty of room to polish it. Planned next steps include:
-
-- **Maintenance (`v1.0.1`)**: fix minor leftover details (such as a stray "third edition" reference on PDF p. 24 in Chapter 1) along with any early reader-reported typos.
-- **Bilingual / English web atlas (live)**: shipped the full English interactive atlas at `/en/` with a query-preserving `EN / 中文` switcher, covering all 124 edge derivations and 76 distribution notes (English offline bundle queued for the next Release).
-- **English textbook (`manuscript-en/`, in progress)**: Chapters 2–13, front matter, Appendix B, and the English-only vector cover are translated; remaining work covers Chapter 1, Appendices A and C, and the full XeLaTeX PDF build.
+- **Chinese maintenance (`v1.0.x`)**: fix minor leftover details (such as the stray "third edition" reference on PDF p. 24 in Chapter 1, already corrected in the English edition) along with any reader-reported typos.
+- **Bilingual / English web atlas (shipped in `v1.1.0`)**: full English and Simplified Chinese interactive atlas on GitHub Pages with a query-preserving `EN / 中文` switcher, covering all 124 edge derivations and 76 distribution notes, plus both standalone offline ZIP bundles.
+- **English textbook (`manuscript-en/`, shipped in `v1.1.0`)**: complete 687-page full-vector English PDF and standalone XeLaTeX source covering front matter, Chapters 1–13, and Appendices A–C.
 - **Community errata**: review and fold in corrections submitted via Issues and Pull Requests.
 
 ---
 
 ## Errata & Contributing
 
-Bug reports and pull requests are very welcome. Whether you spot a typo, a proof slip, an ambiguous parameter convention, a typesetting quirk, or a frontend issue, please open an **Issue** (including the PDF or printed page number, chapter/section number, and a screenshot if helpful) or submit a **Pull Request** directly against `manuscript/chapters/`. Help and suggestions for the upcoming English edition are equally welcome.
+Bug reports and pull requests are very welcome. Whether you spot a typo, a proof slip, an ambiguous parameter convention, a typesetting quirk, or a frontend issue, please open an **Issue** (including the PDF or printed page number, chapter/section number, and a screenshot if helpful) or submit a **Pull Request** directly against `manuscript/chapters/` or `manuscript-en/chapters/`.
 
 ---
 

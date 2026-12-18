@@ -1,0 +1,1395 @@
+\section{The Exponential Distribution Hub, Memorylessness, and the Phase-Type and Laplace Families}
+\label{ch:ch06_exponential_phase}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      core/.style={draw=blue!72!black, line width=1.1pt, fill=blue!8},
+      ext/.style={draw=black!62, line width=.8pt, fill=black!4},
+      box/.style={minimum width=3.48cm, minimum height=1.14cm, inner sep=0pt,
+        outer sep=0pt, rounded corners=2pt, font=\footnotesize, align=center},
+      outbound/.style={draw=blue!76!black, line width=.9pt, -{Stealth[length=2mm]}},
+      inbound/.style={draw=black!58, line width=.75pt, -{Stealth[length=1.8mm]}},
+      btag/.style={solid, draw=blue!65!black, fill=white, rounded corners=1.6pt,
+        minimum width=.86cm, minimum height=.36cm, inner sep=1.2pt,
+        font=\scriptsize\bfseries, text=blue!72!black},
+      gtag/.style={solid, draw=black!48, fill=white, rounded corners=1.6pt,
+        minimum width=.54cm, minimum height=.36cm, inner sep=1.2pt,
+        font=\scriptsize, text=black!75}]
+      \hypersetup{hidelinks}
+      \setlength{\XeTeXLinkMargin}{0pt}
+      \newcommand{\atlaslinkbox}[1]{%
+        \XeTeXLinkBox{\parbox[c][\pgfkeysvalueof{/pgf/minimum height}][c]%
+          {\pgfkeysvalueof{/pgf/minimum width}}{\centering#1}}}
+      \node[core,box,minimum width=4.6cm,minimum height=2.7cm,font=\small] (exponential) at (0,0)
+        {\distref{exponential}{\atlaslinkbox{\shortstack[c]{\textbf{Exponential}\\[2pt]$\mathrm{Exp}(\alpha)$\\[2pt]{\scriptsize[F M S V]}}}}};
+      \node[core,box,minimum height=1.66cm] (erlang) at (2.15,5.4)
+        {\distref{erlang}{\atlaslinkbox{\shortstack[c]{\textbf{Erlang}\\[-1pt]$\mathrm{Erlang}(\alpha,k)$~{\scriptsize[S]}}}}};
+      \node[core,box] (laplace) at (0,-4.8)
+        {\distref{laplace}{\atlaslinkbox{\shortstack[c]{\textbf{Laplace}\\[-1pt]$\mathrm{Lap}(a,b)$~{\scriptsize[V]}}}}};
+      \node[core,box] (hypoexponential) at (7.05,5.4)
+        {\distref{hypoexponential}{\atlaslinkbox{\shortstack[c]{\textbf{Hypoexponential}\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$~{\scriptsize[C]}}}}};
+      \node[core,box] (hyperexponential) at (7.05,2.6)
+        {\distref{hyperexponential}{\atlaslinkbox{\shortstack[c]{\textbf{Hyperexponential}\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}}}};
+      \node[core,box] (error) at (0,-7.2)
+        {\distref{error}{\atlaslinkbox{\shortstack[c]{\textbf{Generalized error}\\[-1pt]$\mathrm{Error}(a,b,c)$~{\scriptsize[S]}}}}};
+      \node[ext,box] (standarduniform) at (-7.05,5.4)
+        {\distref{standard_uniform}{\atlaslinkbox{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}}}};
+      \node[ext,box] (pareto) at (-7.05,2.6)
+        {\distref{pareto}{\atlaslinkbox{\shortstack[c]{Pareto\\[-1pt]$\mathrm{Par}(\lambda,\kappa)$}}}};
+      \node[ext,box] (muth) at (-7.05,0)
+        {\distref{muth}{\atlaslinkbox{\shortstack[c]{Muth\\[-1pt]$\mathrm{Muth}(\kappa)$}}}};
+      \node[ext,box] (logisticexponential) at (-7.05,-2.4)
+        {\distref{logistic_exponential}{\atlaslinkbox{\shortstack[c]{Logistic--exponential\\[-1pt]$\mathrm{LE}(\alpha,\beta)$}}}};
+      \node[ext,box] (idb) at (-7.05,-4.8)
+        {\distref{idb}{\atlaslinkbox{\shortstack[c]{IDB\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}}}};
+      \node[ext,box,minimum height=1.66cm] (chisquare) at (-2.95,5.4)
+        {\distref{chi_square}{\atlaslinkbox{\shortstack[c]{Chi-square\\[-1pt]$\chi^2_\nu$}}}};
+      \node[ext,box] (gamma) at (2.15,7.9)
+        {\distref{gamma}{\atlaslinkbox{\shortstack[c]{Gamma\\[-1pt]$\mathrm{Gamma}(\alpha,\beta)$}}}};
+      \node[ext,box] (rayleigh) at (7.05,0)
+        {\distref{rayleigh}{\atlaslinkbox{\shortstack[c]{Rayleigh\\[-1pt]$\mathrm{Ray}(\alpha)$}}}};
+      \node[ext,box] (weibull) at (7.05,-2.4)
+        {\distref{weibull}{\atlaslinkbox{\shortstack[c]{Weibull\\[-1pt]$\mathrm{Wei}(\alpha,\beta)$}}}};
+      \node[ext,box] (f) at (7.05,-4.8)
+        {\distref{f}{\atlaslinkbox{\shortstack[c]{$F$\\[-1pt]$F_{\nu_1,\nu_2}$}}}};
+
+      \draw[outbound, solid] ([xshift=-1.06cm]exponential.north) -- (chisquare.south)
+        node[btag,pos=.53] {\edgeref{ExponentialChisquareB}{4.1-1}};
+      \draw[outbound, densely dotted] ([xshift=-.12cm]exponential.north) -- ([xshift=1.14cm]chisquare.south)
+        node[btag,pos=.53] {\edgeref{ExponentialChisquareT}{4.1-2}};
+      \draw[outbound, solid] ([xshift=1.35cm]exponential.north) -- ([xshift=.65cm]erlang.south)
+        node[btag,pos=.5] {\edgeref{ExponentialErlang}{4.1-3}};
+      \draw[outbound, solid] ([xshift=1.23cm]exponential.south) -- ([xshift=-.55cm]f.north)
+        node[btag,pos=.5] {\edgeref{ExponentialF}{4.1-4}};
+      \draw[outbound, solid] ([yshift=.56cm]exponential.east) -- ([yshift=-.38cm]hyperexponential.west)
+        node[btag,pos=.46] {\edgeref{ExponentialHyperexponential}{4.1-5}};
+      \draw[outbound, solid] ([xshift=2.02cm]exponential.north) -- ([xshift=-.72cm]hypoexponential.south)
+        node[btag,pos=.5] {\edgeref{ExponentialHypoexponential}{4.1-6}};
+      \draw[outbound, solid] ([xshift=-.62cm]exponential.south) -- ([xshift=-.62cm]laplace.north)
+        node[btag,pos=.5] {\edgeref{ExponentialLaplace}{4.1-7}};
+      \draw[outbound, solid] ([yshift=-.38cm]exponential.east) -- ([yshift=-.3cm]rayleigh.west)
+        node[btag,pos=.5] {\edgeref{ExponentialRayleigh}{4.1-8}};
+      \draw[outbound, solid] ([xshift=2.02cm]exponential.south) -- ([yshift=-.3cm]weibull.west)
+        node[btag,pos=.68] {\edgeref{ExponentialWeibull}{4.1-9}};
+      \draw[outbound, solid] ([yshift=.55cm]erlang.west) -- ([yshift=.55cm]chisquare.east)
+        node[btag,pos=.46] {\edgeref{ErlangChisquareB}{4.2-1}};
+      \draw[outbound, densely dotted] (erlang.west) -- (chisquare.east)
+        node[btag,pos=.46] {\edgeref{ErlangChisquareT}{4.2-2}};
+      \draw[outbound, densely dotted] ([xshift=-.65cm]erlang.south) -- ([xshift=.59cm]exponential.north)
+        node[btag,pos=.5] {\edgeref{ErlangExponential}{4.2-3}};
+      \draw[outbound, densely dotted] ([xshift=-.62cm]laplace.south) -- ([xshift=-.62cm]error.north)
+        node[btag,pos=.5] {\edgeref{LaplaceError}{4.3-1}};
+      \draw[outbound, solid] ([xshift=.62cm]laplace.north) -- ([xshift=.62cm]exponential.south)
+        node[btag,pos=.5] {\edgeref{LaplaceExponential}{4.3-2}};
+      \draw[outbound, dashed] (hypoexponential.west) -- (erlang.east)
+        node[btag,pos=.46] {\edgeref{HypoexponentialErlang}{4.4-1}};
+      \draw[outbound, densely dotted] ([yshift=.38cm]hyperexponential.west) -- ([yshift=1.17cm]exponential.east)
+        node[btag,pos=.46] {\edgeref{HyperexponentialExponential}{4.5-1}};
+      \draw[outbound, densely dotted] ([xshift=.62cm]error.north) -- ([xshift=.62cm]laplace.south)
+        node[btag,pos=.5] {\edgeref{ErrorLaplace}{4.6-1}};
+      \draw[inbound, densely dotted] ([xshift=-1.14cm]chisquare.south) -- ([xshift=-2cm]exponential.north)
+        node[gtag,pos=.47] {\edgeref{ChisquareExponential}{I1}};
+      \draw[inbound, densely dotted] ([xshift=.55cm]idb.north) -- ([xshift=-1.72cm]exponential.south)
+        node[gtag,pos=.5] {\edgeref{IDBExponential}{I2}};
+      \draw[inbound, densely dotted] (logisticexponential.east) -- ([yshift=-1.06cm]exponential.west)
+        node[gtag,pos=.5] {\edgeref{LogisticexponentialExponential}{I3}};
+      \draw[inbound, dashed] (muth.east) -- ([yshift=-.44cm]exponential.west)
+        node[gtag,pos=.5] {\edgeref{MuthExponential}{I4}};
+      \draw[inbound, solid] (pareto.east) -- ([yshift=.07cm]exponential.west)
+        node[gtag,pos=.5] {\edgeref{ParetoExponential}{I5}};
+      \draw[inbound, solid] ([yshift=.3cm]rayleigh.west) -- ([yshift=.18cm]exponential.east)
+        node[gtag,pos=.5] {\edgeref{RayleighExponential}{I6}};
+      \draw[inbound, solid] ([xshift=1.12cm]standarduniform.south) -- ([yshift=1.12cm]exponential.west)
+        node[gtag,pos=.44] {\edgeref{StandarduniformExponentialB}{I7}};
+      \draw[inbound, dashed] ([xshift=.12cm]standarduniform.south) -- ([yshift=.62cm]exponential.west)
+        node[gtag,pos=.52] {\edgeref{StandarduniformExponentialT}{I8}};
+      \draw[inbound, densely dotted] ([yshift=.3cm]weibull.west) -- ([yshift=-1.02cm]exponential.east)
+        node[gtag,pos=.64] {\edgeref{WeibullExponential}{I9}};
+      \draw[inbound, densely dotted] ([yshift=-.55cm]chisquare.east) -- ([yshift=-.55cm]erlang.west)
+        node[gtag,pos=.46] {\edgeref{ChisquareErlang}{I10}};
+      \draw[inbound, densely dotted] (gamma.south) -- (erlang.north)
+        node[gtag,pos=.45] {\edgeref{GammaErlang}{I11}};
+
+      \begin{scope}[font=\footnotesize]
+        \draw[rounded corners=2pt,fill=black!2,draw=black!30] (-8.8,-9.78) rectangle (8.8,-8.16);
+        \node[core,rounded corners=2pt] at (-6,-8.60) {This chapter};
+        \node[ext,rounded corners=2pt] at (-2,-8.60) {Other chapter};
+        \draw[outbound,solid] (.45,-8.60) -- (2.25,-8.60) node[btag,pos=.45] {4.x-k};
+        \node[right] at (2.3,-8.60) {Outgoing};
+        \draw[inbound,solid] (4.45,-8.60) -- (6.25,-8.60) node[gtag,pos=.45] {I\,k};
+        \node[right] at (6.3,-8.60) {Incoming};
+        \foreach \xx/\pattern/\words in {-7.5/solid/Transformation,-3.1/densely dotted/Special case,
+            .9/dashed/Limiting,4.9/dash dot/Bayesian}{
+          \draw[black!78,line width=.9pt,\pattern,-{Stealth[length=1.8mm]}]
+            (\xx,-9.35) -- ++(1.24,0) node[right] {\words};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{Chapter~4 relationship map for the exponential distribution. A blue label \texttt{4.x-k} identifies row~$k$ of the direct outgoing edge table in Section~\texttt{4.x}; gray labels link to proofs of incoming edges from other chapters.}
+  \label{fig:ch06-map}
+\end{figure}
+
+\clearpage
+\subsection{Exponential Distribution}
+\label{dist:exponential}
+Consider two functioning components: one has just been put into service, and the other has been operating for an hour. Are they equally likely to fail in the next ten minutes? The \newterm{ch06exp}{exponential distribution}{exponential distribution} is a continuous model in which the remaining lifetime does not depend on the elapsed operating time. We parameterize $\operatorname{Exp}(\alpha)$ by the mean waiting time.
+The UDR scale $\alpha>0$ is measured in units of time; in events per unit time, the rate is $\lambda=1/\alpha$. The support is $[0,\infty)$, and the density is:
+\begin{align*}
+ f(x)&=\begin{cases}\alpha^{-1}e^{-x/\alpha}=\lambda e^{-\lambda x},&x>0,\\0,&x\le0.\end{cases}
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.600cm,y=2.45cm,font=\footnotesize]
+  \draw[->] (-0.187,0) -- (5.188,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.13) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \k in {1,2,3,4,5} \draw (\k,0) -- ++(0,-1.8pt) node[below] {$\k$};
+  \foreach \h in {0.5,1} \draw (0,\h) -- ++(-1.8pt,0) node[left] {$\h$};
+  \draw[semithick] plot[domain=0:5,samples=101,smooth] (\x,{exp(-\x)});
+  \draw[fill=white] (0,1) circle[radius=1.2pt];
+  \fill (0,0) circle[radius=1pt];
+\end{tikzpicture}
+\caption{Exponential waiting time with mean one. Here $\alpha=\lambda=1$, and the density decreases from its right-hand limit of $1$.}
+\end{figure}
+
+In Figure~\ref{fig:ch06-map}, the exponential distribution has twelve direct incoming edges and nine direct outgoing edges. Solid lines denote transformations, dotted lines denote special cases, and dashed lines denote limits \cite{leemis-mcqueston-2008,leemis-mcqueston-udr}. Starting with exponential waiting times, this chapter studies the sum of independent durations with a common scale (the \distref{erlang}{Erlang distribution}) and the difference of two independent durations (the \distref{laplace}{Laplace distribution}). It then extends the series model to stages with distinct rates (the \distref{hypoexponential}{hypoexponential distribution}) and contrasts it with random selection of a service type (the \distref{hyperexponential}{hyperexponential distribution}). Finally, it explains how the symmetric Laplace law relates to the \distref{error}{generalized error distribution}.
+
+Following the incoming edges back, we can generate exponential waiting times from the \distref{standard_uniform}{standard uniform distribution} by inversion. Following the outgoing edges, the square root of a single duration has a \distref{rayleigh}{Rayleigh distribution}, and a general positive power has a \distref{weibull}{Weibull distribution}. The ratio of two independent exponential durations with a common scale has an \distref{f}{$F_{2,2}$ distribution}. The sum of $k$ independent exponential durations with a common scale has an Erlang distribution, the integer-shape special case of the \distref{gamma}{gamma distribution}. Multiplying the total duration by $2/\alpha$ gives a \distref{chi_square}{chi-square distribution} with $2k$ degrees of freedom.
+
+Throughout, write $S=1-F$ and $\varphi(u)=E e^{iuX}$ ($u\in\mathbb R$). Let $\gamma_1$ denote skewness, $\beta_2$ ordinary kurtosis (the standardized fourth central moment), and $\beta_2-3$ excess kurtosis. For models on the positive half-line, set $f=F=0$ for $x\le0$. All estimation assumes $N$ independent and identically distributed complete observations, with $\bar x=N^{-1}\sum_i x_i$ and $v=N^{-1}\sum_i(x_i-\bar x)^2$.
+
+In 1909, Erlang studied counts of random incoming calls by asking how many calls a telephone exchange receives in a specified interval \cite{ch06erlang1909}. In a homogeneous Poisson model with rate $\lambda$, the probability that the first call has not arrived by time $x$ is exactly the probability of zero calls, $e^{-\lambda x}$. The word ``exponential'' describes the functional form of this survival curve. Telephone traffic analysis provided an early application.
+
+Suppose a component is still functioning at time $x$. The conditional probability that it fails in the next $h$ time units is $\lambda h+o(h)$, where $\lambda$ does not depend on $x$. When the lifetime has a density, the survival function is absolutely continuous. Recovering the survival function from the hazard rate and checking the total mass gives:
+\begin{align*}
+ -S'(x)/S(x)&=\lambda \quad\text{(almost everywhere)},\\
+ -\log S(x)&=\int_0^x\lambda\,dv=\lambda x,\qquad S(0)=1,\\
+ F(x)&=1-e^{-\lambda x},\qquad x>0,\\
+ \int_0^\infty f(x)\,dx&=S(0)-S(\infty)=1.
+\end{align*}
+The median is $\alpha\log 2$. To compute moments of real order, set $y=x/\alpha$:
+\begin{align*}
+ E X^r&=\alpha^r\int_0^\infty y^r e^{-y}\,dy\\
+ &=\alpha^r\Gamma(1+r),\qquad r>-1.
+\end{align*}
+The factor $y^r$ near zero makes the condition necessary, and the exponential decay at infinity makes it sufficient. Using a complex parameter $z$, we compute both transforms at once:
+\begin{align*}
+ E e^{zX}&=\int_0^\infty \lambda e^{-(\lambda-z)x}\,dx\\
+ &=(1-\alpha z)^{-1},\qquad \Re z<1/\alpha,\\
+ M(t)&=(1-\alpha t)^{-1},\qquad t<1/\alpha,\\
+ \varphi(u)&=(1-i\alpha u)^{-1},\qquad u\in\mathbb R.
+\end{align*}
+At the real endpoint $t=1/\alpha$, the integrand is constant. The integral diverges at that endpoint and to its right. Let $\kappa_j$ denote the cumulant of order $j$. Comparing power series coefficients near zero gives:
+\begin{align*}
+ \log M(t)&=\sum_{j\ge1}\frac{(\alpha t)^j}{j},\\
+ \kappa_j&=(j-1)!\alpha^j,\qquad j\ge1,\\
+ E X&=\alpha,\qquad \operatorname{Var}X=\alpha^2,\\
+ \gamma_1&=\kappa_3/\kappa_2^{3/2}=2,\\
+ \beta_2&=3+\kappa_4/\kappa_2^2=9.
+\end{align*}
+The ordinary kurtosis is $9$, and the excess kurtosis is $6$.
+\textbf{Note.}\quad The upper bound on the real argument that the original distribution page attaches to the characteristic function applies only to the moment generating function.
+
+\paragraph{Total Sample Waiting Time}
+The natural parameter $\eta=-\lambda<0$ ranges over an open interval, and the log density for one observation is $\eta x+\log(-\eta)$. This is a full, regular one-parameter exponential family, and factorization gives the sufficient statistic $T=\sum_i X_i$. Equating the population mean to $\bar x$ gives the method-of-moments estimate $\widehat\alpha=\bar x$. On the other hand,
+\begin{align*}
+\ell(\lambda)&=N\log\lambda-\lambda T,\\
+\ell'(\lambda)&=N/\lambda-T,\\
+\ell''(\lambda)&=-N/\lambda^2<0.
+\end{align*}
+For a sample of positive observations, the unique maximizer is $N/T$, so the maximum likelihood estimate of the scale is also $\bar x$. If the scale is specified in advance, the fixed law has no parameter to estimate.
+In competing-risks problems, the \badgeref{ExponentialM}{\badgetag{M} minimum property} below combines several clocks into one. The remaining lifetime of a single clock is characterized by \badgeref{ExponentialForgetfulness}{\badgetag{F} memorylessness}; the \badgeref{ExponentialS}{\badgetag{S} scaling property} handles changes of units, and the \badgeref{ExponentialV}{\badgetag{V} inversion formula} can be used to simulate waiting times.
+
+\Needspace{6\baselineskip}
+\begin{proposition*}[Remaining Lifetime and the Time Origin]
+\refstepcounter{udrbadge}\label{badge:ExponentialForgetfulness}
+An exponential waiting time has \newterm{ch06memory}{memorylessness}{memorylessness}: for $s,t\ge0$, we have $P(X>t+s\mid X>t)=S(s)$. Among strictly positive, almost surely finite waiting times, this property characterizes the exponential law.
+\end{proposition*}
+\begin{proof}
+For any $s,t\ge0$, condition on the component having survived to time $t$:
+\begin{align*}
+ P(X>t+s\mid X>t)&=\frac{S(t+s)}{S(t)}\\
+ &=\frac{e^{-\lambda(t+s)}}{e^{-\lambda t}}=S(s).
+\end{align*}
+Conversely, suppose this condition holds. Since $S(0)=1$ and $S$ is right-continuous, $S>0$ near zero. For any $x>0$, take $n$ sufficiently large and apply the conditional equality successively over the subintervals to obtain $S(x)=S(x/n)^n>0$. Set $g=-\log S$. Then:
+\begin{align*}
+ g(t+s)&=g(t)+g(s),\\
+ g(1/n)&=g(1)/n,\\
+ g(m/n)&=(m/n)g(1),\qquad m\ge0,\ n\ge1\ \text{integers}.
+\end{align*}
+Bounding any real $x\ge0$ above and below by rationals, monotonicity gives $g(x)=xg(1)$. Since the lifetime is almost surely finite, $S(\infty)=0$, so $g(1)>0$ and is the desired rate.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[The First Ring Among Independent Clocks]
+\refstepcounter{udrbadge}\label{badge:ExponentialM}
+If the clocks have independent exponential waiting times with rates $\lambda_j>0$, then the shortest waiting time is also exponential, with rate $\sum_j\lambda_j$.
+\end{proposition*}
+\begin{proof}
+Let $T=\min_{1\le j\le k}X_j$. For $x\ge0$, independence gives:
+\begin{align*}
+ P(T>x)&=P(X_1>x,\ldots,X_k>x)\\
+ &=\prod_{j=1}^k e^{-\lambda_jx}\\
+ &=\exp\!\left(-x\sum_{j=1}^k\lambda_j\right).
+\end{align*}
+In particular, $k$ clocks with a common scale $\alpha$ give a scale of $\alpha/k$.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[Changing the Unit of Time]
+\refstepcounter{udrbadge}\label{badge:ExponentialS}
+If $X\sim\operatorname{Exp}(\alpha)$ and $c>0$, then $cX\sim\operatorname{Exp}(c\alpha)$.
+\end{proposition*}
+\begin{proof}
+A positive scale factor preserves the positive half-line and the direction of the inequality. For $x\ge0$:
+\begin{align*}
+ P(cX>x)&=P(X>x/c)\\
+ &=\exp[-x/(c\alpha)].
+\end{align*}
+The new rate is $\lambda/c$.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[Inversion from a Uniform Variate]
+\refstepcounter{udrbadge}\label{badge:ExponentialV}
+A single draw $U\sim U(0,1)$ can generate an exponential variate with scale $\alpha$.
+\end{proposition*}
+\begin{proof}
+Solve for the quantile on $0<u<1$, then compute the distribution of the resulting variate:
+\begin{align*}
+ e^{-Q(u)/\alpha}&=1-u,\\
+ Q(u)&=-\alpha\log(1-u),\\
+ P(Q(U)\le x)&=P(U\le F(x))\\
+ &=F(x),\qquad x\ge0.
+\end{align*}
+The resulting duration is almost surely strictly positive.
+\end{proof}
+\par\medskip\Needspace{13cm}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[flow/.style={out=0,in=180,distance=.043\linewidth}]
+\node[udrcenter,text width=.20\linewidth,minimum height=3.32cm,font=\footnotesize] (hub) at (0,0) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l0) at (-.36\linewidth,5.40cm) {\distref{chi_square}{\shortstack[c]{Chi-square\\[-1pt]$\chi^2_\nu$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l1) at (-.36\linewidth,4.32cm) {\distref{erlang}{\shortstack[c]{Erlang\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l2) at (-.36\linewidth,3.24cm) {\distref{hyperexponential}{\shortstack[c]{Hyperexponential\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l3) at (-.36\linewidth,2.16cm) {\distref{idb}{\shortstack[c]{IDB\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l4) at (-.36\linewidth,1.08cm) {\distref{laplace}{\shortstack[c]{Laplace\\[-1pt]$\mathrm{Lap}(a,b)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l5) at (-.36\linewidth,0.00cm) {\distref{logistic_exponential}{\shortstack[c]{Logistic--exponential\\[-1pt]$\mathrm{LE}(\alpha,\beta)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l6) at (-.36\linewidth,-1.08cm) {\distref{muth}{\shortstack[c]{Muth\\[-1pt]$\mathrm{Muth}(\kappa)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l7) at (-.36\linewidth,-2.16cm) {\distref{pareto}{\shortstack[c]{Pareto\\[-1pt]$\mathrm{Par}(\lambda,\kappa)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l8) at (-.36\linewidth,-3.24cm) {\distref{rayleigh}{\shortstack[c]{Rayleigh\\[-1pt]$\mathrm{Ray}(\alpha)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l9) at (-.36\linewidth,-4.32cm) {\distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l10) at (-.36\linewidth,-5.40cm) {\distref{weibull}{\shortstack[c]{Weibull\\[-1pt]$\mathrm{Wei}(\alpha,\beta)$}}};
+\draw[udrin,udrspecial] (l0.east) to[flow] ([yshift=1.43cm]hub.west);
+\draw[udrin,udrspecial] (l1.east) to[flow] ([yshift=1.17cm]hub.west);
+\draw[udrin,udrspecial] (l2.east) to[flow] ([yshift=0.91cm]hub.west);
+\draw[udrin,udrspecial] (l3.east) to[flow] ([yshift=0.65cm]hub.west);
+\draw[udrin,udrtrans] (l4.east) to[flow] ([yshift=0.39cm]hub.west);
+\draw[udrin,udrspecial] (l5.east) to[flow] ([yshift=0.13cm]hub.west);
+\draw[udrin,udrlimit] (l6.east) to[flow] ([yshift=-0.13cm]hub.west);
+\draw[udrin,udrtrans] (l7.east) to[flow] ([yshift=-0.39cm]hub.west);
+\draw[udrin,udrtrans] (l8.east) to[flow] ([yshift=-0.65cm]hub.west);
+\draw[udrin,udrtrans] ([yshift=0.27cm]l9.east) to[flow] ([yshift=-0.91cm]hub.west);
+\draw[udrin,udrlimit] ([yshift=-0.27cm]l9.east) to[flow] ([yshift=-1.17cm]hub.west);
+\draw[udrin,udrspecial] (l10.east) to[flow] ([yshift=-1.43cm]hub.west);
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r0) at (.36\linewidth,3.78cm) {\distref{chi_square}{\shortstack[c]{Chi-square\\[-1pt]$\chi^2_\nu$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r1) at (.36\linewidth,2.70cm) {\distref{erlang}{\shortstack[c]{Erlang\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r2) at (.36\linewidth,1.62cm) {\distref{f}{\shortstack[c]{$F$\\[-1pt]$F_{\nu_1,\nu_2}$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r3) at (.36\linewidth,0.54cm) {\distref{hyperexponential}{\shortstack[c]{Hyperexponential\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r4) at (.36\linewidth,-0.54cm) {\distref{hypoexponential}{\shortstack[c]{Hypoexponential\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r5) at (.36\linewidth,-1.62cm) {\distref{laplace}{\shortstack[c]{Laplace\\[-1pt]$\mathrm{Lap}(a,b)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r6) at (.36\linewidth,-2.70cm) {\distref{rayleigh}{\shortstack[c]{Rayleigh\\[-1pt]$\mathrm{Ray}(\alpha)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r7) at (.36\linewidth,-3.78cm) {\distref{weibull}{\shortstack[c]{Weibull\\[-1pt]$\mathrm{Wei}(\alpha,\beta)$}}};
+\draw[udrout,udrtrans] ([yshift=1.44cm]hub.east) to[flow] ([yshift=0.215cm]r0.west);
+\draw[udrout,udrspecial] ([yshift=1.08cm]hub.east) to[flow] ([yshift=-0.215cm]r0.west);
+\draw[udrout,udrtrans] ([yshift=0.72cm]hub.east) to[flow] (r1.west);
+\draw[udrout,udrtrans] ([yshift=0.36cm]hub.east) to[flow] (r2.west);
+\draw[udrout,udrtrans] (hub.east) to[flow] (r3.west);
+\draw[udrout,udrtrans] ([yshift=-0.36cm]hub.east) to[flow] (r4.west);
+\draw[udrout,udrtrans] ([yshift=-0.72cm]hub.east) to[flow] (r5.west);
+\draw[udrout,udrtrans] ([yshift=-1.08cm]hub.east) to[flow] (r6.west);
+\draw[udrout,udrtrans] ([yshift=-1.44cm]hub.east) to[flow] (r7.west);
+\end{scope}
+\end{udrgraph}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Incoming Edges}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source & Type & Conditions and conclusion \\
+\midrule
+1 & \distref{chi_square}{\shortstack[c]{Chi-square distribution\\[-1pt]$\chi^2_\nu$}} & \edgeref{ChisquareExponential}{Special case} & When $\nu=2$, $X\sim\chi^2_2$ has exponential scale $2$. \\
+2 & \distref{erlang}{\shortstack[c]{Erlang distribution\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}} & \edgeref{ErlangExponential}{Special case} & For $\alpha>0$ and $k=1$, $X\sim\mathrm{Exp}(\alpha)$. \\
+3 & \distref{hyperexponential}{\shortstack[c]{Hyperexponential distribution\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}} & \edgeref{HyperexponentialExponential}{Special case} & All components with positive weights have scale $\alpha$, so $X\sim\mathrm{Exp}(\alpha)$. \\
+4 & \distref{idb}{\shortstack[c]{IDB distribution\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}} & \edgeref{IDBExponential}{Special case} & In the boundary extension with $\delta=\kappa=0$ and $\gamma>0$, the hazard rate is constant at $\gamma$ and the scale is $1/\gamma$. \\
+5 & \distref{laplace}{\shortstack[c]{Laplace distribution\\[-1pt]$\mathrm{Lap}(a,b)$}} & \edgeref{LaplaceExponential}{Transformation} & With the knot at zero and scale $\alpha$ on both sides, $|X|\sim\mathrm{Exp}(\alpha)$. \\
+6 & \distref{logistic_exponential}{\shortstack[c]{Logistic--exponential distribution\\[-1pt]$\mathrm{LE}(\alpha,\beta)$}} & \edgeref{LogisticexponentialExponential}{Special case} & For $\beta=1$ and $\alpha>0$, the hazard rate is $\alpha$ and the exponential scale is $1/\alpha$. \\
+7 & \distref{muth}{\shortstack[c]{Muth distribution\\[-1pt]$\mathrm{Muth}(\kappa)$}} & \edgeref{MuthExponential}{Limiting} & As $\kappa\downarrow0$, $X_\kappa\Rightarrow\mathrm{Exp}(1)$. \\
+8 & \distref{pareto}{\shortstack[c]{Pareto distribution\\[-1pt]$\mathrm{Par}(\lambda,\kappa)$}} & \edgeref{ParetoExponential}{Transformation} & With lower endpoint $\lambda>0$ and shape $\kappa>0$, $\log(X/\lambda)\sim\mathrm{Exp}(1/\kappa)$. \\
+9 & \distref{rayleigh}{\shortstack[c]{Rayleigh distribution\\[-1pt]$\mathrm{Ray}(\alpha)$}} & \edgeref{RayleighExponential}{Transformation} & With the Rayleigh scale expressed by the UDR parameter $\alpha=2\sigma^2$, $X^2\sim\mathrm{Exp}(\alpha)$. \\
+10 & \distref{standard_uniform}{\shortstack[c]{Standard uniform distribution\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformExponentialB}{Transformation} & If $U\sim U(0,1)$ and $\alpha>0$, then $-\alpha\log U\sim\mathrm{Exp}(\alpha)$. \\
+11 & \distref{standard_uniform}{\shortstack[c]{Standard uniform distribution\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformExponentialT}{Limiting} & The maximum of $n$ independent standard uniform variables satisfies $n(1-U_{(n)})\Rightarrow\mathrm{Exp}(1)$ as $n\to\infty$. \\
+12 & \distref{weibull}{\shortstack[c]{Weibull distribution\\[-1pt]$\mathrm{Wei}(\alpha,\beta)$}} & \edgeref{WeibullExponential}{Special case} & Setting $\beta=1$ in the UDR parameters $(\alpha,\beta)$ gives an exponential distribution with scale $\alpha$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Outgoing Edges}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Destination & Type & Conditions and conclusion \\
+\midrule
+1 & \distref{chi_square}{\shortstack[c]{Chi-square distribution\\[-1pt]$\chi^2_\nu$}} & \edgeref{ExponentialChisquareB}{Transformation} & For $k$ independent durations with common scale $\alpha$, $2\sum_jX_j/\alpha\sim\chi^2_{2k}$. \\
+2 & \distref{chi_square}{\shortstack[c]{Chi-square distribution\\[-1pt]$\chi^2_\nu$}} & \edgeref{ExponentialChisquareT}{Special case} & For a single duration with scale $\alpha=2$, $X\sim\chi^2_2$. \\
+3 & \distref{erlang}{\shortstack[c]{Erlang distribution\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}} & \edgeref{ExponentialErlang}{Transformation} & The sum of $k$ independent durations with common scale $\alpha$ has distribution $\mathrm{Erlang}(\alpha,k)$. \\
+4 & \distref{f}{\shortstack[c]{$F$ distribution\\[-1pt]$F_{\nu_1,\nu_2}$}} & \edgeref{ExponentialF}{Transformation} & The ratio of two independent durations with a common scale satisfies $X_1/X_2\sim F_{2,2}$. \\
+5 & \distref{hyperexponential}{\shortstack[c]{Hyperexponential distribution\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}} & \edgeref{ExponentialHyperexponential}{Transformation} & If $J$ is independent of the vector of durations and $P(J=j)=p_j$, then $P(X_J>x)=\sum_jp_j e^{-x/\alpha_j}$ for $x\ge0$, and $P(X_J>x)=1$ for $x<0$. \\
+6 & \distref{hypoexponential}{\shortstack[c]{Hypoexponential distribution\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$}} & \edgeref{ExponentialHypoexponential}{Transformation} & If the independent exponential stages have distinct scales $\alpha_j$, the total duration has distribution $\mathrm{Hypo}(\boldsymbol\alpha)$. \\
+7 & \distref{laplace}{\shortstack[c]{Laplace distribution\\[-1pt]$\mathrm{Lap}(a,b)$}} & \edgeref{ExponentialLaplace}{Transformation} & If independent $X_1,X_2$ have scales $\alpha_1,\alpha_2$, the left and right scales of $X_1-X_2$ are $\alpha_2,\alpha_1$. \\
+8 & \distref{rayleigh}{\shortstack[c]{Rayleigh distribution\\[-1pt]$\mathrm{Ray}(\alpha)$}} & \edgeref{ExponentialRayleigh}{Transformation} & If $X\sim\mathrm{Exp}(\alpha)$, then $\sqrt X$ has Rayleigh scale $\sqrt{\alpha/2}$. \\
+9 & \distref{weibull}{\shortstack[c]{Weibull distribution\\[-1pt]$\mathrm{Wei}(\alpha,\beta)$}} & \edgeref{ExponentialWeibull}{Transformation} & For $\beta>0$, $X^{1/\beta}$ has Weibull shape $\beta$ and conventional scale $\alpha^{1/\beta}$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 1: Total Duration and the Chi-Square Law]
+\refstepcounter{udredge}\label{edge:ExponentialChisquareB}
+For $k\ge1$ independent $\operatorname{Exp}(\alpha)$ variables $X_1,\dots,X_k$, we have:
+\begin{align*}
+ (2/\alpha)\sum_{j=1}^k X_j\sim\chi^2_{2k}.
+\end{align*}
+\end{proposition*}
+\begin{proof}
+Let $Y=(2/\alpha)\sum_jX_j$. The variable $Y$ takes positive values; for $t<1/2$, independence gives:
+\begin{align*}
+ M_Y(t)&=E\prod_{j=1}^ke^{(2t/\alpha)X_j}\\
+ &=\prod_{j=1}^k M_{X_j}(2t/\alpha)\\
+ &=\prod_{j=1}^k(1-2t)^{-1}\\
+ &=(1-2t)^{-k}=M_{\chi^2_{2k}}(t).
+\end{align*}
+The two moment generating functions agree in a neighborhood of the origin, so by uniqueness the two laws coincide \cite{curtiss-1942}.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 2: Coincidence at Scale Two]
+\refstepcounter{udredge}\label{edge:ExponentialChisquareT}
+A single $\operatorname{Exp}(2)$ variable itself has distribution $\chi^2_2$.
+\end{proposition*}
+\begin{proof}
+For $x>0$, set the degrees of freedom to $\nu=2$ and use $\Gamma(1)=1$ to obtain:
+\begin{align*}
+ f_{\chi^2_2}(x)&=\frac{x^{1-1}e^{-x/2}}{2\Gamma(1)}\\
+ &=\tfrac12 e^{-x/2}=f_{\mathrm{Exp}(2)}(x).
+\end{align*}
+Neither distribution has mass on the nonpositive half-line.
+\textbf{Note.}\quad The original proof link for this edge is missing; $\alpha=2$ in the diagram gives the identity transformation. The preceding edge, by contrast, allows any positive scale and sums independent observations.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 3: Arrival Number \texorpdfstring{$k$}{k}]
+\refstepcounter{udredge}\label{edge:ExponentialErlang}
+The total duration of $k$ independent exponential stages with common scale $\alpha$ has the UDR distribution $\operatorname{Erlang}(\alpha,k)$.
+\end{proposition*}
+\begin{proof}
+Let $f_k$ be the density of the sum of $k$ independent stages, starting with the one-stage exponential density. Assume the result holds for $k$ and add one stage. For $x>0$, convolution gives:
+\begin{align*}
+ f_{k+1}(x)&=\int_0^x f_k(y)\,\alpha^{-1}e^{-(x-y)/\alpha}\,dy\\
+ &=\frac{e^{-x/\alpha}}{\alpha^{k+1}(k-1)!}\int_0^x y^{k-1}\,dy\\
+ &=\frac{x^ke^{-x/\alpha}}{\alpha^{k+1}k!}.
+\end{align*}
+The convolution has no mass for $x\le0$, completing the induction.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 4: Ratio of Two Waiting Times]
+\refstepcounter{udredge}\label{edge:ExponentialF}
+Independent $X_1,X_2\sim\operatorname{Exp}(\alpha)$ satisfy $X_1/X_2\sim F_{2,2}$.
+\end{proposition*}
+\begin{proof}
+The denominator is almost surely positive. For $y\ge0$, compute the tail probability by conditioning on $X_2=x$:
+\begin{align*}
+ P(X_1/X_2>y)&=\int_0^\infty P(X_1>yx)\,e^{-x/\alpha}\,\frac{dx}{\alpha}\\
+ &=\int_0^\infty e^{-(1+y)x/\alpha}\,\frac{dx}{\alpha}\\
+ &=(1+y)^{-1},\\
+ f_{X_1/X_2}(y)&=(1+y)^{-2},\qquad y>0.
+\end{align*}
+The two variables $2X_j/\alpha$ are independent $\chi^2_2$ variables. Divide each by its degrees of freedom and take their ratio. The common factors cancel, and both degrees of freedom are $2$. If the two scales are $\alpha_1,\alpha_2$, respectively, the observed ratio must also be divided by $\alpha_1/\alpha_2$.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 5: Random Selection of a Stage]
+\refstepcounter{udredge}\label{edge:ExponentialHyperexponential}
+Suppose $P(J=j)=p_j>0$ and $\sum_{j=1}^k p_j=1$. Let $J$ be independent of the vector of exponential variables $(X_j)$, where each $X_j$ has scale $\alpha_j$. Then $X_J$ is hyperexponential.
+\end{proposition*}
+\begin{proof}
+For $x>0$, partition the event according to the selected branch, then take the negative derivative of the tail probability:
+\begin{align*}
+ P(X_J>x)&=\sum_j P(J=j)P(X_j>x\mid J=j)\\
+ &=\sum_j p_j e^{-x/\alpha_j},\\
+ f_{X_J}(x)&=\sum_j(p_j/\alpha_j)e^{-x/\alpha_j}.
+\end{align*}
+The $X_j$ may be taken to be mutually independent. The calculation uses only the marginal law of each component conditional on $J=j$.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 6: Stages in Series with Distinct Rates]
+\refstepcounter{udredge}\label{edge:ExponentialHypoexponential}
+Take independent exponential durations $X_j$ with pairwise distinct rates $\lambda_j=1/\alpha_j>0$. Let $T=\sum_{j=1}^kX_j$. Its density is:
+\begin{align*}
+f_T(x)&=\sum_{j=1}^k C_j\lambda_j e^{-\lambda_j x},\quad x>0,
+& C_j&=\prod_{\ell\ne j}\frac{\lambda_\ell}{\lambda_\ell-\lambda_j}.
+\end{align*}
+\end{proposition*}
+\begin{proof}
+Let $L_T(s)=Ee^{-sT}$ for $s\ge0$. Use independence and the distinct simple poles to obtain a partial fraction expansion:
+\begin{align*}
+ L_T(s)&=\prod_{j=1}^k\frac{\lambda_j}{s+\lambda_j}\\
+ &=\sum_{j=1}^k\frac{C_j\lambda_j}{s+\lambda_j},\\
+ C_j\lambda_j&=\left.(s+\lambda_j)L_T(s)\right|_{s=-\lambda_j}\\
+ &=\lambda_j\prod_{\ell\ne j}\frac{\lambda_\ell}{\lambda_\ell-\lambda_j}.
+\end{align*}
+In the third line, the rational expression is evaluated after canceling the common factor. Inverting the transform term by term gives the stated density. Individual coefficients can be negative, but the density as a whole comes from convolving independent stage durations and must be nonnegative. The product is symmetric in the stages, so changing their order does not change the law of the total duration.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 7: Which Clock Runs Longer?]
+\refstepcounter{udredge}\label{edge:ExponentialLaplace}
+Let the exponential variables $X_1,X_2$ be independent, with scales $\alpha_1,\alpha_2$, respectively. The difference $D=X_1-X_2$ takes values in $\mathbb R$, and its UDR Laplace left and right scales, in that order, are $(\alpha_2,\alpha_1)$.
+\end{proposition*}
+\begin{proof}
+Set $z=X_2$, so $X_1=d+z$. The Jacobian is one, and the lower limit of integration must ensure that both times are positive. Thus:
+\begin{align*}
+f_D(d)&=\int_{\max(0,-d)}^\infty
+\frac{e^{-(d+z)/\alpha_1-z/\alpha_2}}{\alpha_1\alpha_2}\,dz\\
+&=\frac{1}{\alpha_1+\alpha_2}
+\begin{cases}e^{d/\alpha_2},&d<0,\\ e^{-d/\alpha_1},&d\ge0.\end{cases}
+\end{align*}
+\textbf{Note.}\quad The original edge orders the parameters by minuend and subtrahend, whereas the distribution page orders them by left tail and right tail. The minuend determines the right tail, so the two scales must be swapped when adopting the distribution page's notation.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 8: The Square Root and the Rayleigh Scale]
+\refstepcounter{udredge}\label{edge:ExponentialRayleigh}
+If $X\sim\operatorname{Exp}(\alpha)$, then $\sqrt X$ has the Rayleigh law with UDR parameter $\alpha$ and conventional Rayleigh scale $\sigma=\sqrt{\alpha/2}$.
+\end{proposition*}
+\begin{proof}
+Set $Y=\sqrt X$. For $y>0$, use monotonicity and then take the negative derivative of the tail probability:
+\begin{align*}
+ P(Y>y)&=P(X>y^2)\\
+ &=e^{-y^2/\alpha}=e^{-y^2/(2\sigma^2)},\\
+ f_Y(y)&=(2y/\alpha)e^{-y^2/\alpha}.
+\end{align*}
+The new variable still takes positive values. Comparing the exponents gives $\sigma^2=\alpha/2$.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 9: Taking a Root Changes the Hazard Curve]
+\refstepcounter{udredge}\label{edge:ExponentialWeibull}
+If $X\sim\operatorname{Exp}(\alpha)$ and $\beta>0$, then $X^{1/\beta}$ has the UDR Weibull law with parameters $(\alpha,\beta)$, conventional shape $\beta$, and scale $\alpha^{1/\beta}$.
+\end{proposition*}
+\begin{proof}
+Set $Y=X^{1/\beta}$. The inverse transformation $x=y^\beta$ is strictly increasing on the positive half-line. Thus:
+\begin{align*}
+ P(Y>y)&=P(X>y^\beta)\\
+ &=\exp(-y^\beta/\alpha)\\
+ &=\exp[-(y/\alpha^{1/\beta})^\beta],\\
+ f_Y(y)&=(\beta/\alpha)y^{\beta-1}e^{-y^\beta/\alpha},\qquad y>0.
+\end{align*}
+The shape is the exponent $\beta$, and the scale is the duration $\alpha^{1/\beta}$ at which the cumulative hazard equals one.
+\end{proof}
+
+\clearpage
+
+\subsection{Erlang Distribution}
+\label{dist:erlang}
+From the start of timing to the arrival of the $k$th call, $k$ intervals elapse. If these $k$ intervals are independent and each follows $\operatorname{Exp}(\alpha)$, the total duration follows an \newterm{ch06erlang}{Erlang distribution}{Erlang distribution}. The scale of a single interval is $1/k$ of the mean total duration.
+UDR puts the individual stage scale first and writes $\mathrm{Erlang}(\alpha,k)$, where $\alpha>0$ and $k=1,2,\ldots$. In the shape--scale notation of Chapter~\ref{ch:ch07_gamma_family}, the same distribution is written $G(k,\alpha)$. In the shape--rate parameterization, the parameters are $(k,1/\alpha)$. The support is $[0,\infty)$, and the density is:
+\begin{align*}
+ f(x)&=\begin{cases}x^{k-1}e^{-x/\alpha}/\bigl(\alpha^k\Gamma(k)\bigr),&x>0,\\0,&x\le0.\end{cases}
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.000cm,y=7cm,font=\footnotesize]
+  \draw[->] (-0.300,0) -- (8.300,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,0.34) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \k in {2,4,6,8} \draw (\k,0) -- ++(0,-1.8pt) node[below] {$\k$};
+  \foreach \h in {0.1,0.2,0.3} \draw (0,\h) -- ++(-1.8pt,0) node[left] {$\h$};
+  \draw[semithick] plot[domain=0:8,samples=101,smooth] (\x,{.5*\x*\x*exp(-\x)});
+\end{tikzpicture}
+\caption{Erlang density with $k=3$ and $\alpha=1$. The mode of the total duration of the three stages is $2$.}
+\end{figure}
+
+The distribution honors the Danish telephone traffic researcher A.~K.~Erlang. His original 1909 paper took telephone traffic as its starting point and connected probability calculations to practical problems at telephone exchanges\cite{ch06erlang1909}. If calls arrive according to a Poisson process, ``the $k$th call has not yet arrived'' is equivalent to ``at most $k-1$ calls have arrived.'' The law with an integer number of stages that now bears his name follows directly from this counting argument.
+
+Let $y=x/\alpha$, and write $I_k(y)$ for the gamma tail integral from $y$ to infinity divided by $\Gamma(k)$. Each integration by parts lowers the power by one, so:
+\begin{align*}
+ \int_0^\infty f(x)\,dx&=\Gamma(k)^{-1}\int_0^\infty z^{k-1}e^{-z}\,dz=1,\\
+ I_1(y)&=e^{-y},\\
+ I_k(y)&=\frac{y^{k-1}e^{-y}}{(k-1)!}+I_{k-1}(y),\qquad k\ge2,\\
+ S(x)&=I_k(y)=e^{-y}\sum_{j=0}^{k-1}\frac{y^j}{j!},\\
+ F(x)&=1-S(x),\qquad x>0.
+\end{align*}
+Each term in the sum is also the probability of exactly $j$ Poisson arrivals by time $x$. The same substitution gives the real-order moments and the complex transform:
+\begin{align*}
+ E X^r&=\frac{\alpha^r}{\Gamma(k)}\int_0^\infty y^{k+r-1}e^{-y}\,dy\\
+ &=\alpha^r\frac{\Gamma(k+r)}{\Gamma(k)},\qquad r>-k,\\
+ E e^{zX}&=\frac{1}{\Gamma(k)}\int_0^\infty y^{k-1}e^{-(1-\alpha z)y}\,dy\\
+ &=(1-\alpha z)^{-k},\qquad \Re z<1/\alpha.
+\end{align*}
+The power at zero determines the range of moment orders, and the moment generating function diverges at and to the right of its real endpoint. Expanding the logarithm gives:
+\begin{align*}
+ M(t)&=(1-\alpha t)^{-k},\qquad t<1/\alpha,\\
+ \varphi(u)&=(1-i\alpha u)^{-k},\qquad u\in\mathbb R,\\
+ \log M(t)&=-k\log(1-\alpha t),\\
+ \kappa_j&=k(j-1)!\alpha^j,\\
+ E X&=k\alpha,\qquad \operatorname{Var}X=k\alpha^2,\\
+ \gamma_1&=2/\sqrt{k},\qquad \beta_2=3+6/k.
+\end{align*}
+\textbf{Note.}\quad In the survival function on the original page, the power and factorial in each summand should vary with the summation index $j$. The cumulative hazard can be written directly as $y-\log\sum_{j=0}^{k-1}y^j/j!$. The quantity $6/k$ is the excess kurtosis. The characteristic function is defined for all real $u$.
+
+\paragraph{Known and Unknown Numbers of Stages}
+Let $T=\sum_i x_i$ and $H=\sum_i\log x_i$. Dropping terms that do not depend on the parameters gives:
+\begin{align*}
+\ell(k,\lambda)&=Nk\log\lambda-N\log\Gamma(k)+(k-1)H-\lambda T .
+\end{align*}
+For fixed $k$, this is a full regular exponential family with natural parameter $-\lambda<0$, and $T$ is sufficient. Differentiating with respect to the rate and converting back to the scale gives:
+\begin{align*}
+ \partial_\lambda\ell&=Nk/\lambda-T,\qquad \partial_\lambda^2\ell=-Nk/\lambda^2<0,\\
+ \widehat\lambda&=Nk/T,\\
+ \widehat\alpha&=\bar x/k.
+\end{align*}
+The last expression also follows from the first moment. If $k$ is unknown, $(H,T)$ is sufficient, and the natural parameter $(k-1,-\lambda)$ is restricted to a union of parallel lines. Thus this is a discrete-shape subfamily of the gamma exponential family. When matching the first two moments, first eliminate the scale:
+\begin{align*}
+ k\alpha&=\bar x,\qquad k\alpha^2=v,\\
+ \alpha&=v/\bar x,\qquad k=\bar x^2/v.
+\end{align*}
+An exact two-moment solution exists only if $v>0$ and this ratio is a positive integer.
+
+Substituting $\alpha=\bar x/k$ for each integer $k$ gives the profile log-likelihood:
+\begin{align*}
+\ell_p(k)/N
+ &= k\log(k/\bar x)-\log\Gamma(k)+(k-1)H/N-k.
+\end{align*}
+Its values can be compared directly over the integers. For a nonconstant sample, $H/N<\log\bar x$, and Stirling's formula gives:
+\begin{align*}
+ \log\Gamma(k)&=(k-\tfrac12)\log k-k+O(1),\\
+ \ell_p(k)/N&=k(H/N-\log\bar x)+\tfrac12\log k+O(1).
+\end{align*}
+The linear term is negative, so the maximum must be attained at a finite value of $k$ (retain all maximizers if there is a tie). When all observations are equal and positive, the linear term vanishes, leaving $\tfrac12\log k+O(1)$. Increasing $k$ and decreasing $\alpha=\bar x/k$ concentrates the density at that point, so there is no finite joint maximum likelihood estimate.
+Among the four incoming and three outgoing edges, standardizing the total duration uses the \badgeref{ErlangS}{\badgetag{S} Scaling Property}.
+
+\Needspace{6\baselineskip}
+\begin{proposition*}[Scaling Preserves the Number of Stages]
+\refstepcounter{udrbadge}\label{badge:ErlangS}
+For $c>0$, if $X\sim\operatorname{Erlang}(\alpha,k)$, then $cX\sim\operatorname{Erlang}(c\alpha,k)$.
+\end{proposition*}
+\begin{proof}
+Write $X$ as the sum of $k$ independent stages. Multiplying each stage by $c$ preserves independence, and:
+\begin{align*}
+ cX&=\sum_{j=1}^k cX_j,\\
+ P(cX_j>x)&=\exp[-x/(c\alpha)],\qquad x\ge0,\\
+ M_{cX}(t)&=(1-c\alpha t)^{-k},\qquad t<1/(c\alpha).
+\end{align*}
+Their sum has an Erlang distribution with the same number of stages.
+\end{proof}
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[every node/.append style={font=\footnotesize}]
+\node[udrcenter,text width=.24\linewidth,minimum height=1.10cm,font=\footnotesize] (hub) at (0,0) {\distref{erlang}{\shortstack[c]{Erlang\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l0) at (-.36\linewidth,1.62cm) {\distref{chi_square}{\shortstack[c]{Chi-square\\[-1pt]$\chi^2_\nu$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l1) at (-.36\linewidth,0.54cm) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l2) at (-.36\linewidth,-0.54cm) {\distref{gamma}{\shortstack[c]{Gamma\\[-1pt]$\mathrm{Gamma}(\alpha,\beta)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l3) at (-.36\linewidth,-1.62cm) {\distref{hypoexponential}{\shortstack[c]{Hypoexponential\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$}}};
+\draw[udrin,udrspecial] (l0.east) -- ([yshift=0.429cm]hub.west);
+\draw[udrin,udrtrans] (l1.east) -- ([yshift=0.143cm]hub.west);
+\draw[udrin,udrspecial] (l2.east) -- ([yshift=-0.143cm]hub.west);
+\draw[udrin,udrlimit] (l3.east) -- ([yshift=-0.429cm]hub.west);
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r0) at (.36\linewidth,0.54cm) {\distref{chi_square}{\shortstack[c]{Chi-square\\[-1pt]$\chi^2_\nu$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r1) at (.36\linewidth,-0.54cm) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\draw[udrout,udrtrans] ([yshift=0.429cm]hub.east) -- ([yshift=0.215cm]r0.west);
+\draw[udrout,udrspecial] (hub.east) -- ([yshift=-0.215cm]r0.west);
+\draw[udrout,udrspecial] ([yshift=-0.429cm]hub.east) -- (r1.west);
+\end{scope}
+\end{udrgraph}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Incoming Edges}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source & Type & Conditions and Conclusion \\
+\midrule
+1 & \distref{chi_square}{\shortstack[c]{Chi-square distribution\\[-1pt]$\chi^2_\nu$}} & \edgeref{ChisquareErlang}{Special case} & If $\nu=2k$ is a positive even integer, then $\chi^2_{2k}=\mathrm{Erlang}(2,k)$ (in distribution). \\
+2 & \distref{exponential}{\shortstack[c]{Exponential distribution\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ExponentialErlang}{Transformation} & The sum of $k$ independent durations with common scale $\alpha$ follows $\mathrm{Erlang}(\alpha,k)$. \\
+3 & \distref{gamma}{\shortstack[c]{Gamma distribution\\[-1pt]$\mathrm{Gamma}(\alpha,\beta)$}} & \edgeref{GammaErlang}{Special case} & With scale $\alpha>0$ and positive integer shape $\beta=k$, the law is $\mathrm{Erlang}(\alpha,k)$. \\
+4 & \distref{hypoexponential}{\shortstack[c]{Hypoexponential distribution\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$}} & \edgeref{HypoexponentialErlang}{Limiting} & For fixed $k$, as the distinct scales all approach $\alpha>0$, the sum of the stages converges weakly to $\mathrm{Erlang}(\alpha,k)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Outgoing Edges}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target & Type & Conditions and Conclusion \\
+\midrule
+1 & \distref{chi_square}{\shortstack[c]{Chi-square distribution\\[-1pt]$\chi^2_\nu$}} & \edgeref{ErlangChisquareB}{Transformation} & If $X\sim\mathrm{Erlang}(\alpha,k)$, then $2X/\alpha\sim\chi^2_{2k}$. \\
+2 & \distref{chi_square}{\shortstack[c]{Chi-square distribution\\[-1pt]$\chi^2_\nu$}} & \edgeref{ErlangChisquareT}{Special case} & If $\alpha=2$ and $k\ge1$ is an integer, then $X$ itself follows $\chi^2_{2k}$. \\
+3 & \distref{exponential}{\shortstack[c]{Exponential distribution\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ErlangExponential}{Special case} & If $\alpha>0$ and $k=1$, then $X\sim\mathrm{Exp}(\alpha)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 1: Standardizing the Total Duration]
+\refstepcounter{udredge}\label{edge:ErlangChisquareB}
+If $X\sim\operatorname{Erlang}(\alpha,k)$, then $Y=2X/\alpha\sim\chi^2_{2k}$.
+\end{proposition*}
+\begin{proof}
+For $y>0$, the inverse transformation is $x=\alpha y/2$, so:
+\begin{align*}
+ f_Y(y)&=f_X(\alpha y/2)\,\frac{\alpha}{2}\\
+ &=\frac{(\alpha y/2)^{k-1}e^{-y/2}}{\alpha^k\Gamma(k)}\,\frac{\alpha}{2}\\
+ &=\frac{y^{k-1}e^{-y/2}}{2^k\Gamma(k)}=f_{\chi^2_{2k}}(y).
+\end{align*}
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 2: Identity for Even Degrees of Freedom]
+\refstepcounter{udredge}\label{edge:ErlangChisquareT}
+Fix $\alpha=2$. Then $\operatorname{Erlang}(2,k)$ and $\chi^2_\nu$ are the same law when $\nu=2k$.
+\end{proposition*}
+\begin{proof}
+For $x>0$, substitute $\alpha=2$ and $k=\nu/2$:
+\begin{align*}
+ f_X(x)&=\frac{x^{k-1}e^{-x/2}}{2^k\Gamma(k)}\\
+ &=\frac{x^{\nu/2-1}e^{-x/2}}{2^{\nu/2}\Gamma(\nu/2)}.
+\end{align*}
+The number of stages must be a positive integer, so $\nu$ must be a positive even integer.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 3: A Single Stage]
+\refstepcounter{udredge}\label{edge:ErlangExponential}
+$\operatorname{Erlang}(\alpha,1)=\operatorname{Exp}(\alpha)$ (in distribution).
+\end{proposition*}
+\begin{proof}
+When $k=1$, the power factor is one. On the positive half-line common to both laws:
+\begin{align*}
+ f_X(x)&=\frac{x^{1-1}e^{-x/\alpha}}{\alpha\Gamma(1)}\\
+ &=\alpha^{-1}e^{-x/\alpha}.
+\end{align*}
+\end{proof}
+
+\clearpage
+\subsection{Laplace Distribution}
+\label{dist:laplace}
+When comparing scheduled and actual times, the probabilities of early and late deviations can decay on different scales. UDR's \newterm{ch06laplace}{Laplace distribution}{Laplace distribution} joins two exponential density pieces at zero. The junction is fixed, and the left and right scales may differ.
+Write the UDR left and right scales as $(\alpha_1,\alpha_2)=(a,b)$, with $a,b>0$, and the corresponding decay rates as $1/a,1/b$. Set $d=a+b$ and $q=a/d$. The support is the entire real line, and the density is continuous at the junction:
+\begin{align*}
+ f(x)&=\frac1d\begin{cases}e^{x/a},&x<0,\\e^{-x/b},&x\ge0.\end{cases}
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.727cm,y=6cm,font=\footnotesize]
+  \draw[->] (-4.6,0) -- (7.4,0) node[right] {$x$};
+  \draw[->] (-4.6,0) -- (-4.6,0.39) node[above] {$f(x)$};
+  \foreach \k in {-4,-2,0,2,4,6} \draw (\k,0) -- ++(0,-1.8pt) node[below] {$\k$};
+  \foreach \h in {0.15,0.3} \draw (-4.6,\h) -- ++(-1.8pt,0) node[left] {$\h$};
+  \draw[semithick] plot[domain=-4:0,samples=55,smooth] (\x,{exp(\x)/3});
+  \draw[semithick] plot[domain=0:7,samples=85,smooth] (\x,{exp(-\x/2)/3});
+\end{tikzpicture}
+\caption{Laplace density with left scale $a=1$ and right scale $b=2$. The right side decays more slowly.}
+\end{figure}
+
+In 1774, Laplace studied how to infer an unknown true value from observations subject to error and discussed the assumption that the error density decays exponentially with the absolute error\cite{ch06laplace1774}. The symmetric double-exponential law that bears his name explains the use of absolute deviations to measure observational error. With unknown location and known scale, maximizing the likelihood for independent observations is equivalent to minimizing the sum of absolute deviations. UDR allows the left and right scales to vary separately. The historical symmetric model corresponds to $a=b$.
+
+First compute the probabilities on the two sides of the junction:
+\begin{align*}
+ P(X<0)&=d^{-1}\int_{-\infty}^0e^{v/a}\,dv=a/d=q,\\
+ P(X\ge0)&=d^{-1}\int_0^\infty e^{-v/b}\,dv=b/d=1-q,\\
+ F(x)&=\begin{cases}q e^{x/a},&x<0,\\1-(1-q)e^{-x/b},&x\ge0.\end{cases}
+\end{align*}
+The total mass is one, and both branches of the distribution function tend to $q$ at zero. In the asymmetric Laplace parameterization used in quantile regression, take the loss function to be $\rho_q(x)=x(q-\mathbf1_{\{x<0\}})$ and the location to be zero. Comparing the exponents and the normalizing constant gives:
+\begin{align*}
+ s&=ab/(a+b),\qquad a=s/(1-q),\quad b=s/q,\\
+ f(x)&=\frac{q(1-q)}s\exp[-\rho_q(x)/s].
+\end{align*}
+When $a=b$, this is the usual symmetric Laplace law with location zero and scale $a$. Integrating separately over the two sides gives:
+\begin{align*}
+ E|X|^r&=\frac{\Gamma(1+r)}{d}(a^{r+1}+b^{r+1}),\qquad r>-1,\\
+ Ee^{zX}&=\frac1d\left(\frac{a}{1+az}+\frac{b}{1-bz}\right)\\
+ &=\frac{1}{(1+az)(1-bz)},\qquad -1/a<\Re z<1/b.
+\end{align*}
+The positive density near zero determines the lower bound on the order of the absolute moments. The left and right tails determine the respective endpoints of the real moment generating function, and the corresponding integral diverges at each endpoint. Thus:
+\begin{align*}
+ M(t)&=[(1+at)(1-bt)]^{-1},\qquad -1/a<t<1/b,\\
+ \varphi(u)&=[(1+iau)(1-ibu)]^{-1},\qquad u\in\mathbb R,\\
+ \log M(t)&=-\log(1+at)-\log(1-bt),\\
+ \kappa_j&=(j-1)![(-a)^j+b^j],\\
+ E X&=b-a,\qquad V=\operatorname{Var}X=a^2+b^2,\\
+ \gamma_1&=2(b^3-a^3)/V^{3/2},\qquad \beta_2=3+6(a^4+b^4)/V^2.
+\end{align*}
+When the two scales are equal, the skewness vanishes, the kurtosis is $6$, and the excess kurtosis is $3$.
+\textbf{Note.}\quad The original page lists both transforms as difficult to obtain, but both integrals are elementary. On the negative half-line the survival function is $1-qe^{x/a}$, so the hazard rate is $e^{x/a}/(d-ae^{x/a})$. The sign in the denominator must be a minus sign.
+
+\paragraph{Positive and Negative Deviations}
+Write $x^+=\max(x,0)$ and $x^-=\max(-x,0)$, and let $A=\sum_i x_i^-$ and $B=\sum_i x_i^+$. The likelihood depends on the sample through these two totals:
+\begin{align*}
+ L(a,b)&=(a+b)^{-N}\exp(-A/a-B/b),\\
+ \ell(a,b)&=-N\log(a+b)-A/a-B/b.
+\end{align*}
+The natural parameter $(-1/a,-1/b)$ ranges over the negative quadrant, so the model with a fixed junction is a full two-parameter regular exponential family, and $(A,B)$ is sufficient.
+\begin{enumerate}
+\item Set $b-a=\bar x$ and $a^2+b^2=v$. Then $(a+b)^2=2v-\bar x^2$ gives:
+\begin{align*}
+\widehat a_{\rm MM}&=(\sqrt{2v-\bar x^2}-\bar x)/2,&
+\widehat b_{\rm MM}&=(\sqrt{2v-\bar x^2}+\bar x)/2 .
+\end{align*}
+An exact solution with both scales positive exists if and only if $v>\bar x^2$. Equality with $\bar x\ne0$ gives a one-sided boundary case.
+\item Write $a=qd,b=(1-q)d$. The log-likelihood becomes $-N\log d-C(q)/d$, where $C(q)=A/q+B/(1-q)$. When $A,B>0$, differentiate with $q$ fixed and then compare the profile values over $q$:
+\begin{align*}
+ \partial_d\ell&=-N/d+C(q)/d^2,\\
+ d(q)&=C(q)/N,\\
+ \ell(q,d(q))&=-N\log(C(q)/N)-N,\\
+ C'(q)&=-A/q^2+B/(1-q)^2.
+\end{align*}
+The function $C$ is strictly convex and tends to infinity at both endpoints. Its unique minimizer is $q=\sqrt A/(\sqrt A+\sqrt B)$. Allocating $d(q)$ to the left and right sides gives:
+\begin{align*}
+\widehat a&=(A+\sqrt{AB})/N,& \widehat b&=(B+\sqrt{AB})/N .
+\end{align*}
+If there are only positive deviations, the optimum is approached as $a\downarrow0$ and $b\to B/N$. If there are only negative deviations, interchange the two sides. Neither type of sample admits a maximizer in the open parameter space. For an all-zero sample, letting $d\downarrow0$ makes the likelihood unbounded. If the model is restricted in advance to $a=b=\alpha$, the log-likelihood simplifies to $-N\log(2\alpha)-(A+B)/\alpha$. When $A+B>0$, the maximum likelihood estimate is $\widehat\alpha=(A+B)/N$, which is also the moment estimate obtained from $E|X|=\alpha$. If all observations are zero, the likelihood $(2\alpha)^{-N}$ tends to infinity as $\alpha\downarrow0$, and the moment equation requires $\alpha=0$. Thus neither a maximum likelihood estimate nor a moment estimate exists within $\alpha>0$.
+\end{enumerate}
+The Laplace distribution has two incoming and two outgoing edges. When the left and right scales are equal, taking the absolute value recovers the \distref{exponential}{exponential distribution}, and the original distribution also belongs to this chapter's \distref{error}{generalized error family}. \badgeref{LaplaceV}{\badgetag{V} Piecewise Inversion} still applies in the asymmetric case.
+
+\Needspace{6\baselineskip}
+\begin{proposition*}[Quantiles Across the Junction]
+\refstepcounter{udrbadge}\label{badge:LaplaceV}
+For $0<u<1$, the inversion formula for the UDR two-scale law is:
+\begin{align*}
+Q(u)&=\begin{cases}
+a\log(u/q),&0<u<q,\\
+-b\log((1-u)/(1-q)),&q\le u<1.
+\end{cases}
+\end{align*}
+\end{proposition*}
+\begin{proof}
+Since $F(0)=q$, the uniform draw $u$ determines which branch to use. Solving the two exponential equations separately gives:
+\begin{align*}
+ q e^{x/a}=u &\ \Longrightarrow\ x=a\log(u/q), &&0<u<q,\\
+ (1-q)e^{-x/b}=1-u &\ \Longrightarrow\ x=-b\log[(1-u)/(1-q)], &&q\le u<1.
+\end{align*}
+The two branches meet at zero when $u=q$. For $U\sim U(0,1)$:
+\begin{align*}
+ P(Q(U)\le x)&=P(U\le F(x))\\
+ &=F(x),\qquad x\in\mathbb R.
+\end{align*}
+\textbf{Note.}\quad The algorithm in the original badge description should generate a two-sided Laplace variate.
+\end{proof}
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[every node/.append style={font=\footnotesize}]
+\node[udrcenter,text width=.24\linewidth,minimum height=1.42cm,font=\footnotesize] (hub) at (0,0) {\distref{laplace}{\shortstack[c]{Laplace\\[-1pt]$\mathrm{Lap}(a,b)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l0) at (-.36\linewidth,0.54cm) {\distref{error}{\shortstack[c]{Generalized error\\[-1pt]$\mathrm{Error}(a,b,c)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l1) at (-.36\linewidth,-0.54cm) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\draw[udrin,udrspecial] (l0.east) -- ([yshift=0.54cm]hub.west);
+\draw[udrin,udrtrans] (l1.east) -- ([yshift=-0.54cm]hub.west);
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r0) at (.36\linewidth,0.54cm) {\distref{error}{\shortstack[c]{Generalized error\\[-1pt]$\mathrm{Error}(a,b,c)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r1) at (.36\linewidth,-0.54cm) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\draw[udrout,udrspecial] ([yshift=0.54cm]hub.east) -- (r0.west);
+\draw[udrout,udrtrans] ([yshift=-0.54cm]hub.east) -- (r1.west);
+\end{scope}
+\end{udrgraph}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Incoming Edges}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source & Type & Conditions and Conclusion \\
+\midrule
+1 & \distref{error}{\shortstack[c]{Generalized error distribution\\[-1pt]$\mathrm{Error}(a,b,c)$}} & \edgeref{ErrorLaplace}{Special case} & If $a=0,c=2,b>0$, both tails are Laplace tails with scale $2b$. \\
+2 & \distref{exponential}{\shortstack[c]{Exponential distribution\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ExponentialLaplace}{Transformation} & If independent $X_1,X_2$ have scales $\alpha_1,\alpha_2$, then the difference $X_1-X_2$ has left and right scales $\alpha_2,\alpha_1$, respectively. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Outgoing Edges}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target & Type & Conditions and Conclusion \\
+\midrule
+1 & \distref{error}{\shortstack[c]{Generalized error distribution\\[-1pt]$\mathrm{Error}(a,b,c)$}} & \edgeref{LaplaceError}{Special case} & With the junction at zero and $a=b=\alpha$, the law is $\mathrm{Error}(0,\alpha/2,2)$. \\
+2 & \distref{exponential}{\shortstack[c]{Exponential distribution\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{LaplaceExponential}{Transformation} & With the junction at zero and scale $\alpha$ on both sides, $|X|\sim\mathrm{Exp}(\alpha)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 1: Intersection of the Two-Sided Error Laws]
+\refstepcounter{udredge}\label{edge:LaplaceError}
+When the left and right scales are both $\alpha>0$, the Laplace law with junction at zero is UDR's $\operatorname{Error}(0,\alpha/2,2)$.
+\end{proposition*}
+\begin{proof}
+On the real line, the two pieces combine to give the density $(2\alpha)^{-1}e^{-|x|/\alpha}$. Setting $a=0,b=\alpha/2,c=2$ in the error law gives:
+\begin{align*}
+ 2/c&=1,\\
+ b\,2^{1+c/2}\Gamma(1+c/2)&=(\alpha/2)2^2\Gamma(2)=2\alpha,\\
+ f_{\mathrm{Error}}(x)&=(2\alpha)^{-1}\exp[-\tfrac12 |x|/(\alpha/2)]\\
+ &=(2\alpha)^{-1}e^{-|x|/\alpha}.
+\end{align*}
+\textbf{Note.}\quad The original theorem should be restricted to the symmetric subfamily shared by the two families. When the junction is at zero and the left and right scales are both $\alpha>0$, the Laplace law is exactly $\operatorname{Error}(0,\alpha/2,2)$. This identity does not extend to the general three-parameter error family.
+\end{proof}
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 2: Folding Symmetric Errors]
+\refstepcounter{udredge}\label{edge:LaplaceExponential}
+If $X$ is a Laplace variate with junction at zero and common scale $\alpha$ on both sides, then $|X|\sim\operatorname{Exp}(\alpha)$.
+\end{proposition*}
+\begin{proof}
+For $y\ge0$, the two tails are disjoint and have equal probabilities by symmetry, so:
+\begin{align*}
+ P(|X|>y)&=P(X<-y)+P(X>y)\\
+ &=\tfrac12e^{-y/\alpha}+\tfrac12e^{-y/\alpha}\\
+ &=e^{-y/\alpha}.
+\end{align*}
+The folded variable is nonnegative and has no atom at zero. When the two scales differ, the sum of the two tails is the survival function of an exponential mixture with weights $q,1-q$.
+\end{proof}
+
+\clearpage
+\subsection{Hypoexponential Distribution}
+\label{dist:hypoexponential}
+If a service passes in sequence through order intake, processing, and review, the three stages may have different rates. The \newterm{ch06hypo}{hypoexponential distribution}{hypoexponential distribution} describes the total time taken when the stages are independent. Assume that only the total duration is observed and that the number of stages $k\ge1$ is known.
+Let the UDR stage scales $\alpha_j>0$ be pairwise distinct, with rates $\lambda_j=1/\alpha_j$. The support of the total duration is $[0,\infty)$. A partial fraction expansion of the \edgeref{ExponentialHypoexponential}{transform for stages in series} gives an explicit density for the convolution:
+\begin{align*}
+ C_j&=\prod_{\ell\ne j}\frac{\lambda_\ell}{\lambda_\ell-\lambda_j}
+      =\prod_{\ell\ne j}\frac{\alpha_j}{\alpha_j-\alpha_\ell},\\
+ f(x)&=\begin{cases}\displaystyle\sum_{j=1}^k C_j\lambda_j e^{-\lambda_jx},&x>0,\\0,&x\le0.\end{cases}
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.600cm,y=4.2cm,font=\footnotesize]
+  \draw[->] (-0.187,0) -- (5.188,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,0.57) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \k in {1,2,3,4,5} \draw (\k,0) -- ++(0,-1.8pt) node[below] {$\k$};
+  \foreach \h in {0.25,0.5} \draw (0,\h) -- ++(-1.8pt,0) node[left] {$\h$};
+  \draw[semithick] plot[domain=0:5,samples=101,smooth] (\x,{2*(exp(-\x)-exp(-2*\x))});
+\end{tikzpicture}
+\caption{Two independent stages in series, with rates $1$ and $2$. The density reaches $1/2$ at $x=\log 2$.}
+\end{figure}
+
+In 1910, Bateman analyzed the successive decay of a substance into its daughter products, using a Laplace transform to express the stage equations with a product of linear factors in the denominator\cite{ch06bateman1910}. If one follows a single particle and models its successive lifetimes as independent exponential variables, its total lifetime has the same pole structure. The coefficient of variation of the multistage model explains the prefix ``hypo'' in the modern name. For two or more independent stages, $\sqrt{\sum_j\alpha_j^2}/\sum_j\alpha_j<1$, below the value for a single exponential stage. Bateman studied the amounts present at each stage of the decay chain; here we use the modern UDR distribution name.
+
+The sum of the stages remains well defined when some rates coincide; we call the resulting family the extended series family. First consider distinct rates. Evaluating the \edgeref{ExponentialHypoexponential}{partial fraction identity} at $s=0$ and integrating term by term gives:
+\begin{align*}
+ \int_0^\infty f(x)\,dx&=\sum_j C_j=1,\\
+ S(x)&=\int_x^\infty f(y)\,dy=\sum_jC_je^{-\lambda_jx},\\
+ F(x)&=1-\sum_j C_je^{-\lambda_jx},\qquad x>0.
+\end{align*}
+The convolution directly shows that the density is positive. Let $y_k=x-\sum_{j<k}y_j$, and write $D_x=\{(y_1,\ldots,y_{k-1}):y_j>0,\ \sum_{j<k}y_j<x\}$. The positive integrand gives:
+\begin{align*}
+ f(x)&=\Big(\prod_j\lambda_j\Big)\int_{D_x}\exp\Big(-\sum_{j=1}^k\lambda_jy_j\Big)\,dy_1\cdots dy_{k-1},\\
+ |D_x|&=\frac{x^{k-1}}{(k-1)!},\\
+ e^{-x\max_j\lambda_j}&\le\exp\Big(-\sum_j\lambda_jy_j\Big)\le e^{-x\min_j\lambda_j},\\
+ f(x)&\sim\frac{\prod_j\lambda_j}{(k-1)!}\,x^{k-1},\qquad x\downarrow0.
+\end{align*}
+The simplex volume follows by iterated integration; for $k=1$, the volume factor is one. The tail is bounded by a polynomial times a decaying exponential, so $E X^r$ is finite exactly when $r>-k$. Write $A_r=\sum_j\alpha_j^r$. Independence gives the product of the stage transforms:
+\begin{align*}
+ E e^{zX}&=\prod_j(1-\alpha_j z)^{-1},\qquad \Re z<\min_j\lambda_j,\\
+ M(t)&=\prod_j(1-\alpha_j t)^{-1},\qquad t<\min_j\lambda_j,\\
+ \varphi(u)&=\prod_j(1-i\alpha_j u)^{-1},\qquad u\in\mathbb R,\\
+ \log M(t)&=-\sum_j\log(1-\alpha_j t),\\
+ \kappa_r&=(r-1)!A_r,\qquad r=1,2,\ldots,\\
+ E X&=A_1,\qquad \operatorname{Var}X=A_2,\\
+ \gamma_1&=2A_3/A_2^{3/2},\qquad \beta_2=3+6A_4/A_2^2.
+\end{align*}
+If the real moment generating integral for any factor diverges, so does the corresponding integral for the total duration. The second term in the kurtosis is precisely the excess kurtosis.
+
+\noindent\textbf{Note.}\quad The original page lists the distribution function and both transforms as difficult to obtain. The finite sums and products above apply to any finite number of stages. For two stages, $S(x)=(\alpha_1e^{-x/\alpha_1}-\alpha_2e^{-x/\alpha_2})/(\alpha_1-\alpha_2)$, which is exactly one at zero.
+
+\paragraph{Inferring Stage Scales from Total Durations}
+The order of the stages is not identifiable from the total duration. When the scales are pairwise distinct, the poles of the transform uniquely determine the unordered set of scales. If every stage duration is observed, the joint model is a product of $k$ one-parameter exponential families, and the sample sums for the individual stages are sufficient. When only total durations are observed, the ordered sample is still sufficient (the joint density is a symmetric product of marginal densities). For $k\ge2$, the marginal model does not belong to any fixed finite-dimensional exponential family. To see this, take rates in arithmetic progression, $\lambda_j=b+(j-1)d$, with $b,d>0$. The partial fraction coefficients follow the binomial expansion, and the density is proportional to $e^{-bx}(1-e^{-dx})^{k-1}$. Indeed, substituting $w=e^{-dx}$ and using the beta integral gives:
+\begin{align*}
+ I(s)&=\int_0^\infty e^{-(s+b)x}(1-e^{-dx})^{k-1}\,dx\\
+ &=d^{-1}B((s+b)/d,k),\\
+ \frac{I(s)}{I(0)}&=\prod_{j=0}^{k-1}\frac{b+jd}{s+b+jd}.
+\end{align*}
+The right-hand side is exactly the transform of the sum of the independent stages. With $b$ fixed and $d$ varying, the log-density contains $\log(1-e^{-dx})$. For arbitrarily many distinct values of $d$, these functions are linearly independent: at infinity, the coefficient of the slowest-decaying leading term $-e^{-dx}$ must vanish first, and the argument then repeats. Thus the log-densities cannot lie in a fixed finite-dimensional affine space.
+
+\begin{enumerate}
+\item \textbf{Method of moments.} Take the first $k$ derivatives at zero of the logarithm of the empirical moment generating function $N^{-1}\sum_i e^{t x_i}$. Denote them by $\widehat\kappa_r$, and set $\widehat A_r=\widehat\kappa_r/(r-1)!$. Newton's identities give the recursion starting from $\widehat e_0=1$:
+\begin{align*}
+j\widehat e_j&=\sum_{r=1}^j(-1)^{r-1}\widehat e_{j-r}\widehat A_r .
+\end{align*}
+This converts power sums into elementary symmetric polynomials. The roots of $z^k-\widehat e_1z^{k-1}+\cdots+(-1)^k\widehat e_k=0$ must all be positive, real, and distinct to give an exact moment solution in the original parameter space. For example, when $k=2$, the first two power sums are $\bar x,v$, so:
+\begin{align*}
+ 2\widehat e_2&=\bar x^2-v,\\
+ z_\pm&=(\bar x\pm\sqrt{2v-\bar x^2})/2.
+\end{align*}
+The two roots are distinct and positive if and only if $\bar x^2/2<v<\bar x^2$.
+\item \textbf{Maximum likelihood.} Use the simplex integral to compute $f_{\boldsymbol\lambda}(x_i)$ and maximize $\ell=\sum_i\log f_{\boldsymbol\lambda}(x_i)$. Let $m_{ij}=E_{\boldsymbol\lambda}(Y_{ij}\mid X_i=x_i)$ be the conditional mean of stage $j$ for observation $i$. It is obtained by multiplying the integrand in the preceding formula by $y_j$ and dividing the resulting integral by the original integral. Differentiating with respect to the parameters under the integral over the bounded simplex gives:
+\begin{align*}
+\partial_{\lambda_j}\log f_{\boldsymbol\lambda}(x_i)&=1/\lambda_j-m_{ij},\\
+\partial_{\lambda_j}\ell&=N/\lambda_j-\sum_i m_{ij}.
+\end{align*}
+An interior solution satisfies $\lambda_j=N/\sum_i m_{ij}$, where the right-hand side also depends on the current parameters. One may alternate between computing conditional means and updating the rates, then compare the resulting likelihood with the supremum on the boundary. Coincident rates yield a series with repeated rates, while a rate tending to infinity removes the corresponding stage. For a positive sample, if some scale tends to infinity, the convolution density is bounded above by $1/\alpha_j$, the upper bound on that stage's density, and the likelihood tends to zero. If the optimum can be approached only by letting rates coincide or a stage disappear, there is no maximizer in the model with strictly distinct positive scales. For $k=1$, estimation reduces to the exponential case.
+\end{enumerate}
+The incoming edge of the hypoexponential distribution represents \edgeref{ExponentialHypoexponential}{stages in series with distinct rates}, and the outgoing edge represents the \edgeref{HypoexponentialErlang}{Erlang limit} as the rates coalesce. The \badgeref{HypoexponentialC}{\badgetag{C} Convolution Property} shows that when concatenating two sequences of stages, one must check for rates shared by the two sequences.
+
+\Needspace{6\baselineskip}
+\begin{proposition*}[Convolution of Independent Blocks of Stages]
+\refstepcounter{udrbadge}\label{badge:HypoexponentialC}
+When several independent blocks of stages in series are added, the scale vector for the total duration is the concatenation of the block vectors. To retain UDR's distinctness condition, all scales in the concatenated vector must be pairwise distinct.
+\end{proposition*}
+\begin{proof}
+Let $\lambda_{ij}$ denote the rate of stage $j$ in block $i$, and let $k_i$ be the number of stages in that block. For $s\ge0$, independence gives:
+\begin{align*}
+ L_{\sum_i X_i}(s)&=\prod_i L_{X_i}(s)\\
+ &=\prod_i\prod_{j=1}^{k_i}\frac{\lambda_{ij}}{s+\lambda_{ij}}.
+\end{align*}
+Each stage in the concatenated vector contributes exactly one factor, and uniqueness of the transform gives equality in distribution.
+\textbf{Note.}\quad Distinctness within each block does not rule out coincident rates across blocks. For example, adding two single stages with the same rate gives a double pole, whereas a sum of stages with distinct rates has only simple poles. The family that is closed without qualification is the series family that allows repeated rates.
+\end{proof}
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[every node/.append style={font=\footnotesize}]
+\node[udrcenter,text width=.24\linewidth,minimum height=1.10cm,font=\footnotesize] (hub) at (0,0) {\distref{hypoexponential}{\shortstack[c]{Hypoexponential\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l0) at (-.36\linewidth,0.00cm) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\draw[udrin,udrtrans] (l0.east) -- (hub.west);
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r0) at (.36\linewidth,0.00cm) {\distref{erlang}{\shortstack[c]{Erlang\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}}};
+\draw[udrout,udrlimit] (hub.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Incoming Edges}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source & Type & Conditions and Conclusion \\
+\midrule
+1 & \distref{exponential}{\shortstack[c]{Exponential distribution\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ExponentialHypoexponential}{Transformation} & If the independent exponential stages have distinct scales $\alpha_j$, the total duration follows $\mathrm{Hypo}(\boldsymbol\alpha)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Outgoing Edges}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Target & Type & Conditions and Conclusion \\
+\midrule
+1 & \distref{erlang}{\shortstack[c]{Erlang distribution\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}} & \edgeref{HypoexponentialErlang}{Limiting} & For fixed $k$, as the distinct scales all approach $\alpha>0$, the sum of the stages converges weakly to $\mathrm{Erlang}(\alpha,k)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\Needspace{12.5cm}
+\begin{proposition*}[Outgoing Edge 1: Removable Singularity at Coincident Rates]
+\refstepcounter{udredge}\label{edge:HypoexponentialErlang}
+Fix $k$ and let the distinct scales $\alpha_{jm}$ of the $m$th model converge to the same $\alpha>0$ for every $j$. The total duration converges weakly to $\operatorname{Erlang}(\alpha,k)$. The extended family gives exactly this law at the equal-scale point.
+\end{proposition*}
+\begin{proof}
+Take independent unit-mean exponential variables $Z_j$, using the same variables for every $m$. For fixed $k$, this construction gives:
+\begin{align*}
+ T_m&=\sum_{j=1}^k\alpha_{jm} Z_j\\
+ &\longrightarrow \alpha\sum_{j=1}^k Z_j\qquad\text{almost surely}.
+\end{align*}
+The convolution result for stages with a common scale identifies the law on the right, and weak convergence follows. More directly, for fixed $x>0$, write $\lambda_{jm}=1/\alpha_{jm}$ and let $D_x$ be the simplex defined above. The exponential factor is bounded by one, so dominated convergence gives:
+\begin{align*}
+ \lim_{m\to\infty} f_m(x)
+ &=\alpha^{-k}\int_{D_x} e^{-(\sum_j y_j)/\alpha}\,dy_1\cdots dy_{k-1}\\
+ &=\alpha^{-k} e^{-x/\alpha}|D_x|\\
+ &=\frac{x^{k-1}e^{-x/\alpha}}{\alpha^k(k-1)!}.
+\end{align*}
+The original relationships page states the equal-scale result without giving a complete proof. In the extended family that allows repeated rates, this is the equal-scale special case. Starting from the distinct-scale parameter space, the dashed edge in the diagram represents the limit above.
+\textbf{Note.}\quad Substituting equal scales directly into the original page's partial fraction formula produces zero denominators. The singularity is removable in the sum as a whole; the substitution cannot be made in the individual coefficients.
+\end{proof}
+
+\clearpage
+
+\subsection{Hyperexponential Distribution}
+\label{dist:hyperexponential}
+Each call uses only one type of service, but calls of different types have different mean durations. The \newterm{ch06hyper}{hyperexponential distribution}{hyperexponential distribution} treats the class as a latent variable: all that is observed is the duration for the selected class. Suppose the number of classes $k$ is fixed.
+Conditional on selecting class $j$, the duration is exponential, with UDR scale $\alpha_j>0$ and rate $\lambda_j=1/\alpha_j$. The class probabilities satisfy $p_j>0$ and $\sum_{j=1}^k p_j=1$. Classes with the same rate can be merged. The support is $[0,\infty)$, and averaging over the selected class gives the density:
+\begin{align*}
+ f(x)&=\begin{cases}\displaystyle\sum_{j=1}^kp_j\lambda_j e^{-\lambda_jx},&x>0,\\0,&x\le0.\end{cases}
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.600cm,y=1.52cm,font=\footnotesize]
+  \draw[->] (-0.187,0) -- (5.188,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.65) node[above] {$f(x)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \k in {1,2,3,4,5} \draw (\k,0) -- ++(0,-1.8pt) node[below] {$\k$};
+  \foreach \h in {0.5,1,1.5} \draw (0,\h) -- ++(-1.8pt,0) node[left] {$\h$};
+  \draw[semithick] plot[domain=0:5,samples=101,smooth] (\x,{.5*exp(-\x)+exp(-2*\x)});
+  \draw[fill=white] (0,1.5) circle[radius=1.2pt];
+  \fill (0,0) circle[radius=1pt];
+\end{tikzpicture}
+\caption{A phase with rate $1$ or $2$ is selected with equal probability. The density decreases from its right-hand limit of $3/2$.}
+\end{figure}
+
+In a 1964 study of telephone exchanges, Gastwirth allowed a call to belong to any of several classes with different exponential holding times\cite{ch06gastwirth1964}. In this model, a call that has lasted longer is more likely to belong to a slower class, so the elapsed duration affects the assessment of the remaining duration. The ``hyper'' in ``hyperexponential'' can be understood in terms of the coefficient of variation exceeding one. The citation identifies a specific early model; the date when the term was first used is a separate historical question.
+
+First evaluate the exponential integrals within each class, then average over the classes:
+\begin{align*}
+ \int_0^\infty f(x)\,dx&=\sum_jp_j=1,\\
+ S(x)&=\sum_j p_j e^{-\lambda_j x},\qquad x>0,\\
+ F(x)&=1-S(x),\\
+ E X^r&=\Gamma(1+r)\sum_jp_j\alpha_j^r,\qquad r>-1,\\
+ Ee^{zX}&=\sum_j\frac{p_j}{1-\alpha_j z},\qquad \Re z<\min_j\lambda_j .
+\end{align*}
+The positive right-hand limit $f(0+)=\sum_jp_j\lambda_j$ rules out $r\le-1$. At the rate of the slowest component, the moment generating integral for that component diverges. Its weight is positive, so the domain of finiteness on the real line is exactly $t<\min_j\lambda_j$. Setting $z=t$ gives $M(t)$, and setting $z=iu$ gives $\varphi(u)=\sum_jp_j/(1-i\alpha_j u)$, $u\in\mathbb R$.
+
+Let the random scale $A$ take the value $\alpha_j$ with probability $p_j$, and write $\mu=E A$. Expanding the central moments gives:
+\begin{align*}
+ m_r&=E X^r=r!\sum_jp_j\alpha_j^r,\qquad r=0,1,2,\ldots,\\
+ E X&=m_1=\mu,\\
+ V&=m_2-\mu^2=2E A^2-(E A)^2\\
+  &=\mu^2+2\operatorname{Var}(A),\\
+ \gamma_1&=(m_3-3\mu m_2+2\mu^3)/V^{3/2},\\
+ \beta_2&=(m_4-4\mu m_3+6\mu^2m_2-3\mu^4)/V^2.
+\end{align*}
+The excess kurtosis is $\beta_2-3$. The standard deviation strictly exceeds the mean when the scales differ, and equals it when the scales are the same.
+\textbf{Note.}\quad The event in the survival function on the original page should be $X>x$. The domain of the moment generating function is the intersection of the convergence domains of all active components and is unbounded to the left. The characteristic function and the two higher standardized moments have the finite-sum representations above.
+
+\paragraph{Inference with Latent Classes}
+If the classes are observed, the joint density for an observation in class $j$ is $p_j\lambda_j e^{-\lambda_jx}$, and the class counts and total durations within each class are sufficient. If only the durations are observed, the likelihood is a product of sums of densities, and the ordered sample is sufficient. Even if two distinct rates are known and only the mixing weights are unknown, the model is not a fixed finite-dimensional exponential family. After factoring out the common exponential factor, the term in the log density that varies with $x$ is $\log(1+q e^{-dx})$, where $d>0$ is the difference between the rates and $q$ ranges over the positive half-line as the weights vary. Suppose the functions corresponding to finitely many distinct $q_j$ are linearly dependent. Set $z=e^{-dx}$ and differentiate:
+\begin{align*}
+ \sum_j a_j\log(1+q_j z)&=0,\qquad 0<z<1,\\
+ \sum_j\frac{a_jq_j}{1+q_j z}&=0.
+\end{align*}
+If a rational function vanishes identically on an interval, its numerator polynomial vanishes identically. The residues at the distinct poles force all $a_j=0$. Thus even the two-component subfamily is not contained in any such exponential family, and neither is the multicomponent model (components with the same rate can first be merged). The single-component case is an exception.
+
+\begin{enumerate}
+\item \textbf{Recovering the atoms and weights from moments.} Suppose there are exactly $k$ distinct active scales, and let $b_r=m_r/r!=\sum_jp_j\alpha_j^r$, with $b_0=1$. Let $P(z)=\prod_j(z-\alpha_j)=z^k+\sum_{h=0}^{k-1}c_h z^h$. Multiplying $P(\alpha_j)=0$ by $p_j\alpha_j^\ell$ and summing gives:
+\begin{align*}
+0&=\sum_jp_j\alpha_j^\ell P(\alpha_j)\\
+ &=b_{\ell+k}+\sum_{h=0}^{k-1}b_{\ell+h}c_h,\qquad 0\le\ell<k.
+\end{align*}
+The population matrix $(b_{\ell+h})$ is positive definite because its quadratic form is a weighted sum of the squared values of a polynomial of degree less than $k$ at the $k$ distinct atoms. To obtain moment estimates, substitute $\widehat b_r=\sum_i x_i^r/(N r!)$, solve the equations and find the roots, then use the first $k$ values of $b_r$ to solve the Vandermonde system for the weights. This explains why moments through order $2k-1$ are needed. Such an exact moment solution exists only if the recovered roots are distinct and positive and the weights are positive. If the rank drops, check for a model with fewer active components; the sample moments may also be infeasible altogether.
+\item \textbf{Maximum likelihood and posterior class probabilities.} Write $\ell=\sum_i\log\sum_j p_j\lambda_j e^{-\lambda_j x_i}$ and compute the conditional weight of each component given the observation $x_i$:
+\begin{align*}
+w_{ij}&=\frac{p_j\lambda_j e^{-\lambda_jx_i}}{\sum_h p_h\lambda_h e^{-\lambda_hx_i}} .
+\end{align*}
+Introduce a multiplier $\xi$ for $\sum_jp_j=1$, multiply the weight score by $p_j$, and sum over the classes:
+\begin{align*}
+ \partial_{p_j}\ell&=p_j^{-1}\sum_i w_{ij}=\xi,\\
+ \xi&=\sum_{i,j}w_{ij}=N,\\
+ \partial_{\lambda_j}\ell&=\sum_iw_{ij}(1/\lambda_j-x_i).
+\end{align*}
+Setting the rate scores to zero shows that an interior stationary point must satisfy:
+\begin{align*}
+p_j&=N^{-1}\sum_iw_{ij},\\
+\alpha_j&=\frac{\sum_i w_{ij}x_i}{\sum_iw_{ij}}.
+\end{align*}
+Computing $w$ from the old values and then updating the parameters is the expectation-maximization iteration. The likelihoods at stationary points must still be compared. Suppose all $x_i>0$, and write $L=1/\max_i x_i$ and $U=1/\min_i x_i$. For an individual component, the density at the $i$th observation satisfies:
+\begin{align*}
+ g_i(\lambda)&=\lambda e^{-\lambda x_i},\\
+ g_i'(\lambda)&=e^{-\lambda x_i}-\lambda x_i e^{-\lambda x_i}
+               =e^{-\lambda x_i}(1-\lambda x_i).
+\end{align*}
+The derivative is positive to the left of $1/x_i$ and negative to its right. Since $L\le 1/x_i\le U$, raising $\lambda<L$ to $L$ increases $g_i$; lowering $\lambda>U$ to $U$ moves left along the decreasing branch of $g_i$ and likewise increases its value. Rates within the interval are unchanged, so:
+\begin{align*}
+ \lambda_{\rm clipped}&=\min\{U,\max\{L,\lambda\}\},\\
+ g_i(\lambda_{\rm clipped})&\ge g_i(\lambda),\qquad i=1,\ldots,N.
+\end{align*}
+Clipping the component rates one at a time and then summing with the nonnegative weights $p_j$ does not decrease the mixture density at any observation. It therefore suffices to maximize the likelihood over the product of $[L,U]^k$ and the closed probability simplex. This set is compact, so the continuous likelihood attains a maximum on it. Components with zero weight can be dropped. If equal rates are allowed, positive weights can be split to restore the nominal number of classes; the component labels and the proportions in which the weights are split are not identifiable. If exactly $k$ distinct active rates are required, the optimum of a lower-order model may be only a supremum.
+\end{enumerate}
+The hyperexponential node has no property badges. Its incoming edge represents \edgeref{ExponentialHyperexponential}{random class selection}, and its outgoing edge shows \edgeref{HyperexponentialExponential}{when the mixture is still exponential}.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[every node/.append style={font=\footnotesize}]
+\node[udrcenter,text width=.24\linewidth,minimum height=1.10cm,font=\footnotesize] (hub) at (0,0) {\distref{hyperexponential}{\shortstack[c]{Hyperexponential\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l0) at (-.36\linewidth,0.00cm) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\draw[udrin,udrtrans] (l0.east) -- (hub.west);
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r0) at (.36\linewidth,0.00cm) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\draw[udrout,udrspecial] (hub.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Incoming Edges}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source & Type & Conditions and Conclusion \\
+\midrule
+1 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ExponentialHyperexponential}{Transformation} & $J$ is independent of the duration vector, $P(J=j)=p_j$, and $P(X_J>x)=\sum_jp_j e^{-x/\alpha_j}$ for $x\ge0$, while $P(X_J>x)=1$ for $x<0$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Outgoing Edges}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Destination & Type & Conditions and Conclusion \\
+\midrule
+1 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{HyperexponentialExponential}{Special case} & All components with positive weight have the same scale $\alpha$, so $X\sim\mathrm{Exp}(\alpha)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 1: When the Mixture Reduces to a Single Component]
+\refstepcounter{udredge}\label{edge:HyperexponentialExponential}
+If all active components have scale $\alpha$, the mixture variable follows $\operatorname{Exp}(\alpha)$ on the positive half-line.
+\end{proposition*}
+\begin{proof}
+On the positive half-line, sum over the classes:
+\begin{align*}
+ S(x)&=\sum_j p_j e^{-x/\alpha}\\
+ &=e^{-x/\alpha}\sum_jp_j=e^{-x/\alpha}.
+\end{align*}
+Conversely, if the mixture is exponential, then $V=\mu^2$. By the variance decomposition:
+\begin{align*}
+ 2\operatorname{Var}(A)&=V-\mu^2\\
+ &=0.
+\end{align*}
+Hence all components with positive weight must have the same scale.
+\end{proof}
+
+\clearpage
+\subsection{Error Distribution}
+\label{dist:error}
+A measurement error can be symmetric without having tails that decay like those of a normal distribution. The \newterm{ch06error}{generalized error distribution}{generalized error distribution} uses a positive power $p$ to control the rate of decay. UDR calls this node Error.
+UDR uses $a\in\mathbb R$ for location and $b,c>0$ for scale and shape. Write $p$ for the power of the absolute error and $s$ for the corresponding scale in the exponent. Then $p=2/c$ and $s=2^{1/p}b$, or equivalently $c=2/p$ and $b=2^{-1/p}s$. The density is positive on the entire real line:
+\begin{align*}
+ f(x)&=\frac{\exp[-\tfrac12(|x-a|/b)^{2/c}]}{b\,2^{1+c/2}\Gamma(1+c/2)}\\
+ &=\frac{p}{2s\Gamma(1/p)}\exp\!\left[-\left(\frac{|x-a|}{s}\right)^p\right],\qquad x\in\mathbb R.
+\end{align*}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.000cm,y=3.9cm,font=\footnotesize]
+  \draw[->] (-2.20,0) -- (2.15,0) node[right] {$x$};
+  \draw[->] (-2.20,0) -- (-2.20,0.65) node[above] {$f(x)$};
+  \foreach \k in {-2,-1,0,1,2} \draw (\k,0) -- ++(0,-1.8pt) node[below] {$\k$};
+  \foreach \h in {0.25,0.5} \draw (-2.20,\h) -- ++(-1.8pt,0) node[left] {$\h$};
+  \draw[semithick] plot[domain=-2:2,samples=101,smooth] (\x,{.551631*exp(-(\x*\x)*(\x*\x))});
+\end{tikzpicture}
+\caption{Symmetric error density with a fourth power. Here $a=0$, $p=4$, and $s=1$, or equivalently $c=1/2$ and $b=2^{-1/4}$.}
+\end{figure}
+
+In 1923, Subbotin studied the frequency of observational errors, replacing the absolute error in the exponent with a power of the absolute error and considering an error model more general than the Gaussian law\cite{ch06subbotin1923}. This family is therefore also called the Subbotin distribution. Here ``generalized error'' refers to the entire family. The symmetric Gaussian and Laplace error laws each correspond to a particular power.
+
+Write the radial variable as $R=|X-a|/s$, and set $W=R^p$. The identity $\Gamma(1+1/p)=\Gamma(1/p)/p$ shows that the constants in the two density representations agree. The substitution $w=r^p$ on the positive half-line gives both the normalizing constant and the absolute moments:
+\begin{align*}
+ \int_0^\infty e^{-r^p}\,dr&=\frac1p\int_0^\infty w^{1/p-1}e^{-w}\,dw=\frac{\Gamma(1/p)}p,\\
+ f_W(w)&=\frac{w^{1/p-1}e^{-w}}{\Gamma(1/p)},\qquad w>0,\\
+ E|X-a|^h&=s^h E W^{h/p}\\
+ &=s^h\frac{\Gamma((h+1)/p)}{\Gamma(1/p)},\qquad h>-1.
+\end{align*}
+The variable $W$ has a gamma distribution with shape $1/p$ and rate $1$. The density is symmetric about $a$, and the sign $\varepsilon=\operatorname{sgn}(X-a)$ is independent of $W$ and takes the values $\pm1$ with equal probability. Write $z=|x-a|/s$ and let $P$ denote the regularized lower incomplete gamma function. Then:
+\begin{align*}
+ P(h,y)&=\frac1{\Gamma(h)}\int_0^y w^{h-1}e^{-w}\,dw,\qquad h>0,\\
+ F(x)&=\tfrac12\bigl[1+\operatorname{sgn}(x-a)P(1/p,z^p)\bigr].
+\end{align*}
+For $x\ge a$, the right half-line contributes half the distribution function of the radius; for $x<a$, reflection gives the left branch. Both the median and the mode are $a$. The density is continuous and positive at every finite point, and both tails decay faster than any negative power, so $E|X|^h$ and $E|X-a|^h$ are both finite exactly when $h>-1$. Symmetry and the second and fourth moments above give:
+\begin{align*}
+ E X&=a,\qquad \operatorname{Var}X=s^2\Gamma(3/p)/\Gamma(1/p),\\
+ \gamma_1&=0,\qquad \beta_2=\Gamma(5/p)\Gamma(1/p)/\Gamma(3/p)^2.
+\end{align*}
+The excess kurtosis is $\beta_2-3$. Starting from $X=a+s\varepsilon W^{1/p}$, average over the sign:
+\begin{align*}
+ M(t)&=e^{at}E\cosh(tsW^{1/p}),\\
+ \varphi(u)&=e^{iua}E\cos(usW^{1/p})\\
+ &=\frac{p e^{iua}}{\Gamma(1/p)}\int_0^\infty\cos(us r)e^{-r^p}\,dr,\qquad u\in\mathbb R.
+\end{align*}
+For nonzero real $t$, in the tail with the same sign as $t$, the exponent in the moment generating integral is $|t|s r-r^p$. If $p>1$, it is eventually less than $-r^p/2$. If $p=1$, one must have $|t|s<1$, since the integral also diverges at equality. If $p<1$, the exponent tends to positive infinity. Thus:
+\begin{align*}
+ \{t:M(t)<\infty\}&=\begin{cases}\mathbb R,&p>1,\\(-1/s,1/s),&p=1,\\\{0\},&0<p<1.\end{cases}
+\end{align*}
+\textbf{Note.}\quad The original page says broadly that the transforms are difficult to evaluate. One should distinguish between an integral representation suitable for numerical evaluation, the domain of finiteness, and the existence of an elementary closed form. The characteristic function always exists. When $c>2$, the moment generating function has no open interval of convergence containing zero, even though all nonnegative integer-order moments exist.
+
+\paragraph{Exponential Families and Sufficiency}
+Fix $a,p$ and let $T_a=\sum_{i=1}^N|x_i-a|^p$ for $N$ independent and identically distributed observations. The joint likelihood factors as:
+\begin{align*}
+ L(s;\boldsymbol x)
+ &=\prod_{i=1}^N\frac{p}{2s\Gamma(1/p)}
+       \exp\!\left[-\frac{|x_i-a|^p}{s^p}\right]\\
+ &=\left(\frac{p}{2s\Gamma(1/p)}\right)^N\exp(-s^{-p}T_a).
+\end{align*}
+By the factorization theorem, $T_a$ is sufficient for the scale $s$. The natural parameter $-s^{-p}$ ranges over $(-\infty,0)$, so the scale model is a full regular one-parameter exponential family.
+
+If the shape is also unknown, then even with location fixed, restricting to $s=1$ gives log densities involving all the distinct powers $(x-a)^p$ on $x>a$. Setting $x-a=e^y$ shows that these functions are linearly independent, so the full family is not a fixed finite-dimensional exponential family. The ordered sample is always sufficient.
+
+If $p$ is a fixed positive even integer and the location and scale are unknown, write $T_r=\sum_{i=1}^N x_i^r$, with $T_0=N$. The absolute value can be dropped, and the binomial expansion gives:
+\begin{align*}
+ \sum_{i=1}^N|x_i-a|^p
+ &=\sum_{i=1}^N(x_i-a)^p
+   =\sum_{r=0}^p\binom{p}{r}(-a)^{p-r}\sum_{i=1}^N x_i^r,\\
+ \log L(a,s;\boldsymbol x)
+ &=N\log\frac{p}{2s\Gamma(1/p)}-Ns^{-p}(-a)^p
+   +\sum_{r=1}^p\eta_r T_r,\\
+ \eta_r&=-s^{-p}\binom{p}{r}(-a)^{p-r},\qquad 1\le r\le p.
+\end{align*}
+Thus $(T_1,\ldots,T_p)$ is sufficient for $(a,s)$. When $p=2$, these are the two sufficient statistics $\sum_i X_i,\sum_i X_i^2$ of the normal location-scale family. In general, $\eta_p=-s^{-p}<0$ and $\eta_{p-1}/(p\eta_p)=-a$, and all the remaining coefficients are determined by these two. When $p>2$, these constraints define a two-dimensional curved subfamily of a polynomial exponential family. For other fixed values of $p$, each translate $|x-a|^p$ has a distinct point of nonsmoothness at its own $a$ and is smooth elsewhere, so these translates cannot span a finite-dimensional space.
+
+\paragraph{Method of Moments}
+The first moment gives $\widehat a=\bar x$. If $p$ is known, matching the second central moment gives $\widehat s^2=v\Gamma(1/p)/\Gamma(3/p)$, an interior solution when $v>0$. If $p$ is unknown, the third central moment is identically zero, so use the second and fourth central moments instead. For $v>0$, set $K=\sum_i(x_i-\bar x)^4/(Nv^2)$ and solve:
+\begin{align*}
+K&=\frac{\Gamma(5u)\Gamma(u)}{\Gamma(3u)^2},\qquad u=1/p,
+&\widehat s^2&=v\,\frac{\Gamma(u)}{\Gamma(3u)} .
+\end{align*}
+The kurtosis function on the right is strictly increasing for $u>0$. Indeed, writing $\psi=(\log\Gamma)'$ for the logarithmic derivative and using the expansion $\psi(z)=-\gamma+\sum_{m\ge0}[(m+1)^{-1}-(m+z)^{-1}]$ gives:
+\begin{align*}
+5\psi(5u)+\psi(u)-6\psi(3u)
+ &=\sum_{m\ge1}\frac{8mu}{(m+u)(m+3u)(m+5u)}>0 .
+\end{align*}
+Since $\Gamma(u)\sim1/u$, the kurtosis tends to $9/5$ as $u\downarrow0$. By Stirling's formula, the leading linear term in its logarithm as $u\to\infty$ is $u\log(5^5/3^6)>0$, so the kurtosis tends to infinity. Thus for $K>9/5$ the moment solution is unique; convert back using $\widehat b=2^{-u}\widehat s,\ \widehat c=2u$. The value $K=9/5$ corresponds only to the limit $p\to\infty$, and lower values admit no exact moment solution. The case $v=0$ is incompatible with a positive scale.
+
+\paragraph{Interior Likelihood Maxima and Unbounded Boundary Behavior}
+Write $D_p(a)=N^{-1}\sum_i|x_i-a|^p$. The joint log likelihood is:
+\begin{align*}
+\ell/N&=\log p-\log(2\Gamma(1/p))-\log s-D_p(a)/s^p.
+\end{align*}
+For fixed $p,a$ with $D_p(a)>0$, the scale score changes sign only once, at the scale given below:
+\begin{align*}
+ \frac1N\partial_s\ell&=-s^{-1}+pD_p(a)s^{-p-1},\\
+ \widehat s^p&=pD_p(a).
+\end{align*}
+This is the unique maximizer in scale. After substituting it back, one must minimize $D_p(a)$.
+\begin{enumerate}
+\item For fixed $p>1$, strict convexity gives a unique location estimate satisfying $\sum_i\operatorname{sgn}(x_i-a)|x_i-a|^{p-1}=0$. For $p=2$, the estimate is the mean; in this case the UDR parameter is $c=1$, and $b$ is exactly the normal standard deviation. For $p=1$, any sample median will do. For $0<p<1$, the objective is concave between adjacent data points, and outside the two extremes, moving toward the sample decreases the objective. Thus it suffices to compare the objective at the observed points. For a nonconstant sample, $D_p>0$ at the selected location. For a constant sample, the likelihood can be made unbounded by letting $s\downarrow0$.
+\item If $a,s,p$ are all free, a local peak of the profile likelihood does not yield a global maximum likelihood estimate. Set $a$ equal to an observed value, and suppose the proportion of observations different from $a$ is $q\in(0,1)$. As $p\downarrow0$, $D_p(a)=q+O(p)$. Substituting the optimal scale and applying Stirling's formula gives:
+\begin{align*}
+\ell_p/N
+ &=\log\frac{p}{2\Gamma(1/p)}
+   -\frac{\log(pD_p(a))+1}{p}\\
+ &=-\frac{\log q}{p}+\tfrac12\log p+O(1)\longrightarrow+\infty .
+\end{align*}
+Thus the unconstrained three-parameter likelihood is unbounded even for a nonconstant sample. Fixing the shape or specifying in advance a closed interval of positive shape values gives a different estimation problem. On a closed interval, compare the interior points of the profile and the two endpoints.
+\end{enumerate}
+The Error node has one direct incoming edge and one direct outgoing edge, both involving the symmetric Laplace subfamily. The \badgeref{ErrorS}{\badgetag{S} Scaling Property} applies to every positive shape.
+
+\Needspace{6\baselineskip}
+\begin{proposition*}[Changing Units Scales the Center as Well]
+\refstepcounter{udrbadge}\label{badge:ErrorS}
+If $X\sim\operatorname{Error}(a,b,c)$ and $h>0$, then $hX\sim\operatorname{Error}(ha,hb,c)$.
+\end{proposition*}
+\begin{proof}
+The inverse transformation on the real line is $x=y/h$. Substitute in the density and combine the scale factors:
+\begin{align*}
+ f_{hX}(y)&=f_X(y/h)/h\\
+ &=\frac{\exp[-\tfrac12(|y/h-a|/b)^{2/c}]}{hb\,2^{1+c/2}\Gamma(1+c/2)}\\
+ &=\frac{\exp[-\tfrac12(|y-ha|/(hb))^{2/c}]}{hb\,2^{1+c/2}\Gamma(1+c/2)},\qquad y\in\mathbb R.
+\end{align*}
+Both location and scale are multiplied by $h$, while the shape is unchanged.
+\textbf{Note.}\quad The transformation interval in the example on the original badge page should be the entire real line.
+\end{proof}
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[every node/.append style={font=\footnotesize}]
+\node[udrcenter,text width=.24\linewidth,minimum height=1.10cm,font=\footnotesize] (hub) at (0,0) {\distref{error}{\shortstack[c]{Generalized Error\\[-1pt]$\mathrm{Error}(a,b,c)$}}};
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (l0) at (-.36\linewidth,0.00cm) {\distref{laplace}{\shortstack[c]{Laplace\\[-1pt]$\mathrm{Lap}(a,b)$}}};
+\draw[udrin,udrspecial] (l0.east) -- (hub.west);
+\node[udrnode,text width=.26\linewidth,minimum height=.90cm,font=\footnotesize] (r0) at (.36\linewidth,0.00cm) {\distref{laplace}{\shortstack[c]{Laplace\\[-1pt]$\mathrm{Lap}(a,b)$}}};
+\draw[udrout,udrspecial] (hub.east) -- (r0.west);
+\end{scope}
+\end{udrgraph}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Incoming Edges}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Source & Type & Conditions and Conclusion \\
+\midrule
+1 & \distref{laplace}{\shortstack[c]{Laplace\\[-1pt]$\mathrm{Lap}(a,b)$}} & \edgeref{LaplaceError}{Special case} & With the join at zero and $a=b=\alpha$, the distribution is $\mathrm{Error}(0,\alpha/2,2)$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Direct Outgoing Edges}\par\nobreak\small
+\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+No. & Destination & Type & Conditions and Conclusion \\
+\midrule
+1 & \distref{laplace}{\shortstack[c]{Laplace\\[-1pt]$\mathrm{Lap}(a,b)$}} & \edgeref{ErrorLaplace}{Special case} & For $a=0,c=2,b>0$, both sides have Laplace tails with scale $2b$. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\Needspace{6\baselineskip}
+\begin{proposition*}[Outgoing Edge 1: The Double-Exponential Subfamily of the Error Distribution]
+\refstepcounter{udredge}\label{edge:ErrorLaplace}
+If $a=0$, $c=2$, and $b>0$, then $\operatorname{Error}(0,b,2)$ is the UDR Laplace distribution with left and right scales both equal to $2b$.
+\end{proposition*}
+\begin{proof}
+Setting $c=2$ gives $p=1$ and $s=2b$. On the real line:
+\begin{align*}
+ f_X(x)&=\frac{1}{4b}e^{-|x|/(2b)}\\
+ &=\frac1{4b}\begin{cases}e^{x/(2b)},&x<0,\\ e^{-x/(2b)},&x\ge0.\end{cases}
+\end{align*}
+The scale on each side is $2b$. If the location $a$ is nonzero, it must first be subtracted to obtain the Laplace distribution in this graph, whose join is fixed at zero.
+\end{proof}
+
+\clearpage
+\subsection{Synthesis and Comparison of the Families}
+
+Suppose the mean duration is two minutes in each case. A single exponential waiting time has variance $4$ square minutes. If two phases are completed in sequence and their waiting times are independent, each with distribution $\operatorname{Exp}(1)$, then the variance of the total duration is $1^2+1^2=2$ square minutes. Now suppose one of two service classes is selected with equal probability. Conditional on the class, the service times follow $\operatorname{Exp}(1)$ and $\operatorname{Exp}(3)$, respectively. The mean is still two minutes, but by the law of total variance, the variance is $(1^2+3^2)/2+(3-1)^2/4=6$ square minutes. The mixture model also explains why the class proportions among services still in progress at time $x$ differ from those among new arrivals.
+
+\begin{align*}
+\pi_j(x)&=P(J=j\mid X>x)=\frac{p_j e^{-\lambda_j x}}{\sum_h p_h e^{-\lambda_h x}},\\
+h(x)&=\sum_j\pi_j(x)\lambda_j,\\
+\pi_j'(x)&=\pi_j(x)(h(x)-\lambda_j),\\
+h'(x)&=\sum_j\lambda_j\pi_j'(x)\\
+ &=-\left(\sum_j\pi_j(x)\lambda_j^2-h(x)^2\right)\le0.
+\end{align*}
+The inequality is strict whenever there are two distinct active rates. Among services still in progress, the proportion belonging to the slowest class increases over time. In the series model, the density near the origin depends on the number of phases. Completing $k$ phases requires $k$ successive transitions, so the density near zero is of order $x^{k-1}$.
+
+The \newterm{ch06phase}{phase-type distribution}{phase-type distribution} describes both mechanisms within a common model. Consider a continuous-time Markov chain with finitely many transient states, whose lifetime is the time at which it first enters the absorbing state. Let the initial row vector $\boldsymbol\pi$ be concentrated on the transient states, let $Q$ be the transient generator matrix, and let $\mathbf1$ be the column vector of ones. Assume absorption occurs with probability one. The row vector of transient-state probabilities satisfies $v'(x)=v(x)Q$ and $v(0)=\boldsymbol\pi$, so:
+\begin{align*}
+v(x)&=\boldsymbol\pi e^{xQ},\\
+S(x)&=v(x)\mathbf1,\\
+f(x)&=-S'(x)=\boldsymbol\pi e^{xQ}(-Q\mathbf1),\qquad x>0 .
+\end{align*}
+In the series model, the chain starts in the first state, with $Q_{jj}=-\lambda_j$ and $Q_{j,j+1}=\lambda_j$ ($j<k$). All other entries are zero, and only the final state can lead directly to absorption. With random class selection, $\boldsymbol\pi=(p_j)$ and $Q$ is diagonal with entries $-\lambda_j$; each class can proceed to absorption independently of the others. The Erlang law is the series model with equal rates. Taking a difference extends the support to the real line, with two decay scales needed to describe the left and right sides. Folding the real line at the symmetric join gives a positive single-phase waiting time again.
+
+\paragraph{First Failure and Total Exposure Time}
+How much can be identified if the only record is the time $T$ of the first failure among two devices? Suppose the device lifetimes $X_1,X_2$ are independent and $X_j\sim\operatorname{Exp}(1/\lambda_j)$, where $\lambda_j>0$ is the failure rate of device $j$. Then $T=\min(X_1,X_2)$. Let $J$ be the index of the first device to fail, and write $\Lambda=\lambda_1+\lambda_2$. The probability of simultaneous failure is zero. Requiring device $j$ to fail at $t$ while the other device is still functioning gives:
+\begin{align*}
+ f_{T,J}(t,j)&=\lambda_j e^{-\lambda_jt}e^{-(\Lambda-\lambda_j)t}\\
+ &=(\Lambda e^{-\Lambda t})\,\lambda_j/\Lambda,\qquad t>0.
+\end{align*}
+Thus $T$ and $J$ are independent, and $T$ alone identifies only the total rate. If both the index and the time are recorded in $N$ independent trials, let $n_j$ be the number of times index $j$ is recorded and let $B=\sum_i t_i$. Then:
+\begin{align*}
+ \ell&=\sum_{j=1}^2 (n_j\log\lambda_j-B\lambda_j),\\
+ \widehat\lambda_j&=n_j/B\qquad(n_j>0).
+\end{align*}
+If an index is never recorded, its likelihood contribution increases as its rate decreases and attains its optimum only on the closed boundary that allows a zero rate.
+
+Consider a different recording scheme, in which each trial records only the total duration $X_i=\sum_{j=1}^k Y_{ij}$ of a known number $k$ of phases, for $i=1,\ldots,N$. All $Nk$ phase durations $Y_{ij}$ are independent and follow the exponential distribution $\operatorname{Exp}(\alpha)$ with scale $\alpha>0$. Write $q_{\nu,p}$ for the $p$ quantile of $\chi^2_\nu$. For $0<\delta<1$, the \edgeref{ExponentialChisquareB}{pivot based on total exposure time} gives:
+\begin{align*}
+ \nu&=2Nk,\qquad 2\sum_i X_i/\alpha\sim\chi^2_\nu,\\
+ P\left(q_{\nu,\delta/2}\le 2\sum_i X_i/\alpha\le q_{\nu,1-\delta/2}\right)&=1-\delta.
+\end{align*}
+Solving for the positive scale gives the exact two-sided confidence interval:
+\begin{align*}
+ \left[\frac{2\sum_i x_i}{q_{\nu,1-\delta/2}},\
+       \frac{2\sum_i x_i}{q_{\nu,\delta/2}}\right].
+\end{align*}
+For a single-phase lifetime, take $k=1$, so the degrees of freedom are $2N$.
+
+\paragraph{Nearly Equal Rates and Latent Classes}
+If two phases in series have rates $\lambda$ and $\lambda+h$, with $h>0$, how close the rates are affects how the density should be computed. For fixed $x>0$, retain the integral factor from the convolution and expand under the integral sign:
+\begin{align*}
+ f_h(x)&=\lambda(\lambda+h)e^{-\lambda x}\int_0^x e^{-hu}\,du\\
+ &=\lambda(\lambda+h)e^{-\lambda x}\left(x-\tfrac12hx^2+O(h^2)\right)\\
+ &=e^{-\lambda x}\left[\lambda^2x+h\left(\lambda x-\tfrac12\lambda^2x^2\right)+O(h^2)\right].
+\end{align*}
+The constant term is the two-phase Erlang density. When $hx$ is small, directly subtracting two nearly equal exponentials loses significant digits; the integral representation preserves the limit of the difference quotient.
+
+Return now to the class-selection model with mean two minutes and variance six square minutes. If the two classes have equal weights, the random scale $A$ satisfies $E A=2$ and $\operatorname{Var}(A)=(6-4)/2=1$, so the scales are $1,3$. Conditional on a call still being in progress after four minutes, the probability of the slower class is:
+\begin{align*}
+ P(A=3\mid X>4)&=\frac{e^{-4/3}}{e^{-4}+e^{-4/3}}\\
+ &=\frac{1}{1+e^{-8/3}}.
+\end{align*}
+If the equal-weight condition is dropped and $A$ takes the values $3/2,4$ with probabilities $4/5,1/5$, respectively, then $E A=2$ and $E A^2=5$ still hold. The mean and variance retain the first two moments of the random scale, but do not suffice to determine the two scales and the class weights separately.
+
+\paragraph{The Sign of the Difference and the Shape of the Error Distribution}
+Let $L=X_1-X_2$, where the two independent exponential durations have scales $3,1$, respectively. The left scale is then $1$, the right scale is $3$, and zero is the quantile at level $1/4$. The median $m$ lies on the positive half-line, and the survival function after folding still reflects both scales:
+\begin{align*}
+ 1-\tfrac34e^{-m/3}&=\tfrac12,\qquad m=3\log(3/2),\\
+ P(|L|>y)&=\tfrac14e^{-y}+\tfrac34e^{-y/3},\qquad y\ge0.
+\end{align*}
+In general, with left and right scales $a,b$, the absolute value conditional on a negative sign is exponential with scale $a$, and conditional on a positive sign it is exponential with scale $b$. Both signs have positive probability, so the sign and absolute value are independent if and only if $a=b$.
+
+The tails of the generalized error distribution also illustrate the different limitations of moments and inference. For fixed powers $p=1/2,1,2$, the domains of finiteness of the moment generating function are $\{0\}$, $(-1/s,1/s)$, and $\mathbb R$, respectively. The corresponding maximum likelihood estimates of location are obtained by selecting the best observed value, taking a sample median, and taking the sample mean, respectively. For example, for $(-1,0,2)$ with $a=0$ fixed:
+\begin{align*}
+ D_p(0)&=(1+2^p)/3\longrightarrow 2/3,\qquad p\downarrow0,\\
+ \ell_p/N&=-\log(2/3)/p+\tfrac12\log p+O(1)\longrightarrow+\infty.
+\end{align*}
+For each fixed shape, the optimal scale is $(pD_p(0))^{1/p}$; when the shape is also allowed to vary, the resulting profile is unbounded above.
+
+\par\medskip\Needspace{9.5cm}
+In the diagram below, solid lines indicate transformations such as summing independent variables, random class selection, taking differences, and folding. Dashed lines indicate the limit as distinct rates become equal, and dotted lines mark special cases such as a single phase, equal scales, and symmetric errors.
+\begin{udrgraph}
+\begin{scope}[family/.style={udrnode,text width=3.45cm,minimum height=1cm,align=center},
+  operation/.style={fill=white,inner sep=1.2pt,font=\footnotesize}]
+\node[family] (lo) at (-4.8,3) {\distref{hypoexponential}{\shortstack[c]{Hypoexponential\\[-1pt]$\mathrm{Hypo}(\boldsymbol\alpha)$}}};
+\node[family] (er) at (4.8,3) {\distref{erlang}{\shortstack[c]{Erlang\\[-1pt]$\mathrm{Erlang}(\alpha,k)$}}};
+\node[family] (ex) at (0,0) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+\node[family] (hi) at (-6.0,0) {\distref{hyperexponential}{\shortstack[c]{Hyperexponential\\[-1pt]$\mathrm{Hyper}(\boldsymbol\alpha,\boldsymbol p)$}}};
+\node[family] (la) at (0,-3) {\distref{laplace}{\shortstack[c]{Laplace\\[-1pt]$\mathrm{Lap}(a,b)$}}};
+\node[family] (ee) at (6.0,-3) {\distref{error}{\shortstack[c]{Generalized Error\\[-1pt]$\mathrm{Error}(a,b,c)$}}};
+\draw[udrout,udrlimit] (lo) -- node[operation,above]{Rates coalesce} (er);
+\draw[udrout,udrtrans] (ex) -- node[operation,sloped,above]{Series, distinct rates} (lo);
+\draw[udrout,udrtrans] (ex) to[bend left=12] node[operation,sloped,above]{Series, equal rates} (er);
+\draw[udrin,udrspecial] (er) to[bend left=12] node[operation,sloped,below]{Single phase} (ex);
+\draw[udrout,udrtrans] (ex) to[bend right=13] node[operation,above]{Random class selection} (hi);
+\draw[udrin,udrspecial] (hi) to[bend right=13] node[operation,below]{Equal scales} (ex);
+\draw[udrout,udrtrans] (ex) to[bend right=20] node[operation,left]{Difference of independent variables} (la);
+\draw[udrin,udrtrans] (la) to[bend right=20] node[operation,right]{Symmetric folding} (ex);
+\draw[udrout,udrspecial] (la) to[bend left=14] node[operation,above]{Equal left and right scales} (ee);
+\draw[udrin,udrspecial] (ee) to[bend left=14] node[operation,below]{$a=0,\ c=2$} (la);
+\end{scope}
+\end{udrgraph}

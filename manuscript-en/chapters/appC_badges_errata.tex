@@ -1,0 +1,242 @@
+\section{Summary of the Ten Property-Badge Classes and Supplementary Proofs}
+\label{app:appC_badges_errata}
+
+If $Z$ follows the standard Cauchy distribution, then $2Z$ still belongs to the Cauchy family, yet its scale changes from $1$ to $2$. When reading a property badge, one must first check which parameters of the distribution family are allowed to vary. For a parametric family $\mathcal F=\{P_\theta:\theta\in\Theta\}$, an operation is said to have \newterm{appCclosure}{closure within a family}{closure within a family} if, under the prescribed input conditions, the resulting distribution is still some $P_{\theta_*}\in\mathcal F$. Once one or more parameters are fixed, closure must be re-examined for the corresponding subfamily.
+
+\subsection{Alphabetical Lookup of Property Statements}
+
+The definitions of the ten badge classes are given in Section~\ref{sec:ch01-udr-guide}, and the framework of the relationship chart originates with Leemis and McQueston~\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}. The 77 entries below are grouped by badge letter (the counts in parentheses include the three restricted scaling entries examined below via counterexamples, and exclude the two general-family scaling entries established below). Click a distribution name to consult the statement, applicability conditions, or counterexample in the main text. Let $H$ denote the distribution function, $\bar H=1-H$, and $n$ a positive integer.
+
+\begin{enumerate}
+\item \badgetag{C} Convolution (8). When adding independent random variables, one checks whether the product of their characteristic functions can be written as a single characteristic function of the same family. For example, binomial counts must share the same success probability, and gamma variables must share the same scale. Under the UDR definition, the sum of independent hypoexponential variables remains in the hypoexponential family only if all exponential stages, once concatenated, have pairwise distinct rates. For instance, the sum of two independent exponential stages sharing rate $r>0$ has Laplace transform $r^2/(s+r)^2$, with a pole of order two at $s=-r$, whereas when the rates are pairwise distinct, the transform $\prod_j r_j/(s+r_j)$ has only simple poles. The extended family allowing repeated stage rates is unconditionally closed under independent convolution.
+\par\nobreak Entries: \badgeref{BinomialC}{Binomial}, \badgeref{CauchyC}{Cauchy}, \badgeref{ChisquareC}{Chi-square}, \badgeref{GammaC}{Gamma}, \badgeref{HypoexponentialC}{Hypoexponential}, \badgeref{NoncentralchisquareC}{Noncentral chi-square}, \badgeref{PascalC}{Pascal}, \badgeref{PoissonC}{Poisson}.
+
+\item \badgetag{F} Memorylessness (2). For a nonnegative continuous lifetime, this requires $\bar H(t+s)/\bar H(t)=\bar H(s)$ whenever $s,t\ge0$ and $\bar H(t)>0$; that is, the probability that an individual already surviving past $t$ survives an additional $s$ equals the probability that a new individual survives past $s$. If $X$ counts the number of failures before the first success, the memorylessness of the geometric distribution reads $\Pr(X\ge t+s\mid X\ge t)=\Pr(X\ge s)$ for nonnegative integers $s$ and $t$.
+\par\nobreak Entries: \badgeref{ExponentialForgetfulness}{Exponential}, \badgeref{GeometricF}{Geometric}.
+
+\item \badgetag{I} Inverse (4). When $\Pr(X=0)=0$, one examines the reciprocal $1/X$. For example, dividing two independent chi-square variables each by its degrees of freedom and then taking their ratio, forming the reciprocal simply swaps the numerator and denominator. Hence if $X\sim F_{p,q}$, then $1/X\sim F_{q,p}$.
+\par\nobreak Entries: \badgeref{CauchyI}{Cauchy}, \badgeref{FI}{$F$}, \badgeref{LoglogisticI}{Log-logistic}, \badgeref{StandardcauchyI}{Standard Cauchy}.
+
+\item \badgetag{L} Linear combination (2). For independent $X_i$, one examines $\sum_i c_i X_i$, where the real weights $c_i$ are not all zero. If the $X_i$ are normal variables with variances $\sigma_i^2$, the only requirement is $\sum_i c_i^2\sigma_i^2>0$. If the $X_i$ follow inverse Gaussian distributions with means $\mu_i$ and shapes $\lambda_i$, then every nonzero weight must be positive, and the corresponding ratios $c_i\mu_i^2/\lambda_i$ must all be equal.
+\par\nobreak Entries: \badgeref{InversegaussianL}{Inverse Gaussian (conditional)}, \badgeref{NormalL}{Normal}.
+
+\item \badgetag{M} Minimum (8). For the minimum of an independent and identically distributed sample to exceed $x$, every observation must exceed $x$, so its survival function is $\bar H(x)^n$. For example, an exponential sample of rate $\lambda$ yields rate $n\lambda$, whose dimension remains inverse time.
+\par\nobreak Entries: \badgeref{BernoulliM}{Bernoulli}, \badgeref{ExponentialM}{Exponential}, \badgeref{ExtremevalueM}{Extreme value (minimum type)}, \badgeref{GeometricM}{Geometric}, \badgeref{MinimaxM}{Minimax}, \badgeref{ParetoM}{Pareto}, \badgeref{RayleighM}{Rayleigh}, \badgeref{WeibullM}{Weibull}.
+
+\item \badgetag{P} Product (2). Multiplying independent variables keeps the distribution within the family. A product of Bernoulli variables equals one with probability equal to the product of the individual success probabilities; products of positive variables can be treated via convolution after taking logarithms.
+\par\nobreak Entries: \badgeref{BernoulliP}{Bernoulli}, \badgeref{LognormalP}{Lognormal}.
+
+\item \badgetag{R} Left truncation (2). Given a threshold $t$ in the support with $\bar H(t)>0$, one examines the survival function $\bar H(x)/\bar H(t)$ of $X\mid X>t$ on $x>t$. The continuous uniform law $U(a,b)$ becomes $U(t,b)$ when $a<t<b$; if $t$ is also subtracted, the excess follows $U(0,b-t)$. This illustrates that R allows the parameters to change, whereas F requires the excess to recover the original law. The discrete uniform law is truncated on an integer lattice, reaching a degenerate boundary when only a single point remains.
+\par\nobreak Entries: \badgeref{DiscreteuniformR}{Discrete uniform}, \badgeref{UniformR}{Uniform}.
+
+\item \badgetag{S} Positive scaling (15). For every $c>0$, the parametric family must represent the distribution function $x\mapsto H(x/c)$. If the family carries both location and scale parameters, both transform according to their dimensions; after scaling, one must also verify any fixed-parameter constraints.
+\par\nobreak Entries: \badgeref{ArctangentS}{Arctangent}, \badgeref{CauchyS}{Cauchy}, \badgeref{ErlangS}{Erlang}, \badgeref{ErrorS}{Error}, \badgeref{ExponentialS}{Exponential}, \badgeref{GammaS}{Gamma}, \badgeref{LogisticS}{Logistic}, \badgeref{LogisticexponentialS}{Logistic--exponential}, \badgeref{LoglogisticS}{Log-logistic}, \badgeref{PowerS}{Power}, \badgeref{RayleighS}{Rayleigh}, \badgeref{WeibullS}{Weibull}. The original chart also lists \badgeref{StandardcauchyS}{Standard Cauchy}, \badgeref{StandardwaldS}{Standard Wald}, and \badgeref{VonmisesS}{von Mises}, all three of which have counterexamples.
+
+\item \badgetag{V} Random variate generation (31). In the continuous case, the quantile function $Q(u)=\inf\{x:H(x)\ge u\}$ is required to have a closed form over the parameter range specified by the entry. Taking $U\sim U(0,1)$, the equivalence $Q(U)\le x$ if and only if $U\le H(x)$ implies that $Q(U)$ has distribution function $H$. In the discrete case, following the chart's convention, direct generation must require a constant number of operations without searching point by point through the support or invoking other property badges; each uniform draw and each elementary function evaluation counts as one step.
+\par\nobreak Discrete distributions (5):\enspace \badgeref{BenfordV}{Benford}, \badgeref{DiscreteuniformV}{Discrete uniform}, \badgeref{DiscreteweibullV}{Discrete Weibull}, \badgeref{GeometricV}{Geometric}, \badgeref{RectangularV}{Rectangular}.
+\par Continuous distributions with bounded support (10):\enspace \badgeref{ArcsinV}{Arcsin}, \badgeref{KolmogorovsmirnovV}{Kolmogorov--Smirnov}, \badgeref{MinimaxV}{Minimax}, \badgeref{PowerV}{Power}, \badgeref{StandardpowerV}{Standard power}, \badgeref{StandardtriangularV}{Standard triangular}, \badgeref{StandarduniformV}{Standard uniform}, \badgeref{TSPV}{Two-sided power}, \badgeref{TriangularV}{Triangular}, \badgeref{UniformV}{Uniform}. For the two-sided Kolmogorov--Smirnov statistic, this badge applies only when the null distribution is known and continuous and $1\le n\le4$. Once the interval containing the quantile is determined, the resulting polynomial equation has degree at most four and can therefore be inverted by radicals.
+\par Continuous distributions with unbounded support (16):\enspace \badgeref{ArctangentV}{Arctangent}, \badgeref{CauchyV}{Cauchy}, \badgeref{ExponentialV}{Exponential}, \badgeref{ExponentialpowerV}{Exponential power}, \badgeref{ExtremevalueV}{Extreme value}, \badgeref{GompertzV}{Gompertz}, \badgeref{HyperbolicsecantV}{Hyperbolic secant}, \badgeref{LaplaceV}{Laplace}, \badgeref{LogisticV}{Logistic}, \badgeref{LogisticexponentialV}{Logistic--exponential}, \badgeref{LoglogisticV}{Log-logistic}, \badgeref{LomaxV}{Lomax}, \badgeref{ParetoV}{Pareto}, \badgeref{RayleighV}{Rayleigh}, \badgeref{StandardcauchyV}{Standard Cauchy}, \badgeref{WeibullV}{Weibull}.
+
+\item \badgetag{X} Maximum (3). For the maximum of an independent and identically distributed sample not to exceed $x$, every observation must be at most $x$, so its distribution function is $H(x)^n$. For example, the standard power law has $H(x)=x^p$ on $(0,1)$, and taking the maximum changes the shape $p>0$ to $np$.
+\par\nobreak Entries: \badgeref{BernoulliX}{Bernoulli}, \badgeref{PowerX}{Power}, \badgeref{StandardpowerX}{Standard power}.
+\end{enumerate}
+
+\subsection{Boundary Counterexamples for Scale Closure and Proofs of Family Closure}
+
+For the positive scaling property \badgetag{S}, subfamilies with fixed parameters or distributions supported on the circle often fail to be closed, whereas the corresponding full location--scale families are closed. This subsection first presents three representative counterexamples and two general-family extensions, followed by four typical proofs of closure within a family.
+
+\begin{enumerate}
+\item \textbf{Standard Cauchy S.}
+Let $C(m,s)$ denote the Cauchy law with location $m\in\mathbb R$ and scale $s>0$. If $Z\sim C(0,1)$, then $\Pr(Z\le1)=3/4$, whereas $\Pr(2Z\le1)=1/2+\arctan(1/2)/\pi<3/4$. In general, $X=m+sZ$ gives $cX=cm+csZ$, so $cX\sim C(cm,cs)$ for $c>0$. The full location--scale family satisfies S, while the fixed standard law preserves itself only for $c=1$. See \badgeref{StandardcauchyS}{the standard-law counterexample} and \badgeref{CauchyS}{the full-family scaling statement}.
+
+\item \textbf{Standard Wald S and Inverse Gaussian S.}
+Write $\mathrm{IG}(\mu,\lambda)$ for the inverse Gaussian distribution with mean $\mu>0$ and shape $\lambda>0$, in that order. If $X$ follows this law and $c>0$, substituting $x=y/c$ for $y>0$ gives
+\begin{align*}
+ f_{cX}(y)&=\frac{1}{c}f_X(y/c)
+ =\sqrt{\frac{c\lambda}{2\pi y^3}}\,
+   \exp\!\left[-\frac{c\lambda(y-c\mu)^2}{2(c\mu)^2 y}\right].
+\end{align*}
+Thus $cX\sim\mathrm{IG}(c\mu,c\lambda)$, confirming the candidate S badge for the \distref{inverse_gaussian}{inverse Gaussian} distribution. The standard Wald law imposes $\mu=1$; even if the shape is allowed to vary, taking $c=2$ produces mean $2$, leaving the subfamily. Both conclusions share \badgeref{StandardwaldS}{the same scaling derivation}.
+
+\item \textbf{von Mises S.}
+On a circle of circumference $2\pi$, choose the representative $\Theta\in[0,2\pi)$ and scale via $Y=c\Theta\bmod 2\pi$. Taking $c=1/2$ yields $\Pr(\pi\le Y<2\pi)=0$, whereas every von Mises law of finite concentration assigns positive mass to this semicircle. If no representative is specified, $\theta$ and $\theta+2\pi$ can even map to different points under non-integer scaling. For representative-independent integer-multiple maps, \badgeref{VonmisesS}{the double-angle counterexample} likewise shows that the full family is not closed. Circular rotation merely shifts the direction parameter, and at zero concentration the distribution remains uniform.
+
+\item \textbf{Uniform S.}
+Let $X\sim U(a,b)$ with $a<b$ and $c>0$. The variable $cX$ has density $1/[c(b-a)]$ on $(ca,cb)$, which is precisely $U(ca,cb)$. Hence \distref{uniform}{the uniform family with both endpoints free} satisfies S.
+\end{enumerate}
+
+\subsubsection{Four Representative Proofs of Closure Within a Family}
+
+\begin{enumerate}
+\item \badgeref{CauchyC}{Cauchy C}. The characteristic function of the location--scale Cauchy law is $\exp(imt-s|t|)$; even though the first moment does not exist, characteristic functions can still be multiplied. If $X_j\sim C(m_j,s_j)$ are independent, then
+\begin{align*}
+ \varphi_{\sum_j X_j}(t)
+ &=\prod_j\exp(im_jt-s_j|t|)
+ =\exp\!\left(it\sum_j m_j-|t|\sum_j s_j\right).
+\end{align*}
+By uniqueness of characteristic functions, the locations and scales add separately.
+
+\item \badgeref{CauchyI}{Cauchy I}. For $X\sim C(m,s)$, set $D=m^2+s^2$. Substituting $x=1/y$ separately on each side of the origin, with absolute Jacobian $1/y^2$, we obtain
+\begin{align*}
+ f_{1/X}(y)&=\frac{s}{\pi[(1-my)^2+s^2y^2]}
+ =\frac{s/D}{\pi[(y-m/D)^2+(s/D)^2]},\qquad y\ne0.
+\end{align*}
+The origin carries no mass, so the new parameters are $(m/D,s/D)$. Only when the original location is zero can one simply invert the scale directly.
+
+\item \badgeref{InversegaussianL}{Inverse Gaussian L}. Let $X_i\sim\mathrm{IG}(\mu_i,\lambda_i)$ be independent. If all weights are zero, the weighted sum is identically zero and leaves the inverse Gaussian family. Assume henceforth that not all weights vanish, and omit any zero-weight terms. If some $c_i<0$, then whenever $X_i$ is sufficiently large and all remaining variables lie in $(1,2)$, the weighted sum is negative. By independence and the fact that each density is strictly positive on the positive half-line, this event has positive probability. For strictly positive weights $c_i$, set $m_i=c_i\mu_i$, $q_i=c_i\mu_i^2/\lambda_i$, and $m=\sum_i m_i$. Near zero, the log moment-generating function of a single term is
+\begin{align*}
+ K_i(t)=\frac{m_i}{q_i}\bigl(1-\sqrt{1-2q_it}\bigr).
+\end{align*}
+When all $q_i=q$, summing yields the same functional form, and the weighted sum follows $\mathrm{IG}(m,m^2/q)$. Conversely, differentiating the formula above shows that the first three cumulants of any inverse Gaussian law satisfy $\kappa_1\kappa_3=3\kappa_2^2$. For an independent sum, this requires
+\begin{align*}
+ 0&=m\sum_i m_iq_i^2-\left(\sum_i m_iq_i\right)^2
+   =\sum_{i<j}m_im_j(q_i-q_j)^2 .
+\end{align*}
+Since every $m_i>0$, equality of all $q_i$ is also necessary. For example, adding two independent variables with mean one and shapes one and two, using unit weights, leaves the family.
+
+\item \badgeref{LognormalP}{Lognormal P}. Let the $X_i$ be independent with $\log X_i\sim N(m_i,s_i^2)$ and $s_i>0$. Then $\log\prod_i X_i=\sum_i\log X_i$ is normal with mean $\sum_i m_i$ and variance $\sum_i s_i^2$. In the chart's median and log-standard-deviation parameterization $(\alpha_i,\beta_i)=(e^{m_i},s_i)$, the product has parameters $(\prod_i\alpha_i,\sqrt{\sum_i\beta_i^2})$.
+\end{enumerate}
+
+\subsection{Parameter Clarifications and Supplementary Derivations for Relationship Edges}
+
+\subsubsection{Clarification of Two Easily Confused Parameterizations}
+
+\begin{enumerate}
+\item \edgeref{BetabinomialNegativehypergeometric}{Beta-binomial to negative hypergeometric}. Following Jean Peyhardi's correction~\cite{ch08about}, the parameter correspondence should be taken as $a=n_1$, $b=n_3-n_1$, and $n=n_2$. To see clearly where subtracting one occurs, set $r=n_1$, $s=n_3$, and $N=n_2$, all integers with $1\le r<s$ and $N\ge1$. Arrange $s-1$ white balls and $N$ black balls uniformly at random in a line, stop at the $r$th white ball, and let $K$ denote the number of black balls appearing before it. When the $r$th white ball occupies position $r+k$, the preceding and succeeding segments contain $k$ and $N-k$ black balls, respectively. Writing $B$ for the beta function, for $k=0,\ldots,N$ we have
+\begin{align*}
+ \Pr(K=k)
+ &=\frac{\binom{r+k-1}{k}\binom{s-r+N-k-1}{N-k}}{\binom{s+N-1}{N}}\\
+ &=\binom Nk\frac{B(r+k,s-r+N-k)}{B(r,s-r)} .
+\end{align*}
+The last expression is also the marginal probability mass of $K$ when $P\sim\mathrm{Beta}(r,s-r)$ and $K\mid P\sim\mathrm{Bin}(N,P)$. If a problem instead counts the total number of draws, the statistic is $K+r$, shifting the support accordingly.
+
+\item \edgeref{StandarduniformLogisticexponential}{Standard uniform to logistic--exponential}. Take rate $\lambda>0$ and shape $\kappa>0$, so that the time scale is $1/\lambda$. On $y>0$, the odds of the target distribution function equal $(e^{\lambda y}-1)^\kappa$. Setting these odds equal to $u/(1-u)$ and solving yields
+\begin{align*}
+ Q(u)&=\lambda^{-1}\log\!\left[1+\left(\frac{u}{1-u}\right)^{1/\kappa}\right],
+ &0<u<1 .
+\end{align*}
+Hence, when $U\sim U(0,1)$, the variable $Q(U)$ follows the target law. The parameter notation $(\alpha,\beta)$ corresponds to $(\lambda,\kappa)$, and both positive parameters may be specified freely. The odds equation determines the exponent $1/\kappa$, and setting $\kappa=1$ reduces the quantile to $-\log(1-u)/\lambda$, verifying the outer factor $1/\lambda$.
+\end{enumerate}
+
+\subsubsection{Supplementary Proofs for Eight Representative Limiting and Constructive Relationships}
+
+Below, $\Rightarrow$ denotes convergence in distribution, and we distinguish constructive relationships that hold exactly for finite parameters from asymptotic limits. Write $\chi^2_\nu(\delta)$ for the chi-square distribution with $\nu$ degrees of freedom and noncentrality parameter $\delta$.
+
+\begin{enumerate}
+\item \edgeref{DoublynoncentralfNoncentralf}{Doubly noncentral $F$ to noncentral $F$}. Let $A\sim\chi^2_p(\delta_1)$ and $B\sim\chi^2_q(\delta_2)$ be independent, with $p,q>0$ and $\delta_1,\delta_2\ge0$. When the denominator satisfies $\delta_2=0$, the ratio $(A/p)/(B/q)$ is precisely $F_{p,q}(\delta_1)$. As $\delta_2\downarrow0$, the probability $e^{-\delta_2/2}$ that the Poisson mixing index in the denominator equals zero converges to one, so $B$ converges in distribution to a central chi-square variable. By independence and the almost sure positivity of the limiting denominator, the distribution of the ratio also converges to $F_{p,q}(\delta_1)$.
+
+\item \edgeref{GeneralizedgammaLognormal}{Generalized gamma to lognormal}. Write $X_k=A_k Z_k^{1/d_k}$, where $Z_k$ is a gamma variable with shape $k$ and unit scale; the chart's scale, shape, and power parameters are $(A_k,k,d_k)$, in that order. To obtain log-mean $m\in\mathbb R$ and log-standard deviation $s>0$, let the shape $k$ tend to infinity through the positive integers and set
+\begin{align*}
+ d_k&=(s\sqrt{k})^{-1}, & A_k&=e^m k^{-1/d_k},\\
+ \log X_k&=m+s\sqrt{k}\log(Z_k/k).
+\end{align*}
+Since $Z_k$ can be written as the sum of $k$ independent unit-rate exponential variables, $(Z_k-k)/\sqrt{k}\Rightarrow N(0,1)$ and $Z_k/k$ converges to one in probability. Because $\log z$ has derivative $1$ at $z=1$, it follows that $\log X_k\Rightarrow N(m,s^2)$. Exponentiating gives the target law with median $e^m$. Along this path the scale $A_k$ tends to zero while $A_k k^{1/d_k}=e^m$; letting both factors tend to infinity cannot preserve a finite target median.
+
+\item \edgeref{HypoexponentialErlang}{Hypoexponential to Erlang}. When $k$ independent exponential stages have rates $r_j>0$ (stage scales $1/r_j$), the Laplace transform of the total time is $\prod_{j=1}^k r_j/(r_j+t)$ for $t\ge0$. When all $r_j=r$, this equals $[r/(r+t)]^k$, corresponding to the Erlang law with shape $k$ and rate $r$. If the hypoexponential definition restricts the rates to be pairwise distinct, let $r_j\to r$; using a single common collection of independent unit-rate exponential variables $E_j$, we have $\sum_j E_j/r_j\to\sum_j E_j/r$ almost surely. For instance, with two stages of rates $r$ and $r+h>0$, the limit of the density at $x>0$ is
+\begin{align*}
+ \lim_{h\to0}r(r+h)e^{-rx}\frac{1-e^{-hx}}{h}=r^2 x e^{-rx}.
+\end{align*}
+Thus the seemingly divergent coefficients in the partial-fraction expansion must be combined before taking the limit, yielding precisely the two-stage Erlang density.
+
+\item \edgeref{InversegaussianChisquare}{Inverse Gaussian to chi-square}. Let $X\sim\mathrm{IG}(\mu,\lambda)$ and put $R=\sqrt\lambda(X-\mu)/(\mu\sqrt X)$. Under this monotone transformation, write $x(r)$ for the inverse function and $\phi$ for the standard normal density. From the inverse Gaussian density and the derivative $dr/dx=\sqrt\lambda(x+\mu)/(2\mu x^{3/2})$, we obtain
+\begin{align*}
+ f_R(r)&=\phi(r)\frac{2\mu}{x(r)+\mu}, &
+ x(-r)&=\frac{\mu^2}{x(r)} .
+\end{align*}
+Consequently, $f_R(r)+f_R(-r)=2\phi(r)$ for $r>0$. Therefore $|R|$ has the same distribution as the absolute value of a standard normal variable, and $R^2=\lambda(X-\mu)^2/(\mu^2X)\sim\chi^2_1$. Both branches enter into this exact identity.
+
+\item \edgeref{InversegaussianStandardnormal}{Inverse Gaussian to standard normal}. Let $X\sim\mathrm{IG}(\mu,\lambda)$, where the parameters vary along a sequence such that $\rho=\lambda/\mu\to\infty$. Set $Z=(X-\mu)/\sqrt{\mu^3/\lambda}$. From the inverse Gaussian moment-generating function, for every fixed real $t$ and all sufficiently large $\rho$,
+\begin{align*}
+ \log\mathbb E e^{tZ}
+ &=-t\sqrt\rho+\rho\bigl(1-\sqrt{1-2t/\sqrt\rho}\bigr)
+ =t^2/2+O(\rho^{-1/2}).
+\end{align*}
+Convergence of the moment-generating function on a neighborhood of zero yields $Z\Rightarrow N(0,1)$~\cite{curtiss-1942}. Dividing solely by the standard deviation leaves mean $\sqrt\rho$; omitting the centering changes the conclusion.
+
+\item \edgeref{NormalNoncentralchisquare}{Normal to noncentral chi-square}. Let $X_i\sim N(\mu_i,\sigma_i^2)$ be independent, with $\sigma_i>0$ for $1\le i\le n$. Then $X_i/\sigma_i$ has variance one and mean $d_i=\mu_i/\sigma_i$. By the sum-of-squares construction of the noncentral chi-square distribution,
+\begin{align*}
+ \sum_{i=1}^n (X_i/\sigma_i)^2 &\sim\chi^2_n(\delta),
+ &\delta&=\sum_{i=1}^n d_i^2 .
+\end{align*}
+In the identically distributed case, $\delta=n\mu^2/\sigma^2$; if each variable's mean is also subtracted before squaring, the noncentrality parameter is zero.
+
+\item \edgeref{PascalNormal}{Pascal to normal}. Fix a success probability $0<p<1$, and in independent Bernoulli trials let $X_n$ denote the total number of failures before the $n$th success. The failure counts between consecutive successes are independent with probability mass $p(1-p)^k$ ($k\ge0$), mean $(1-p)/p$, and variance $(1-p)/p^2$. The Central Limit Theorem yields
+\begin{align*}
+ \frac{X_n-n(1-p)/p}{\sqrt{n(1-p)}/p}&\Rightarrow N(0,1).
+\end{align*}
+Hence the normal approximation on the original scale has mean $n(1-p)/p$; it is the total number of trials $X_n+n$ that is centered at $n/p$.
+
+\item \edgeref{PascalPoisson}{Pascal to Poisson}. Keeping the failure-count convention, take the success probability in the $n$th sequence of trials to be $p_n\in(0,1)$ such that $n(1-p_n)/p_n\to\lambda\in(0,\infty)$ as $n\to\infty$. Multiplying the probability-generating functions of the geometric failure counts gives
+\begin{align*}
+ \mathbb E z^{X_n}
+ &=\left[1+\frac{1-p_n}{p_n}(1-z)\right]^{-n}
+ \longrightarrow e^{\lambda(z-1)},\qquad 0\le z\le1 .
+\end{align*}
+The limit is the probability-generating function of the Poisson law and is continuous at $z=1$, so $X_n\Rightarrow\mathrm{Pois}(\lambda)$. Here it is the failure probability that tends to zero, and no centering of the failure count is needed.
+\end{enumerate}
+
+\subsection{A Bivariate Prior Node: Joint and Marginal Structure of the Gamma--Normal Distribution}
+
+The master relationship chart places the \distref{gamma_normal}{gamma--normal distribution} (also called the normal-gamma distribution) alongside the continuous distributions, but mathematically it is a two-dimensional joint prior distribution; this book gives its precise definition under \edgeref{NormalGammanormal}{the conditional normal construction and conjugate update}. The fourth edition of \emph{Statistical Distributions} by Forbes et~al.\ discusses the joint prior for an unknown mean and standard deviation in a normal model~\cite[p.~112]{ch08forbes2011}. Let $\Theta$ be the unknown mean and $\Lambda=1/\sigma^2$ the precision. Matching the handbook's parameters $(\mu_0,\tau,\nu,s^2)$, set
+\begin{align*}
+ h&=\mu_0, & \kappa&=\tau, & a&=\nu/2, & b&=\nu s^2/2 ,
+\end{align*}
+where $h\in\mathbb R$, $\kappa,a,b>0$, and $b$ is the gamma rate, with scale $1/b$. First draw $\Lambda\sim\mathrm{Gamma}(a,\text{rate }b)$, then draw $Z\sim N(0,1)$ independent of $\Lambda$, and put $\Theta=h+Z/\sqrt{\kappa\Lambda}$. Thus the conditional variance given $\Lambda=l$ is $1/(\kappa l)$. Multiplying the conditional normal density by the marginal density of the precision gives, for $y\in\mathbb R$ and $l>0$,
+\begin{align*}
+ p_{\Theta,\Lambda}(y,l)
+ &=\sqrt{\frac{\kappa}{2\pi}}\frac{b^a}{\Gamma(a)}
+    l^{a-1/2}\exp\!\left[-\left(b+\frac{\kappa(y-h)^2}{2}\right)l\right].
+\end{align*}
+Integrating first with respect to $y$ integrates the conditional density to one, leaving the gamma density, which integrates to one over $l$. Changing to the variance $v=1/l$ introduces the Jacobian $v^{-2}$, so the density of $v$ is $b^a v^{-a-1}e^{-b/v}/\Gamma(a)$, namely the inverse gamma density. When the handbook uses the standard deviation as coordinate, the further substitution $v=\sigma^2$ is required, giving density
+\begin{align*}
+ f_\sigma(u)&=\frac{2b^a}{\Gamma(a)}u^{-2a-1}e^{-b/u^2},\qquad u>0 .
+\end{align*}
+This step confirms both that the inverse gamma law applies to the variance and that the exponent of $b$ in the normalizing factor is $a=\nu/2$.
+
+Conversely, integrate out $l$ first in the joint density. Using a gamma integral of shape $a+1/2$, we obtain
+\begin{align*}
+ p_\Theta(y)
+ &=\frac{\Gamma(a+1/2)}{\Gamma(a)}
+   \sqrt{\frac{\kappa}{2\pi b}}
+   \left(1+\frac{\kappa(y-h)^2}{2b}\right)^{-(a+1/2)} .
+\end{align*}
+Therefore $(\Theta-h)/\sqrt{b/(a\kappa)}\sim t_{2a}$. Retaining the precision gives a joint law on $\mathbb R\times(0,\infty)$; only after integrating out the precision does one recover the univariate $t$ marginal. The arrow records assigning this hierarchical structure to the unknown parameters of a normal model; a single normal observation whose mean and variance are both already fixed cannot determine these four prior parameters.
+
+\subsection{Survival-Function Properties and Supplementary Proofs of Inverse Transformations}
+
+This subsection fills in two commonly used survival-function results together with three direct transformation derivations that invert arrows on the master chart, allowing convenient two-way cross-referencing.
+
+\begin{enumerate}
+\item \textbf{\badgeref{ExtremevalueM}{Minimum closure of the extreme value distribution (M)}.}
+For the minimum Gumbel law, the survival function is $\exp[-e^{\beta x}/\alpha]$ with $\alpha,\beta>0$. Written in terms of location $a=(\log\alpha)/\beta$ and scale $b=1/\beta$, if the $Y_i$ are independent with locations $a_i$ and a common scale $b$, then
+\begin{align*}
+ \Pr(\min_i Y_i>x)
+ &=\exp\!\left[-e^{x/b}\sum_i e^{-a_i/b}\right]
+ =\exp\!\left[-e^{(x-a_*)/b}\right],\\
+ a_*&=-b\log\sum_i e^{-a_i/b}.
+\end{align*}
+In the identically distributed case, $a_*=a-b\log n$, so the parameters become $(\alpha/n,\beta)$. The location shifts to the left, consistent with taking a minimum; negating all variables yields the corresponding result for the maximum type.
+
+\item \textbf{\edgeref{ExponentialChisquareT}{Scale-two special case from exponential to chi-square}.}
+If $X$ is an exponential variable with scale $\theta>0$ and rate $1/\theta$, then for $y\ge0$,
+\begin{align*}
+ \Pr(2X/\theta>y)=e^{-y/2}.
+\end{align*}
+This is precisely the survival function of $\chi^2_2$. Setting $\theta=2$ makes the transformation the identity, so $X$ itself is a chi-square variable with two degrees of freedom. For arbitrary $\theta$ and $k$ independent observations with the same scale, $2\sum_i X_i/\theta\sim\chi^2_{2k}$; see also \edgeref{ExponentialChisquareB}{the relationship for sums of independent exponentials}.
+
+\item \textbf{Squaring inverse transformation from the chi to the chi-square distribution.}
+If $X\sim\chi_k$ with $k>0$, then $X^2\sim\chi_k^2$. Since $X\ge0$, for $y>0$ we have $\Pr(X^2\le y)=\Pr(X\le\sqrt y)$; only the positive root enters upon differentiation. This is the inverse of \edgeref{ChisquareChi}{taking the square root of a chi-square variable to obtain a chi distribution}.
+
+\item \textbf{Degeneration of the gamma-Poisson mixture to the geometric distribution.}
+Let $K\mid L\sim\mathrm{Pois}(L)$, where the mixing variable $L$ is a gamma variable with shape one and scale $\alpha>0$. Integrating for $k=0,1,\ldots$ gives
+\begin{align*}
+ \Pr(K=k)
+ &=\int_0^\infty\frac{e^{-l}l^k}{k!}
+                  \frac{e^{-l/\alpha}}{\alpha}\,dl
+ =\frac{1}{1+\alpha}\left(\frac{\alpha}{1+\alpha}\right)^k .
+\end{align*}
+Thus the success probability is $p=1/(1+\alpha)$, and taking $\alpha=1$ yields $p=1/2$. This can also be verified by composing \edgeref{GammapoissonPascal}{gamma-Poisson to Pascal} with \edgeref{PascalGeometric}{the single-success special case}.
+
+\item \textbf{Logarithmic inverse transformation from the lognormal to the normal distribution.}
+If $X$ is a lognormal variable with median $\alpha>0$ and log-standard deviation $\beta>0$, then $\log X\sim N(\log\alpha,\beta^2)$. For $y\in\mathbb R$, its distribution function is $\Pr(X\le e^y)=\Phi((y-\log\alpha)/\beta)$, where $\Phi$ denotes the standard normal distribution function. This provides the inverse transformation of \edgeref{NormalLognormal}{the exponential map}.
+\end{enumerate}

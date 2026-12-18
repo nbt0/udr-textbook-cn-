@@ -1,0 +1,607 @@
+\section{Summary Table of Formulas and Moments for 76 Distributions}
+\label{app:appA_summary_table}
+
+This table is organized into 12 groups following the order of Chapters~2--13; row numbers 01--76 match the distribution numbering in Appendix~\ref{app:appB_paths_index}.
+Part~I (Chapters~2--6) starts from discrete counting distributions, moves through bounded-support families, the exponential distribution, and the gamma family, and arrives at the normal and classical sampling distributions. Part~II (Chapters~7--9) covers lifetime and extreme-value, heavy-tailed, Cauchy, and circular distributions in turn. Part~III (Chapters~10--13) progresses from finite-population sampling and discrete mixtures to heavy-tailed discrete distributions, discrete lifetimes, and the leading-digit law, and concludes with noncentral sampling and first-passage times.
+
+Click any distribution name to jump to its main-text section. The left column lists the support and parameters; the right column lists the probability law, numerical summaries, and moment-existence domain. Distribution names follow the original paper~\cite{leemis-mcqueston-2008} and the online relationship chart~\cite{leemis-mcqueston-udr}, with conversion formulas supplied wherever parameter ordering can easily be confused.
+
+\Needspace{13\baselineskip}
+\noindent\textbf{Jump to a Family in the Table}\par\nobreak\smallskip
+% The appAgroup suffix retains the main-text source file number; chapter numbers below follow the book's reading order.
+{\small\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X@{}}
+\toprule
+Rows & Distribution family & Rows & Distribution family \\
+\midrule
+01--07 & \hyperref[sec:appAgroup2]{Ch.~2: Fundamental Discrete Counting Families} & 48--52 & \hyperref[sec:appAgroup11]{Ch.~8: Heavy-Tailed, Pareto, and Log-Logistic Families} \\
+08--19 & \hyperref[sec:appAgroup5]{Ch.~3: Standard Uniform Hub and Bounded-Support Families} & 53--57 & \hyperref[sec:appAgroup12]{Ch.~9: Cauchy, Hyperbolic Secant, and Circular Families} \\
+20--25 & \hyperref[sec:appAgroup6]{Ch.~4: Exponential Hub and Phase-Type/Laplace Families} & 58--65 & \hyperref[sec:appAgroup3]{Ch.~10: Finite Sampling and Bayesian Discrete Mixtures} \\
+26--30 & \hyperref[sec:appAgroup7]{Ch.~5: Gamma Family and Generalized Gamma Network} & 66--69 & \hyperref[sec:appAgroup4]{Ch.~11: Heavy-Tailed Discrete and Leading-Digit Laws} \\
+31--38 & \hyperref[sec:appAgroup8]{Ch.~6: Normal Core and Classical Sampling Distributions} & 70--74 & \hyperref[sec:appAgroup9]{Ch.~12: Noncentral Sampling Distributions} \\
+39--47 & \hyperref[sec:appAgroup10]{Ch.~7: Reliability, Weibull, and Extreme-Value Families} & 75--76 & \hyperref[sec:appAgroup13]{Ch.~13: First-Passage Times and Inverse Gaussian Family} \\
+\bottomrule
+\end{tabularx}\par}
+
+\subsection{Reading Conventions}
+\begin{enumerate}
+\item For discrete rows we write $p_k=\Pr(X=k)$, $\mathbb N=\{1,2,\ldots\}$, and $\mathbb N_0=\mathbb N\cup\{0\}$.
+If a discrete distribution has support $J$, its distribution function is
+$F(x)=\sum_{k\in J,\,k\le\lfloor x\rfloor}p_k$, with the empty sum equal to zero.
+For real-valued continuous distributions, the left column lists the closed support, and the right column gives the density $f$ and either the distribution function $F$ or the survival function $S=1-F$ on its interior. The density vanishes outside the support; at finite endpoints $F$ is extended by continuity, and outside those endpoints it takes the value $0$ or $1$, respectively.
+\item The quadruple $T=(\mu,v,g,e)$ lists in order the mean, variance, skewness, and \newterm{appAexcess}{excess kurtosis}{excess kurtosis}. The ordinary kurtosis is $e+3$.
+Write $m_j=\mathbb E X^j$ for $j=1,2,3,4$. These four quantities are computed sequentially from the raw moments:
+\begin{align*}
+ \mu&=m_1,\qquad v=m_2-\mu^2,\\
+ g&=(m_3-3\mu m_2+2\mu^3)/v^{3/2},\\
+ e&=(m_4-4\mu m_3+6\mu^2m_2-3\mu^4)/v^2-3 .
+\end{align*}
+Let $D=\{r\in\mathbb R:\mathbb E|X|^r<\infty\}$, with the zeroth moment taken to be~$1$.
+A finite mean, finite variance, skewness, and excess kurtosis require $1\in D$, $2\in D$, $3\in D$, and $4\in D$, respectively; the last two also require $v>0$.
+For discrete laws, negative-order moments depend only on whether zero carries positive mass, since every nonzero integer has absolute value at least~$1$.
+\Needspace{6\baselineskip}
+\item Write $(a)_j=a(a+1)\cdots(a+j-1)$ and $a^{\underline j}=a(a-1)\cdots(a-j+1)$, with empty products equal to~$1$.
+When a row gives the falling factorial moments $d_j=\mathbb E X^{\underline j}$, expanding the powers yields
+\begin{align*}
+ m_1&=d_1, & m_2&=d_2+d_1,\\
+ m_3&=d_3+3d_2+d_1, & m_4&=d_4+6d_3+7d_2+d_1 .
+\end{align*}
+When cumulants $\kappa_j$ are given, $T=(\kappa_1,\kappa_2,\kappa_3/\kappa_2^{3/2},\kappa_4/\kappa_2^2)$.
+\item Here $\phi$ and $\Phi$ denote the standard normal density and distribution function, respectively.
+Write $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$, and denote the regularized integrals by $P$ and $I$:
+\begin{align*}
+ P(a,z)&=\frac{1}{\Gamma(a)}\int_0^z t^{a-1}e^{-t}\,dt,
+ & I_z(a,b)&=\frac{1}{B(a,b)}\int_0^z t^{a-1}(1-t)^{b-1}\,dt .
+\end{align*}
+For a nonnegative random variable with survival function $S$, writing $m_j=J_j(S)$ stands for
+\begin{align*}
+ J_j(S)&=j\int_0^\infty x^{j-1}S(x)\,dx .
+\end{align*}
+This identity follows from $X^j=\int_0^X jx^{j-1}\,dx$ by interchanging expectation and integration for the nonnegative integrand.
+\end{enumerate}
+
+\begingroup
+% Each entry is an independent table so page breaks may occur between any two entries.
+\newcommand{\appArow}[5]{%
+  \par\addvspace{.45\baselineskip}%
+  \begingroup\small
+  \noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{#1}\par\smallskip #2 &
+    #3\par\smallskip #4\par #5\\
+    \bottomrule
+  \end{tabularx}\par\endgroup
+}
+
+\Needspace{12\baselineskip}
+\subsection{Counting and Discrete Uniform Laws}
+\label{sec:appAgroup2}
+In rows~01--04, $p$ denotes the success probability of a single Bernoulli trial; repeated trials are independent with common $p$. Rows~01 and~02 count successes, whereas rows~03 and~04 count failures before the first and $r$th success, respectively. The table assumes $0<p<1$; if $p$ takes either endpoint value, the Bernoulli and binomial variances are zero and their skewness and excess kurtosis are undefined.
+In row~05, $\lambda$ is the mean count over the observation period. In rows~06 and~07, all integer points are equally likely, and both endpoints are included when counting points.
+
+\appArow{01\enspace\distref{bernoulli}{Bernoulli Distribution}}
+{Single trial, $0<p<1$.\par $k\in\{0,1\}$.}
+{$p_0=q,\ p_1=p$, where $q=1-p$.}
+{$T=(p,pq,(q-p)/\sqrt{pq},1/(pq)-6)$.}
+{$D=[0,\infty)$.}
+
+\appArow{02\enspace\distref{binomial}{Binomial Distribution}}
+{$n\in\mathbb N$, $0<p<1$.\par $k=0,\ldots,n$.}
+{$p_k=\binom nk p^kq^{n-k}$, $q=1-p$. Independent trials with identical success probability.}
+{$\mu=np,\ v=npq$, $g=(q-p)/\sqrt v$, $e=(1-6pq)/v$.}
+{$D=[0,\infty)$.}
+
+\appArow{03\enspace\distref{geometric}{Geometric Distribution}}
+{$0<p<1$, $k\in\mathbb N_0$.}
+{$p_k=pq^k$, $q=1-p$. Counts failures before the first success; total trials equal $X+1$.}
+{$T=(q/p,q/p^2,(1+q)/\sqrt q,6+p^2/q)$.}
+{$D=[0,\infty)$.}
+
+\appArow{04\enspace\distref{pascal}{Pascal Distribution}}
+{$r\in\mathbb N$, $0<p<1$.\par $k\in\mathbb N_0$.}
+{$p_k=\binom{r+k-1}{k}p^rq^k$, $q=1-p$. Counts failures before the $r$th success; total trials equal $X+r$.}
+{$\mu=rq/p,\ v=rq/p^2$, $g=(1+q)/\sqrt{rq}$, $e=(6+p^2/q)/r$.}
+{$D=[0,\infty)$.}
+
+\appArow{05\enspace\distref{poisson}{Poisson Distribution}}
+{$\lambda>0$, $k\in\mathbb N_0$.}
+{$p_k=e^{-\lambda}\lambda^k/k!$. For rate $\rho$ per unit time over duration $t$, $\lambda=\rho t$.}
+{$T=(\lambda,\lambda,\lambda^{-1/2},\lambda^{-1})$.}
+{$D=[0,\infty)$.}
+
+\appArow{06\enspace\distref{discrete_uniform}{Discrete Uniform Distribution}}
+{Integers $a<b$, $k=a,\ldots,b$.}
+{$p_k=1/d$, where $d=b-a+1$ is the number of points.}
+{$\mu=(a+b)/2,\ v=(d^2-1)/12$, $g=0$, $e=-6(d^2+1)/[5(d^2-1)]$.}
+{If $a\le0\le b$, $D=[0,\infty)$; otherwise $D=\mathbb R$.}
+
+\appArow{07\enspace\distref{rectangular}{Rectangular Distribution}}
+{$n\in\mathbb N$, $k=0,\ldots,n$.}
+{$p_k=1/(n+1)$. Upper endpoint is $n$, giving $d=n+1$ points in total.}
+{$\mu=n/2,\ v=n(n+2)/12$, $g=0$, $e=-6(d^2+1)/[5(d^2-1)]$.}
+{$D=[0,\infty)$.}
+
+\Needspace{12\baselineskip}
+\subsection{Bounded Continuous Distributions and Empirical-Distribution Statistics}
+\label{sec:appAgroup5}
+Rows~08--13 list the two uniform distributions, the two triangular distributions, the beta distribution, and its special case, the arcsin distribution. Rows~14--17 list the standard power, power, minimax, and two-sided power distributions; the two-sided power distribution reduces to the uniform when $p=1$ and to the triangular when $p=2$. The noncentral beta distribution in row~18 returns to row~12 when $\delta=0$. Row~19 gives the distribution of the two-sided statistic $D_n$ without $\sqrt n$ scaling.
+
+\appArow{08\enspace\distref{standard_uniform}{Standard Uniform Distribution}}
+{Fixed endpoints, $[0,1]$.}
+{$f=1$, $F=x$.}
+{$T=(1/2,1/12,0,-6/5)$.}
+{$D=(-1,\infty)$.}
+
+\appArow{09\enspace\distref{uniform}{Uniform Distribution}}
+{$a<b$, $[a,b]$.}
+{$L=b-a$, $f=1/L$, $F=(x-a)/L$. If $U$ is standard uniform, then $X=a+LU$.}
+{$T=((a+b)/2,L^2/12,0,-6/5)$.}
+{If $0\in[a,b]$, $D=(-1,\infty)$; otherwise $D=\mathbb R$.}
+
+\appArow{10\enspace\distref{standard_triangular}{Standard Triangular Distribution}}
+{Fixed endpoints and mode $(-1,0,1)$, $[-1,1]$.}
+{$f=1-|x|$. For $x<0$, $F=(1+x)^2/2$; for $x\ge0$, $F=1-(1-x)^2/2$.}
+{$T=(0,1/6,0,-3/5)$.}
+{$D=(-1,\infty)$.}
+
+\appArow{11\enspace\distref{triangular}{Triangular Distribution}}
+{$a<m<b$, $[a,b]$.\par $m$ is the mode.}
+{Let $L=b-a,\ u=(x-a)/L,\ t=(m-a)/L$. For $u<t$, $f=2u/(Lt),\ F=u^2/t$; for $u\ge t$, $f=2(1-u)/[L(1-t)]$, $F=1-(1-u)^2/(1-t)$.}
+{$\mu=(a+m+b)/3$, $v=(a^2+b^2+m^2-ab-am-bm)/18$, $e=-3/5$. Raw moments satisfy $m_j=2\sum_{h+i+k=j}a^hm^ib^k/[(j+1)(j+2)]$, summed over nonnegative integers.}
+{If $0\in(a,b)$, $r>-1$; if $0$ is an endpoint, $r>-2$; otherwise all $r\in\mathbb R$.}
+
+\appArow{12\enspace\distref{beta}{Beta Distribution}}
+{$a,b>0$, $[0,1]$.}
+{$f=x^{a-1}(1-x)^{b-1}/B(a,b)$, $F=I_x(a,b)$. UDR shape $(\beta,\gamma)=(a,b)$.}
+{$s=a+b$, $m_j=(a)_j/(s)_j$, $\mu=a/s,\ v=ab/[s^2(s+1)]$.}
+{$D=(-a,\infty)$.}
+
+\appArow{13\enspace\distref{arcsin}{Arcsin Distribution}}
+{Fixed shape $a=b=1/2$, $[0,1]$.}
+{$f=1/[\pi\sqrt{x(1-x)}]$, $F=(2/\pi)\arcsin\sqrt x$.}
+{$T=(1/2,1/8,0,-3/2)$.}
+{$D=(-1/2,\infty)$.}
+
+\appArow{14\enspace\distref{standard_power}{Standard Power Distribution}}
+{$p>0$, $[0,1]$.}
+{$f=px^{p-1}$, $F=x^p$. Identical to the beta law with shape $(p,1)$.}
+{$m_j=p/(p+j)$, $\mu=p/(p+1)$, $v=p/[(p+2)(p+1)^2]$.}
+{$D=(-p,\infty)$.}
+
+\appArow{15\enspace\distref{power}{Power Distribution}}
+{$A,p>0$, $[0,A]$.}
+{$f=(p/A)(x/A)^{p-1}$, $F=(x/A)^p$. UDR parameters $(\alpha,\beta)=(A,p)$; $X/A$ follows the standard power law.}
+{$m_j=A^jp/(p+j)$, $\mu=Ap/(p+1)$, $v=A^2p/[(p+2)(p+1)^2]$.}
+{$D=(-p,\infty)$.}
+
+\appArow{16\enspace\distref{minimax}{Minimax Distribution}}
+{$p,q>0$, $[0,1]$.}
+{$f=pqx^{p-1}(1-x^p)^{q-1}$, $F=1-(1-x^p)^q$. UDR parameters $(\beta,\gamma)=(p,q)$ are the two shapes of the Kumaraswamy law.}
+{$m_j=qB(1+j/p,q)$.}
+{$D=(-p,\infty)$.}
+
+\appArow{17\enspace\distref{tsp}{Two-Sided Power Distribution}}
+{$a<m<b$, $p>0$, $[a,b]$.\par UDR order $(a,b,m,p)$.}
+{Let $A=m-a,\ B_0=b-m,\ L=b-a,\ t=A/L$. On the left branch $x<m$, set $w=(x-a)/A$ and $F=tw^p$; on the right branch, set $w=(b-x)/B_0$ and $F=1-(1-t)w^p$. On both branches $f=pw^{p-1}/L$.}
+{For $Y=X-m$, $\mathbb E Y^j=pB(j+1,p)[t(-A)^j+(1-t)B_0^j]$. Obtain the summaries of $Y$ from these four moments, then add $m$ to the mean to obtain those of $X$.}
+{If $0\in(a,b)$, $r>-1$; if $0$ is an endpoint, $r>-p$; otherwise all $r\in\mathbb R$.}
+
+\appArow{18\enspace\distref{noncentral_beta}{Noncentral Beta Distribution}}
+{$a,b>0$, $\delta\ge0$, $[0,1]$.}
+{Let $K\sim\mathrm{Pois}(\delta/2)$, with noncentrality in the numerator. Writing $b_{u,v}(x)$ for the beta density, $f=\mathbb E b_{a+K,b}(x)$ and $F=\mathbb E I_x(a+K,b)$. Setting $\delta=0$ yields the central law.}
+{$m_j=\mathbb E[(a+K)_j/(a+b+K)_j]$.}
+{$D=(-a,\infty)$.}
+
+\appArow{19\enspace\distref{kolmogorov_smirnov}{Kolmogorov-Smirnov Distribution}}
+{$n\in\mathbb N$, $[1/(2n),1]$.\par Two-sided statistic $D_n$.}
+{For an i.i.d.\ sample from a known continuous $F_0$ with empirical distribution function $F_n$, let $D_n=\sup_t|F_n(t)-F_0(t)|$. Inside $0<u_1<\cdots<u_n<1$, let $A_d$ be defined by $i/n-d\le u_i\le(i-1)/n+d$ for every $i$. Then $F(d)=n!\operatorname{Vol}(A_d)$, and $f=F'$ almost everywhere.}
+{$m_j=j\int_0^1 t^{j-1}[1-F(t)]\,dt$. For $\sqrt n D_n$, multiply the $j$th moment by $n^{j/2}$.}
+{$D=\mathbb R$, since the left endpoint is strictly positive.}
+
+\Needspace{12\baselineskip}
+\subsection{Exponential Waiting Times and Two-Sided Errors}
+\label{sec:appAgroup6}
+Starting from the exponential distribution in row~20, a sum of independent waiting times with the same rate follows the Erlang distribution in row~21, and the difference of two independent exponential variables follows the Laplace distribution in row~22. Row~23 sums independent waiting times with distinct rates, whereas row~24 first selects a rate at random and then generates a waiting time at that rate. Setting $a=0$ and $c=2$ in the error distribution of row~25 yields a Laplace distribution with both left and right scales equal to $2b$.
+
+\appArow{20\enspace\distref{exponential}{Exponential Distribution}}
+{$\alpha>0$, $[0,\infty)$.}
+{Scale $\alpha$ corresponds to rate $\lambda=1/\alpha$. $f=\lambda e^{-\lambda x}$, $S=e^{-\lambda x}$.}
+{$T=(\alpha,\alpha^2,2,6)$.}
+{$D=(-1,\infty)$.}
+
+\appArow{21\enspace\distref{erlang}{Erlang Distribution}}
+{$k\in\mathbb N$, $\alpha>0$, $[0,\infty)$.}
+{Sum of $k$ independent exponential waiting times of equal rate. Set $y=x/\alpha$; then $f=y^{k-1}e^{-y}/[\alpha\Gamma(k)]$ and $S=e^{-y}\sum_{i=0}^{k-1}y^i/i!$.}
+{$T=(k\alpha,k\alpha^2,2/\sqrt k,6/k)$, with stage rate $1/\alpha$.}
+{$D=(-k,\infty)$.}
+
+\appArow{22\enspace\distref{laplace}{Laplace Distribution}}
+{Left and right scales $a,b>0$, $\mathbb R$.}
+{$d=a+b$. For $x<0$, $f=e^{x/a}/d$ and $F=af$; for $x\ge0$, $f=e^{-x/b}/d$ and $S=bf$. The symmetric case is $a=b$.}
+{$\kappa_j=(j-1)![b^j+(-a)^j]$. $\mu=b-a,\ v=a^2+b^2$.}
+{$D=(-1,\infty)$.}
+
+\appArow{23\enspace\distref{hypoexponential}{Hypoexponential Distribution}}
+{$k\in\mathbb N$ independent stages, distinct $\alpha_i>0$, $[0,\infty)$.}
+{Stages in series; $\lambda_i=1/\alpha_i$, $C_i=\prod_{h\ne i}\lambda_h/(\lambda_h-\lambda_i)$. $S=\sum_i C_i e^{-\lambda_i x}$, $f=\sum_i C_i\lambda_i e^{-\lambda_i x}$.}
+{$\kappa_j=(j-1)!\sum_i\alpha_i^j$. For repeated rates, the independent sum retains the same cumulants and the law is the limit as distinct rates coalesce.}
+{$D=(-k,\infty)$.}
+
+\appArow{24\enspace\distref{hyperexponential}{Hyperexponential Distribution}}
+{Finitely many stages, $\alpha_i>0$, $p_i>0$, $\sum_i p_i=1$, $[0,\infty)$.}
+{Selects the exponential law of rate $\lambda_i=1/\alpha_i$ with probability $p_i$. $S=\sum_i p_i e^{-\lambda_i x}$, $f=\sum_i p_i\lambda_i e^{-\lambda_i x}$.}
+{$m_j=j!\sum_i p_i\alpha_i^j$. $\mu=\sum_i p_i\alpha_i$, $v=2\sum_i p_i\alpha_i^2-\mu^2$.}
+{$D=(-1,\infty)$.}
+
+\appArow{25\enspace\distref{error}{Error Distribution}}
+{UDR location $a\in\mathbb R$, scale $b>0$, shape $c>0$, $\mathbb R$.}
+{Set $p=2/c,\ s=2^{1/p}b,\ z=|x-a|/s$. $f=p e^{-z^p}/[2s\Gamma(1/p)]$, $F=[1+\operatorname{sgn}(x-a)P(1/p,z^p)]/2$.}
+{$\mu=a,\ v=s^2\Gamma(3/p)/\Gamma(1/p),\ g=0$, $e=\Gamma(5/p)\Gamma(1/p)/\Gamma(3/p)^2-3$.}
+{$D=(-1,\infty)$.}
+
+\Needspace{12\baselineskip}
+\subsection{Gamma Distribution and Its Transformations}
+\label{sec:appAgroup7}
+If $Y$ follows the gamma distribution in row~26, then $1/Y$ follows the inverted gamma distribution in row~27 with shape $k$ unchanged and $b=1/\theta$. Rows~28--30 correspond, respectively, to a power transformation of a gamma variable, the ratio of two independent gamma variables with equal scale, and the logarithmic transformation of a gamma variable.
+
+\appArow{26\enspace\distref{gamma}{Gamma Distribution}}
+{Shape $k>0$, scale $\theta>0$, $[0,\infty)$.}
+{Write $y=x/\theta$; $f=y^{k-1}e^{-y}/[\theta\Gamma(k)]$, $F=P(k,y)$. UDR parameters $(\alpha,\beta)=(\theta,k)$; rate is $1/\theta$.}
+{$T=(k\theta,k\theta^2,2/\sqrt k,6/k)$.}
+{$D=(-k,\infty)$.}
+
+\appArow{27\enspace\distref{inverted_gamma}{Inverted Gamma Distribution}}
+{$k,b>0$, $[0,\infty)$.}
+{$f=b^k x^{-k-1}e^{-b/x}/\Gamma(k)$, $F=1-P(k,b/x)$. UDR parameters give $k=\alpha,\ b=1/\beta$, so $1/X$ has shape $k$ and rate $b$.}
+{$m_j=b^j\Gamma(k-j)/\Gamma(k)$ ($j<k$). $\mu=b/(k-1)$, $v=b^2/[(k-1)^2(k-2)]$, requiring $k>1,2$, respectively.}
+{$D=(-\infty,k)$.}
+
+\appArow{28\enspace\distref{generalized_gamma}{Generalized Gamma Distribution}}
+{$a,k,p>0$, $[0,\infty)$.}
+{Set $y=x/a$; $f=py^{pk-1}e^{-y^p}/[a\Gamma(k)]$, $F=P(k,y^p)$. UDR parameters $(\alpha,\beta,\gamma)=(a,k,p)$; in Stacy's notation, $d=pk$.}
+{$m_j=a^j\Gamma(k+j/p)/\Gamma(k)$.}
+{$D=(-pk,\infty)$.}
+
+\appArow{29\enspace\distref{inverted_beta}{Inverted Beta Distribution}}
+{$a,b>0$, $[0,\infty)$.}
+{$f=x^{a-1}(1+x)^{-a-b}/B(a,b)$, $F=I_{x/(1+x)}(a,b)$. With standard unit scale, $X/(1+X)$ follows a beta law.}
+{$m_j=B(a+j,b-j)/B(a,b)$ ($j<b$); $\mu=a/(b-1)$, $v=a(a+b-1)/[(b-2)(b-1)^2]$, requiring $b>1,2$, respectively.}
+{$D=(-a,b)$.}
+
+\appArow{30\enspace\distref{log_gamma}{Log Gamma Distribution}}
+{$m\in\mathbb R$, $k>0$, $\mathbb R$.}
+{Set $y=e^{x-m}$; $f=y^k e^{-y}/\Gamma(k)$, $F=P(k,y)$. Uses UDR parameters $\alpha=e^m,\ \beta=k$.}
+{$\mu=m+\psi(k)$, $\kappa_j=\psi^{(j-1)}(k)$ ($j=2,3,4$), where $\psi=(\log\Gamma)'$.}
+{$D=(-1,\infty)$.}
+
+\Needspace{12\baselineskip}
+\subsection{Normal Distribution and Sampling Statistics}
+\label{sec:appAgroup8}
+If $Z$ follows the standard normal distribution in row~31, then $m+\sigma Z$ follows the normal distribution in row~32. Rows~33--35 list the chi-square, $t$, and $F$ distributions in turn. Exponentiating a normal variable produces the lognormal distribution in row~36, and taking the square root of a chi-square variable produces the chi distribution in row~37. The normal-gamma distribution in row~38 is a bivariate joint law; the marginal moments of the mean and precision parameters are listed separately.
+
+\appArow{31\enspace\distref{standard_normal}{Standard Normal Distribution}}
+{Fixed location and scale $(0,1)$, $\mathbb R$.}
+{$f(x)=\phi(x)=(2\pi)^{-1/2}e^{-x^2/2}$, $F(x)=\Phi(x)=\int_{-\infty}^x\phi(t)\,dt$.}
+{$T=(0,1,0,0)$.}
+{$D=(-1,\infty)$.}
+
+\appArow{32\enspace\distref{normal}{Normal Distribution}}
+{$m\in\mathbb R$, $\sigma>0$, $\mathbb R$.}
+{$z=(x-m)/\sigma$, $f=\phi(z)/\sigma$, $F=\Phi(z)$. The second argument in $N(m,\sigma^2)$ is the variance; divide by the standard deviation $\sigma$ when standardizing.}
+{$T=(m,\sigma^2,0,0)$.}
+{$D=(-1,\infty)$.}
+
+\appArow{33\enspace\distref{chi_square}{Chi-Square Distribution}}
+{$\nu>0$, $[0,\infty)$.}
+{Set $a=\nu/2,\ y=x/2$; $f=y^{a-1}e^{-y}/[2\Gamma(a)]$, $F=P(a,y)$. Identical to a gamma law of shape $a$ and scale~$2$. The sum-of-squares construction from independent standard normals takes integer degrees of freedom.}
+{$T=(\nu,2\nu,\sqrt{8/\nu},12/\nu)$.}
+{$D=(-\nu/2,\infty)$.}
+
+\appArow{34\enspace\distref{t}{$t$ Distribution}}
+{$\nu>0$, $\mathbb R$.}
+{Set $a=\nu/2,\ w=\nu/(\nu+x^2)$; $f=(1+x^2/\nu)^{-a-1/2}/[\sqrt\nu B(1/2,a)]$. For $x<0$, $F=I_w(a,1/2)/2$; for $x\ge0$, $F=1-I_w(a,1/2)/2$.}
+{$\mu=0,\ v=\nu/(\nu-2),\ g=0,\ e=6/(\nu-4)$, requiring $\nu>1,2,3,4$, respectively.}
+{$D=(-1,\nu)$.}
+
+\appArow{35\enspace\distref{f}{$F$ Distribution}}
+{Numerator and denominator degrees of freedom $p,q>0$, $[0,\infty)$.}
+{Set $a=p/2,\ b=q/2,\ c=p/q,\ y=cx/(1+cx)$. $f=c^ax^{a-1}/[B(a,b)(1+cx)^{a+b}]$, $F=I_y(a,b)$. Here $cX$ follows a standard inverted beta law.}
+{$m_j=c^{-j}B(a+j,b-j)/B(a,b)$ ($j<b$). $\mu=b/(b-1)$, $v=\mu^2(a+b-1)/[a(b-2)]$, requiring $b>1,2$, respectively.}
+{$D=(-p/2,q/2)$.}
+
+\appArow{36\enspace\distref{log_normal}{Lognormal Distribution}}
+{$\alpha,\beta>0$, $[0,\infty)$.}
+{$z=\log(x/\alpha)/\beta$, $f=\phi(z)/(x\beta)$, $F=\Phi(z)$. The log-mean is $\log\alpha$, the log-variance is $\beta^2$, and the median on the original scale is $\alpha$.}
+{Set $q=e^{\beta^2}$; $\mu=\alpha\sqrt q,\ v=\mu^2(q-1)$, $g=(q+2)\sqrt{q-1}$, $e=q^4+2q^3+3q^2-6$.}
+{$D=\mathbb R$.}
+
+\appArow{37\enspace\distref{chi}{Chi Distribution}}
+{$\nu>0$, $[0,\infty)$.}
+{$a=\nu/2$, $f=2^{1-a}x^{\nu-1}e^{-x^2/2}/\Gamma(a)$, $F=P(a,x^2/2)$. Here $X^2$ is chi-square with $\nu$ degrees of freedom.}
+{$m_j=2^{j/2}\Gamma(a+j/2)/\Gamma(a)$, $v=\nu-m_1^2$.}
+{$D=(-\nu,\infty)$.}
+
+\appArow{38\enspace\distref{gamma_normal}{Normal-Gamma Distribution}}
+{$h\in\mathbb R$, $\kappa,a,b>0$.\par Joint closed support $\mathbb R\times[0,\infty)$.}
+{Precision $\Lambda$ is gamma with shape $a$ and rate $b$; given $\Lambda=l$, $\Theta\sim N(h,1/(\kappa l))$. Set $u_l=(y-h)\sqrt{\kappa l}$ and $g_a(l)=b^a l^{a-1}e^{-bl}/\Gamma(a)$. Joint density is $g_a(l)\sqrt{\kappa l}\,\phi(u_l)$; joint distribution function is $\int_0^l g_a(t)\Phi(u_t)\,dt$ ($l>0$). UDR conversion: $h=\mu_0,\ \kappa=\tau,\ a=\nu/2,\ b=\nu s^2/2$, with $\Lambda=\sigma^{-2}$.}
+{For $\Lambda$, $T=(a/b,a/b^2,2/\sqrt a,6/a)$ and $D_\Lambda=(-a,\infty)$. For $\Theta$, $\mu=h,\ v=b/[\kappa(a-1)],\ g=0,\ e=3/(a-2)$, requiring $2a>1,2,3,4$, respectively.}
+{$D_\Theta=(-1,2a)$. Moments are taken separately for the two marginals.}
+
+\Needspace{12\baselineskip}
+\subsection{Lifetimes and Extreme Values}
+\label{sec:appAgroup10}
+Let $X$ follow the Weibull distribution in row~39. When $k=2$, $X$ follows the Rayleigh distribution in row~40. For any $k>0$, $\log X$ follows the minimum extreme-value distribution in row~41 with $a=\log\eta$ and $b=1/k$. When comparing the lifetime models in rows~42--47, compute the hazard rate via $h(x)=f(x)/S(x)$.
+
+\appArow{39\enspace\distref{weibull}{Weibull Distribution}}
+{$\eta,k>0$, $[0,\infty)$.}
+{Set $w=(x/\eta)^k$; $S=e^{-w}$, $f=(k/\eta)(x/\eta)^{k-1}S$. UDR parameters $\alpha=\eta^k,\ \beta=k$.}
+{$m_j=\eta^j\Gamma(1+j/k)$.}
+{$D=(-k,\infty)$.}
+
+\appArow{40\enspace\distref{rayleigh}{Rayleigh Distribution}}
+{$\alpha>0$, $[0,\infty)$.}
+{$S=e^{-x^2/\alpha}$, $f=2xS/\alpha$. When parameterized by the standard deviation $\sigma$ of each normal component, $\alpha=2\sigma^2$.}
+{$m_j=\alpha^{j/2}\Gamma(1+j/2)$, $\mu=\sqrt{\pi\alpha}/2$, $v=\alpha(4-\pi)/4$.}
+{$D=(-2,\infty)$.}
+
+\appArow{41\enspace\distref{extreme_value}{Extreme Value Distribution}}
+{Location $a\in\mathbb R$, scale $b>0$, $\mathbb R$.}
+{Minimum type; set $w=e^{(x-a)/b}$, $S=e^{-w}$, $f=wS/b$. UDR parameters $\alpha,\beta>0$ correspond to $a=(\log\alpha)/\beta,\ b=1/\beta$.}
+{$\mu=a-b\gamma_{\rm E},\ v=\pi^2b^2/6$, $g=-12\sqrt6\,\zeta(3)/\pi^3,\ e=12/5$, where $\gamma_{\rm E}$ is Euler's constant.}
+{$D=(-1,\infty)$.}
+
+\appArow{42\enspace\distref{exponential_power}{Exponential Power Distribution}}
+{$\lambda,k>0$, $[0,\infty)$.}
+{Lifetime scale $\eta=\lambda^{-1/k}$. Set $w=\lambda x^k$; $S=\exp(1-e^w)$, $f=\lambda k x^{k-1}e^w S$.}
+{$m_j=\eta^j\int_0^\infty[\log(1+t)]^{j/k}e^{-t}\,dt$, via the substitution $t=e^{\lambda x^k}-1$.}
+{$D=(-k,\infty)$.}
+
+\appArow{43\enspace\distref{gompertz}{Gompertz Distribution}}
+{$\delta>0$, $\kappa>1$, $[0,\infty)$.}
+{$c=\log\kappa,\ a=\delta/c$. $S=\exp[-a(e^{cx}-1)]$, $f=\delta e^{cx}S$. Initial hazard rate is $\delta$; time scale is $1/c$.}
+{$m_j=c^{-j}\int_0^\infty[\log(1+t/a)]^j e^{-t}\,dt$.}
+{$D=(-1,\infty)$.}
+
+\appArow{44\enspace\distref{makeham}{Makeham Distribution}}
+{$\delta,\gamma>0$, $\kappa>1$, $[0,\infty)$.}
+{$c=\log\kappa$, $S=\exp[-\gamma x-(\delta/c)(e^{cx}-1)]$, $f=(\gamma+\delta e^{cx})S$. Here $\gamma$ is the constant added to the Gompertz hazard rate.}
+{$m_j=J_j(S)$. In particular, $\mu=\int_0^\infty S(x)\,dx$ and $v=2\int_0^\infty xS(x)\,dx-\mu^2$.}
+{$D=(-1,\infty)$.}
+
+\appArow{45\enspace\distref{idb}{IDB Distribution}}
+{$\delta,\kappa>0$, $\gamma\ge0$, $[0,\infty)$.}
+{$S=e^{-\delta x^2/2}(1+\kappa x)^{-\gamma/\kappa}$, $f=[\delta x+\gamma/(1+\kappa x)]S$. In time units $s=\delta^{-1/2}$, $X/s$ has parameters $(1,\kappa s,\gamma s)$.}
+{$m_j=J_j(S)$.}
+{If $\gamma>0$, $D=(-1,\infty)$. If $\gamma=0$, the density vanishes to first order at the origin, so $D=(-2,\infty)$.}
+
+\appArow{46\enspace\distref{muth}{Muth Distribution}}
+{$0<k\le1$, $[0,\infty)$.}
+{$A(x)=\exp[-(e^{kx}-1)/k]$, $S=e^{kx}A(x)$, $f=(e^{kx}-k)S$. The UDR chart takes the mean lifetime as the unit of time.}
+{From $S=-A'$, $\mu=1$. $m_j=j(j-1)\int_0^\infty x^{j-2}A(x)\,dx$ ($j=2,3,4$).}
+{If $k<1$, $D=(-1,\infty)$. If $k=1$, $D=(-2,\infty)$.}
+
+\appArow{47\enspace\distref{logistic_exponential}{Logistic--Exponential Distribution}}
+{$\alpha,\beta>0$, $[0,\infty)$.}
+{$w=e^{\alpha x}-1$, $S=1/(1+w^\beta)$, $f=\alpha\beta e^{\alpha x}w^{\beta-1}S^2$. Shape is $\beta$; time scale is $1/\alpha$.}
+{$m_j=J_j(S)$. Equivalently, from the quantile function $Q(u)=\alpha^{-1}\log[1+(u/(1-u))^{1/\beta}]$, $m_j=\int_0^1 Q(u)^j\,du$.}
+{$D=(-\beta,\infty)$.}
+
+\Needspace{12\baselineskip}
+\subsection{Pareto-Type Tails and the Logistic Distribution}
+\label{sec:appAgroup11}
+For positive-order absolute moments, the Pareto distribution in row~48 requires $r<k$, whereas the logistic distribution in row~49 allows every $r>0$. Setting $\gamma=0$ in the generalized Pareto distribution of row~50 gives the Lomax distribution in row~51. Taking the logarithm of a log-logistic variable from row~52 yields the logistic distribution in row~49 with $m=\log s$ and $b=1/k$.
+
+\appArow{48\enspace\distref{pareto}{Pareto Distribution}}
+{Threshold $a>0$, shape $k>0$, $[a,\infty)$.}
+{$S=(a/x)^k$, $f=kS/x$. UDR parameters $(\lambda,\kappa)=(a,k)$.}
+{$m_j=ka^j/(k-j)$ ($j<k$); $\mu=ka/(k-1)$, $v=ka^2/[(k-1)^2(k-2)]$, requiring $k>1,2$, respectively.}
+{$D=(-\infty,k)$.}
+
+\appArow{49\enspace\distref{logistic}{Logistic Distribution}}
+{Location $m\in\mathbb R$, scale $b>0$, $\mathbb R$.}
+{$z=(x-m)/b$, $F=(1+e^{-z})^{-1}$, $f=F(1-F)/b$. UDR parameters $\lambda,\kappa>0$ correspond to $m=-\log\lambda,\ b=1/\kappa$.}
+{$T=(m,\pi^2b^2/3,0,6/5)$.}
+{$D=(-1,\infty)$.}
+
+\appArow{50\enspace\distref{generalized_pareto}{Generalized Pareto Distribution}}
+{$d>0$, $\gamma\ge0$, $k\ge-d\gamma$, excluding $k=\gamma=0$.\par $[0,\infty)$.}
+{The UDR exponentially tempered form takes $S=e^{-\gamma x}(1+x/d)^{-k}$ and $f=[\gamma+k/(x+d)]S$. In units of $d$, the exponential tempering rate becomes $\gamma d$.}
+{$m_j=J_j(S)$ (for existing orders). At $\gamma=0$ this reduces to the Lomax law of scale $d$ and shape $k$.}
+{Set $l=-2$ if $k=-d\gamma$ and $l=-1$ otherwise. If $\gamma>0$, $D=(l,\infty)$; if $\gamma=0$, $D=(-1,k)$.}
+
+\appArow{51\enspace\distref{lomax}{Lomax Distribution}}
+{$s,k>0$, $[0,\infty)$.}
+{$S=(1+x/s)^{-k}$, $f=kS/(s+x)$. UDR parameters $(\lambda,\kappa)=(1/s,k)$.}
+{$m_j=s^j\Gamma(1+j)\Gamma(k-j)/\Gamma(k)$ ($j<k$). $\mu=s/(k-1)$, $v=ks^2/[(k-1)^2(k-2)]$, requiring $k>1,2$, respectively.}
+{$D=(-1,k)$.}
+
+\appArow{52\enspace\distref{log_logistic}{Log-Logistic Distribution}}
+{$s,k>0$, $[0,\infty)$.}
+{$w=(x/s)^k$, $F=w/(1+w)$, $f=(k/s)(x/s)^{k-1}/(1+w)^2$. UDR parameters $(\lambda,\kappa)=(1/s,k)$.}
+{$m_j=s^j(\pi j/k)/\sin(\pi j/k)$ ($j<k$).}
+{$D=(-k,k)$.}
+
+\Needspace{12\baselineskip}
+\subsection{Cauchy Family, Hyperbolic Secant, and Circular Distributions}
+\label{sec:appAgroup12}
+Both Cauchy distributions in rows~53 and~54 are symmetric about their medians, yet neither has a defined mean. Row~55 truncates the Cauchy distribution to the nonnegative half-line, giving mean $+\infty$. The hyperbolic secant distribution in row~56 is symmetric about zero with variance $1/4$. When reading the von Mises distribution in row~57, distinguish the cut-dependent linear moments from the circular moments.
+
+\appArow{53\enspace\distref{standard_cauchy}{Standard Cauchy Distribution}}
+{Fixed location and scale $(0,1)$, $\mathbb R$.}
+{$f=1/[\pi(1+x^2)]$, $F=1/2+\arctan(x)/\pi$.}
+{Mean is undefined; the first-order absolute moment integral diverges on both sides. Variance, skewness, and excess kurtosis are also undefined. Median is~$0$.}
+{$D=(-1,1)$.}
+
+\appArow{54\enspace\distref{cauchy}{Cauchy Distribution}}
+{$a\in\mathbb R$, $s>0$, $\mathbb R$.}
+{$z=(x-a)/s$, $f=1/[\pi s(1+z^2)]$, $F=1/2+\arctan(z)/\pi$. The UDR scale parameter is $\alpha=s$.}
+{Median is $a$. Mean, variance, skewness, and excess kurtosis are all undefined.}
+{$D=(-1,1)$.}
+
+\appArow{55\enspace\distref{arctangent}{Arctangent Distribution}}
+{$\lambda>0$, $\varphi\in\mathbb R$, $[0,\infty)$.}
+{Cauchy law of location $\varphi$ and scale $1/\lambda$ truncated to the nonnegative half-line. Set $z=\lambda(x-\varphi)$, $B_0=\arctan(\lambda\varphi)$, and $C=\pi/2+B_0$. $f=\lambda/[C(1+z^2)]$, $F=(\arctan z+B_0)/C$.}
+{Mean is $+\infty$. Variance, skewness, and excess kurtosis are undefined.}
+{$D=(-1,1)$.}
+
+\appArow{56\enspace\distref{hyperbolic_secant}{Hyperbolic Secant Distribution}}
+{Fixed UDR scale, $\mathbb R$.}
+{$f=\operatorname{sech}(\pi x)$, $F=(2/\pi)\arctan(e^{\pi x})$. The unit-variance version is $2X$.}
+{$T=(0,1/4,0,2)$.}
+{$D=(-1,\infty)$.}
+
+\appArow{57\enspace\distref{von_mises}{von Mises Distribution}}
+{$\kappa\ge0$, direction $a$ modulo $2\pi$. Circle representative $[0,2\pi)$.}
+{$f(x)=e^{\kappa\cos(x-a)}/[2\pi I_0(\kappa)]$, $F(x)=\int_0^x f(t)\,dt$ (on the chosen interval). Here $I_j$ is the modified Bessel function of the first kind. For a negative concentration parameter, replace it by its absolute value and add $\pi$ to the direction.}
+{For this cut, linear moments are $m_j=\int_0^{2\pi}x^jf(x)\,dx$. Circular moments are $\mathbb E e^{ijX}=e^{ija}I_j(\kappa)/I_0(\kappa)$ ($j\in\mathbb N$), and the circular variance is $1-I_1(\kappa)/I_0(\kappa)$. For $\kappa=0$, the mean direction is undefined.}
+{For the chosen representative, $D=(-1,\infty)$.}
+
+\Needspace{12\baselineskip}
+\subsection{Sampling Without Replacement, Mixtures, and Power Series}
+\label{sec:appAgroup3}
+Row~58 fixes the number of draws and counts successes under sampling without replacement. Rows~59 and~60 mix the success probability of a binomial distribution and the mean of a Poisson distribution, respectively. Both the negative hypergeometric distribution in row~61 and the Pólya urn distribution in row~62 convert into the beta-binomial distribution in row~59. The beta-Pascal distribution in row~63 counts failures. Rows~64 and~65 give the power series distribution and its special case, the logarithmic series distribution.
+
+\appArow{58\enspace\distref{hypergeometric}{Hypergeometric Distribution}}
+{$N,K,n\in\mathbb N_0$, $K,n\le N$.\par $k=l,\ldots,h$.}
+{Draws $n$ items without replacement from $N$ items ($K$ successes). $l=\max(0,n+K-N)$, $h=\min(n,K)$, $p_k=\binom Kk\binom{N-K}{n-k}/\binom Nn$. UDR order is $(K,n,N)$.}
+{$d_j=n^{\underline j}K^{\underline j}/N^{\underline j}$ ($j\le h$), and $0$ for $j>h$. If $N>1$, $\mu=np$ and $v=np(1-p)(N-n)/(N-1)$ with $p=K/N$. If $l=h$, then $X=l$ almost surely.}
+{If $l=0$, $D=[0,\infty)$; otherwise $D=\mathbb R$.}
+
+\appArow{59\enspace\distref{beta_binomial}{Beta-Binomial Distribution}}
+{$n\in\mathbb N$, $a,b>0$.\par $k=0,\ldots,n$.}
+{Given success probability $P$, performs $n$ independent trials, with $P\sim\mathrm{Beta}(a,b)$. Marginal mass $p_k=\binom nk B(a+k,b+n-k)/B(a,b)$.}
+{Set $s=a+b,\ p=a/s$. $d_j=n^{\underline j}(a)_j/(s)_j$, $\mu=np,\ v=np(1-p)(s+n)/(s+1)$.}
+{$D=[0,\infty)$.}
+
+\appArow{60\enspace\distref{gamma_poisson}{Gamma-Poisson Distribution}}
+{$\alpha,\beta>0$, $k\in\mathbb N_0$.}
+{Poisson mean follows a gamma law of shape $\beta$ and scale $\alpha$ (rate $1/\alpha$). Set $p=1/(1+\alpha)$; then $p_k=(\beta)_kp^\beta(1-p)^k/k!$.}
+{$\mu=\beta\alpha,\ v=\beta\alpha(1+\alpha)$, $g=(1+2\alpha)/\sqrt v$, $e=(1+6\alpha+6\alpha^2)/v$.}
+{$D=[0,\infty)$.}
+
+\appArow{61\enspace\distref{negative_hypergeometric}{Negative Hypergeometric Distribution}}
+{Integers $1\le r<s$, $n\ge1$.\par $k=0,\ldots,n$.}
+{Draws without replacement from $s-1$ successes and $n$ failures until the $r$th success; $k$ counts preceding failures. UDR order is $(r,n,s)$. Setting $a=r,\ b=s-r$ gives $p_k=\binom nk B(a+k,b+n-k)/B(a,b)$.}
+{$d_j=n^{\underline j}(a)_j/(s)_j$, $\mu=na/s$, $v=nab(s+n)/[s^2(s+1)]$.}
+{$D=[0,\infty)$.}
+
+\appArow{62\enspace\distref{polya}{Pólya Urn Distribution}}
+{$n\in\mathbb N$, $0<p<1$, $\delta>0$.\par $k=0,\ldots,n$.}
+{Initial fraction of red balls is $p$; after each draw, the ball is replaced together with additional same-color balls numbering a fraction $\delta$ of the initial total. Set $s=1/\delta,\ a=ps,\ b=(1-p)s$. Then $p_k=\binom nk(a)_k(b)_{n-k}/(s)_n$.}
+{$d_j=n^{\underline j}(a)_j/(s)_j$, $\mu=np$, $v=np(1-p)(1+n\delta)/(1+\delta)$.}
+{$D=[0,\infty)$.}
+
+\appArow{63\enspace\distref{beta_pascal}{Beta-Pascal Distribution}}
+{$r\in\mathbb N$, $a,b>0$.\par $k\in\mathbb N_0$.}
+{Success probability follows $\mathrm{Beta}(a,b)$; conditionally, failures follow a Pascal law. $p_k=\binom{r+k-1}{k}B(a+r,b+k)/B(a,b)$.}
+{$d_j=(r)_j(b)_j/(a-1)^{\underline j}$ ($j<a$). $\mu=rb/(a-1)$, $v=rb(a+r-1)(a+b-1)/[(a-1)^2(a-2)]$, requiring $a>1,2$, respectively.}
+{$D=[0,a)$. Skewness requires $a>3$; excess kurtosis requires $a>4$.}
+
+\appArow{64\enspace\distref{power_series}{Power Series Distribution}}
+{$c>0$, fixed $a_k\ge0$.\par $k\in J=\{k\in\mathbb N_0:a_k>0\}$.}
+{$A(c)=\sum_{k\in J}a_kc^k$, requiring $0<A(c)<\infty$. $p_k=a_kc^k/A(c)$. Natural parameter is $\log c$.}
+{$m_j=\sum_{k\in J}k^ja_kc^k/A(c)$. Inside the radius of convergence, $\kappa_j=(c\,d/dc)^j\log A(c)$.}
+{Positive $r\in D$ if and only if $\sum k^ra_kc^k<\infty$ (including a convergent boundary point). Negative $r\in D$ if and only if $a_0=0$.}
+
+\appArow{65\enspace\distref{logarithm}{Logarithmic Series Distribution}}
+{$0<c<1$, $k\in\mathbb N$.}
+{Set $\theta=1-c,\ L=-\log c$. The logarithmic series law has mass $p_k=\theta^k/(kL)$.}
+{$d_j=(j-1)!(\theta/c)^j/L$. $\mu=\theta/(cL)$, $v=\theta/(c^2L)-\mu^2$.}
+{$D=\mathbb R$.}
+
+\Needspace{12\baselineskip}
+\subsection{Heavy-Tailed Discrete, Lifetime, and Leading-Digit Laws}
+\label{sec:appAgroup4}
+The Zipf distribution in row~66 models ranks over a finite range, and the Benford distribution in row~67 models decimal leading digits; both have finite supports excluding zero. The zeta distribution in row~68 extends the power law to all positive integers and requires $a>1$ to normalize. The discrete Weibull distribution in row~69 places positive probability at zero and therefore has no finite negative-order moments.
+
+\appArow{66\enspace\distref{zipf}{Zipf Distribution}}
+{$n\in\mathbb N$, $a\ge0$.\par $k=1,\ldots,n$.}
+{$H_{n,a}=\sum_{i=1}^n i^{-a}$, $p_k=k^{-a}/H_{n,a}$. Here $a$ is the mass exponent.}
+{$m_j=H_{n,a-j}/H_{n,a}$. When $n=1$, $\mu=1,\ v=0$, and both standardized moments are undefined.}
+{$D=\mathbb R$.}
+
+\appArow{67\enspace\distref{benford}{Benford Distribution}}
+{Decimal leading digit.\par $k=1,\ldots,9$.}
+{$p_k=\log_{10}(1+1/k)$. Summing telescopes the logarithms, giving $F(k)=\log_{10}(1+k)$.}
+{$m_j=\sum_{k=1}^9 k^jp_k$. $T\approx(3.4402,6.0565,0.7956,-0.5482)$.}
+{$D=\mathbb R$.}
+
+\appArow{68\enspace\distref{zeta}{Zeta Distribution}}
+{$a>1$, $k\in\mathbb N$.}
+{$p_k=k^{-a}/\zeta(a)$, $\zeta(a)=\sum_{i\ge1}i^{-a}$. The tail probability has power exponent $a-1$.}
+{$m_j=\zeta(a-j)/\zeta(a)$ ($j<a-1$).}
+{$D=(-\infty,a-1)$. The four summaries require $a>2,3,4,5$, respectively.}
+
+\appArow{69\enspace\distref{discrete_weibull}{Discrete Weibull Distribution}}
+{$0<p<1$, $\beta>0$.\par $k\in\mathbb N_0$.}
+{Set $q=1-p$ and $A_k=\Pr(X\ge k)=q^{k^\beta}$. $p_k=A_k-A_{k+1}$; in particular, $p_0=p$. The corresponding continuous scale is $(-\log q)^{-1/\beta}$.}
+{$m_j=\sum_{k\ge1}[k^j-(k-1)^j]A_k$.}
+{$D=[0,\infty)$.}
+
+\Needspace{18\baselineskip}
+\subsection{Noncentral Sampling Distributions}
+\label{sec:appAgroup9}
+Row~70 gives the noncentral chi-square distribution. The noncentral $t$ and noncentral $F$ distributions in rows~71 and~72 allow noncentrality only in the numerator, whereas the doubly noncentral distributions in rows~73 and~74 also allow noncentrality in the denominator.
+Degrees of freedom may be any positive real numbers, taking positive integer values in the sum-of-squares construction from normal variables. Let $\lambda$ denote the noncentrality parameter of a sum of squares (the squared norm of the normal mean vector), and let $d$ denote the signed shift of a single standard normal variable. If $K\sim\mathrm{Pois}(\lambda/2)$ and $V\mid K\sim\chi^2_{\nu+2K}$, then the marginal law of $V$ is $\chi^2_\nu(\lambda)$. Its power moments are
+\begin{align*}
+ H_s(\nu,\lambda)&=\mathbb E V^s=2^s\,\mathbb E\frac{\Gamma(\nu/2+K+s)}{\Gamma(\nu/2+K)},
+ &s&>-\nu/2 .
+\end{align*}
+Let $Z\sim N(0,1)$ and write $p_j(d)=\mathbb E(Z+d)^j$ for the raw moments of the $t$-type numerator; the first four are $d,\ 1+d^2,\ d^3+3d,\ d^4+6d^2+3$. In all $F$-type laws, numerator and denominator are independent. Setting $c=p/q$ and $y=cx/(1+cx)$, define
+\begin{align*}
+ b_{A,B}(x;c)&=\frac{c(cx)^{A-1}}{B(A,B)(1+cx)^{A+B}} .
+\end{align*}
+This is the density obtained by transforming the beta variable $y$ back to the original scale $x$, including the Jacobian.
+
+\appArow{70\enspace\distref{noncentral_chi_square}{Noncentral Chi-Square Distribution}}
+{$\nu>0$, $\lambda\ge0$, $[0,\infty)$.}
+{UDR parameters $(\delta,n)=(\lambda,\nu)$. Take $K\sim\mathrm{Pois}(\lambda/2)$, $A=\nu/2+K,\ y=x/2$. $f=\mathbb E[y^{A-1}e^{-y}/(2\Gamma(A))]$, $F=\mathbb E P(A,y)$.}
+{$\kappa_j=2^{j-1}(j-1)!(\nu+j\lambda)$. $\mu=\nu+\lambda,\ v=2(\nu+2\lambda)$.}
+{$D=(-\nu/2,\infty)$.}
+
+\appArow{71\enspace\distref{noncentral_t}{Noncentral $t$ Distribution}}
+{$\nu>0$, $d\in\mathbb R$, $\mathbb R$.}
+{$X=(Z+d)/R$, where $Z\sim N(0,1)$ and $V\sim\chi^2_\nu$ are independent and $R=\sqrt{V/\nu}$. $f=\mathbb E[R\phi(Rx-d)]$, $F=\mathbb E\Phi(Rx-d)$.}
+{$m_j=p_j(d)(\nu/2)^{j/2}\Gamma((\nu-j)/2)/\Gamma(\nu/2)$ ($j<\nu$).}
+{$D=(-1,\nu)$.}
+
+\appArow{72\enspace\distref{noncentral_f}{Noncentral $F$ Distribution}}
+{$p,q>0$, $\lambda\ge0$, $[0,\infty)$.}
+{Noncentrality in numerator only. For $K\sim\mathrm{Pois}(\lambda/2)$, set $A=p/2+K,\ B=q/2$. $f=\mathbb E b_{A,B}(x;c)$, $F=\mathbb E I_y(A,B)$.}
+{$m_j=c^{-j}H_j(p,\lambda)H_{-j}(q,0)$ ($2j<q$). $\mu=(p+\lambda)/[c(q-2)]$ ($q>2$).}
+{$D=(-p/2,q/2)$. The four summaries require $q>2,4,6,8$, respectively.}
+
+\appArow{73\enspace\distref{doubly_noncentral_t}{Doubly Noncentral $t$ Distribution}}
+{$\nu>0$, $d\in\mathbb R$, $\gamma\ge0$, $\mathbb R$.}
+{$V\sim\chi^2_\nu(\gamma)$, $R=\sqrt{V/\nu}$, independent of standard normal $Z$. $X=(Z+d)/R$, $f=\mathbb E[R\phi(Rx-d)]$, $F=\mathbb E\Phi(Rx-d)$. UDR order is $(\nu,d,\gamma)$.}
+{$m_j=p_j(d)\nu^{j/2}H_{-j/2}(\nu,\gamma)$ ($j<\nu$).}
+{$D=(-1,\nu)$.}
+
+\appArow{74\enspace\distref{doubly_noncentral_f}{Doubly Noncentral $F$ Distribution}}
+{$p,q>0$, $\lambda,\gamma\ge0$, $[0,\infty)$.}
+{Numerator and denominator noncentrality parameters are $\lambda$ and $\gamma$, respectively. Take independent $K\sim\mathrm{Pois}(\lambda/2)$ and $L\sim\mathrm{Pois}(\gamma/2)$, and set $A=p/2+K,\ B=q/2+L$. $f=\mathbb E b_{A,B}(x;c)$, $F=\mathbb E I_y(A,B)$.}
+{$m_j=c^{-j}H_j(p,\lambda)H_{-j}(q,\gamma)$ ($2j<q$).}
+{$D=(-p/2,q/2)$. The order of the denominator density near zero is governed by the $L=0$ term, so the upper bound on positive moment orders remains $q/2$.}
+
+\Needspace{12\baselineskip}
+\subsection{First-Passage Times and Inverse Gaussian Distributions}
+\label{sec:appAgroup13}
+The inverse Gaussian distribution in row~75 has mean $\mu$ and shape $\lambda$. Dividing a first-passage time with this distribution by its mean yields the standard Wald distribution in row~76, with shape $\lambda/\mu$.
+
+\appArow{75\enspace\distref{inverse_gaussian}{Inverse Gaussian Distribution}}
+{$\mu,\lambda>0$, $[0,\infty)$.}
+{UDR order $(\lambda,\mu)$ corresponds to $\mathrm{IG}(\mu,\lambda)$, with dispersion $1/\lambda$. Write $a=\sqrt{\lambda/x}(x/\mu-1)$ and $b=\sqrt{\lambda/x}(x/\mu+1)$. Then $f=\sqrt{\lambda/x^3}\,\phi(a)$ and $F=\Phi(a)+e^{2\lambda/\mu}\Phi(-b)$.}
+{$T=(\mu,\mu^3/\lambda,3\sqrt{\mu/\lambda},15\mu/\lambda)$.}
+{$D=\mathbb R$.}
+
+\appArow{76\enspace\distref{standard_wald}{Standard Wald Distribution}}
+{$\lambda>0$, $[0,\infty)$.}
+{$\mathrm{IG}(1,\lambda)$; set $a=\sqrt{\lambda/x}(x-1)$ and $b=\sqrt{\lambda/x}(x+1)$. $f=\sqrt{\lambda/x^3}\,\phi(a)$ and $F=\Phi(a)+e^{2\lambda}\Phi(-b)$. If $Y\sim\mathrm{IG}(\mu,\lambda_0)$, then $Y/\mu$ has shape $\lambda_0/\mu$.}
+{$T=(1,1/\lambda,3/\sqrt{\lambda},15/\lambda)$.}
+{$D=\mathbb R$.}
+\endgroup
+
+\begin{example*}[Reading the table at a critical degree of freedom]
+If $X\sim t_3$, row~34 gives $D=(-1,3)$. Hence the mean is~$0$ and the variance is $3/(3-2)=3$.
+Although the density is symmetric, $\mathbb E|X|^3$ already diverges, so skewness is undefined. If the degrees of freedom are raised to~$5$, the fourth moment also exists; the table gives excess kurtosis $6/(5-4)=6$ and ordinary kurtosis~$9$.
+\end{example*}

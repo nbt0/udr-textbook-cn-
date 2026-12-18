@@ -1,0 +1,1071 @@
+\section{The Heavy-Tailed, Pareto, and Log-Logistic Families}
+\label{ch:ch11_heavy_tail_logistic}
+
+\begin{figure}[!htbp]
+  \centering
+  \setlength{\XeTeXLinkMargin}{0pt}
+  \newcommand{\atlasbox}[2]{\XeTeXLinkBox{%
+    \parbox[c][1.2cm][c]{4.0cm}{\centering\shortstack[c]{#1\\#2}}}}
+  \begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+    \begin{tikzpicture}[
+      core/.style={draw=blue!72!black, line width=1.1pt, fill=blue!8, align=center},
+      ext/.style={draw=black!62, line width=.8pt, fill=black!4, align=center},
+      box/.style={rounded corners=3pt, inner sep=0pt, font=\small},
+      outbound/.style={draw=blue!76!black, line width=.95pt, -{Stealth[length=2.2mm]}},
+      inbound/.style={draw=black!55, line width=.75pt, -{Stealth[length=2mm]}},
+      btag/.style={solid, draw=blue!65!black, fill=white, rounded corners=2pt,
+        line width=.55pt, inner sep=1.5pt, minimum width=1cm, minimum height=.44cm,
+        font=\scriptsize\bfseries, text=blue!76!black},
+      gtag/.style={solid, draw=black!45, fill=white, rounded corners=2pt,
+        line width=.5pt, inner sep=1.5pt, minimum width=.76cm, minimum height=.44cm,
+        font=\scriptsize, text=black!75}]
+      \hypersetup{hidelinks}
+      \node[core,box] (p) at (0,2.8)
+        {\distref{pareto}{\atlasbox{\textbf{Pareto}}{$\mathrm{Par}(a,k)$~{\scriptsize[M,V]}}}};
+      \node[core,box] (g) at (-5.7,2.8)
+        {\distref{generalized_pareto}{\atlasbox{\textbf{Generalized Pareto}}{$\mathrm{GP}_{\rm UDR}(d,k,\gamma)$}}};
+      \node[core,box] (m) at (-5.7,-2.8)
+        {\distref{lomax}{\atlasbox{\textbf{Lomax}}{$\mathrm{Lomax}(s,k)$~{\scriptsize[V]}}}};
+      \node[core,box] (l) at (0,-2.8)
+        {\distref{log_logistic}{\atlasbox{\textbf{Log-Logistic}}{$\mathrm{LL}(s,k)$~{\scriptsize[I,S,V]}}}};
+      \node[core,box] (z) at (5.7,-2.8)
+        {\distref{logistic}{\atlasbox{\textbf{Logistic}}{$\mathrm{Logis}(\mu,b)$~{\scriptsize[S,V]}}}};
+      \node[ext,box] (e) at (5.7,2.8)
+        {\distref{exponential}{\atlasbox{Exponential}{$\mathrm{Exp}(\alpha)$}}};
+      \node[ext,box] (u) at (0,0)
+        {\distref{standard_uniform}{\atlasbox{Standard Uniform}{$U(0,1)$}}};
+
+      \draw[outbound, solid] (p.east) -- (e.west)
+        node[btag,midway] {\edgeref{ParetoExponential}{8.1-1}};
+      \draw[outbound, solid] (g.east) -- (p.west)
+        node[btag,midway] {\edgeref{GeneralizedparetoPareto}{8.3-1}};
+      \draw[outbound, densely dotted] ([yshift=0.31cm]m.east) -- ([yshift=0.31cm]l.west)
+        node[btag,midway] {\edgeref{LomaxLoglogistic}{8.4-1}};
+      \draw[outbound, solid] (l.east) -- (z.west)
+        node[btag,midway] {\edgeref{LoglogisticLogistic}{8.5-1}};
+      \draw[outbound, densely dotted] ([yshift=-0.31cm]l.west) -- ([yshift=-0.31cm]m.east)
+        node[btag,midway] {\edgeref{LoglogisticLomax}{8.5-2}};
+      \draw[inbound, solid] (u.north) -- (p.south)
+        node[gtag,midway] {\edgeref{StandarduniformPareto}{I1}};
+      \draw[inbound, solid] (u.south) -- (l.north)
+        node[gtag,midway] {\edgeref{StandarduniformLoglogistic}{I2}};
+
+      \begin{scope}[yshift=-4.65cm, font=\footnotesize]
+        \draw[rounded corners=3pt, fill=black!2, draw=black!30]
+          (-7.7,-.76) rectangle (7.7,.76);
+        \draw[black!18] (-7.5,0) -- (7.5,0);
+        \draw[core,rounded corners=1pt] (-7.3,.22) rectangle (-6.65,.52);
+        \node[anchor=west,inner sep=0pt] at (-6.50,.37) {This chapter};
+        \draw[ext,rounded corners=1pt] (-3.8,.22) rectangle (-3.15,.52);
+        \node[anchor=west,inner sep=0pt] at (-3.00,.37) {Other chapter};
+        \draw[outbound,solid] (.05,.37) -- (1.90,.37) node[btag,pos=.44] {8.x-k};
+        \node[anchor=west,inner sep=0pt] at (2.05,.37) {Outgoing};
+        \draw[inbound,solid] (4.05,.37) -- (5.75,.37) node[gtag,pos=.43] {I1--I2};
+        \node[anchor=west,inner sep=0pt] at (5.90,.37) {Incoming};
+        \foreach \a/\b/\kind/\word in {
+          -7.30/-6.30/solid/Transformation,
+          -3.00/-2.00/densely dotted/Special case,
+           0.85/1.85/dashed/Limiting,
+           4.05/5.05/dash dot/Bayesian}{
+          \draw[black!75,line width=.8pt,\kind] (\a,-.37) -- (\b,-.37);
+          \node[anchor=west,inner sep=0pt] at (\b+.15,-.37) {\word};
+        }
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{The two logarithmic transformation paths of Chapter~8. Nodes link to distributions, and edge labels link to the corresponding proofs.}
+  \label{fig:ch11-map}
+\end{figure}
+
+\clearpage
+\subsection{Pareto Distribution}\label{dist:pareto}
+Draw an observation from incomes exceeding a threshold $a>0$. If raising the threshold to $ca$ leaves exactly a fraction $c^{-k}$ of observations ($c\ge1$, $k>0$), then income above the original threshold follows a type~I \newterm{ch11pareto}{Pareto distribution}{Pareto distribution}. More precisely, let $W$ denote the original income with $\Pr(W>a)>0$; the fraction above is $\Pr(W>ca\mid W>a)$. Below we denote the income under this conditional distribution by $X$ and write $\mathrm{Par}(a,k)$. In UDR notation, $(\lambda,\kappa)=(a,k)$ are the threshold and shape parameters, respectively. The distribution is supported on $[a,\infty)$, and we adopt the following density version including the left endpoint:
+\begin{align*}
+ f_X(x)&=\begin{cases}ka^k x^{-k-1},&x\ge a,\\0,&x<a.\end{cases}
+\end{align*}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.9cm,y=1.8cm,font=\small]
+  \draw[->] (-0.1,0) -- (5.4,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.22) node[above] {$f(x)$};
+  \foreach \j in {0,1,2,3,4,5}
+    \draw (\j,0) -- ++(0,-2pt) node[below] {$\j$};
+  \foreach \j in {0.5,1,1.5,2}
+    \draw (0,\j) -- ++(-2pt,0) node[left,font=\footnotesize] {$\j$};
+  \draw[semithick] plot[smooth,domain=1:5,samples=101] (\x,{1/(\x*\x)});
+  \draw[semithick,dashed] plot[smooth,domain=1:5,samples=101] (\x,{2/(\x*\x*\x)});
+  \draw[semithick] (3.35,1.865) -- ++(.44,0) node[right] {$k=1$};
+  \draw[semithick,dashed] (3.35,1.51) -- ++(.44,0) node[right] {$k=2$};
+\end{tikzpicture}
+\caption{Pareto densities with threshold $a=1$. Larger values of the shape parameter yield a higher density at the threshold and a faster decay in the right tail.}
+\end{figure}
+
+In the second volume of his \emph{Cours d'\'economie politique}, published in 1897, Pareto used tax records to examine the number $N(x)$ of individuals whose income exceeded a given level. Comparing the points corresponding to various income levels on log--log axes, he approximated them by a straight line to obtain $N(x)\propto x^{-k}$. The probability model named after him today follows from the ratio $N(x)/N(a)$~\cite{ch11pareto1897}. The threshold represents the income level at which this law begins to apply, not necessarily the minimum income of the entire population.
+
+Throughout this chapter, we write $S=1-F$ for the survival function and $m_r=\mathrm E X^r$ for the $r$th raw moment. For distributions with a finite lower endpoint, we set $f=F=0$ to the left of that endpoint. For $x\ge a$, raising the threshold to $x$ leaves a fraction equal to the area under the density from $x$ to infinity:
+\begin{align*}
+ S(x)&=\int_x^\infty ka^k u^{-k-1}\,du=(a/x)^k,\\
+ F(x)&=1-(a/x)^k,\\
+ \int_a^\infty f(x)\,dx&=S(a)-S(\infty)=1 .
+\end{align*}
+Consequently, the hazard rate is $h=f/S=k/x$, the cumulative hazard is $H=-\log S=k\log(x/a)$, and the median is $a\,2^{1/k}$. Substituting $v=x/a$ reduces both the exponential transform and the power moments to dimensionless integrals. Writing $M(t)=\mathrm E e^{tX}$ and $\phi(t)=\mathrm E e^{itX}$, we have:
+\begin{align*}
+ D_k(z)&=k\int_1^\infty e^{zv}v^{-k-1}\,dv,\\
+ M(t)&=D_k(at),\qquad t\le0,\\
+ \phi(t)&=D_k(iat),\qquad t\in\mathbb R .
+\end{align*}
+When $\operatorname{Re}z\le0$, the integrand is dominated in absolute value by the integrable function $kv^{-k-1}$. When $z>0$, the exponential growth overwhelms the power in the denominator, so the integral diverges. Replacing the exponential factor by $x^r$, the same substitution gives:
+\begin{align*}
+ m_r&=ka^r\int_1^\infty v^{r-k-1}\,dv\\
+    &=\frac{ka^r}{k-r},\qquad r<k .
+\end{align*}
+At $r=k$ a logarithmic divergence already appears, and for $r>k$ the integral also diverges. Taking $r=1$ and $r=2$ in turn yields:
+\begin{align*}
+ \mathrm E X&=\frac{ka}{k-1}\quad(k>1),\\
+ \operatorname{Var}X&=a^2\left[\frac{k}{k-2}-\frac{k^2}{(k-1)^2}\right]\\
+ &=\frac{ka^2}{(k-1)^2(k-2)}\quad(k>2).
+\end{align*}
+Expanding $(X-m_1)^j$, taking expectations, and measuring in units of the standard deviation yields the formulas used throughout this chapter for the variance $v$, skewness $g$, and ordinary kurtosis $K$; the excess kurtosis is $K-3$:
+\begin{align}
+ v&=m_2-m_1^2,\nonumber\\
+ g&=(m_3-3m_1m_2+2m_1^3)/v^{3/2},\nonumber\\
+ K&=(m_4-4m_1m_3+6m_1^2m_2-3m_1^4)/v^2 .
+ \label{eq:ch11-central}
+\end{align}
+Write $\mu_j=\mathrm E[(X-m_1)^j]$. Substituting $m_j=ka^j/(k-j)$ into the central moment expansions, putting terms over a common denominator, and factoring gives:
+\begin{align*}
+ \mu_3&=a^3\left[\frac{k}{k-3}-\frac{3k^2}{(k-1)(k-2)}
+                  +\frac{2k^3}{(k-1)^3}\right]\\
+ &=\frac{2a^3k(k+1)}{(k-1)^3(k-2)(k-3)}\qquad(k>3),\\
+ \mu_4&=a^4\left[\frac{k}{k-4}-\frac{4k^2}{(k-1)(k-3)}
+                  +\frac{6k^3}{(k-1)^2(k-2)}-\frac{3k^4}{(k-1)^4}\right]\\
+ &=\frac{3a^4k(3k^2+k+2)}{(k-1)^4(k-2)(k-3)(k-4)}\qquad(k>4).
+\end{align*}
+Dividing by $v^{3/2}$ and $v^2$, respectively, cancels the scale factors $a^3$ and $a^4$, yielding:
+\begin{align}
+ G(k)&=\frac{2(k+1)}{k-3}\sqrt{\frac{k-2}{k}}\quad(k>3),\nonumber\\
+ K(k)&=\frac{3(k-2)(3k^2+k+2)}{k(k-3)(k-4)}\quad(k>4).
+ \label{eq:ch11-paretoshape}
+\end{align}
+\noindent\textbf{Note.}\quad The original site's Pareto page extends the domain of finiteness of $M$ onto the positive half-line and prints the parenthesized factor in the kurtosis numerator as $3k^3+k+2$. The tail convergence test for the integral and Equation~\eqref{eq:ch11-central} yield the corrections above, respectively. Whenever we state below that $M$ is finite for $t\le0$, we refer to the one-sided exponential transform; no moment generating function exists on an open neighborhood of zero.
+
+\paragraph{Estimation of threshold and shape.}
+All estimation in this chapter is based on an independent and identically distributed, uncensored sample $x_1,\ldots,x_n$. Write $x_{(1)}=\min_i x_i$, $\bar x=n^{-1}\sum_i x_i$, and $v_n=n^{-1}\sum_i(x_i-\bar x)^2$. Suppose first that the threshold $a$ is known and all observations lie in the support. The log-density of a single observation is:
+\begin{align*}
+ \log f(x)&=-\log x+\log k-k\log(x/a).
+\end{align*}
+The shape parameter defines a full-rank regular one-parameter exponential family with natural parameter $-k<0$ and sufficient statistic $\sum_i\log(x_i/a)$. If the threshold is also unknown, the support depends on $a$, so the full family is not a regular exponential family with common support. In this case, the likelihood for a positive sample is:
+\begin{align*}
+ L(a,k)&=k^n a^{nk}\exp\!\left[-(k+1)\sum_i\log x_i\right]
+             \mathbf1_{\{0<a\le x_{(1)}\}} .
+\end{align*}
+By the factorization theorem, $(x_{(1)},\sum_i\log x_i)$ is sufficient. For fixed $k$, the likelihood increases with $a$ over the feasible interval, so $\hat a=x_{(1)}$. The density version including the endpoint attains its maximum at the boundary; if the strict inequality $a<x_{(1)}$ is used instead, the threshold yields only a one-sided supremum. Substituting the solution from the endpoint-inclusive version and differentiating with respect to $k$ gives:
+\begin{align*}
+ \partial_k\ell(\hat a,k)&=n/k-\sum_i\log(x_i/\hat a),\\
+ \partial_k^2\ell(\hat a,k)&=-n/k^2<0,\\
+ \hat k&=\frac{n}{\sum_i\log(x_i/\hat a)} .
+\end{align*}
+When $a$ is known, replace $\hat a$ with that known value. Both cases require a positive denominator; if the denominator vanishes, the likelihood is unbounded as $k$ increases.
+
+If $a$ is known, matching the mean requires $k>1$ and $\bar x>a$, giving $\tilde k=\bar x/(\bar x-a)$. If $k>1$ is known, the same equation gives $\tilde a=(k-1)\bar x/k$. If both parameters are unknown and $k>2$, the ratio of the variance to the squared mean eliminates the scale, so that:
+\begin{align*}
+ \frac{v_n}{\bar x^2}&=\frac{1}{\tilde k(\tilde k-2)},\\
+ \tilde k&=1+\sqrt{1+\bar x^2/v_n},\\
+ \tilde a&=\bar x(1-1/\tilde k).
+\end{align*}
+This solution requires $v_n>0$. If $\tilde a>x_{(1)}$, the method-of-moments estimate assigns zero likelihood to the observed sample. Even when the raw mean diverges, one can match logarithmic moments via the \edgeref{ParetoExponential}{exponential law of the logarithmic distance}. Setting $y_i=\log x_i$ and $v_y=n^{-1}\sum_i(y_i-\bar y)^2$, we obtain:
+\begin{align*}
+ \mathrm E\log X&=\log a+1/k,\qquad \operatorname{Var}(\log X)=1/k^2,\\
+ \tilde k_{\log}&=1/\sqrt{v_y},\qquad \tilde a_{\log}=\exp(\bar y-\sqrt{v_y})\quad(v_y>0).
+\end{align*}
+The same survival function also yields the \badgeref{ParetoM}{minimum property~M for independent lifetimes} and the \badgeref{ParetoV}{inversion-generation property~V}.
+
+\begin{proposition}[Property M: Independent Minimum]
+\refstepcounter{udrbadge}\label{badge:ParetoM}
+Let $n\ge1$, $a>0$, and $k_i>0$, and suppose that $X_i\sim\mathrm{Par}(a,k_i)$ are independent. Then $\min_i X_i\sim\mathrm{Par}(a,\sum_{i=1}^n k_i)$.
+\end{proposition}
+\begin{proof}
+\textbf{Note.}\quad The original site's proof of Property~M integrates $ka^kw^{-k-1}$ starting from zero, where the integral diverges. Because the density vanishes for $w<a$, for $x\ge a$ the integration must begin at the threshold $a$, giving:
+\begin{align*}
+ F(x)&=\int_a^x ka^kw^{-k-1}\,dw
+      =\left[-a^kw^{-k}\right]_a^x=1-(a/x)^k .
+\end{align*}
+Write $T=\min_{1\le i\le n}X_i$. For $x\ge a$, the earliest failure time exceeds $x$ if and only if every individual lifetime exceeds $x$. Independence gives:
+\begin{align*}
+ \Pr(T>x)&=\Pr\!\left(\bigcap_{i=1}^n\{X_i>x\}\right)\\
+ &=\prod_{i=1}^n\Pr(X_i>x)\\
+ &=\prod_{i=1}^n(a/x)^{k_i}\\
+ &=(a/x)^{\sum_{i=1}^n k_i}.
+\end{align*}
+For $x<a$, the survival probability equals $1$. This is precisely the Pareto survival function with threshold $a$ and shape $\sum_i k_i$. When the variables are identically distributed with $k_i=k$, the earliest failure time has shape $nk$.
+\end{proof}
+
+\begin{proposition}[Property V: Inverse Distribution Function]
+\refstepcounter{udrbadge}\label{badge:ParetoV}
+Let $a,k>0$. If $U$ is uniform on $(0,1)$, then $a(1-U)^{-1/k}$ follows the Pareto distribution with threshold $a$ and shape $k$.
+\end{proposition}
+\begin{proof}
+Let $0<u<1$. By strict monotonicity of $F$, inverting step by step on $x>a$ gives:
+\begin{align*}
+ 1-u&=(a/x)^k,\\
+ Q(u)&=a(1-u)^{-1/k},\\
+ \Pr(Q(U)\le x)&=\Pr(U\le F(x))=F(x),\qquad x\ge a .
+\end{align*}
+Thus $Q$ maps $(0,1)$ increasingly onto $(a,\infty)$. Replacing $U$ with the equally uniform variable $1-U$ yields the \edgeref{StandarduniformPareto}{decreasing transformation from the standard uniform section}. \textbf{Note.}\quad In the original proof of that incoming edge, the range of the transformation should be $(a,\infty)$, since $0<U<1$ implies $U^{-1/k}>1$.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=,minimum width=3.8cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{pareto}{\shortstack[c]{Pareto\\[-1pt]$\mathrm{Par}(a,k)$}}};
+  \node[udrnode,box] (in0) at (-5.2,0.8) {\distref{generalized_pareto}{\shortstack[c]{Generalized Pareto\\[-1pt]$\mathrm{GP}_{\rm UDR}(d,k,\gamma)$}}};
+  \draw[udrin,udrtrans] (in0.east) -- ([yshift=0.2cm]hub.west); % GeneralizedparetoPareto
+  \node[udrnode,box] (in1) at (-5.2,-0.8) {\distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}}};
+  \draw[udrin,udrtrans] (in1.east) -- ([yshift=-0.2cm]hub.west); % StandarduniformPareto
+  \node[udrnode,box] (out0) at (5.2,0) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+  \draw[udrout,udrtrans] (hub.east) -- (out0.west); % ParetoExponential
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Proof & Type & Conditions and Result \\ \midrule
+1 & \distref{generalized_pareto}{\shortstack[c]{Generalized Pareto\\[-1pt]$\mathrm{GP}_{\rm UDR}(d,k,\gamma)$}} & \edgeref{GeneralizedparetoPareto}{8.3-1} & Transformation & For $d,k>0$, setting $\gamma=0$ gives $X+d\sim\mathrm{Par}(d,k)$. \\
+\addlinespace[.5ex]
+2 & \distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformPareto}{I1} & Transformation & For $a,k>0$ and $U\sim U(0,1)$, $aU^{-1/k}\sim\mathrm{Par}(a,k)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Proof & Type & Conditions and Result \\ \midrule
+1 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ParetoExponential}{8.1-1} & Transformation & For $a,k>0$, $\log(X/a)$ is exponential with scale $\alpha=1/k$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[Outgoing Edge 1: Logarithmic Distance Above the Threshold]
+\refstepcounter{udredge}\label{edge:ParetoExponential}
+If $X$ follows the Pareto distribution with threshold $a>0$ and shape $k>0$, then $Y=\log(X/a)$ follows the \distref{exponential}{exponential distribution} with UDR scale $\alpha=1/k$.
+\end{proposition}
+\begin{proof}
+The inverse transformation $x=ae^y$ maps $[0,\infty)$ onto $[a,\infty)$. For $y\ge0$:
+\begin{align*}
+ \Pr(Y>y)&=\Pr(X>ae^y)\\
+ &=(a/(ae^y))^k=e^{-ky},\\
+ f_Y(y)&=-\frac{d}{dy}e^{-ky}=ke^{-ky}\qquad(y>0).
+\end{align*}
+For $y<0$, the survival probability equals $1$, so the resulting exponential law has rate $k$ and scale $1/k$. This is an exact transformation of a single variable, requiring neither independent copies nor limits.
+\end{proof}
+
+\clearpage
+\subsection{Logistic Distribution}\label{dist:logistic}
+Let $Y$ denote the logarithm of income, and examine the odds $F_Y(y)/[1-F_Y(y)]$ of the event $\{Y\le y\}$. If the log-odds is an affine function $(y-\mu)/b$ of $y$, then $Y$ follows a \newterm{ch11logistic}{logistic distribution}{logistic distribution}, whose density is symmetric about the median $\mu$. The original income $e^Y$ then follows a \distref{log_logistic}{log-logistic distribution}, and the power-law right tail on the original scale becomes an exponential tail on the logarithmic scale. Write $Y\sim\mathrm{Logis}(\mu,b)$, with location $\mu\in\mathbb R$, scale $b>0$, and support equal to the entire real line. The two positive UDR parameters satisfy $\mu=-\log\lambda$ and $b=1/\kappa$, or inversely $(\lambda,\kappa)=(e^{-\mu},1/b)$. Setting $z=(y-\mu)/b$, the density is:
+\begin{align*}
+ f_Y(y)&=\frac{e^{-z}}{b(1+e^{-z})^2},\qquad -\infty<y<\infty .
+\end{align*}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.15cm,y=6cm,font=\small]
+  \draw[->] (-4.4,0) -- (4.4,0) node[right] {$y$};
+  \draw[->] (-4.4,0) -- (-4.4,0.61) node[above] {$f(y)$};
+  \foreach \j in {-4,-2,0,2,4}
+    \draw (\j,0) -- ++(0,-2pt) node[below] {$\j$};
+  \foreach \j in {0.125,0.25,0.375,0.5}
+    \draw (-4.4,\j) -- ++(-2pt,0) node[left,font=\footnotesize] {$\j$};
+  \draw[semithick] plot[smooth,domain=-4:4,samples=101] (\x,{exp(-abs(\x))/(1+exp(-abs(\x)))^2});
+  \draw[semithick,dashed] plot[smooth,domain=-4:4,samples=101] (\x,{2*exp(-2*abs(\x))/(1+exp(-2*abs(\x)))^2});
+  \draw[semithick] (1.78,0.512) -- ++(.7,0) node[right] {$b=1$};
+  \draw[semithick,dashed] (1.78,0.415) -- ++(.7,0) node[right] {$b=1/2$};
+\end{tikzpicture}
+\caption{Logistic densities with location $\mu=0$. Halving the scale halves the length of any interval centered at the median covering a given probability and doubles the central peak height.}
+\end{figure}
+
+Motivated by population growth, Verhulst referred in his 1845 paper to the growth curve that flattens as a population approaches its upper limit as the logistic curve~\cite{ch11verhulst1845}. Normalizing that upper limit to $1$ allows the same function to be interpreted as a cumulative probability. In 1944, Berkson used it to fit dose--response rates in bioassay~\cite{ch11berkson1944}. In the population model, the vertical coordinate gives the population as a proportion of its upper limit; in the dosage model, the same coordinate gives the probability of a response at a given dose.
+
+With $z=(y-\mu)/b$, we have $e^z=(\lambda e^y)^\kappa$. Inverting the log-odds to recover the probability and differentiating with respect to $y$ gives:
+\begin{align*}
+ F_Y(y)&=\frac{1}{1+e^{-z}},\\
+ F_Y'(y)&=\frac{F_Y(y)[1-F_Y(y)]}{b}=f_Y(y),\\
+ \int_{\mathbb R}f_Y(y)\,dy&=F_Y(+\infty)-F_Y(-\infty)=1 .
+\end{align*}
+\noindent\textbf{Note.}\quad The original site's logistic page mixes $e^y$ and $e^{\kappa y}$ in several denominators. Writing the odds uniformly as $w=(\lambda e^y)^\kappa$ gives $F=w/(1+w)$, $S=1/(1+w)$, $f=\kappa w/(1+w)^2$, and hazard rate $\kappa w/(1+w)$. The exponent acts on the entire product.
+
+Set $u=F_Y(y)$, so that $du=f_Y(y)\,dy$ and $y=\mu+b\log[u/(1-u)]$. For a complex number $q$, the integral below converges absolutely if and only if $-1<b\operatorname{Re}q<1$. Inside this strip:
+\begin{align*}
+ \mathrm E e^{qY}&=e^{\mu q}\int_0^1 u^{bq}(1-u)^{-bq}\,du\\
+ &=e^{\mu q}\Gamma(1+bq)\Gamma(1-bq)\\
+ &=e^{\mu q}\frac{\pi bq}{\sin(\pi bq)} .
+\end{align*}
+At $q=-1/b$ the integrand is of order $u^{-1}$ near $0$, and at $q=1/b$ it is of order $(1-u)^{-1}$ near $1$, so neither endpoint is included. Setting $q=t$ and $q=it$ in turn and using $\sin(iv)=i\sinh v$ yields:
+\begin{align*}
+ M_Y(t)&=e^{\mu t}\frac{\pi bt}{\sin(\pi bt)},\qquad |t|<1/b,\\
+ \phi_Y(t)&=e^{i\mu t}\frac{\pi bt}{\sinh(\pi bt)},\qquad t\in\mathbb R .
+\end{align*}
+Both ratios take the value $1$ at zero by continuity. Expanding the exponential transform about the location $\mu$, we may differentiate term by term on an open neighborhood of zero:
+\begin{align*}
+ \mathrm E e^{t(Y-\mu)}&=\frac{\pi bt}{\sin(\pi bt)}\\
+ &=1+\frac{(\pi bt)^2}{6}+\frac{7(\pi bt)^4}{360}+O(t^6).
+\end{align*}
+The linear and cubic coefficients vanish. Comparing the quadratic and quartic coefficients gives:
+\begin{align*}
+ \mathrm EY&=\mu,\qquad \operatorname{Var}Y=2!\,(\pi b)^2/6=\pi^2b^2/3,\\
+ \mathrm E(Y-\mu)^4&=4!\,7(\pi b)^4/360=7\pi^4 b^4/15,\\
+ g&=0,\qquad K=\frac{7/15}{(1/3)^2}=\frac{21}{5},\qquad K-3=\frac65 .
+\end{align*}
+Both tails of the density decay exponentially, so all absolute moments of nonnegative order are finite. Near the origin, the density is continuous with $f_Y(0)>0$; hence more generally $\mathrm E|Y|^r$ is finite if and only if $r>-1$.
+
+\paragraph{Inference for location and scale.}
+For a real-valued sample $y_i$, matching the first two moments using $\bar y$ and $v_y=n^{-1}\sum_i(y_i-\bar y)^2$ determines the location first and then the scale from the variance:
+\begin{align*}
+ \tilde\mu&=\bar y,\\
+ v_y&=\pi^2\tilde b^2/3,\\
+ \tilde b&=\sqrt{3v_y}/\pi .
+\end{align*}
+When $v_y=0$, the scale equation yields only the zero solution, which lies outside the parameter space. If $\mu$ is known, replace the squared deviations around $\bar y$ with squared deviations around the known $\mu$. When estimating location alone, the mean equation suffices.
+
+Set $a=1/b>0$, $d=-a\mu$, and $z_i=ay_i+d$. The density may be written as $a/[2\cosh(z_i/2)]^2$, so that:
+\begin{align*}
+ \ell(a,d)&=n\log a-2\sum_i\log[2\cosh(z_i/2)],\\
+ \partial_d\ell&=-\sum_i\tanh(z_i/2),&
+ \partial_a\ell&=n/a-\sum_i y_i\tanh(z_i/2).
+\end{align*}
+The function $\log[2\cosh(z/2)]$ has second derivative $1/[4\cosh^2(z/2)]>0$. Computing the second directional derivative of the log-likelihood along any nonzero direction $(u,v)\ne(0,0)$ gives:
+\begin{align*}
+ \left.\frac{d^2}{dt^2}\ell(a+tu,d+tv)\right|_{t=0}
+ &=-\frac{nu^2}{a^2}-\sum_i\frac{(uy_i+v)^2}{2\cosh^2(z_i/2)}<0 .
+\end{align*}
+If $u\ne0$, the first term is strictly negative; if $u=0$, then $v\ne0$, and the minus sign preceding the sum makes the derivative strictly negative. Hence $\ell$ is strictly concave in $(a,d)$. If the sample range satisfies $D>0$, then since $2\log[2\cosh(z/2)]\ge |z|$, we have:
+\begin{align*}
+ \ell(a,d)\le n\log a-\sum_i|ay_i+d|\le n\log a-aD .
+\end{align*}
+Thus the log-likelihood tends to $-\infty$ as $a\downarrow0$ or $a\uparrow\infty$, and likewise when $a$ remains in a compact positive interval while $|d|\to\infty$. Consequently, the zero-score equations have a unique solution, giving $\hat b=1/\hat a$ and $\hat\mu=-\hat d/\hat a$. When the scale is given, one solves only $\partial_d\ell=0$. When the location $\mu$ is given, one maximizes along $d=-a\mu$. Writing $r_i=y_i-\mu$, the score equation is:
+\begin{align*}
+ n/a=\sum_i r_i\tanh(ar_i/2).
+\end{align*}
+If at least one $y_i\ne\mu$, then as $a$ increases from $0$ to $\infty$, the left-hand side decreases strictly from $\infty$ to $0$, while the right-hand side increases strictly from $0$ to $\sum_i|r_i|>0$. The score changes sign from positive to negative at the unique intersection $\hat a$, so $\hat b=1/\hat a$ is the unique finite maximum likelihood estimate of the scale. If all $y_i=\mu$, the right-hand side is identically zero and the likelihood $(a/4)^n$ is unbounded in $a$. If the location is unknown and all sample values coincide, setting the location equal to the common value and letting $b\downarrow0$ makes the likelihood unbounded.
+
+Given $a$, set $u_i=e^{ay_i}$ and $c=e^{a\mu}>0$; the density of a single observation is $ac u_i/(c+u_i)^2$. The likelihood ratio of two equal-length samples is independent of $c$ if and only if the polynomials $\prod_i(c+u_i)$ have the same multiset of roots (counting multiplicity). Therefore, the ordered sample is minimal sufficient for the full family. Because the factor $au_i$ does not depend on $c$, the single-observation score with respect to $c$ is $s_c(u_i)=1/c-2/(c+u_i)$. The score functions corresponding to distinct values of $c$ are linearly independent modulo constants, so the full family admits no finite-dimensional regular exponential family representation; a polynomial proof of this linear independence is given below in the section on the \distref{generalized_pareto}{generalized Pareto distribution}. Here estimation seeks only two parameters, yet the minimal sufficient statistic retains all order statistics.
+
+When parametrized by its median and scale, the \badgeref{LogisticS}{scaling property~S} directly reflects changes in units of measurement, while the \badgeref{LogisticV}{inversion-generation property~V} converts cumulative probabilities back to observations.
+
+\begin{proposition}[Property S: Parameter Conversion Under Positive Scaling]
+\refstepcounter{udrbadge}\label{badge:LogisticS}
+If $\mu\in\mathbb R$, $b,c>0$, and $Y\sim\mathrm{Logis}(\mu,b)$, then $cY\sim\mathrm{Logis}(c\mu,cb)$.
+\end{proposition}
+\begin{proof}
+For $v\in\mathbb R$, the event $cY\le v$ is equivalent to $Y\le v/c$. Standardizing and then converting back to the UDR parameters gives:
+\begin{align*}
+ F_{cY}(v)&=\frac1{1+\exp[-(v/c-\mu)/b]}\\
+ &=\frac1{1+\exp[-(v-c\mu)/(cb)]},\\
+ \lambda'&=e^{-c\mu}=(e^{-\mu})^c=\lambda^c,\\
+ \kappa'&=1/(cb)=\kappa/c .
+\end{align*}
+\textbf{Note.}\quad After scaling, the first UDR parameter is $\lambda$ raised to the power $c$, not $c\lambda$. The domain of the transformation remains the entire real line.
+\end{proof}
+
+\begin{proposition}[Property V: Log-Odds Quantile Function]
+\refstepcounter{udrbadge}\label{badge:LogisticV}
+Let $\mu\in\mathbb R$ and $b>0$. If $U$ is uniform on $(0,1)$, then $\mu+b\log[U/(1-U)]$ follows the logistic distribution with location $\mu$ and scale $b$.
+\end{proposition}
+\begin{proof}
+Take $0<u<1$, solve $F(y)=u$ first for the odds, and then take natural logarithms:
+\begin{align*}
+ \exp[(y-\mu)/b]&=u/(1-u),\\
+ Q(u)&=\mu+b\log[u/(1-u)],\\
+ \Pr(Q(U)\le y)&=\Pr(U\le F(y))=F(y),\qquad y\in\mathbb R .
+\end{align*}
+Since $Q$ is strictly increasing with limits $-\infty$ and $+\infty$ at the two endpoints, its image covers the entire real line.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=,minimum width=3.8cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{logistic}{\shortstack[c]{Logistic\\[-1pt]$\mathrm{Logis}(\mu,b)$}}};
+  \node[udrnode,box] (in0) at (-5.2,0) {\distref{log_logistic}{\shortstack[c]{Log-Logistic\\[-1pt]$\mathrm{LL}(s,k)$}}};
+  \draw[udrin,udrtrans] (in0.east) -- (hub.west); % LoglogisticLogistic
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Proof & Type & Conditions and Result \\ \midrule
+1 & \distref{log_logistic}{\shortstack[c]{Log-Logistic\\[-1pt]$\mathrm{LL}(s,k)$}} & \edgeref{LoglogisticLogistic}{8.5-1} & Transformation & For $s,k>0$, $\log X\sim\mathrm{Logis}(\log s,1/k)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Proof & Type & Conditions and Result \\ \midrule
+\multicolumn{5}{@{}l}{The original atlas lists no direct outgoing edges.} \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\clearpage
+\subsection{Generalized Pareto Distribution}\label{dist:generalized_pareto}
+Given that a lifetime exceeds $x$, the conditional probability of failure during the subsequent short interval $\Delta>0$ is $h(x)\Delta+o(\Delta)$, where $h=f/S$ is the hazard rate. The UDR \newterm{ch11generalizedpareto}{generalized Pareto distribution}{generalized Pareto distribution} specifies the hazard rate $h(x)=\gamma+k/(x+d)$, with asymptotic hazard rate $\gamma$ and initial hazard rate $\gamma+k/d$. We denote this family by $\mathrm{GP}_{\rm UDR}(d,k,\gamma)$, where $(\delta,\kappa,\gamma)=(d,k,\gamma)$, $d>0$, $\gamma\ge0$, $k\ge-d\gamma$, and $(k,\gamma)=(0,0)$ is excluded. The support is $[0,\infty)$. Rescaling to $X/d$ yields unit scale with shape parameters $k$ and the dimensionless quantity $b=\gamma d$. Taking the density at zero to be its right-hand limit, on the original scale we have:
+\begin{align*}
+ f_X(x)&=\begin{cases}
+ \displaystyle\left(\gamma+\frac{k}{x+d}\right)e^{-\gamma x}(1+x/d)^{-k},&x\ge0,\\
+ 0,&x<0 .
+ \end{cases}
+\end{align*}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.9cm,y=1.8cm,font=\small]
+  \draw[->] (-0.1,0) -- (5.4,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.22) node[above] {$f(x)$};
+  \foreach \j in {0,1,2,3,4,5}
+    \draw (\j,0) -- ++(0,-2pt) node[below] {$\j$};
+  \foreach \j in {0.5,1,1.5,2}
+    \draw (0,\j) -- ++(-2pt,0) node[left,font=\footnotesize] {$\j$};
+  \draw[semithick] plot[smooth,domain=0:5,samples=101] (\x,{exp(-\x)*(2+\x)/(1+\x)^2});
+  \draw[semithick,dashed] plot[smooth,domain=0:5,samples=101] (\x,{\x*exp(-\x)});
+  \draw[semithick] (3.35,1.865) -- ++(.44,0) node[right] {$k=1$};
+  \draw[semithick,dashed] (3.35,1.51) -- ++(.44,0) node[right] {$k=-1$};
+\end{tikzpicture}
+\caption{Generalized Pareto densities with $d=\gamma=1$ fixed. At the boundary $k=-1$, the density starts at zero and attains its peak at $x=1$.}
+\end{figure}
+
+In his 1897 study of income curves, Pareto considered not only pure power laws but also a shifted power function multiplied by an exponential decay factor~\cite{ch11pareto1897}. Normalizing that tail-count curve at zero produces the survival function of this section. In extreme value theory, Pickands studied upper-tail estimation using extreme order statistics in 1975 and used the generalized Pareto family now standard in peaks-over-threshold theory~\cite{ch11pickands1975}. UDR applies the same name to the product of an exponential factor and a power factor examined here; the intersection of the two families follows directly by comparing their hazard rates.
+
+Over the specified parameter space, the hazard rate may be written as $h(x)=[\gamma x+(d\gamma+k)]/(x+d)$, which is positive for all $x>0$. Integrating this hazard from zero yields:
+\begin{align*}
+ H(x)&=\int_0^x\left(\gamma+\frac{k}{u+d}\right)du
+       =\gamma x+k\log(1+x/d),\\
+ S(x)&=e^{-H(x)}=e^{-\gamma x}(1+x/d)^{-k},\\
+ F(x)&=1-S(x),\qquad f(x)=-S'(x)=h(x)S(x),\\
+ \int_0^\infty f(x)\,dx&=S(0)-S(\infty)=1 .
+\end{align*}
+The last step uses the fact that exponential decay dominates any power when $\gamma>0$, while $k>0$ must hold when $\gamma=0$.
+
+\noindent\textbf{Note.}\quad The parameter inequalities on the original site include $\gamma=k=0$, in which case $S\equiv1$ and there is no probability density on the half-line. Here $d$ carries units of scale and $\gamma$ carries units of inverse scale. Under the standard extreme value convention, the zero-location survival function is $(1+\xi x/\sigma)^{-1/\xi}$, with $\xi=0$ interpreted as the exponential limit. Setting $\gamma=0$ gives $\xi=1/k$ and $\sigma=d/k$, while setting $k=0$ and $\gamma>0$ gives $\xi=0$ and $\sigma=1/\gamma$, with $d$ unidentifiable. These two subfamilies constitute the entire intersection. Indeed, the peaks-over-threshold model has a finite right endpoint for $\xi<0$, a hazard rate $1/(\sigma+\xi x)$ tending to zero at infinity for $\xi>0$, and a constant hazard rate for $\xi=0$; whereas when $\gamma>0$ and $k\ne0$, the UDR hazard rate is strictly monotone and tends to a positive limit, matching none of these three regimes.
+
+For $r>0$, write $X^r$ as a tail integral and interchange integration and expectation by nonnegativity:
+\begin{align*}
+ m_r&=\mathrm E\int_0^X rx^{r-1}\,dx\\
+ &=r\int_0^\infty x^{r-1}S(x)\,dx .
+\end{align*}
+Setting $u=x/d$ and factoring the scale out of the integral, define:
+\begin{align}
+ A_r(b,k)&=r\int_0^\infty u^{r-1}e^{-bu}(1+u)^{-k}\,du,\nonumber\\
+ m_r&=d^r A_r(b,k),\qquad b=\gamma d .
+ \label{eq:ch11-gpmom}
+\end{align}
+For $j=1,2,3,4$, write $a_j=A_j(b,k)$ and $V=a_2-a_1^2$. By Equation~\eqref{eq:ch11-central}, the scale cancels from the standardized shape measures, yielding expressions directly evaluable by integration:
+\begin{align*}
+ \mathrm EX&=d a_1,\qquad \operatorname{Var}X=d^2 V,\\
+ g&=(a_3-3a_1a_2+2a_1^3)/V^{3/2},\\
+ K&=(a_4-4a_1a_3+6a_1^2a_2-3a_1^4)/V^2 .
+\end{align*}
+When $b>0$, all positive-order moments exist. When $b=0$, we have $A_r=rB(r,k-r)$, which requires $0<r<k$, so the four quantities above require $k>1,2,3,4$ in turn. For negative-order moments, we must inspect the left endpoint of the density. When $h(0)>0$, $f(x)\to h(0)$, so convergence at the origin requires $r>-1$. On the boundary $k=-d\gamma$, we have $h(x)=\gamma x/(x+d)$ and hence $f(x)\sim\gamma x/d$, relaxing the condition to $r>-2$. Together with the extra tail condition $r<k$ when $\gamma=0$, these left-endpoint conditions give the exact domain of convergence for all real-order moments.
+
+The critical point for exponential moments is governed by the tail. When $\gamma>0$, $f(x)\sim\gamma d^k x^{-k}e^{-\gamma x}$; when $\gamma=0$, the density is of order $x^{-k-1}$. Define:
+\begin{align*}
+ T(z)&=\int_0^\infty e^{zx}h(x)S(x)\,dx,\\
+ \phi(t)&=T(it),\qquad t\in\mathbb R .
+\end{align*}
+The characteristic integral converges absolutely because $|e^{itx}|=1$. For real arguments, $M(t)=T(t)$ is finite for $t<\gamma$ and diverges for $t>\gamma$. Integrating by parts inside the region of convergence gives:
+\begin{align*}
+ M(t)&=-[e^{tx}S(x)]_0^\infty+t\int_0^\infty e^{tx}S(x)\,dx\\
+ &=1+td\int_0^\infty e^{-(\gamma-t)du}(1+u)^{-k}\,du .
+\end{align*}
+At $t=\gamma>0$, the integral converges if and only if $k>1$, in which case the formula above remains valid and equals $1+\gamma d/(k-1)$. When $\gamma=0$, the endpoint $t=0$ always yields $M(0)=1$.
+
+\paragraph{Identification and estimation of the three parameters.}
+Consider first the pure power-tail boundary. When $\gamma=0$ and $d$ is known, the shape $k$ forms a one-parameter exponential family with sufficient statistic $\sum_i\log(1+x_i/d)$. The full three-parameter family contains the subfamily $\gamma=0,\ k=1$, whose density is $d/(x+d)^2$. Within this subfamily, for two equal-length nonnegative samples $x$ and $y$:
+\begin{align*}
+ \frac{L(d;x)}{L(d;y)}&=\left[\frac{\prod_i(d+y_i)}{\prod_i(d+x_i)}\right]^2 .
+\end{align*}
+For this likelihood ratio to be independent of $d$, the monic polynomials $\prod_i(d+x_i)$ and $\prod_i(d+y_i)$ must be proportional, and therefore must share the same roots with the same multiplicities. Thus the ordered sample is minimal sufficient for the full model (being sufficient by symmetry).
+
+In that same subfamily, set $c=d$ and $u=x$. The single-observation score is $s_c(u)=\partial_c\log[c/(c+u)^2]=1/c-2/(c+u)$. If the full family admitted a finite-dimensional regular exponential family representation, differentiating its log-density along this subfamily would force all $s_c$ to lie in the linear span of a fixed finite collection of statistics together with constants. Choose any distinct $c_1,\ldots,c_q>0$, and suppose a linear combination of these scores equals a constant $B$. Writing $P(u)=\prod_{i=1}^q(u+c_i)$ and clearing denominators yields:
+\begin{align*}
+ \sum_{i=1}^q t_i\left(\frac1{c_i}-\frac2{u+c_i}\right)&=B
+       &&(u>0),\\
+ \left(\sum_{i=1}^q\frac{t_i}{c_i}-B\right)P(u)
+       &=2\sum_{i=1}^q t_i\prod_{\ell\ne i}(u+c_\ell),\\
+ 0&=2t_j\prod_{\ell\ne j}(c_\ell-c_j)
+       &&(u=-c_j,\ j=1,\ldots,q).
+\end{align*}
+Because the second line is a polynomial identity, we may evaluate it at points outside the support in the third line. Every factor $c_\ell-c_j$ is nonzero, forcing all $t_j=0$. Since $q$ is arbitrary, these scores are linearly independent modulo constants, ruling out any finite-dimensional regular exponential family representation of the full family.
+
+Let $B_j=n^{-1}\sum_i x_i^j$ denote the sample raw moments. If $B_1=0$, the nonnegative sample must consist entirely of zeros, whereas every feasible model with a finite mean satisfies $dA_1(b,k)>0$, so the first moment equation $B_1=dA_1(b,k)$ already has no solution. If $B_1>0$ and the model has a finite third moment, eliminating $d$ via powers of the first moment and then recovering the scale from the mean gives:
+\begin{align*}
+ \frac{B_j}{B_1^j}&=\frac{A_j(b,k)}{A_1(b,k)^j}\quad(j=2,3),&
+ \tilde d&=\frac{B_1}{A_1(b,k)},\qquad \tilde\gamma=\frac b{\tilde d}.
+\end{align*}
+Only feasible roots satisfying $b\ge0$ and $k\ge-b$ with finite moments are retained. When no root exists, these moments produce no estimate; when multiple roots exist, these equations do not determine a unique solution. When $\gamma=0$ and $k\le3$, not all three raw moments may be used. Alternatively, one may fix three distinct positive thresholds $u_j$ in advance and match the moments of the bounded indicators $\mathbf1_{\{X>u_j\}}$, yielding $-\log\widehat S(u_j)=\gamma u_j+k\log(1+u_j/d)$, where $\widehat S(u)=n^{-1}\sum_i\mathbf1_{\{x_i>u\}}$. This applies only when the empirical survival probabilities are positive and the equations admit a feasible solution.
+
+Examine first a sample containing zero observations, and let $m$ be the number of positive observations. If $0<m<n$, take $\gamma=0$ and fix $0<k<(n-m)/m$. Using the endpoint density $f(0)=k/d$, as $d\downarrow0$ we have:
+\begin{align*}
+ L(d,k,0)&=(k/d)^{n-m}\prod_{i:\,x_i>0}\frac{kd^k}{(d+x_i)^{k+1}}\\
+ &\sim C d^{(k+1)m-n}\longrightarrow\infty,\qquad
+ C=k^n\prod_{i:\,x_i>0}x_i^{-(k+1)}>0 .
+\end{align*}
+If $m=0$, letting $\gamma\to\infty$ inside the exponential subfamily $k=0$ gives $L=\gamma^n\to\infty$. Thus, whenever a sample contains a zero, the joint likelihood has no finite maximum.
+
+Suppose henceforth that all observations are positive. To reduce likelihood maximization to a two-dimensional problem, set $a_0=h(0)$, $R=a_0+\gamma>0$, and $p=\gamma/R\in[0,1]$. Then $\gamma=Rp$, $k=dR(1-2p)$, and $h=Rg$, where:
+\begin{align*}
+ g(x)&=\frac{d(1-p)+px}{d+x},&
+ H_0(x)&=\int_0^x g(u)\,du=px+d(1-2p)\log(1+x/d).
+\end{align*}
+For positive observations, $g(x_i),H_0(x_i)>0$. With $(d,p)$ fixed, the score for the proportionality factor $R$ is strictly decreasing:
+\begin{align*}
+ \ell(R,d,p)&=n\log R+\sum_i\log g(x_i)-R\sum_iH_0(x_i),\\
+ \partial_R\ell&=n/R-\sum_iH_0(x_i),\\
+ \partial_R^2\ell&=-n/R^2<0 .
+\end{align*}
+Setting the first derivative to zero gives the profile log-likelihood:
+\begin{align*}
+ \widehat R(d,p)&=\frac{n}{\sum_iH_0(x_i)},&
+ \ell_{\rm p}(d,p)&=n\log\widehat R(d,p)-n+\sum_i\log g(x_i).
+\end{align*}
+Maximizing this explicit function over $d>0$ and $0\le p\le1$ recovers the original parameters. At an interior point, the score for $R$ is already zero, and the score equations for the remaining two parameters are:
+\begin{align*}
+ \sum_i\frac{\partial_\theta g(x_i)}{g(x_i)}
+ &=\widehat R\sum_i\partial_\theta H_0(x_i),\qquad \theta\in\{d,p\}.
+\end{align*}
+The search must include the Lomax face $p=0$ and the zero-initial-hazard face $p=1$, and must examine the suprema as $d\downarrow0$ and $d\uparrow\infty$. Limits attained only along escaping parameter sequences do not constitute finite maximum likelihood estimates. When $p=1/2$, we have $h=R/2$; the rate estimate in the exponential subfamily is $1/\bar x$, and every $d>0$ yields the same likelihood.
+
+To compare the two scale limits directly, pick any reference time $u>0$ and write the hazard rate as $h(x)=\rho v(x)$, where $\rho=h(u)$ and:
+\begin{align*}
+ v(x)&=\frac{1-\eta+\eta x/u}{1-q+q x/u},&
+ q&=\frac{u}{d+u},&
+ \eta&=\frac{pu}{d(1-p)+pu}.
+\end{align*}
+Each $0<q<1$ sweeps out the full range $0\le\eta\le1$. Put $V_i=\int_0^{x_i}v(w)\,dw$. Eliminating $\rho$ gives an equivalent expression for the same profile likelihood:
+\begin{align*}
+ \widehat\rho&=n/\sum_i V_i,\\
+ \ell_{\rm p}&=n\log\widehat\rho-n+\sum_i\log v(x_i).
+\end{align*}
+
+As $q\downarrow0$ along a sequence with $\eta\to\eta_0$, the function $v$ converges uniformly on the finite interval of observations to $1-\eta_0+\eta_0 x/u$. Hence on the $d\to\infty$ side it suffices to compare against the optimum over this family of nonnegative linear hazard rates, whose nonconstant members are all limiting models.
+
+As $q\uparrow1$ with $\eta\to\eta_0<1$, the limit of $v$ has a $1/x$-type singularity at zero; the cumulative hazard integral for every positive observation diverges to infinity while each $v(x_i)$ remains finite, so the profile log-likelihood tends to $-\infty$. If simultaneously $\eta\to1$, then $v(x)\to1$ for every $x>0$, and Fatou's lemma together with the profile likelihood formula gives:
+\begin{align*}
+ \liminf V_i&\ge\int_0^{x_i}1\,dw=x_i,\\
+ \limsup\widehat\rho&\le1/\bar x,\\
+ \limsup\ell_{\rm p}&\le-n(1+\log\bar x).
+\end{align*}
+The right-hand side is the exponential fit value already attained inside the model. Because every sequence of $\eta$ admits a convergent subsequence, these comparisons cover all ways of escaping to the scale boundaries.
+
+This family carries no property badges in the UDR atlas, and its sole direct outgoing edge arises on the boundary $\gamma=0$.
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=,minimum width=3.8cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{generalized_pareto}{\shortstack[c]{Generalized Pareto\\[-1pt]$\mathrm{GP}_{\rm UDR}(d,k,\gamma)$}}};
+  \node[udrnode,box] (out0) at (5.2,0) {\distref{pareto}{\shortstack[c]{Pareto\\[-1pt]$\mathrm{Par}(a,k)$}}};
+  \draw[udrout,udrtrans] (hub.east) -- (out0.west); % GeneralizedparetoPareto
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Proof & Type & Conditions and Result \\ \midrule
+\multicolumn{5}{@{}l}{The original atlas lists no direct incoming edges.} \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Proof & Type & Conditions and Result \\ \midrule
+1 & \distref{pareto}{\shortstack[c]{Pareto\\[-1pt]$\mathrm{Par}(a,k)$}} & \edgeref{GeneralizedparetoPareto}{8.3-1} & Transformation & For $d,k>0$, setting $\gamma=0$ gives $X+d\sim\mathrm{Par}(d,k)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[Outgoing Edge 1: Shifted Power Tail]
+\refstepcounter{udredge}\label{edge:GeneralizedparetoPareto}
+Set $\gamma=0$ and take $d>0$ and $k>0$. If $X$ follows the generalized Pareto distribution of this section, then $X+d$ follows the \distref{pareto}{Pareto distribution} with threshold $d$ and shape $k$.
+\end{proposition}
+\begin{proof}
+Set $\gamma=0$ directly. The shift $y=x+d$ has Jacobian $1$ and maps the support onto $[d,\infty)$. For $y\ge d$:
+\begin{align*}
+ S_{X+d}(y)&=S_X(y-d)\\
+ &=[1+(y-d)/d]^{-k}\\
+ &=(d/y)^k,\\
+ f_{X+d}(y)&=kd^k y^{-k-1}\qquad(y>d).
+\end{align*}
+For $y<d$, the survival probability equals $1$, so the resulting Pareto law has UDR parameters $(d,k)$. Neither a parameter limit nor any auxiliary random variable is needed.
+\end{proof}
+
+\clearpage
+\subsection{Lomax Distribution}\label{dist:lomax}
+Subtracting the threshold from a Pareto income yields the excess income, which can come arbitrarily close to zero. This shift defines the \newterm{ch11lomax}{Lomax distribution}{Lomax distribution}. In lifetime modeling, its hazard rate $k/(s+x)$ decreases with elapsed time. Write $X\sim\mathrm{Lomax}(s,k)$, with location zero and support $[0,\infty)$. The scale $s>0$ and shape $k>0$ correspond to the UDR parameters $(\lambda,\kappa)=(1/s,k)$. Adopting the density version including the left endpoint, we have:
+\begin{align*}
+ f_X(x)&=\begin{cases}(k/s)(1+x/s)^{-k-1},&x\ge0,\\0,&x<0.\end{cases}
+\end{align*}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.9cm,y=1.8cm,font=\small]
+  \draw[->] (-0.1,0) -- (5.4,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.22) node[above] {$f(x)$};
+  \foreach \j in {0,1,2,3,4,5}
+    \draw (\j,0) -- ++(0,-2pt) node[below] {$\j$};
+  \foreach \j in {0.5,1,1.5,2}
+    \draw (0,\j) -- ++(-2pt,0) node[left,font=\footnotesize] {$\j$};
+  \draw[semithick] plot[smooth,domain=0:5,samples=101] (\x,{1/(1+\x)^2});
+  \draw[semithick,dashed] plot[smooth,domain=0:5,samples=101] (\x,{2/(1+\x)^3});
+  \draw[semithick] (3.35,1.865) -- ++(.44,0) node[right] {$k=1$};
+  \draw[semithick,dashed] (3.35,1.51) -- ++(.44,0) node[right] {$k=2$};
+\end{tikzpicture}
+\caption{Lomax densities with scale $s=1$. Both curves are obtained by shifting the corresponding Pareto densities one unit to the left.}
+\end{figure}
+
+In 1954, K.~S.~Lomax applied failure-time analysis to business failure records to study the relationship between firm age and the risk of failure~\cite{ch11lomax1954}. The distribution named after him is also called the zero-location Pareto type~II distribution. Here ``type~II'' refers to the factor $1+x/s$ in the density, so that the left endpoint is zero and $s$ sets the unit of time.
+
+Set $Y=X+s$; then $Y$ follows a type~I Pareto distribution with threshold $s$. Since the shift has Jacobian $1$, for $x\ge0$ we obtain:
+\begin{align*}
+ S_X(x)&=\Pr(Y>x+s)=(1+x/s)^{-k},\\
+ F_X(x)&=1-(1+x/s)^{-k},\\
+ \int_0^\infty f_X(x)\,dx&=\int_s^\infty f_Y(y)\,dy=1 .
+\end{align*}
+Hence the cumulative hazard is $k\log(1+x/s)$ and the median is $s(2^{1/k}-1)$. The exponential moment and characteristic function transform under translation by a factor depending only on the shift. Using $D_k$ as defined in the section on the \distref{pareto}{Pareto distribution}, we have:
+\begin{align*}
+ M_X(t)&=e^{-st}\mathrm E e^{tY}=e^{-st}D_k(st),\qquad t\le0,\\
+ \phi_X(t)&=e^{-ist}D_k(ist),\qquad t\in\mathbb R .
+\end{align*}
+For $t>0$, the exponential moment diverges. Shifting preserves all central moments of order two and higher while subtracting $s$ from the mean. Therefore:
+\begin{align*}
+ \mathrm EX&=\frac{ks}{k-1}-s=\frac{s}{k-1}\quad(k>1),\\
+ \operatorname{Var}X&=\frac{ks^2}{(k-1)^2(k-2)}\quad(k>2),\\
+ g&=G(k)\quad(k>3),\qquad K=K(k)\quad(k>4),
+\end{align*}
+where $G(k)$ and $K(k)$ are given by Equation~\eqref{eq:ch11-paretoshape}. Because the shift changes the left endpoint of the support, negative-order raw moments must be computed anew. Substituting $u=x/s$ gives:
+\begin{align*}
+ m_r&=ks^r\int_0^\infty u^r(1+u)^{-k-1}\,du\\
+ &=ks^r B(1+r,k-r)\\
+ &=s^r\frac{\Gamma(1+r)\Gamma(k-r)}{\Gamma(k)},\qquad -1<r<k .
+\end{align*}
+The lower bound comes from $u^r$ near the origin and the upper bound from $u^{r-k-1}$ at infinity; neither endpoint is included.
+
+\noindent\textbf{Note.}\quad The original site writes the distribution in terms of $1+\lambda x$, yet uses scale-style notation in the mean and in several estimation formulas. Under that parametrization the mean should be $1/[\lambda(k-1)]$. The usual scale parameter appears in $1+x/s$. The variance and higher standardized moments follow directly from the shift above.
+
+\paragraph{Profile likelihood for the shape.}
+Write $A(s)=\sum_i\log(1+x_i/s)$. The log-likelihood is:
+\begin{align*}
+ \ell(s,k)&=n\log k-n\log s-(k+1)A(s).
+\end{align*}
+When the scale is given, $A(s)$ is sufficient and the shape subfamily is a regular one-parameter exponential family. Let $m$ be the number of positive observations. When $m>0$, $A(s)>0$; fixing $s$ and solving the score equation for the shape gives:
+\begin{align*}
+ \partial_k\ell&=n/k-A(s),\\
+ \partial_k^2\ell&=-n/k^2<0,\\
+ \hat k(s)&=n/A(s).
+\end{align*}
+If $m=0$, then for fixed $s$ the likelihood $(k/s)^n$ is unbounded as $k$ grows. When the scale is unknown, fixing $k=1$ and setting $c=s$ and $u=x$ yields the density $c/(c+u)^2$. By the polynomial likelihood-ratio criterion in the \distref{generalized_pareto}{generalized Pareto} section, the ordered sample is minimal sufficient for the full family; by the linear independence of the scores $s_c(u)$ in the same section, the full family admits no finite-dimensional regular exponential family representation.
+
+At an interior value of $s$, substituting $\hat k(s)$, differentiating, and using $sA'(s)=-\sum_i x_i/(s+x_i)$ yields:
+\begin{align*}
+ [1+\hat k(s)]\sum_i\frac{x_i}{s+x_i}=n .
+\end{align*}
+If $k$ is known, replace $\hat k(s)$ with that fixed value. The left-hand side minus $n$ equals $s\,\partial_s\ell$. When $m>0$, the left-hand side decreases strictly from $(1+k)m$ to $0$ as $s$ increases; when $m=0$, it is identically zero. Thus there is a unique positive root if and only if $(1+k)m>n$, and that root is the maximum likelihood estimate of the scale. If $(1+k)m\le n$, the likelihood decreases strictly with $s$, and its supremum is approached as $s\downarrow0$.
+
+When both parameters are unknown, if $m=0$ the joint likelihood is unbounded by the fixed-scale case above. If $0<m<n$, fix $0<k<(n-m)/m$. Since zero observations have density $k/s$, as $s\downarrow0$ the joint likelihood satisfies:
+\begin{align*}
+ L(s,k)&\sim k^n\Bigl(\prod_{i:x_i>0}x_i^{-(k+1)}\Bigr)s^{(k+1)m-n}.
+\end{align*}
+The prefactor is positive and $(k+1)m-n<0$, so the likelihood diverges to infinity. In neither case does a finite two-parameter maximum likelihood estimate exist.
+
+If $m=n$, one must compare all stationary points with the boundaries. From $kA(s)=n$, the profile log-likelihood is:
+\begin{align*}
+ \ell_{\rm p}(s)&=n\log[n/(sA(s))]-n-A(s).
+\end{align*}
+At the small-scale end, all observations are positive, so we may expand the logarithms term by term. Collecting the terms containing $\log s$ from the original log-likelihood gives:
+\begin{align*}
+ A(s)&=-n\log s+\sum_i\log x_i+o(1),\\
+ \ell_{\rm p}(s)&=n\log[n/A(s)]-n-\sum_i\log x_i+o(1)\longrightarrow-\infty .
+\end{align*}
+At the large-scale end, applying $\log(1+u)/u\to1$ term by term yields:
+\begin{align*}
+ sA(s)&\longrightarrow n\bar x,\\
+ \hat k(s)/s&\longrightarrow 1/\bar x,\\
+ \ell_{\rm p}(s)&\longrightarrow -n(1+\log\bar x).
+\end{align*}
+The last limit is precisely the maximized log-likelihood of the fitted exponential distribution. If the supremum is attained only at this limit, no finite two-parameter maximum likelihood estimate exists.
+
+Matching the mean requires $\bar x>0$, because $\mathrm E[X]=s/(k-1)>0$ for all $s>0$ and $k>1$. If all sample values are zero, $C=v_n/\bar x^2$ is undefined; when the shape is known, the mean equation gives the inadmissible scale $s=0$, and when the scale is known, the denominator $\bar x$ in the shape formula vanishes. Hence an all-zero sample admits no feasible mean-matching estimate.
+
+Assume $\bar x>0$. When $k>2$, set $C=v_n/\bar x^2$ and match the population ratio $k/(k-2)$ to obtain:
+\begin{align*}
+ C&=\frac{\tilde k}{\tilde k-2},\\
+ \tilde k&=2C/(C-1),\\
+ \tilde s&=(\tilde k-1)\bar x .
+\end{align*}
+A finite solution exists only for $C>1$; $C=1$ corresponds to the exponential limit, and for $C<1$ no solution exists. When estimating a single parameter with $k>1$, the mean equation gives $\tilde s=(k-1)\bar x$ or $\tilde k=1+s/\bar x$. In the region where the raw mean fails to exist, for fixed $s$ one may still match $\mathrm E\log(1+X/s)=1/k$, since this logarithmic variable follows an exponential law of rate $k$.
+
+The Lomax survival function is easily inverted, giving the \badgeref{LomaxV}{inversion-generation property~V}.
+
+\begin{proposition}[Property V: Quantile Function of the Excess]
+\refstepcounter{udrbadge}\label{badge:LomaxV}
+Let $s,k>0$. For $0<u<1$, the quantile function of the Lomax distribution $\mathrm{Lomax}(s,k)$ is $Q(u)=s[(1-u)^{-1/k}-1]$.
+\end{proposition}
+\begin{proof}
+Set $F(x)=u$ and take the unique positive root for $0<u<1$:
+\begin{align*}
+ (1+x/s)^{-k}&=1-u,\\
+ 1+x/s&=(1-u)^{-1/k},\\
+ Q(u)&=s[(1-u)^{-1/k}-1].
+\end{align*}
+The function $Q$ increases from $0$ to $\infty$. For a standard uniform variable $U$ and any $x\ge0$, $\Pr(Q(U)\le x)=\Pr(U\le F(x))=F(x)$.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=,minimum width=3.8cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{lomax}{\shortstack[c]{Lomax\\[-1pt]$\mathrm{Lomax}(s,k)$}}};
+  \node[udrnode,box] (in0) at (-5.2,0) {\distref{log_logistic}{\shortstack[c]{Log-Logistic\\[-1pt]$\mathrm{LL}(s,k)$}}};
+  \draw[udrin,udrspecial] (in0.east) -- (hub.west); % LoglogisticLomax
+  \node[udrnode,box] (out0) at (5.2,0) {\distref{log_logistic}{\shortstack[c]{Log-Logistic\\[-1pt]$\mathrm{LL}(s,k)$}}};
+  \draw[udrout,udrspecial] (hub.east) -- (out0.west); % LomaxLoglogistic
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Proof & Type & Conditions and Result \\ \midrule
+1 & \distref{log_logistic}{\shortstack[c]{Log-Logistic\\[-1pt]$\mathrm{LL}(s,k)$}} & \edgeref{LoglogisticLomax}{8.5-2} & Special case & For $s>0$, setting $k=1$ gives $X\sim\mathrm{Lomax}(s,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Proof & Type & Conditions and Result \\ \midrule
+1 & \distref{log_logistic}{\shortstack[c]{Log-Logistic\\[-1pt]$\mathrm{LL}(s,k)$}} & \edgeref{LomaxLoglogistic}{8.4-1} & Special case & For $s>0$, setting $k=1$ gives $X\sim\mathrm{LL}(s,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[Outgoing Edge 1: Common Subfamily Within the Lomax Family]
+\refstepcounter{udredge}\label{edge:LomaxLoglogistic}
+For fixed $s>0$, a Lomax variable with scale $s$ and shape $1$ is also a \distref{log_logistic}{log-logistic variable} with scale $s$ and shape $1$.
+\end{proposition}
+\begin{proof}
+Take the identity transformation $Y=X$, whose support remains $[0,\infty)$. For $y>0$, fixing the Lomax shape at $1$ gives:
+\begin{align*}
+ S_Y(y)&=(1+y/s)^{-1},\\
+ F_Y(y)&=\frac{y/s}{1+y/s},\\
+ \frac{F_Y(y)}{S_Y(y)}&=(y/s)^1.
+\end{align*}
+The last line is precisely the log-logistic odds with scale $s$ and shape $1$. Both families share the UDR parameters $(1/s,1)$, and neither independence nor a limit is required.
+\end{proof}
+
+\noindent\textbf{Note.}\quad The original atlas draws one directed edge in each direction between these two nodes; both directions refer to the same common subfamily. The general Lomax density has a positive finite right-hand limit at zero, and for the log-logistic density to share this property its shape must equal $1$. Comparing tail exponents then forces the Lomax shape to equal $1$ as well.
+
+\clearpage
+\subsection{Log-Logistic Distribution}\label{dist:log_logistic}
+Let $X$ be a positive income or lifetime. If the odds $F(x)/[1-F(x)]$ of the event $\{X\le x\}$ are proportional to a positive power of $x$, we obtain the \newterm{ch11loglogistic}{log-logistic distribution}{log-logistic distribution}. When we write $\mathrm{LL}(s,k)$, $s>0$ is the threshold at which the odds equal $1$---that is, the median---and $k>0$ is the exponent of the odds. UDR notation uses the inverse scale, so $(\lambda,\kappa)=(1/s,k)$. The support is $[0,\infty)$, with $X>0$ almost surely. The value assigned to the density at zero does not affect probabilities; in the figure below, the left endpoint is plotted using the right-hand limit. Solving the odds equation and differentiating gives:
+\begin{align*}
+ f_X(x)&=\begin{cases}\displaystyle
+ \frac{k(x/s)^{k-1}}{s[1+(x/s)^k]^2},&x>0,\\0,&x<0.\end{cases}
+\end{align*}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.9cm,y=3.5cm,font=\small]
+  \draw[->] (-0.1,0) -- (5.4,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.14) node[above] {$f(x)$};
+  \foreach \j in {0,1,2,3,4,5}
+    \draw (\j,0) -- ++(0,-2pt) node[below] {$\j$};
+  \foreach \j in {0.25,0.5,0.75,1}
+    \draw (0,\j) -- ++(-2pt,0) node[left,font=\footnotesize] {$\j$};
+  \draw[semithick] plot[smooth,domain=0:5,samples=101] (\x,{1/(1+\x)^2});
+  \draw[semithick,dashed] plot[smooth,domain=0:5,samples=101] (\x,{2*\x/(1+\x*\x)^2});
+  \draw[semithick] (3.35,0.958) -- ++(.44,0) node[right] {$k=1$};
+  \draw[semithick,dashed] (3.35,0.775) -- ++(.44,0) node[right] {$k=2$};
+\end{tikzpicture}
+\caption{Log-logistic densities with median $s=1$. As the shape changes from $1$ to $2$, the mode moves from the left endpoint into the interior of the positive half-line.}
+\end{figure}
+
+In 1961, Fisk studied the fitting of income frequency curves so that an income distribution could be compared with data across both its central body and its tails~\cite{ch11fisk1961}. In economic statistics, this model is commonly known as the Fisk distribution. The name ``log-logistic'' comes from the transformation property that taking the natural logarithm of the positive variable yields a logistic variable.
+
+Set $w=(x/s)^k$, so the differential $dw=(k/s)(x/s)^{k-1}\,dx$ absorbs the numerator of the density. Integrating the transformed density yields:
+\begin{align*}
+ f_X(x)\,dx&=\frac{dw}{(1+w)^2},\\
+ F_X(x)&=\int_0^w\frac{dv}{(1+v)^2}=\frac{w}{1+w},\\
+ \int_0^\infty f_X(x)\,dx&=\lim_{w\to\infty}\frac{w}{1+w}=1 .
+\end{align*}
+The survival function is $1/(1+w)$, the cumulative hazard is $\log(1+w)$, and the hazard rate is $k(x/s)^{k-1}/[s(1+w)]$. Raw moments are obtained simply by inserting the factor $x^r=s^r w^{r/k}$ into the same integral. Simplifying successively with the beta integral, the gamma recurrence, and the reflection formula gives:
+\begin{align*}
+ m_r&=s^r\int_0^\infty\frac{w^{r/k}}{(1+w)^2}\,dw\\
+ &=s^r B(1+r/k,1-r/k)\\
+ &=s^r\Gamma(1+r/k)\Gamma(1-r/k)\\
+ &=s^r c_r,\qquad c_r=\frac{\pi r/k}{\sin(\pi r/k)},\quad c_0=1 .
+\end{align*}
+The two endpoints of the integral require $r/k>-1$ and $r/k<1$, respectively; divergence already occurs at $r=\pm k$. Setting $V=c_2-c_1^2$ and replacing $m_j$ by $s^j c_j$ in Equation~\eqref{eq:ch11-central} gives:
+\begin{align*}
+ \mathrm EX&=s c_1\quad(k>1),\\
+ \operatorname{Var}X&=s^2 V\quad(k>2),\\
+ g&=(c_3-3c_1c_2+2c_1^3)/V^{3/2}\quad(k>3),\\
+ K&=(c_4-4c_1c_3+6c_1^2c_2-3c_1^4)/V^2\quad(k>4).
+\end{align*}
+Replacing $x^r$ with $e^{zx}$ yields integral representations for both transforms:
+\begin{align*}
+ J(z)&=\int_0^\infty \frac{\exp(zs w^{1/k})}{(1+w)^2}\,dw,\\
+ M(t)&=J(t),\qquad t\le0,\\
+ \phi(t)&=J(it),\qquad t\in\mathbb R .
+\end{align*}
+The integral converges absolutely whenever $\operatorname{Re}z\le0$. Because $f_X(x)\sim ks^kx^{-k-1}$, the exponential transform diverges for every $t>0$.
+
+\noindent\textbf{Note.}\quad The original site's distribution page labels the moment generating integral with $t>0$, which is precisely the region of divergence. The characteristic function, by contrast, exists on the entire real line. Expressing the moments via $c_r$ also prevents inadvertently evaluating trigonometric expressions in the variance formula outside the domain of convergence.
+
+\paragraph{Estimation on the original and logarithmic scales.}
+For shape $k>2$, set $u=\pi/k$ to obtain:
+\begin{align*}
+ \frac{m_2}{m_1^2}&=\frac{2u}{\sin(2u)}\frac{\sin^2 u}{u^2}\\
+ &=\frac{\tan u}{u},\qquad 0<u<\pi/2.
+\end{align*}
+Since $\tan u/u$ is the average of $\sec^2 t$ over $[0,u]$, it is strictly increasing from $1$ to $\infty$. Substituting $1+v_n/\bar x^2$ on the left-hand side determines a unique $u$ for any nonconstant sample, yielding $\tilde k=\pi/u$ and $\tilde s=\bar x/c_1$. If $k>1$ is known, only the latter mean equation is needed. If $s$ is known, matching the mean amounts to solving $\bar x/s=u/\sin u$ with $0<u<\pi$ and $k=\pi/u>1$. Because $\sin u-u\cos u=\int_0^u v\sin v\,dv>0$, the right-hand side increases strictly across $(1,\infty)$, so a solution exists if and only if $\bar x>s$. For any $k>0$, one may also set $y_i=\log x_i$; by the \edgeref{LoglogisticLogistic}{logarithmic transformation} and the mean and variance formulas for the \distref{logistic}{logistic distribution}, we obtain:
+\begin{align*}
+ \mathrm E\log X&=\log s,& \operatorname{Var}(\log X)&=\pi^2/(3k^2),\\
+ \tilde s_{\log}&=e^{\bar y},& \tilde k_{\log}&=\pi/\sqrt{3v_y},
+ \qquad v_y=n^{-1}\sum_i(y_i-\bar y)^2 .
+\end{align*}
+The second formula requires $v_y>0$. The logarithmic method of moments remains defined even when the raw mean diverges.
+
+Transforming the density and setting $b=-k\log s$ and $z_i=ky_i+b$, the log-likelihood is:
+\begin{align*}
+ \ell(k,b)&=n\log k-\sum_i y_i-2\sum_i\log[2\cosh(z_i/2)] .
+\end{align*}
+Differentiating with respect to the intercept $b$ and slope $k$ and setting the derivatives to zero gives:
+\begin{align*}
+ \sum_i\tanh(z_i/2)&=0,\\
+ \sum_i y_i\tanh(z_i/2)&=n/k .
+\end{align*}
+Setting the slope $a=k$ and intercept $d=b$ in the log-likelihood from the section on the \distref{logistic}{logistic distribution} and adding the parameter-free term $-\sum_i y_i$ recovers the log-likelihood here. Therefore, the strict concavity and boundary arguments of that section remain valid: any nonconstant sample admits a unique interior solution, with $\hat s=e^{-\hat b/\hat k}$. If all observations are equal, setting $s$ equal to that common value and letting $k\uparrow\infty$ makes the likelihood unbounded.
+
+If $s$ is known, write $z_i=k(y_i-\log s)$. This is equivalent to fixing the location $\mu=\log s$ and estimating the scale $1/k$ in the logistic model. By the scale score equation for that model, the equation $\sum_i(y_i-\log s)\tanh(z_i/2)=n/k$ has a unique positive root---the maximum likelihood estimate of the shape---if and only if at least one $x_i\ne s$. If all $x_i=s$, the likelihood $(k/(4s))^n$ is unbounded in $k$. If $k$ is known, one solves only the first equation for $b$.
+
+When the shape $k$ is known, the scale-dependent portion of the likelihood includes the factor $\prod_i(s^k+x_i^k)^{-2}$. Because two equal-length samples whose monic polynomials have a constant ratio must share the same roots, the ordered sample is minimal sufficient. Setting $c=s^k$ and $u=x^k$, the density becomes $kx^{k-1}c/(c+u)^2$. Its score with respect to $c$ is precisely the function $s_c(u)$ from the \distref{generalized_pareto}{generalized Pareto} section, so the polynomial identity proved there shows that the full family admits no finite-dimensional regular exponential family representation. For the full family, the ordered sample remains sufficient by symmetry, and since the fixed-$k$ subfamily already requires retaining all order statistics, it is minimal sufficient as well.
+
+The power-law form of the odds also explains the \badgeref{LoglogisticI}{reciprocal property~I}, the \badgeref{LoglogisticS}{scaling property~S}, and the \badgeref{LoglogisticV}{inversion-generation property~V}.
+
+\begin{proposition}[Property I: Reciprocal]
+\refstepcounter{udrbadge}\label{badge:LoglogisticI}
+If $s,k>0$ and $X\sim\mathrm{LL}(s,k)$, then $1/X\sim\mathrm{LL}(1/s,k)$.
+\end{proposition}
+\begin{proof}
+Taking reciprocals maps the entire positive half-line onto itself and reverses inequalities. By continuity, for $y>0$:
+\begin{align*}
+ F_{1/X}(y)&=\Pr(X\ge 1/y)\\
+ &=\frac1{1+[1/(sy)]^k}\\
+ &=\frac{[y/(1/s)]^k}{1+[y/(1/s)]^k}.
+\end{align*}
+The shape remains $k$ while the scale becomes $1/s$, so the corresponding UDR inverse scale changes from $\lambda$ to $1/\lambda$.
+\end{proof}
+
+\begin{proposition}[Property S: Change of Scale]
+\refstepcounter{udrbadge}\label{badge:LoglogisticS}
+If $s,k,c>0$ and $X\sim\mathrm{LL}(s,k)$, then $cX\sim\mathrm{LL}(cs,k)$.
+\end{proposition}
+\begin{proof}
+Since $c>0$, $Y=cX$ remains positive. Rescaling the event at $y>0$ back to the original scale and forming the odds gives:
+\begin{align*}
+ F_Y(y)&=F_X(y/c),\\
+ \frac{F_Y(y)}{1-F_Y(y)}&=\frac{F_X(y/c)}{1-F_X(y/c)}\\
+ &=[y/(cs)]^k .
+\end{align*}
+Hence the scale is $cs$, and the corresponding UDR parameters are $(\lambda/c,k)$.
+\end{proof}
+
+\begin{proposition}[Property V: Power of Uniform Odds]
+\refstepcounter{udrbadge}\label{badge:LoglogisticV}
+If $s,k>0$ and $U\sim U(0,1)$, then $Q(U)=s[U/(1-U)]^{1/k}$ follows $\mathrm{LL}(s,k)$.
+\end{proposition}
+\begin{proof}
+Take $0<u<1$ and solve $F(x)=u$ via the odds equation to obtain the unique solution on the positive half-line:
+\begin{align*}
+ (x/s)^k&=u/(1-u),\\
+ Q(u)&=s[u/(1-u)]^{1/k},\\
+ \Pr(Q(U)\le x)&=\Pr(U\le F(x))=F(x),\qquad x>0.
+\end{align*}
+The inverse function in the second line maps $(0,1)$ increasingly onto $(0,\infty)$. Replacing $U$ with $1-U$ gives the \edgeref{StandarduniformLoglogistic}{equivalent generator from the standard uniform section}. \textbf{Note.}\quad In UDR notation, the scale factor outside the root is $1/\lambda$; moving it inside the $1/k$ power requires writing $1/\lambda^k$.
+\end{proof}
+
+\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=,minimum width=3.8cm,minimum height=1.15cm}]
+  \node[udrcenter,box] (hub) at (0,0) {\distref{log_logistic}{\shortstack[c]{Log-Logistic\\[-1pt]$\mathrm{LL}(s,k)$}}};
+  \node[udrnode,box] (in0) at (-5.2,0.8) {\distref{lomax}{\shortstack[c]{Lomax\\[-1pt]$\mathrm{Lomax}(s,k)$}}};
+  \draw[udrin,udrspecial] (in0.east) -- ([yshift=0.2cm]hub.west); % LomaxLoglogistic
+  \node[udrnode,box] (in1) at (-5.2,-0.8) {\distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}}};
+  \draw[udrin,udrtrans] (in1.east) -- ([yshift=-0.2cm]hub.west); % StandarduniformLoglogistic
+  \node[udrnode,box] (out0) at (5.2,0.8) {\distref{logistic}{\shortstack[c]{Logistic\\[-1pt]$\mathrm{Logis}(\mu,b)$}}};
+  \draw[udrout,udrtrans] ([yshift=0.2cm]hub.east) -- (out0.west); % LoglogisticLogistic
+  \node[udrnode,box] (out1) at (5.2,-0.8) {\distref{lomax}{\shortstack[c]{Lomax\\[-1pt]$\mathrm{Lomax}(s,k)$}}};
+  \draw[udrout,udrspecial] ([yshift=-0.2cm]hub.east) -- (out1.west); % LoglogisticLomax
+\end{scope}
+\end{udrgraph}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source & Proof & Type & Conditions and Result \\ \midrule
+1 & \distref{lomax}{\shortstack[c]{Lomax\\[-1pt]$\mathrm{Lomax}(s,k)$}} & \edgeref{LomaxLoglogistic}{8.4-1} & Special case & For $s>0$, setting $k=1$ gives $X\sim\mathrm{LL}(s,1)$. \\
+\addlinespace[.5ex]
+2 & \distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformLoglogistic}{I2} & Transformation & For $s,k>0$ and $U\sim U(0,1)$, $s[(1-U)/U]^{1/k}\sim\mathrm{LL}(s,k)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l c >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target & Proof & Type & Conditions and Result \\ \midrule
+1 & \distref{logistic}{\shortstack[c]{Logistic\\[-1pt]$\mathrm{Logis}(\mu,b)$}} & \edgeref{LoglogisticLogistic}{8.5-1} & Transformation & For $s,k>0$, $\log X\sim\mathrm{Logis}(\log s,1/k)$. \\
+\addlinespace[.5ex]
+2 & \distref{lomax}{\shortstack[c]{Lomax\\[-1pt]$\mathrm{Lomax}(s,k)$}} & \edgeref{LoglogisticLomax}{8.5-2} & Special case & For $s>0$, setting $k=1$ gives $X\sim\mathrm{Lomax}(s,1)$. \\
+\bottomrule
+\end{tabularx}\par\endgroup
+\end{minipage}\par
+
+\begin{proposition}[Outgoing Edge 1: Taking the Logarithm]
+\refstepcounter{udredge}\label{edge:LoglogisticLogistic}
+If $X$ is a log-logistic variable with scale $s>0$ and shape $k>0$, then $\log X$ follows the \distref{logistic}{logistic distribution} with location $\mu=\log s$ and scale $b_0=1/k$.
+\end{proposition}
+\begin{proof}
+Set $Y=\log X$. The inverse transformation $x=e^y$ maps the entire real line onto the positive half-line with Jacobian $e^y$. For $y\in\mathbb R$, computing the distribution function and density in turn gives:
+\begin{align*}
+ F_Y(y)&=F_X(e^y)\\
+ &=\frac{(e^y/s)^k}{1+(e^y/s)^k}\\
+ &=\frac{e^{k(y-\mu)}}{1+e^{k(y-\mu)}},\\
+ f_Y(y)&=e^yf_X(e^y)\\
+ &=\frac{k e^{k(y-\mu)}}{(1+e^{k(y-\mu)})^2}.
+\end{align*}
+We read off $\mu=\log s$ and $b_0=1/k$. Both distributions share the same numerical UDR parameters $(\lambda,\kappa)=(1/s,k)$, whose interpretation in standard parametrizations changes with the observation scale. This is a one-to-one transformation requiring no independence or limiting condition.
+\end{proof}
+
+\begin{proposition}[Outgoing Edge 2: Return to Lomax at Unit Shape]
+\refstepcounter{udredge}\label{edge:LoglogisticLomax}
+A log-logistic variable with scale $s>0$ and shape $1$ follows the \distref{lomax}{Lomax distribution} with scale $s$ and shape $1$.
+\end{proposition}
+\begin{proof}
+Set $Y=X$ directly, compute the survival function from the unit-shape odds, and differentiate to obtain:
+\begin{align*}
+ \frac{F_Y(y)}{S_Y(y)}&=y/s,\qquad y>0,\\
+ S_Y(y)&=(1+y/s)^{-1},\\
+ f_Y(y)&=-S'_Y(y)=\frac{1}{s}(1+y/s)^{-2}.
+\end{align*}
+Thus $Y$ is supported on $[0,\infty)$ and has the Lomax density with UDR parameters $(1/s,1)$, with no second variable drawn and no limit taken. This differs from the \edgeref{LomaxLoglogistic}{reverse specialization} only in the starting family.
+\end{proof}
+
+\clearpage
+\subsection{Synthesis and Comparison of the Family}
+Given positive observations, first decide which probability ratio to compare. Along the top row of Figure~\ref{fig:ch11-map}, setting $\gamma=0$ in a generalized Pareto variable $X$ and \edgeref{GeneralizedparetoPareto}{shifting it to $X+d$} yields a Pareto variable with threshold $d$; taking the \edgeref{ParetoExponential}{logarithmic distance} $\log(1+X/d)$ then yields an exponential variable of rate $k$. Along the bottom row, starting from a log-logistic variable and \edgeref{LoglogisticLogistic}{taking the logarithm} yields a logistic variable supported on the entire real line. The diagram adopts the relationship classification of the original paper~\cite{leemis-mcqueston-2008} and the arrow directions of the online chart~\cite{leemis-mcqueston-udr}. The two arrows between Lomax and log-logistic each fix the shape parameter of their respective starting family, and the resulting common subfamily shares the same scale in standard notation.
+
+Replacing the horizontal axis with $\log x$ turns the two power laws into two straight lines of opposite slopes. For a Pareto variable, the logarithm of the survival probability is $-k\log(x/a)$; for a log-logistic variable, the logarithm of the odds is $k\log(x/s)$. Multiplying the observation level by a factor $c$ yields the two scaling relations:
+\begin{align*}
+ \Pr(X>cu\mid X>u)&=\frac{(a/(cu))^k}{(a/u)^k}=c^{-k}
+      &&(u\ge a,\ c\ge1),\\
+ \frac{F(cx)/S(cx)}{F(x)/S(x)}&=\frac{(cx/s)^k}{(x/s)^k}=c^k
+      &&(x,c>0).
+\end{align*}
+The first line is independent of the threshold $u$; on the logarithmic scale, it is simply the memorylessness of the exponential distribution. A Lomax variable satisfies this multiplicative law only after adding its scale $s$. In the second line, a location shift of log-income corresponds to a scale change of the original income, and taking reciprocals corresponds to negating the logarithmic coordinate.
+
+\begin{example*}[Two Lifetimes with the Same Median and Tail Index]
+Suppose two lifetimes both have a median of one year and a tail index of $2$. For the Lomax lifetime, $S(1)=1/2$ gives $s=1/(\sqrt2-1)=1+\sqrt2$; for the log-logistic lifetime, $s=1$. Using their respective survival functions, the probabilities that the two lifetimes exceed two years are:
+\begin{align*}
+ \Pr(X_{\rm L}>2)&=(1+2/(1+\sqrt2))^{-2}=(2\sqrt2-1)^{-2},\\
+ \Pr(X_{\rm F}>2)&=(1+2^2)^{-1}=1/5 .
+\end{align*}
+The former is approximately $0.299$, whereas the latter is $0.200$. Both have a finite mean and an infinite second moment. Even after fixing the median and the set of finite integer-order moments, failure probabilities near the threshold still vary with the distribution family.
+\end{example*}
+
+\paragraph{Further calculations along the relationship chart.}
+\begin{enumerate}
+\item Let $n$ independent Pareto lifetimes have shapes $k_i$ and a common threshold $a$. Denote by $T$ the earliest failure time, by $J$ the index of the component that fails first, and set $K_*=\sum_i k_i$. Because the lifetimes are continuous, simultaneous failures have probability zero. For $t>a$, writing $f_{T,J}(t,j)$ for the joint density in the sense that $\Pr(T\in dt,J=j)=f_{T,J}(t,j)\,dt$, we have:
+\begin{align*}
+ f_{T,J}(t,j)&=f_j(t)\prod_{i\ne j}S_i(t)\\
+ &=\frac{k_j}{t}(a/t)^{K_*}\\
+ &=\frac{k_j}{K_*}f_T(t).
+\end{align*}
+Hence $J$ is independent of $T$, with $\Pr(J=j)=k_j/K_*$. If the thresholds are replaced by individual values $a_i$, an additional factor enters the survival product each time a threshold is crossed:
+\begin{align*}
+ \Pr(T>t)&=\prod_{i:\,a_i\le t}(a_i/t)^{k_i}\qquad(t>0),
+\end{align*}
+with the empty product taken to be $1$. Given the earliest failure time $t$, the possible indices are restricted to those components with $a_i\le t$, and the conditional probabilities are proportional to their $k_i$, so they generally depend on $t$.
+
+\item For a UDR generalized Pareto variable, raise the threshold and inspect the excess. For $u,x\ge0$:
+\begin{align*}
+ \Pr(X-u>x\mid X>u)&=S(u+x)/S(u)\\
+ &=e^{-\gamma x}[1+x/(d+u)]^{-k}.
+\end{align*}
+The shape $k$ and asymptotic hazard $\gamma$ remain unchanged, while the scale becomes $d+u$. In particular, when $\gamma,k>0$, if an exponential lifetime of rate $\gamma$ and a Lomax lifetime with scale and shape $(d,k)$ are independent, the survival function of their minimum is precisely $S$. When $k<0$, the power factor exceeds $1$ and cannot serve as a survival probability on its own.
+
+\item Consider a Lomax sample with sample mean $2$ and sample variance $12$ (using denominator $n$). Then $C=3$, so the method-of-moments estimates are $\tilde k=3$ and $\tilde s=4$, corresponding to UDR parameters $(1/4,3)$. Holding the mean fixed at $2$ while letting the sample variance approach $4$ from above gives $C\downarrow1$, $\tilde k\to\infty$, and $\tilde s=2(\tilde k-1)$. For every $x\ge0$:
+\begin{align*}
+ \log S_{\rm fit}(x)&=-\tilde k\log[1+x/(2(\tilde k-1))]\\
+ &\longrightarrow-x/2 .
+\end{align*}
+The limit is the exponential law with mean $2$. When the variance is smaller than $4$, we have $C<1$ and no feasible two-moment estimate exists.
+
+\item Take $1/2<p<1$. Two complementary quantiles of the log-logistic distribution satisfy:
+\begin{align*}
+ Q(p)Q(1-p)&=s^2,\\
+ \log[Q(p)/Q(1-p)]&=(2/k)\log[p/(1-p)] .
+\end{align*}
+Taking the positive square root of the first equation recovers $s$, and solving the second yields $k=2\log[p/(1-p)]/\log[Q(p)/Q(1-p)]$. This quantile method works for every $k>0$, whereas matching the first two raw moments requires $k>2$. Passing to $1/X$ replaces $Q(p)$ with $1/Q(1-p)$, changing the scale to $1/s$ while leaving the shape $k$ unchanged.
+
+\item When the logistic scale $b$ is known, the location score has the same sign as $\sum_i\tanh[(y_i-\mu)/(2b)]$. This sum decreases strictly in $\mu$, is nonnegative at the sample minimum, and is nonpositive at the sample maximum, so its root lies between the two. Hold the first $n-1$ observations fixed and let $y_n\to+\infty$. For every finite $\mu$, the limiting equation is:
+\begin{align*}
+ 1+\sum_{i=1}^{n-1}\tanh[(y_i-\mu)/(2b)]&=0 .
+\end{align*}
+The left-hand side decreases strictly, with endpoint limits $n$ and $2-n$. When $n\ge3$, the unique root is finite. Pick any two points straddling that root; for sufficiently large $y_n$, the original score still has opposite signs at those two points, so the original location estimate converges to this finite root. Meanwhile, the method-of-moments estimate $\bar y$ diverges to $+\infty$.
+
+\item When two nodes share the \distref{standard_uniform}{standard uniform distribution} as a source, they may either reuse a single draw or draw twice independently. Given $a,s,k,h>0$, construct $X=aU^{-1/k}$ and $Y=s[(1-U)/U]^{1/h}$ from the same $U$. For $x\ge a$ and $y>0$, both exceedance events are equivalent to $U$ falling below the corresponding threshold, so:
+\begin{align*}
+ p_x&=(a/x)^k,\qquad p_y=[1+(y/s)^h]^{-1},\\
+ \Pr(X>x,Y>y)&=\Pr(U<\min(p_x,p_y))\\
+ &=\min(p_x,p_y).
+\end{align*}
+If two independent uniform variables are used instead, the joint exceedance probability is $p_xp_y$. Both constructions yield the same marginal distributions; the joint probability is determined by the sampling coupling.
+\end{enumerate}
+
+In Figure~\ref{fig:ch11-family}, solid lines indicate transformations of random variables and dotted lines indicate parameter specializations. Along the top row, the generalized Pareto distribution has a pure power tail when $\gamma=0$, whereas for $\gamma>0$ the exponential factor keeps all positive-order moments finite. Along the bottom row, passing from log-logistic to logistic maps a variable that may lack even a first moment to one whose absolute moments of all nonnegative orders are finite. When estimating a shape parameter by moments, one must therefore state the scale on which the observations are recorded.
+
+\par\medskip\Needspace{16\baselineskip}
+\refstepcounter{figure}\label{fig:ch11-family}
+\noindent\textbf{Figure~\thefigure\quad Common uniform entry point and two logarithmic transformation paths}\par\nobreak
+
+\begin{udrgraph}
+\begin{scope}[box/.style={text width=,minimum width=3.8cm,minimum height=1.15cm},
+              op/.style={font=\scriptsize,inner sep=2pt}]
+  \node[udrcenter,box] (p) at (0,2.6) {\distref{pareto}{\shortstack[c]{Pareto\\[-1pt]$\mathrm{Par}(a,k)$}}};
+  \node[udrcenter,box] (g) at (-5.6,2.6) {\distref{generalized_pareto}{\shortstack[c]{Generalized Pareto\\[-1pt]$\mathrm{GP}_{\rm UDR}(d,k,\gamma)$}}};
+  \node[udrcenter,box] (m) at (-5.6,-2.6) {\distref{lomax}{\shortstack[c]{Lomax\\[-1pt]$\mathrm{Lomax}(s,k)$}}};
+  \node[udrcenter,box] (l) at (0,-2.6) {\distref{log_logistic}{\shortstack[c]{Log-Logistic\\[-1pt]$\mathrm{LL}(s,k)$}}};
+  \node[udrcenter,box] (z) at (5.6,-2.6) {\distref{logistic}{\shortstack[c]{Logistic\\[-1pt]$\mathrm{Logis}(\mu,b)$}}};
+  \node[udrnode,box] (e) at (5.6,2.6) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+  \node[udrnode,box] (u) at (0,0) {\distref{standard_uniform}{\shortstack[c]{Standard Uniform\\[-1pt]$U(0,1)$}}};
+  \draw[udrout,udrtrans] (g.east) -- node[op,above] {$\gamma=0$} node[op,below] {$X+d$} (p.west);
+  \draw[udrout,udrtrans] (p.east) -- node[op,above] {$\log(X/a)$} (e.west);
+  \draw[udrin,udrtrans] (u.north) -- node[op,right] {$aU^{-1/k}$} (p.south);
+  \draw[udrin,udrtrans] (u.south) -- node[op,right] {$s[(1-U)/U]^{1/k}$} (l.north);
+  \draw[udrout,udrspecial] ([yshift=.23cm]m.east) -- node[op,above] {$k=1$} ([yshift=.23cm]l.west);
+  \draw[udrout,udrspecial] ([yshift=-.23cm]l.west) -- node[op,below] {$k=1$} ([yshift=-.23cm]m.east);
+  \draw[udrout,udrtrans] (l.east) -- node[op,above] {$\log X$} (z.west);
+\end{scope}
+\end{udrgraph}

@@ -1,0 +1,384 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+
+% Page geometry, fonts, and mathematics (English edition; no ctex/xeCJK).
+\usepackage[paper=a4paper,left=2.5cm,right=2.5cm,top=2.8cm,bottom=2.8cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amsthm,amssymb,mathrsfs,mathtools}
+\usepackage{graphicx,tikz,tikz-cd,titlesec}
+\graphicspath{{graphics/}}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage[dvipsnames]{xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+
+\usepackage[
+  backend=biber,
+  style=alphabetic,
+  sorting=nyt,
+  maxalphanames=2,
+  maxbibnames=99,
+  giveninits=true
+]{biblatex}
+\setlength{\bibitemsep}{0.5\baselineskip}
+
+\usepackage[
+  colorlinks=true,
+  bookmarksnumbered=true,
+  linkcolor=MidnightBlue,
+  citecolor=BrickRed,
+  urlcolor=MidnightBlue,
+  linktoc=all
+]{hyperref}
+
+\AtBeginDocument{\special{pdf:minorversion 7}}
+
+% Computer Modern Unicode Serif (matches MathTranslations Latin typography).
+\setmainfont{cmunrm.otf}[
+  BoldFont=cmunbx.otf,
+  ItalicFont=cmunti.otf,
+  BoldItalicFont=cmunbi.otf
+]
+
+\pagestyle{plain}
+\setlength{\parindent}{1.8em}
+\setlength{\parskip}{0pt}
+\linespread{1.12}
+
+% Balanced inline math wrapping with widow/orphan protection.
+\relpenalty=700
+\binoppenalty=900
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=1.8em
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+
+% Book metadata.
+\hypersetup{
+  pdftitle={Univariate Probability Distributions and Their Relationship Network (Fourth Edition, English)},
+  pdfauthor={Penghaoren \&\& Fangmu; AI: Gemini 4 Neon \&\& GPT-6.2 Astra -> GPT-6.3 Astra},
+  pdfsubject={Open-source textbook and lookup handbook covering 76 univariate distributions and 124 directed relationships in the Leemis \& McQueston (UDR) framework},
+  pdfkeywords={probability, univariate distributions, UDR, Central Limit Theorem, statistics, Leemis, McQueston}
+}
+
+% Full-bleed S1 English editorial cover on page 1.
+\newcommand{\udrcover}{%
+  \begin{titlepage}%
+    \thispagestyle{empty}%
+    \hypersetup{pageanchor=false}%
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[anchor=north west, inner sep=0pt] at (current page.north west)
+        {\includegraphics[width=\paperwidth,height=\paperheight]{graphics/UDR_Cover_S1_EN.pdf}};
+    \end{tikzpicture}%
+    \null
+    \hypersetup{pageanchor=true}%
+  \end{titlepage}%
+}
+
+% ================================================================
+%                      Terminology System
+% ================================================================
+% Preserves the 3-argument \newterm{key}{display}{index-entry} signature
+% so keys match the Chinese edition and GLOSSARY.md 1:1.
+\makeatletter
+\newcommand{\MTTermList}{}
+\newcommand{\MTRegisterTerm}[2]{%
+  \g@addto@macro\MTTermList{\MTTermRow{#1}{#2}}%
+}
+\newcommand{\MTTermRow}[2]{%
+  #1 & \hyperref[#2]{\pageref*{#2}} \\
+}
+\newcommand{\newterm}[3]{%
+  \@ifundefined{MT@seen@#1}{%
+    \expandafter\gdef\csname MT@seen@#1\endcsname{}%
+    \phantomsection
+    \label{term:#1}%
+    \protected@write\@auxout{}{%
+      \string\MTRegisterTerm{\unexpanded{#3}}{term:#1}%
+    }%
+  }{}%
+  \emph{#2}%
+}
+\makeatother
+
+\newcommand{\printterminology}{%
+  \clearpage
+  \udrbackheading{Index of Terms}
+  \vspace{0.4cm}
+  \begingroup
+  \renewcommand{\arraystretch}{1.22}
+  \begin{longtable}{>{\raggedright\arraybackslash}p{0.78\textwidth}>{\centering\arraybackslash}p{0.14\textwidth}}
+    \toprule
+    \textbf{Term} & \textbf{Page} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Term} & \textbf{Page} \\
+    \midrule
+    \endhead
+    \MTTermList
+    \bottomrule
+  \end{longtable}
+  \endgroup
+}
+
+% ================================================================
+%                      Theorem Environments
+% ================================================================
+\newtheoremstyle{udrplain}%
+  {6pt}{6pt}{\itshape}{0pt}{\bfseries}{.}{0.5em}{}
+\newtheoremstyle{udrdef}%
+  {6pt}{6pt}{\normalfont}{0pt}{\bfseries}{.}{0.5em}{}
+
+\theoremstyle{udrplain}
+\newtheorem{theorem}{Theorem}[subsection]
+\newtheorem{lemma}{Lemma}[subsection]
+\newtheorem{proposition}{Proposition}[subsection]
+\newtheorem{corollary}{Corollary}[subsection]
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+
+\theoremstyle{udrdef}
+\newtheorem{definition}{Definition}[subsection]
+\newtheorem{remark}{Remark}[subsection]
+\newtheorem{example}{Example}[subsection]
+\newtheorem{problem}{Problem}[subsection]
+\newtheorem*{definition*}{Definition}
+\newtheorem*{remark*}{Remark}
+\newtheorem*{example*}{Example}
+
+\newcommand{\envenddiamond}{%
+  \ifhmode
+    \unskip\nobreak\hfill\ensuremath{\diamond}%
+  \else
+    \noindent\hfill\ensuremath{\diamond}%
+  \fi
+  \par
+}
+\AtEndEnvironment{example}{\envenddiamond}
+\AtEndEnvironment{remark}{\envenddiamond}
+\AtEndEnvironment{example*}{\envenddiamond}
+\AtEndEnvironment{remark*}{\envenddiamond}
+
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}%
+  \normalfont\topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep\bfseries #1.]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+\makeatother
+\renewcommand{\qedsymbol}{\ensuremath{\square}}
+\newenvironment{derivation}{\begin{proof}[Derivation]}{\end{proof}}
+
+% ================================================================
+%                   Chapter-Styled Sections & ToC
+% ================================================================
+\newlength{\chapterNumSpace}
+\setlength{\chapterNumSpace}{1.4cm}
+\newif\ifInAppendix
+\InAppendixfalse
+\newif\ifInAppendixToc
+\InAppendixTocfalse
+
+\newlength{\tocSectionLabelWidth}
+\setlength{\tocSectionLabelWidth}{7.6em}
+\newlength{\tocSubIndent}
+\setlength{\tocSubIndent}{1.2em}
+\newlength{\tocSubNumWidth}
+\setlength{\tocSubNumWidth}{3.0em}
+
+\newcommand{\TocSectionNumber}[1]{%
+  \ifInAppendixToc
+    Appendix~#1%
+  \else
+    Chapter~#1%
+  \fi
+}
+
+\makeatletter
+\renewcommand*\@pnumwidth{2.0em}
+\renewcommand*\@tocrmarg{3.4em}
+\renewcommand*\l@section[2]{%
+  \ifnum\c@tocdepth>\z@
+    \addvspace{0.55em}%
+    \begingroup
+      \parindent\z@
+      \rightskip\@pnumwidth
+      \parfillskip-\@pnumwidth
+      \leavevmode
+      \bfseries
+      \setlength{\@tempdima}{\tocSectionLabelWidth}%
+      \advance\leftskip\@tempdima
+      \hskip-\leftskip
+      \def\numberline##1{\makebox[\@tempdima][l]{\TocSectionNumber{##1}}}%
+      #1\nobreak\hfill\nobreak\makebox[\@pnumwidth][r]{#2}\par
+    \endgroup
+  \fi
+}
+\renewcommand*\l@subsection{\@dottedtocline{2}{\tocSubIndent}{\tocSubNumWidth}}
+\makeatother
+
+\let\OriginalAppendix\appendix
+\renewcommand{\appendix}{%
+  \OriginalAppendix
+  \InAppendixtrue
+  \addtocontents{toc}{\protect\InAppendixToctrue}%
+}
+
+\newcommand{\ChapterSectionLabel}{%
+  \thispagestyle{plain}%
+  \vspace*{-0.5cm}%
+  \makebox[\textwidth][r]{%
+    {\fontsize{18pt}{18pt}\selectfont\scshape
+      \ifInAppendix Appendix\else Chapter\fi
+    }\enspace
+    {\fontsize{62pt}{62pt}\selectfont\bfseries\thesection}%
+  }%
+  \par\vspace{-0.25cm}%
+  \noindent\rule{\dimexpr\textwidth-\chapterNumSpace\relax}{0.45pt}%
+}
+
+\titleformat{\section}[display]
+  {\normalfont}
+  {\ChapterSectionLabel}
+  {0cm}
+  {\raggedleft\rightskip=\chapterNumSpace\fontsize{24pt}{30pt}\selectfont\bfseries}
+  [\vspace{0.35cm}]
+
+\titleformat{name=\section,numberless}[block]
+  {\normalfont\Large\bfseries\centering}
+  {}
+  {0pt}
+  {}
+
+\titlespacing{\section}{0pt}{0pt}{0pt}
+\titleformat{\subsection}{\normalfont\Large\bfseries\raggedright}{\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}{\normalfont\large\bfseries\raggedright}{\thesubsubsection}{0.5em}{}
+
+\let\udrTemplateSection\section
+\renewcommand{\section}{\clearpage\udrTemplateSection}
+
+\newcommand{\udrbackheading}[1]{%
+  \section*{#1}%
+  \phantomsection
+  \addcontentsline{toc}{section}{#1}%
+}
+
+\newcommand{\frontmatter}{\clearpage\pagenumbering{roman}\setcounter{page}{1}}
+\newcommand{\makecontents}{%
+  \clearpage
+  \begingroup
+    \pagestyle{empty}\thispagestyle{empty}\tableofcontents\clearpage
+  \endgroup
+}
+\newcommand{\mainmatter}{\clearpage\pagenumbering{arabic}\setcounter{page}{1}}
+
+% ================================================================
+%                UDR Cross-References, Cards & Graphs
+% ================================================================
+\NewDocumentEnvironment{distcard}{+b}{%
+  \par\smallskip\noindent
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Item & Description \\
+    \midrule
+    #1
+    \bottomrule
+  \end{tabularx}%
+  \par\smallskip
+}{}
+
+\newenvironment{historynote}{%
+  \begin{quote}\small\noindent\textbf{History and References.}\enspace\ignorespaces
+}{\end{quote}}
+
+\newcommand{\distref}[2]{\hyperref[dist:#1]{#2}}
+\newcommand{\edgeref}[2]{\hyperref[edge:#1]{#2}}
+\newcommand{\badgeref}[2]{\hyperref[badge:#1]{#2}}
+\newcommand{\badgetag}[1]{\textsf{[#1]}}
+
+\newcounter{udredge}[subsection]
+\newcounter{udrbadge}[subsection]
+\renewcommand{\theudredge}{\thesubsection-R\arabic{udredge}}
+\renewcommand{\theudrbadge}{\thesubsection-P\arabic{udrbadge}}
+\providecommand{\udredgeautorefname}{Relation}
+\providecommand{\udrbadgeautorefname}{Property}
+
+\tikzset{
+  udrnode/.style={draw, thin, font=\small, align=center, inner sep=3pt,
+    text width=.22\linewidth, minimum height=2em},
+  udrcenter/.style={udrnode, semithick},
+  udrin/.style={-{Latex[length=4pt]}, thin},
+  udrout/.style={-{Latex[length=4pt]}, semithick},
+  udrspecial/.style={densely dotted},
+  udrtrans/.style={solid},
+  udrlimit/.style={dashed},
+  udrbayes/.style={dash dot},
+  udrlabel/.style={font=\footnotesize, align=center, text width=.15\linewidth,
+    fill=white, inner sep=1pt},
+}
+\NewDocumentEnvironment{udrgraph}{+b}{%
+  \par\smallskip\noindent\makebox[\linewidth][c]{%
+    \adjustbox{max width=\linewidth}{\begin{tikzpicture}#1\end{tikzpicture}}%
+  }\par\smallskip
+}{}
+
+% Include helper that keeps partial-translation Phase 0 builds clean
+% while preserving exact chapter numbers (e.g., ch13 = Chapter 13).
+\newcommand{\udrinclude}[1]{\IfFileExists{#1.tex}{\include{#1}}{\stepcounter{section}}}
+
+\addbibresource{references.bib}
+
+\IfFileExists{generated/only.tex}{\input{generated/only.tex}}{}
+
+\begin{document}
+\udrcover
+\frontmatter
+\include{chapters/frontmatter}
+\makecontents
+\mainmatter
+\udrinclude{chapters/ch01_foundations}
+\udrinclude{chapters/ch02_discrete_core}
+\udrinclude{chapters/ch05_uniform_bounded}
+\udrinclude{chapters/ch06_exponential_phase}
+\udrinclude{chapters/ch07_gamma_family}
+\udrinclude{chapters/ch08_normal_sampling}
+\udrinclude{chapters/ch10_reliability_extreme}
+\udrinclude{chapters/ch11_heavy_tail_logistic}
+\udrinclude{chapters/ch12_cauchy_circular}
+\udrinclude{chapters/ch03_discrete_sampling_mixture}
+\udrinclude{chapters/ch04_discrete_heavy_lifetime}
+\udrinclude{chapters/ch09_noncentral_sampling}
+\udrinclude{chapters/ch13_inverse_gaussian}
+\clearpage
+\appendix
+\makeatletter
+\immediate\write\@mainaux{\string\@writefile{toc}{\string\InAppendixToctrue}}
+\makeatother
+\udrinclude{chapters/appA_summary_table}
+\udrinclude{chapters/appB_paths_index}
+\udrinclude{chapters/appC_badges_errata}
+\udrbackheading{References}
+\begingroup
+\raggedright
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburlucpenalty}{200}
+\setcounter{biburllcpenalty}{200}
+\printbibliography[heading=none]
+\endgroup
+\printterminology
+\end{document}

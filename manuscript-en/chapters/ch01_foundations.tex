@@ -1,0 +1,914 @@
+\section{Preliminaries and Overview of the Distribution Relationship Network}\label{ch:ch01_foundations}
+
+Why are there two arrows from the standard uniform distribution to the exponential distribution? Let $X_1,\ldots,X_n$ be independent and uniformly distributed on $(0,1)$.
+With a single observation, $-\log X_1$ already follows the unit exponential distribution.
+If we instead take the sample maximum $X_{(n)}=\max_i X_i$, then $n(1-X_{(n)})$ converges in distribution to the same exponential law only as $n\to\infty$.
+When reading the chart, inspect the operation beside an arrow first, verify the conditions it requires, and distinguish exact relationships from limiting ones.
+Following this framework, the present book examines the 76 nodes (19 discrete and 57 continuous) and 124 directed relationships in the Leemis--McQueston chart~\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}.
+
+\begin{figure}[htbp]
+  \centering
+  \renewcommand{\thefigure}{\thesection.\arabic{figure}}
+  \newcommand*{\mapheading}[2]{{\setlength{\unitlength}{1ex}\begin{picture}(2.4,1.8)\put(1.2,0.75){\circle{2.1}}\put(1.2,0.75){\makebox(0,0){\scriptsize\sffamily #1}}\end{picture}}\enspace\textbf{#2}}
+  \begin{adjustbox}{max width=\linewidth}
+    \begin{tikzpicture}[
+      note/.style={fill=blue!4,draw=blue!55!black,rounded corners=2pt,
+        line width=.4pt,font=\footnotesize,align=left,text width=.42\linewidth,
+        inner xsep=5pt,inner ysep=3pt},
+      tip/.style={draw=blue!55!black,line width=.45pt,
+        preaction={draw=white,line width=1.7pt,-},-{Stealth[length=2.8pt,width=2pt]}}]
+      \node[anchor=south west,inner sep=0pt,outer sep=0pt] (map) at (0,0)
+        {\includegraphics[width=.94\linewidth]{graphics/vectors/fig_01_01_excerpt.pdf}};
+      % With origin at the lower-left corner, outer callouts and leader endpoints share normalized coordinates.
+      \begin{scope}[x={(map.south east)},y={(map.north west)}]
+        \node[note,anchor=south] (nodeNote) at (.25,1)
+          {\mapheading{1}{Distribution node boxes}\\Rounded boxes mark continuous families; rectangular boxes mark discrete families. Parentheses retain the chart's parameter notation.};
+        \node[note,anchor=north] (badgeNote) at (.75,0)
+          {\mapheading{2}{Property badges}\\$F$: memoryless; $M$: closed under minima; $S$: closed under positive scaling; $V$: random variate generation.};
+        \node[note,anchor=north] (exactNote) at (.25,0)
+          {\mapheading{3}{Solid arrow (exact transformation)}\\If $X$ is uniform on $(0,1)$, then $-\alpha\log X$ follows an exponential distribution with scale $\alpha>0$.};
+        \node[note,anchor=south] (limitNote) at (.75,1)
+          {\mapheading{4}{Dashed arrow (limiting relation)}\\As $n\to\infty$, $n(1-X_{(n)})$ converges in distribution to the unit exponential distribution.};
+        \coordinate (expBox) at (.211,.820);
+        \coordinate (uniformV) at (.772,.180);
+        % Both leaders lie on the same vertical line, landing on a dash rather than a gap.
+        \coordinate (solidEdge) at (.398,.576);
+        \coordinate (dashedEdge) at (.398,.641);
+        \draw[tip] (nodeNote.south -| expBox) -- (expBox);
+        \draw[tip] (badgeNote.north -| uniformV) -- (uniformV);
+        \draw[tip] (exactNote.north -| solidEdge) -- (solidEdge);
+        \draw[tip,rounded corners=2pt] ([xshift=1em]limitNote.south west)
+          |- (.398,.94) -- (dashedEdge);
+      \end{scope}
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{Exact transformation and extreme-value limit from the standard uniform distribution to the exponential distribution.}
+  \label{fig:ch01-unif-exp-excerpt}
+\end{figure}
+
+Write $\mathcal L(X)$ for the probability law of $X$, $F_X(x)=\mathbb P(X\le x)$, and $F_X(x-)=\mathbb P(X<x)$.
+Densities are always extended by zero outside their support, and identities between densities are understood to hold almost everywhere.
+Unless stated otherwise, $\log$ denotes the natural logarithm, and a sample consists of independent and identically distributed observations.
+
+The solid arrow in Figure~\ref{fig:ch01-unif-exp-excerpt} can be checked directly. For $\alpha>0$ and $y\ge0$,
+\begin{align*}
+ \mathbb P(-\alpha\log X_1>y)=\mathbb P(X_1<e^{-y/\alpha})=e^{-y/\alpha}.
+\end{align*}
+Setting $\alpha=1$ yields the unit exponential law. For the dashed arrow, by contrast, $n(1-X_{(n)})$ is almost surely less than $n$ for every finite $n$, whereas a unit exponential variable exceeds $n$ with probability $e^{-n}>0$.
+Section~\ref{sec:ch01-order-extreme} explains how, for each fixed $y\ge0$, the tail probability corresponding to the dashed arrow approaches $e^{-y}$ as $n$ grows.
+
+\clearpage
+\subsection{Master Distribution Relationship Chart and Chapter Guide}
+
+\noindent\textbf{Overview of the Central Limit Theorem (CLT) Thread and Three-Part Structure}\par\nobreak\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xc@{}}
+\toprule
+Part & Guiding question & Distributions \\
+\midrule
+Part~I (Chapters~2--6) & Where do the normal approximations to binomial and gamma distributions come from? & 38 \\
+Part~II (Chapters~7--9) & Can the CLT apply to extremes or when the variance is infinite? & 19 \\
+Part~III (Chapters~10--13) & How do sampling, mixing, or first-passage conditions determine a distribution? & 19 \\
+\midrule
+Book total & Covering 124 directed relationships and 77 property badges & 76 \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+\smallskip
+
+Sums of Bernoulli samples and sums of exponential samples follow binomial and gamma laws, respectively.
+With a fixed success probability $0<p<1$ or a fixed exponential scale, both sums converge after standardization to the standard normal distribution as the sample size increases (Corollary~\ref{cor:ch01-clt}).
+Taking sample extremes instead, or summing Cauchy variables that lack a finite variance, steps outside the scope of that corollary.
+
+On a first reading, use this chapter to gain an overview of the chart and review general methods---transformations of variables, characteristic functions, parameter estimation, Bayesian mixtures, and order statistics---before working sequentially through all 76 distributions in Chapters~2--13. When consulting the book as a reference handbook, jump directly from the table of contents, the master chart, or Appendices~A--C as needed.
+Parameter estimation, Bayesian mixtures, and sample extremes are covered in Sections~\ref{sec:ch01-estimation}, \ref{sec:ch01-bayes}, and~\ref{sec:ch01-order-extreme}, respectively; Section~\ref{sec:ch01-udr-guide} explains how to look up property badges and edge identifiers.
+
+\paragraph{Locating chapters by color zone.}
+The 12 color swatches at the bottom of Figure~\ref{fig:udr-master-zoned} are listed in chapter order; chapters sharing a hue are distinguished by distribution name.
+
+\textbf{Part~I.}\quad The upper orange zone contains the fundamental discrete counting families of Chapter~2, and the lower-right teal zone contains the standard uniform hub and bounded-support families of Chapter~3.
+The red zone holds the exponential, phase-type, and Laplace families of Chapter~4 together with the gamma family of Chapter~5. The normal core and classical sampling distributions of Chapter~6 are shaded blue, with dashed arrows from both the binomial and gamma nodes pointing into the normal node.
+
+\textbf{Part~II.}\quad Within the purple zone, Chapter~7 progresses from the Weibull distribution to reliability and extreme-value families, and Chapter~8 studies the heavy-tailed Pareto and log-logistic families. The green nodes of Chapter~9 comprise the Cauchy and hyperbolic secant distributions on the left and the circular von Mises distribution on the lower right.
+
+\textbf{Part~III.}\quad Returning to the orange zone, Chapter~10 treats finite sampling, Bayesian discrete mixtures, and the power series family, while Chapter~11 covers heavy-tailed discrete distributions, the discrete Weibull distribution, and leading-digit laws, including the Benford node near the bottom of the chart.
+The blue noncentral sampling distributions belong to Chapter~12, and the green inverse Gaussian and standard Wald nodes correspond to the first-passage-time problems of Chapter~13.
+
+\paragraph{Tracing proofs along arrows.}
+In the lower-left legend, dotted lines represent special cases, solid lines represent transformations (Section~\ref{sec:ch01-transform}), dashed lines represent limits (Section~\ref{sec:ch01-mgf-cf}), and dash-dotted lines represent Bayesian compounding (Section~\ref{sec:ch01-bayes}).
+Letters inside a node box indicate properties of the family; for instance, $M$ on the exponential node states that the sample minimum still follows an exponential law, possibly with a different scale.
+
+Each arrowhead points to the target distribution. Use the incoming-edge table to trace origins, use the outgoing-edge table to check hypotheses, and click an edge identifier on a chapter-opening map to jump straight to its proof. Shortest directed paths and the edge identifiers along them are tabulated in Appendix~\ref{app:appB_paths_index}.
+
+\begin{figure}[p]
+  \centering
+  \renewcommand{\thefigure}{\thesection.\arabic{figure}}
+  \includegraphics[width=\linewidth,height=.90\textheight,keepaspectratio]{graphics/vectors/fig_01_02_master_zoned.pdf}
+  \caption{Master univariate distribution relationship chart (pure vector). Redrawn from the Leemis--McQueston chart and shaded into 12 zones corresponding to Chapters~2--13, displaying 76 distribution nodes and 124 directed relationships.}
+  \label{fig:udr-master-zoned}
+\end{figure}
+\clearpage
+
+\subsection{The Distribution Function Method and Jacobian Transformations}\label{sec:ch01-transform}
+
+\begin{theorem}[Distribution function method]\label{thm:ch01-cdf}
+Let $X$ have law $\mu$, let $g$ be a real-valued measurable function, and set $Y=g(X)$. Then
+\begin{align*}
+ F_Y(y)&=\int \mathbf 1_{\{g(x)\le y\}}\,\mu(dx),&
+ \mathbb P(Y=y)&=\mu\{x:g(x)=y\}.
+\end{align*}
+If $F_Y$ is absolutely continuous, then $F_Y'$ is a density of $Y$.
+\end{theorem}
+\begin{proof}
+The event $\{Y\in B\}$ equals $\{X\in g^{-1}(B)\}$. Taking $B=(-\infty,y]$ and $B=\{y\}$ yields the two identities.
+Absolute continuity gives $F_Y(b)-F_Y(a)=\int_a^b F_Y'(v)\,dv$; since half-open intervals $(a,b]$ determine finite Borel measures on the real line, the density conclusion follows.
+\end{proof}
+
+Computing probabilities via event preimages in this way is called the \newterm{mthcdf}{distribution function method}{distribution function method}.
+For example, $Y=\max(0,X)$ places a point mass of size $F_X(0)$ at zero, even when $X$ has a density.
+
+\begin{theorem}[Strictly monotone transformations]\label{thm:ch01-monotone}
+Suppose $X$ lies in an open interval $I$ with probability one, $g:I\to J=g(I)$ is continuous and strictly monotone, and $q=g^{-1}$.
+For $y\in J$, $F_Y(y)=F_X(q(y))$ when $g$ is increasing, and $F_Y(y)=1-F_X(q(y)-)$ when $g$ is decreasing.
+If $X$ has density $f$, $g\in C^1(I)$, and $g'$ is nowhere zero, then $Y$ has density
+\begin{align*}
+ f_Y(y)=f(q(y))|q'(y)|=\frac{f(q(y))}{|g'(q(y))|},\qquad y\in J.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Monotonicity makes $g(X)\le y$ equivalent to $X\le q(y)$ or $X\ge q(y)$, respectively, yielding the two distribution functions.
+Under the stronger assumptions, the inverse function theorem gives $q'=1/(g'\circ q)$. For any Borel set $B\subset J$,
+one-dimensional change of variables gives $\int_{g^{-1}(B)}f(x)\,dx=\int_B f(q(y))|q'(y)|\,dy$. Since $\mathbb P(Y\in J)=1$, the claim follows.
+\end{proof}
+
+\begin{theorem}[Piecewise monotone transformations]\label{thm:ch01-piecewise}
+Suppose $X$ has density $f$, and the union of at most countably many pairwise disjoint open intervals $I_j$ has probability one under $X$.
+Let $g:\mathbb R\to\mathbb R$ be Borel measurable, continuously differentiable with nonvanishing derivative on each $I_j$. Write $J_j=g(I_j)$ and $q_j=(g|_{I_j})^{-1}$.
+Then $Y=g(X)$ has density
+\begin{align*}
+ f_Y(y)=\sum_{j:\,y\in J_j}\frac{f(q_j(y))}{|g'(q_j(y))|}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+For any Borel set $B$, partition $\mathbb P(g(X)\in B)$ over the intervals $I_j$. Changing variables on the $j$th interval gives
+\begin{align*}
+ \mathbb P(X\in I_j,\,g(X)\in B)
+ &=\int_{B\cap J_j} f(q_j(y))\,|q_j'(y)|\,dy.
+\end{align*}
+Summing over $j$ and interchanging sum and integral by the monotone convergence theorem yields the stated density.
+\end{proof}
+
+Inverting separately on the two half-axes yields, for $y>0$,
+\begin{align*}
+ f_{X^2}(y)&=\frac{f(\sqrt y)+f(-\sqrt y)}{2\sqrt y},&
+ f_{|X|}(y)&=f(y)+f(-y).
+\end{align*}
+Both expressions vanish for $y<0$. If $X$ has an atom at zero, both transformations retain that atom, which must be accounted for separately via Theorem~\ref{thm:ch01-cdf}.
+
+\begin{theorem}[Multivariate change of variables and marginalization]\label{thm:ch01-jacobian}
+Let $X$ be a random vector in $\mathbb R^d$ with density $f$ such that $\mathbb P(X\in D)=1$ for an open set $D$.
+If $g:D\to E$ is a $C^1$ diffeomorphism between open sets with inverse $q=g^{-1}$, then $Y=g(X)$ has density
+$f_Y(y)=f(q(y))|\det Dq(y)|$ on $E$. If $Y=(U,V)$ with $U\in\mathbb R^k$ and $1\le k<d$, then
+$f_U(u)=\int_{\mathbb R^{d-k}} f_Y(u,v)\,dv$.
+\end{theorem}
+\begin{proof}
+For any Borel set $B\subseteq E$, the multivariate change-of-variables formula gives
+\begin{align*}
+ \mathbb P(Y\in B)
+ &=\int_D \mathbf 1_B(g(x))f(x)\,dx
+ =\int_B f(q(y))|\det Dq(y)|\,dy.
+\end{align*}
+Integrating over cylinder sets $A\times\mathbb R^{d-k}$ and applying Tonelli's theorem to integrate out $v$ first gives a quantity equal to $\mathbb P(U\in A)$ for every Borel set $A$.
+\end{proof}
+
+Here $\det Dq$ is called the \newterm{mthjacobian}{Jacobian determinant}{Jacobian determinant} of the inverse transformation.
+Suppose $(X,Y)$ has a joint density and we seek the distribution of $U=g(X,Y)$. After choosing an auxiliary coordinate $h$, one must verify that there exists an open set $D$ with $\mathbb P((X,Y)\in D)=1$ on which the augmented map $(g,h):D\to E$ is a $C^1$ diffeomorphism onto an open set $E$, before applying Theorem~\ref{thm:ch01-jacobian} to change variables and integrate out the auxiliary coordinate.
+If $\nabla g$ vanishes everywhere on a connected open set $A$ of positive probability, then $g$ is identically equal to some constant $a$ on $A$, and $D(g,h)$ is singular on $A$. In that case $U$ has an atom at $a$, whose mass must be computed separately as the probability of the entire level set $g^{-1}(\{a\})$.
+
+\begin{corollary}[Sums, products, and ratios]\label{cor:ch01-sum-prod-ratio}
+Let $X$ and $Y$ be independent with densities $f$ and $g$, respectively. Then
+\begin{align*}
+ f_{X+Y}(z)&=\int_{\mathbb R}f(z-v)g(v)\,dv,\\
+ f_{XY}(z)&=\int_{\mathbb R\setminus\{0\}}f(z/v)g(v)\,\frac{dv}{|v|},\\
+ f_{X/Y}(z)&=\int_{\mathbb R\setminus\{0\}}f(zv)g(v)|v|\,dv.
+\end{align*}
+The first formula is called the \newterm{mthconvolution}{convolution}{convolution} of $f$ and $g$.
+\end{corollary}
+\begin{proof}
+Take the auxiliary coordinate $v=Y$. The three inverse maps are $(z,v)\mapsto(z-v,v)$, $(z/v,v)$, and $(zv,v)$,
+whose Jacobian determinants have absolute values $1$, $1/|v|$, and $|v|$, respectively. In the last two formulas, the removed line $v=0$ has probability zero.
+Independence gives the original joint density $f(x)g(y)$, and integrating out $v$ via Theorem~\ref{thm:ch01-jacobian} gives the result.
+\end{proof}
+
+\begin{theorem}[Discrete transformations and convolution]\label{thm:ch01-discrete-transform}
+Let $g:\mathbb R\to\mathbb R$ be Borel measurable. If $\mathbb P(X\in D)=1$ for an at most countable set $D$ and $X$ has mass function $p$, then
+$\mathbb P(g(X)=y)=\sum_{x\in D:\,g(x)=y}p(x)$.
+If $X$ and $Y$ are independent integer-valued random variables with mass functions $p$ and $q$, then
+$\mathbb P(X+Y=k)=\sum_{j\in\mathbb Z}p(j)q(k-j)$.
+\end{theorem}
+\begin{proof}
+On $D$, the first event is the disjoint union of the corresponding singleton events, so countable additivity gives the first formula.
+Partitioning the second event according to $X=j$, each term equals $\mathbb P(X=j,Y=k-j)=p(j)q(k-j)$; summing yields the second formula.
+\end{proof}
+
+\begin{example}[Total and share of two gamma variables]
+Take independent positive random variables $X$ and $Y$ with shapes $a,b>0$ and a common rate $r>0$;
+for example, $f_X(x)=r^a x^{a-1}e^{-rx}/\Gamma(a)$, where the rate is the reciprocal of the scale parameter on the UDR card.
+Set $S=X+Y$ and $U=X/S$. The inverse transformation $(u,s)\mapsto(us,(1-u)s)$ has Jacobian determinant $s$.
+On $0<u<1$, $s>0$, the joint density factorizes as
+\begin{align*}
+ f_{U,S}(u,s)
+ &=\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}
+      u^{a-1}(1-u)^{b-1}\,
+   \frac{r^{a+b}}{\Gamma(a+b)}s^{a+b-1}e^{-rs}.
+\end{align*}
+The second factor integrates to $1$, so the first factor is the density of $U$ and also integrates to $1$.
+Hence the share follows a \distref{beta}{beta distribution}, the total follows a \distref{gamma}{gamma distribution} with shape $a+b$, and the two are independent.
+The \edgeref{GammaBeta}{gamma-to-beta arrow} on the chart retains only the marginal law of the share; the common rate is precisely the condition that causes the joint density to factorize.
+\end{example}
+
+\subsection{Moment Generating Functions, Characteristic Functions, and Limit Theorems}\label{sec:ch01-mgf-cf}
+
+When summing independent variables, convolution turns into multiplication in the transform domain. The two standard transforms use real and purely imaginary exponents, respectively, and their domains of definition differ substantially.
+
+\begin{theorem}[Existence domain, moments, and uniqueness of the MGF]\label{thm:ch01-mgf}
+Let $X$ be a real random variable, and set $M(z)=\mathbb E e^{zX}$ and $D=\{t\in\mathbb R:\mathbb E e^{tX}<\infty\}$.
+Then $D$ is an interval containing $0$, possibly reduced to a singleton, and the complex integral exists as an absolutely convergent integral if and only if $\Re z\in D$.
+On the open strip $\Re z\in D^\circ$, $M$ is holomorphic with $M^{(j)}(z)=\mathbb E[X^j e^{zX}]$.
+In particular, if $0\in D^\circ$, then $M^{(j)}(0)=\mathbb E X^j$, and the values of $M$ on any open neighborhood of $0$ uniquely determine the distribution of $X$.
+\end{theorem}
+\begin{proof}
+Clearly $M(0)=1$. For $a,b\in D$ and $0<s<1$, Hölder's inequality yields
+$M((1-s)a+sb)\le M(a)^{1-s}M(b)^s$, so $D$ is an interval. The claim about the complex integral follows from $|e^{zX}|=e^{(\Re z)X}$.
+Fix $z$ in the open strip and choose $\delta>0$ such that $\Re z\pm 2\delta\in D$. For $|w|<\delta$,
+$e^{(\Re z)X}\sum_{j\ge0}|wX|^j/j!$ is dominated by $e^{(\Re z+2\delta)X}$ on $\{X\ge0\}$ and by $e^{(\Re z-2\delta)X}$ on $\{X<0\}$.
+Integrating the power series of $e^{(z+w)X}$ term by term yields both holomorphicity and the formulas for the derivatives of all orders.
+If two moment generating functions agree on a neighborhood of $0$, the identity theorem for holomorphic functions shows that they agree on their common open strip, and in particular on the entire imaginary axis.
+The inversion formula in Theorem~\ref{thm:ch01-cf} then gives the same distribution.
+\end{proof}
+
+Restricted to the real axis, $M_X(t)$ is called the \newterm{mthmgf}{moment generating function}{moment generating function} (MGF).
+For independent $X$ and $Y$, $M_{X+Y}(t)=M_X(t)M_Y(t)$ holds on their common domain of finiteness. Taking the logarithm on a neighborhood of $0$ gives the
+\newterm{mthcgf}{cumulant generating function}{cumulant generating function} $K_X(t)=\log M_X(t)$,
+and its $j$th derivative at zero, $\kappa_j=K_X^{(j)}(0)$, is called the $j$th \newterm{mthcumulant}{cumulant}{cumulant}. Cumulants of the same order add for sums of independent variables.
+
+\begin{proposition}[Cumulants and four summary moments]\label{thm:ch01-cumulants}
+Suppose $M_X$ is finite on a neighborhood of $0$, and write $\mu=\mathbb E X$ and $m_j=\mathbb E[(X-\mu)^j]$.
+Then $\kappa_1=\mu$, $\kappa_2=m_2=\sigma^2$, $\kappa_3=m_3$, and $\kappa_4=m_4-3m_2^2$.
+If $\sigma>0$, then the skewness, excess kurtosis, and kurtosis are
+\begin{align*}
+ \gamma_1&=\kappa_3/\kappa_2^{3/2},&
+ \gamma_2&=\kappa_4/\kappa_2^2,&
+ \beta_2&=m_4/\sigma^4=\gamma_2+3.
+\end{align*}
+\end{proposition}
+\begin{proof}
+Set $Z=X-\mu$, so that $K_X(t)=\mu t+\log M_Z(t)$.
+By Theorem~\ref{thm:ch01-mgf}, $u=M_Z(t)-1=m_2t^2/2+m_3t^3/6+m_4t^4/24+O(t^5)$.
+Substituting this into $\log(1+u)=u-u^2/2+O(u^3)$ gives the fourth-order coefficient $(m_4-3m_2^2)/24$.
+Multiplying each term's coefficient by the corresponding factorial yields the four cumulants. Skewness is the third standardized central moment and kurtosis is the fourth standardized central moment; dividing by the matching powers of $\sigma$ yields the stated identities.
+\end{proof}
+
+In the UDR distribution notes, kurtosis refers to $\beta_2$; for example, page~2 of the normal distribution note lists $3$. This book follows the same convention, so one must add $3$ when comparing against the excess kurtosis reported by software.
+Indeed, a normal variable has $K_X(t)=\mu t+\sigma^2t^2/2$, giving $\gamma_2=0$. For distributions possessing only a finite fourth moment, the central-moment definitions remain directly applicable.
+
+\begin{theorem}[Characteristic functions and inversion]\label{thm:ch01-cf}
+For any real random variable $X$, its \newterm{mthcf}{characteristic function}{characteristic function}
+$\varphi_X(t)=\mathbb E e^{\mathrm i tX}$ exists everywhere, is uniformly continuous, and satisfies $\varphi_X(0)=1$, $|\varphi_X|\le1$,
+and $\varphi_X(-t)=\overline{\varphi_X(t)}$. For real numbers $a,b$, $\varphi_{aX+b}(t)=e^{\mathrm i tb}\varphi_X(at)$,
+and for independent $X,Y$, $\varphi_{X+Y}=\varphi_X\varphi_Y$.
+Define
+\begin{align*}
+ p_\varepsilon(x)&=\frac1{2\pi}\int_{\mathbb R}e^{-\mathrm itx}
+        \varphi_X(t)e^{-\varepsilon^2t^2/2}\,dt,\qquad \varepsilon>0.
+\end{align*}
+If $a<b$ are continuity points of $F_X$, then $\mathbb P(a<X\le b)=\lim_{\varepsilon\downarrow0}\int_a^b p_\varepsilon(x)\,dx$.
+Hence the characteristic function uniquely determines the distribution. If in addition $\int|\varphi_X(t)|\,dt<\infty$, setting $\varepsilon=0$ in the integral above yields a continuous density of $X$.
+\end{theorem}
+\begin{proof}
+Since $|e^{\mathrm i tX}|=1$, the integrand is absolutely integrable. Taking complex conjugates, substituting an affine function, and taking expectations of independent factors give the listed identities.
+Moreover, $|\varphi_X(t+h)-\varphi_X(t)|\le\mathbb E|e^{\mathrm i hX}-1|\to0$ by dominated convergence, with a bound independent of $t$.
+To evaluate the inversion integral, put $J(s)=\int e^{-v^2/2}e^{-\mathrm i sv}\,dv$. Differentiating under the integral sign and integrating by parts yield
+$J'(s)=-sJ(s)$, while the Gaussian integral gives $J(0)=\sqrt{2\pi}$; hence $J(s)=\sqrt{2\pi}e^{-s^2/2}$.
+Applying a scale change and using Fubini's theorem to interchange the expectation with the absolutely integrable Gaussian integral, we obtain
+\begin{align*}
+ p_\varepsilon(x)=\mathbb E\!\left[\frac1{\sqrt{2\pi}\varepsilon}
+                       e^{-(x-X)^2/(2\varepsilon^2)}\right].
+\end{align*}
+This is precisely the density of $X+\varepsilon Z$, where $Z$ is an independent standard normal variable. As $\varepsilon\downarrow0$,
+the indicator $\mathbf1_{\{a<X+\varepsilon Z\le b\}}$ converges to $\mathbf1_{\{a<X\le b\}}$ except possibly on $\{X=a\}\cup\{X=b\}$, which has probability zero; dominated convergence yields the inversion formula.
+When comparing two distributions, one may take intervals with endpoints in the dense set of common continuity points, which determines the probability law.
+Finally, if $\varphi_X$ is integrable, dominated convergence under the integral gives a continuous inverse transform $p_0$, and
+$\sup_x|p_\varepsilon-p_0|\le(2\pi)^{-1}\int|\varphi_X||1-e^{-\varepsilon^2t^2/2}|\,dt\to0$.
+Thus every bounded interval with continuity endpoints has probability $\int_a^b p_0(x)\,dx$, so $p_0$ is a density of $X$.
+\end{proof}
+
+We say that $X_n$ \newterm{mthweak}{converges in distribution}{convergence in distribution} to $X$, written $X_n\Rightarrow X$,
+if $F_{X_n}(x)\to F_X(x)$ at every continuity point $x$ of $F_X$.
+Below we record and prove two standard facts on the real line~\cite{billingsley-1995}.
+
+\begin{lemma}[Weak convergence and tightness]\label{lem:ch01-tight}
+Weak convergence implies $\mathbb E g(X_n)\to\mathbb E g(X)$ for every bounded continuous function $g$, as well as tightness, namely
+$\lim_{R\to\infty}\sup_n\mathbb P(|X_n|>R)=0$. Conversely, every subsequence of a tight sequence of probability laws on $\mathbb R$ admits a weakly convergent further subsequence.
+\end{lemma}
+\begin{proof}
+Given $\delta>0$, pick two continuity points $a<b$ of the limiting distribution such that the probability outside $(a,b]$ is less than $\delta$.
+Because the probability of $(a,b]$ converges, the probability outside $(a,b]$ is less than $2\delta$ for all sufficiently large $n$; enlarging the interval to capture the tails of the finitely many initial terms yields tightness.
+Subdivide $[a,b]$ using continuity points so that the oscillation of $g$ on each subinterval is less than $\delta$, which is possible by uniform continuity on a compact interval.
+Approximating $g$ by a step function on this partition, the integral error is at most $\delta$ inside $(a,b]$ and at most $2\delta\|g\|_\infty$ outside it (for $X$ and for all sufficiently large $n$), while the expectation of the step function converges.
+Letting $\delta\downarrow0$ gives the first assertion (for complex-valued $g$, treat real and imaginary parts separately).
+Conversely, given a subsequence, diagonal extraction over the countable set of rationals produces a further subsequence whose distribution functions converge to some limit $l(q)$ at every $q\in\mathbb Q$.
+Set $F(x)=\inf_{q>x,\,q\in\mathbb Q}l(q)$. Monotonicity ensures that $F$ is nondecreasing and right-continuous, and tightness ensures that its limits at $-\infty$ and $+\infty$ are $0$ and $1$.
+At any continuity point $x$ of $F$, sandwiching $x$ between rationals on both sides (noting that the supremum from the left is $F(x-)$) shows that the extracted subsequence converges to $F(x)$.
+\end{proof}
+
+\begin{theorem}[Lévy continuity theorem]\label{thm:ch01-levy}
+If $X_n\Rightarrow X$, then $\varphi_n(t)\to\varphi_X(t)$ for every real $t$.
+Conversely, if $\varphi_n(t)$ converges pointwise everywhere to a function $\varphi(t)$ that is continuous at $0$, then $\varphi$ is the characteristic function of some probability law and $X_n$ converges in distribution to that law.
+\end{theorem}
+\begin{proof}
+For the forward direction, take $g(x)=e^{\mathrm i tx}$ in Lemma~\ref{lem:ch01-tight}. For the converse, use the identity for $h>0$:
+\begin{align*}
+ \frac1{2h}\int_{-h}^h(1-\Re\varphi_n(t))\,dt
+ &=\mathbb E\!\left[1-\frac{\sin(hX_n)}{hX_n}\right]
+ \ge \tfrac12\mathbb P(|X_n|>2/h),
+\end{align*}
+where the quotient is interpreted as $1$ at zero. The equality follows from Fubini's theorem, and the inequality holds because the bracketed expression is nonnegative and exceeds $1/2$ whenever $|hX_n|>2$.
+First let $n\to\infty$ on the left-hand side; dominated convergence replaces $\varphi_n$ by $\varphi$. Then let $h\downarrow0$; since $\varphi(0)=1$ and $\varphi$ is continuous at $0$, the limit is $0$.
+Controlling the tails of the finitely many initial terms individually shows that the sequence is tight.
+By the forward direction, any weakly convergent further subsequence of any subsequence must have characteristic function $\varphi$, so by Theorem~\ref{thm:ch01-cf} all such limits share the same law.
+If the full sequence failed to converge at some continuity point of that law, we could extract a subsequence bounded away from the limit by a fixed positive constant, contradicting the subsequence property just established.
+\end{proof}
+
+\begin{theorem}[Curtiss's MGF convergence theorem]\label{thm:ch01-curtiss}
+Suppose there exists $a>0$ such that every $M_n(t)=\mathbb E e^{tX_n}$ is finite on $(-a,a)$ and converges pointwise to a finite function $M(t)$.
+Then there exists a unique probability law whose moment generating function on $(-a,a)$ is $M$, and $X_n$ converges in distribution to that law~\cite{curtiss-1942}.
+\end{theorem}
+\begin{proof}
+For $0<s<a$, $C_s=\sup_n[M_n(s)+M_n(-s)]<\infty$, whence
+$\mathbb P(|X_n|>R)\le C_s e^{-sR}$. Thus the sequence is tight. Take any weakly convergent further subsequence and denote its limit by $Y$.
+Truncating $e^{s|x|}$ at a constant $L$ gives a bounded continuous function; applying Lemma~\ref{lem:ch01-tight} and then letting $L\uparrow\infty$
+yields $\mathbb E e^{s|Y|}\le C_s$. For fixed $|t|<a$, choose $s$ with $|t|<s<a$;
+then the expectation of $e^{tx}$ over $\{|x|>R\}$ is at most $C_s e^{-(s-|t|)R}$ for both $X_n$ and $Y$.
+Multiplying $e^{tx}$ by a continuous cutoff function equal to $1$ on $[-R,R]$, equal to $0$ outside $[-R-1,R+1]$, and taking values in $[0,1]$,
+passing to the subsequence limit first and then letting $R\to\infty$ gives $\mathbb E e^{tY}=M(t)$.
+By Theorem~\ref{thm:ch01-mgf}, all weak limits coincide, and the same subsequence argument as in the preceding proof gives convergence of the full sequence.
+\end{proof}
+
+\begin{lemma}[Scheffé's lemma]\label{thm:ch01-scheffe}
+Let $f_n$ and $f$ be probability densities with respect to the same measure $\nu$, and suppose $f_n\to f$ holds $\nu$-almost everywhere.
+Then $\int|f_n-f|\,d\nu\to0$, and the corresponding probability laws converge in total variation~\cite{scheffe-1947}.
+\end{lemma}
+\begin{proof}
+Set $m_n=\min(f_n,f)$. Fatou's lemma gives
+$1=\int\liminf m_n\,d\nu\le\liminf\int m_n\,d\nu$.
+Since $m_n\le f$, it follows that $\int m_n\,d\nu\to1$.
+Using $|f_n-f|=f_n+f-2m_n$ yields the first conclusion.
+Because $\int(f_n-f)\,d\nu=0$, the positive and negative parts have equal integrals, so taking the supremum over events $B$ gives
+$\sup_B|\int_B(f_n-f)\,d\nu|=\tfrac12\int|f_n-f|\,d\nu$, attained at $B=\{f_n\ge f\}$.
+\end{proof}
+
+\begin{theorem}[Slutsky's theorem]\label{thm:ch01-slutsky}
+Suppose $X_n\Rightarrow X$ and $Y_n$ converges in probability to a constant $c$, meaning $\mathbb P(|Y_n-c|>\delta)\to0$ for every $\delta>0$.
+Then $X_n+Y_n\Rightarrow X+c$ and $X_nY_n\Rightarrow cX$. If $c\ne0$, then $X_n/Y_n\Rightarrow X/c$, where the ratio may be assigned any value when the denominator is zero.
+No independence between $X_n$ and $Y_n$ is required.
+\end{theorem}
+\begin{proof}
+Let $g$ be bounded and continuous, and take $h(x,y)$ to be $x+y$, $xy$, or $x/y$. We compare the expectations of $g(h(X_n,Y_n))$ and $g(h(X_n,c))$.
+Tightness lets us keep $\mathbb P(|X_n|>R)<\epsilon$ uniformly in $n$. The composition $g\circ h$ is uniformly continuous on $[-R,R]\times[c-d,c+d]$,
+choosing $0<d<|c|$ in the ratio case. Hence there exists $0<\delta<d$ such that $|g(h(X_n,Y_n))-g(h(X_n,c))|<\epsilon$ whenever $|Y_n-c|\le\delta$ and $|X_n|\le R$.
+The absolute difference between the two expectations is at most $\epsilon+2\|g\|_\infty(\epsilon+\mathbb P(|Y_n-c|>\delta))$.
+Applying Lemma~\ref{lem:ch01-tight} to $x\mapsto g(h(x,c))$ and then letting $\epsilon\downarrow0$ shows that the target expectation converges.
+Taking $g(u)=e^{\mathrm i tu}$ and invoking Theorem~\ref{thm:ch01-levy} establishes all three limits.
+\end{proof}
+
+\begin{lemma}[Stirling's formula]\label{lem:ch01-stirling}
+As a real number $r\to\infty$, $\Gamma(r+1)\sim\sqrt{2\pi r}\,(r/e)^r$.
+In particular, $n!\sim\sqrt{2\pi n}(n/e)^n$, and for fixed real numbers $a,b$, $\Gamma(r+a)/\Gamma(r+b)\sim r^{a-b}$.
+\end{lemma}
+\begin{proof}
+Substitute $x=r+\sqrt r\,z$ in $\Gamma(r+1)=\int_0^\infty x^r e^{-x}\,dx$.
+After factoring out $\sqrt r\,(r/e)^r$ and extending the integrand by zero outside its domain, we obtain the pointwise limit
+\begin{align*}
+ \mathbf1_{\{z>-\sqrt r\}}\exp\{r[\log(1+z/\sqrt r)-z/\sqrt r]\}
+ \longrightarrow e^{-z^2/2}.
+\end{align*}
+For $-1<u\le0$ we have $u-\log(1+u)\ge u^2/2$, and for $u\ge0$ it is at least $u^2/[2(1+u)]$; both follow from $u-\log(1+u)=\int_0^u v/(1+v)\,dv$.
+Hence for $r\ge1$, the integrand is dominated by $e^{-z^2/2}$ on the left half-line and by $e^{-z^2/(2(1+z))}$ on the right half-line.
+Both dominating functions are integrable, so dominated convergence gives the limiting integral $\sqrt{2\pi}$.
+Integration by parts yields $\Gamma(n+1)=n!$. For any fixed $d$, applying the first formula to $r+d-1$ and using
+$(1+(d-1)/r)^{r+d-1/2}\to e^{d-1}$ gives $\Gamma(r+d)\sim\sqrt{2\pi}e^{-r}r^{r+d-1/2}$; taking the quotient yields the final formula.
+\end{proof}
+
+\begin{example}[Normal limit of a gamma variable as shape grows]
+Let $X_k$ be a gamma variable with shape $k>0$ and rate $r>0$. The gamma integral gives $M_{X_k}(t)=(1-t/r)^{-k}$ for $t<r$.
+Set $Z_k=(rX_k-k)/\sqrt k$. For each fixed $t$, as $k\to\infty$,
+\begin{align*}
+ \log M_{Z_k}(t)=-t\sqrt k-k\log(1-t/\sqrt k)=t^2/2+O(k^{-1/2}).
+\end{align*}
+A fixed neighborhood of $0$ lies in the existence domain for all sufficiently large $k$, so Theorem~\ref{thm:ch01-curtiss} gives $Z_k\Rightarrow N(0,1)$.
+The \edgeref{GammaNormal1}{gamma-to-normal limiting edge} is realized here by subtracting the mean and dividing by the standard deviation.
+\end{example}
+
+\begin{corollary}[Central limit theorem with finite variance]\label{cor:ch01-clt}
+Let $X_1,X_2,\ldots$ be independent and identically distributed with finite mean $\mu$ and variance $0<\sigma^2<\infty$.
+Then $\sum_{j=1}^n(X_j-\mu)/(\sigma\sqrt n)\Rightarrow N(0,1)$.
+\end{corollary}
+\begin{proof}
+Set $W=(X_1-\mu)/\sigma$. Integrating twice for real $v$ yields
+$e^{\mathrm i v}=1+\mathrm i v-v^2\int_0^1(1-s)e^{\mathrm i sv}\,ds$.
+Substituting $v=tW$ and taking expectations, with $\mathbb E W=0$ and $\mathbb E W^2=1$,
+dominated convergence yields $\varphi_W(t)=1-t^2/2+o(t^2)$, because the remainder integrand divided by $t^2$ has modulus at most $W^2/2$.
+By independence, the standardized sum has characteristic function $\varphi_W(t/\sqrt n)^n$.
+For fixed $t$, taking the principal branch of the logarithm near $1$ and using $\log(1+z)=z+O(|z|^2)$, we get
+$n\log\varphi_W(t/\sqrt n)\to-t^2/2$. The limiting characteristic function $e^{-t^2/2}$ belongs to the standard normal law, so Theorem~\ref{thm:ch01-levy} gives the convergence.
+\end{proof}
+
+Taking $X_j$ to be Bernoulli variables with a fixed success probability $0<p<1$, the sum $\sum_j X_j$ counts the successes in $n$ trials.
+The corollary yields the \edgeref{BinomialNormal}{binomial-to-normal limiting edge}, centered at $np$ with scale $\sqrt{np(1-p)}$.
+
+\clearpage
+\subsection{Exponential Families, Sufficient Statistics, and Parameter Estimation}\label{sec:ch01-estimation}
+
+For a given family of distributions, parameters are treated as known when studying arrows between random variables, whereas after observing a sample one estimates those parameters from the data.
+Below, mass functions and densities are written uniformly as densities with respect to a dominating measure $\nu$, so the same calculations apply to both Poisson and normal samples~\cite{casella-berger-2002}.
+
+\begin{theorem}[Log-partition function of an exponential family]\label{thm:ch01-expfamily}
+Let $\nu$ be a $\sigma$-finite measure, let $h\ge0$ be measurable and positive on a set of positive measure, and let $T$ be a measurable map taking values in $\mathbb R^k$.
+Put $Z(\eta)=\int h(x)e^{\eta^\top T(x)}\,\nu(dx)$, with natural parameter space $D=\{\eta:Z(\eta)<\infty\}$ and $A=\log Z$.
+An \newterm{mthexpfamily}{exponential family}{exponential family} has density
+\begin{align*}
+ f(x;\theta)=h(x)\exp\{\eta(\theta)^\top T(x)-A(\eta(\theta))\}.
+\end{align*}
+In the natural parametrization $\eta$, every $\eta\in D^\circ$ satisfies
+$\mathbb E_\eta T(X)=\nabla A(\eta)$ and $\operatorname{Cov}_\eta(T(X))=\nabla^2 A(\eta)$.
+\end{theorem}
+\begin{proof}
+Choose $\delta>0$ such that $\eta+[-2\delta,2\delta]^k\subset D$.
+For $\|\zeta-\eta\|_\infty\le\delta$, the kernel and its first- and second-order partial derivatives are all bounded in absolute value by
+\begin{align*}
+ C h(x)\sum_{s\in\{-1,1\}^k}\exp\{(\eta+2\delta s)^\top T(x)\},
+\end{align*}
+because $1+\|T\|_1^2\le C e^{\delta\|T\|_1}$ and the sum includes a term in which each $s_i$ matches the sign of $T_i$.
+Every term is integrable, permitting differentiation under the integral sign. Thus $\partial_i Z/Z=\mathbb E_\eta T_i$ and
+$\partial_{ij} Z/Z=\mathbb E_\eta(T_iT_j)$. Differentiating $\log Z$ a second time subtracts $\mathbb E_\eta T_i\,\mathbb E_\eta T_j$ from the latter expression.
+\end{proof}
+
+When both the sample space and the codomain of $T$ are standard Borel spaces, $T$ is called a \newterm{mthsufficiency}{sufficient statistic}{sufficient statistic} for $\theta$
+if the conditional law of the sample given $T$ admits a version as a probability kernel independent of $\theta$. In the theorem below, $x$ may represent the entire sample vector.
+
+\begin{theorem}[Fisher--Neyman factorization]\label{thm:ch01-sufficiency}
+Let $\{P_\theta\}$ be a nonempty model having densities $f_\theta$ with respect to a common $\sigma$-finite measure $\nu$, and let $T$ be measurable between standard Borel spaces as above.
+Then $T$ is sufficient if and only if there exist nonnegative measurable functions $h(x)$ and $g_\theta(t)$ such that, for each $\theta$,
+$f_\theta(x)=h(x)g_\theta(T(x))$ holds $\nu$-almost everywhere.
+\end{theorem}
+\begin{proof}
+First construct a countable mixture $Q$ dominating the entire family. Replace $\nu$ by an equivalent probability measure $\rho$ to compare null sets
+(partition the space into countably many sets of finite measure, assigning positive weights summing to $1$ to the pieces of positive measure).
+Take the supremum of the $\rho$-measure over all countable unions of sets $A_\theta=\{f_\theta>0\}$.
+Pick a sequence of countable unions approaching this supremum, and take their union to obtain a countable union $A=\bigcup_j A_{\theta_j}$ attaining the supremum.
+By maximality, each $A_\theta\setminus A$ is a null set. Choose $w_j>0$ with $\sum_j w_j=1$;
+then $Q=\sum_j w_j P_{\theta_j}$ has density $q=\sum_j w_j f_{\theta_j}$, which is positive on $A$, so $P_\theta\ll Q$.
+
+If $T$ is sufficient, let $K(t,B)$ be a common conditional kernel. Taking the weighted sum of the conditional probability identities across components shows that $K$ is also a conditional kernel for $Q$.
+Let $P_\theta^T$ and $Q^T$ denote the pushforward measures of $T$; by absolute continuity we may take $g_\theta=dP_\theta^T/dQ^T$.
+For every event $B$,
+\begin{align*}
+ P_\theta(B)
+ &=\int K(t,B)g_\theta(t)\,Q^T(dt)
+ =\int_B g_\theta(T(x))\,Q(dx).
+\end{align*}
+Thus we may take $h=q$. Conversely, given a factorization, set $G(t)=\sum_j w_j g_{\theta_j}(t)$.
+Since $q=h\,G(T)$, we have $dP_\theta/dQ=r_\theta(T)$ holding $Q$-almost everywhere, where $r_\theta=g_\theta/G$ on $\{0<G<\infty\}$ and is set to $0$ elsewhere (taking finite versions of the densities).
+Let $K$ be a regular conditional kernel given $T$ under $Q$. For every event $B$ and every measurable subset $C$ of the statistic's codomain,
+\begin{align*}
+ P_\theta(B\cap\{T\in C\})
+ &=\int_C K(t,B)r_\theta(t)\,Q^T(dt)
+ =\int_C K(t,B)\,P_\theta^T(dt).
+\end{align*}
+This is precisely the defining property of $K$ serving simultaneously as a conditional kernel for every parameter value.
+\end{proof}
+
+An independent and identically distributed sample from an exponential family yields the likelihood kernel
+$\exp\{\eta^\top\sum_{i=1}^n T(x_i)-nA(\eta)\}$, so $\sum_i T(X_i)$ is sufficient.
+For example, for independent Poisson counts, keeping only the total sum preserves all likelihood information about the common intensity.
+
+The \newterm{mthmom}{method of moments}{method of moments} replaces population moments with sample moments.
+If the parameter has dimension $d$, one selects $d$ integrable functions $v_j$ and solves the system
+\begin{align*}
+ m_j(\theta)=\frac1n\sum_{i=1}^n v_j(X_i),\qquad
+ m_j(\theta)=\mathbb E_\theta v_j(X),\qquad 1\le j\le d.
+\end{align*}
+A standard choice is $v_j(x)=x^j$.
+Write $m=(m_1,\ldots,m_d)$ and let $\theta_0$ be the true parameter value. If $m$ is invertible on the parameter space, $m^{-1}$ is continuous at the population moment vector $m(\theta_0)$, and the sample moment equations are eventually solvable, then by the law of large numbers and continuity the resulting estimate converges in probability to $\theta_0$.
+For example, a gamma distribution with shape $a$ and rate $r$ has mean $a/r$ and variance $a/r^2$;
+setting $v_n=n^{-1}\sum_i(X_i-\bar X)^2$, whenever $\bar X,v_n>0$ we obtain $\hat a=\bar X^2/v_n$ and $\hat r=\bar X/v_n$.
+
+\begin{theorem}[Maximum likelihood estimation and its invariance]\label{thm:ch01-mle}
+Given an observation $x$, its \newterm{mthlikelihood}{likelihood function}{likelihood function} is $L(\theta)=f_\theta(x)$.
+Suppose $L$ is finite and attains a positive global maximum; any maximizer $\hat\theta$ is called a \newterm{mthmle}{maximum likelihood estimate}{maximum likelihood estimate}.
+If $\hat\theta$ is an interior point of a Euclidean parameter space and $\ell=\log L$ is differentiable there, then $\nabla\ell(\hat\theta)=0$.
+For any function $\psi=g(\theta)$ of the parameter, define the profile likelihood on the image by $L_g(v)=\sup_{g(\theta)=v}L(\theta)$; then $g(\hat\theta)$ maximizes $L_g$.
+\end{theorem}
+\begin{proof}
+Because the logarithm is strictly increasing, $\ell$ and $L$ share the same positive maximizers. Perturbing an interior point positively and negatively along each coordinate axis, maximality makes the one-sided difference quotients nonpositive and nonnegative, respectively, so differentiability forces every partial derivative to vanish.
+For any $v$, $L_g(v)\le L(\hat\theta)$, while the fiber over $g(\hat\theta)$ contains $\hat\theta$, so equality is attained there.
+\end{proof}
+
+For independent observations, the log-likelihood is the sum of the individual log-densities, and its gradient is called the \newterm{mthscore}{score}{score}.
+When searching for a global maximizer, one should compare the roots of the score equations, interior points where the log-likelihood fails to be differentiable, and boundary points belonging to the parameter space.
+For example, in the unit-scale Laplace location model, maximizing the likelihood is equivalent to minimizing $\sum_i |x_i-\theta|$, so any sample median is a maximum likelihood estimate; with a single observation $x$, the unique maximizer $\theta=x$ is a nondifferentiable interior point.
+Likewise, in $n$ Bernoulli trials with $s$ successes, when $0<s<n$ the derivative $\ell'(p)=s/p-(n-s)/(1-p)$ changes sign from positive to negative at $p=s/n$,
+whereas when $s=0$ or $s=n$ the maximizer over $[0,1]$ is $0$ or $1$, respectively.
+
+\begin{theorem}[Fisher information identity and the Cramér--Rao lower bound]\label{thm:ch01-cramer-rao}
+Let a scalar parameter $\theta$ lie in an open interval, and suppose $f_\theta$ is positive on a common support and twice continuously differentiable in $\theta$ (up to a common null set).
+In a neighborhood of the point $\theta$ under consideration, suppose $|\partial_\theta f_\theta|$, $|\partial_\theta^2 f_\theta|$, and $|W\partial_\theta f_\theta|$ each admit a $\nu$-integrable dominating function,
+where $W=W(X)$ does not depend on $\theta$ and is integrable throughout that neighborhood. Assume $W$ has finite variance at $\theta$,
+and that the \newterm{mthfisherinfo}{Fisher information}{Fisher information} $I(\theta)=\mathbb E_\theta U^2$ of $U=\partial_\theta\log f_\theta(X)$ is finite and positive.
+Writing $\tau(\theta)=\mathbb E_\theta W$, we have
+\begin{align*}
+ \mathbb E_\theta U&=0,& I(\theta)&=-\mathbb E_\theta\partial_\theta^2\log f_\theta(X),&
+ \operatorname{Var}_\theta W&\ge\frac{\tau'(\theta)^2}{I(\theta)}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Differentiating $\int f_\theta\,d\nu=1$ once gives $\mathbb E_\theta U=0$, and differentiating twice gives $\int\partial_\theta^2 f_\theta\,d\nu=0$.
+Since $\partial_\theta^2\log f_\theta=(\partial_\theta^2 f_\theta)/f_\theta-U^2$, integrating yields the information identity.
+Differentiating $\int W f_\theta\,d\nu$ next yields
+$\tau'(\theta)=\mathbb E_\theta(WU)=\mathbb E_\theta[(W-\tau)U]$. By the Cauchy--Schwarz inequality,
+$\tau'(\theta)^2\le\operatorname{Var}_\theta(W) I(\theta)$, and dividing gives the lower bound.
+All differentiations under the integral sign are justified by the dominating conditions. Equality holds if and only if $W-\tau$ is almost surely a constant multiple of $U$.
+\end{proof}
+
+For $n$ independent and identically distributed observations, the scores add, and cross terms vanish by independence and zero mean, so the total information is $nI_1(\theta)$.
+For example, a single Poisson count has score $X/\theta-1$ and information $1/\theta$. The sample mean is unbiased with variance $\theta/n$, achieving the lower bound exactly.
+
+\subsection{Bayesian Hierarchical Compounding and Mixture Distributions}\label{sec:ch01-bayes}
+
+When a parameter is itself generated by another random experiment, integrating it out produces a univariate observational law, while retaining it gives a joint law.
+After observing data, conditioning in reverse along the same joint law yields the posterior law.
+
+\begin{theorem}[Hierarchical compounding]\label{thm:ch01-compound}
+Let $\Theta$ have law $\Pi$, and suppose the conditional law of $X$ given $\Theta=\theta$ is given by a probability kernel $K(\theta,B)$.
+Then the \newterm{mthcompound}{mixture distribution}{mixture distribution} of $X$ is $P_X(B)=\int K(\theta,B)\,\Pi(d\theta)$.
+If the conditional laws admit a jointly measurable density $f(x\mid\theta)$ with respect to a common $\sigma$-finite measure $\nu$, then
+\begin{align*}
+ p_X(x)&=\int f(x\mid\theta)\,\Pi(d\theta).
+\end{align*}
+When the mixing variable has density $\pi$, this reads $\int f(x\mid\theta)\pi(\theta)\,d\theta$; when it takes values $\theta_j$ with weights $w_j$, it reads $\sum_j w_j f(x\mid\theta_j)$.
+\end{theorem}
+\begin{proof}
+By the definition of conditional probability, for all measurable sets $A,B$ we have $\mathbb P(X\in B,\Theta\in A)=\int_A K(\theta,B)\,\Pi(d\theta)$.
+Taking $A$ to be the whole space yields the first formula. Substituting $K(\theta,B)=\int_B f(x\mid\theta)\,\nu(dx)$ and interchanging the integrals by Tonelli's theorem gives the density, and taking $B$ to be the whole space verifies that it integrates to $1$.
+The last two formulas follow by inserting an absolutely continuous measure and a discrete measure, respectively.
+\end{proof}
+
+\begin{theorem}[Total expectation and total variance]\label{thm:ch01-total-var}
+If $\mathbb E|X|<\infty$, then $\mathbb E X=\mathbb E[\mathbb E(X\mid\Theta)]$.
+If $\mathbb E X^2<\infty$, then
+\begin{align*}
+ \operatorname{Var}(X)=\mathbb E[\operatorname{Var}(X\mid\Theta)]
+                   +\operatorname{Var}(\mathbb E[X\mid\Theta]).
+\end{align*}
+The second identity is called the \newterm{mthtotalvar}{law of total variance}{law of total variance}, also known as Eve's law.
+\end{theorem}
+\begin{proof}
+Set $m=\mathbb E(X\mid\Theta)$; taking $A=\Omega$ in the defining relation $\int_A m\,d\mathbb P=\int_A X\,d\mathbb P$ gives the law of total expectation.
+By conditional Jensen's inequality, $\mathbb E m^2\le\mathbb E X^2$, so every product below is integrable.
+Write $X-\mathbb EX=(X-m)+(m-\mathbb EX)$, square, and take expectations.
+The cross term vanishes because conditioning again on $\Theta$ gives $(m-\mathbb EX)\mathbb E(X-m\mid\Theta)=0$.
+The expectation of the first squared term is the expected conditional variance, and that of the second is $\operatorname{Var}(m)$, establishing the identity.
+\end{proof}
+
+\begin{theorem}[Conjugate priors and posterior updating]\label{thm:ch01-conjugate}
+Suppose that conditional on the natural parameter $\eta$, the observations are independent with the common density of Theorem~\ref{thm:ch01-expfamily}.
+Assign $\eta$ a prior with density relative to a fixed measure $\lambda$ given by
+\begin{align*}
+ \pi(\eta\mid\xi,\nu_0)&=Z(\xi,\nu_0)^{-1}\exp\{\eta^\top\xi-\nu_0 A(\eta)\},
+\end{align*}
+where $Z$ is the integral of this kernel against $\lambda$. If both the prior and updated normalizing constants are finite and positive, and the marginal density of the sample is positive and finite,
+then the posterior remains in the same family with updated hyperparameters $(\xi+\sum_i T(x_i),\,\nu_0+n)$. A prior family closed under updating in this way is called a \newterm{mthconjugate}{conjugate prior family}{conjugate prior family}.
+\end{theorem}
+\begin{proof}
+Multiplying the prior density by $\prod_i f(x_i\mid\eta)$ and combining exponents yields the $\eta$-dependent factor of the joint density,
+\begin{align*}
+ \exp\Bigl\{\eta^\top\Bigl(\xi+\sum_i T(x_i)\Bigr)-(\nu_0+n)A(\eta)\Bigr\}.
+\end{align*}
+Holding the sample fixed and dividing by its integral against $\lambda$ gives the posterior density; positivity and finiteness of the denominator guarantee that it defines a probability distribution.
+\end{proof}
+
+\begin{example}[Parameters and marginals for three Bayesian edges]
+Below, the two arguments of $\mathrm{Ga}(a,r)$ denote shape and rate, respectively, both positive. For $a,b>0$, write $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$.
+\begin{enumerate}
+\item In the \distref{binomial}{binomial distribution}, take the success probability $P\sim\mathrm{Beta}(a,b)$, and given $P=p$ let $X\sim\mathrm{Bin}(n,p)$.
+Multiplying the prior density by the mass function and normalizing over $p$ gives $P\mid X=k\sim\mathrm{Beta}(a+k,b+n-k)$.
+Integrating out $p$ gives the \distref{beta_binomial}{beta-binomial distribution}, the target of the \edgeref{BinomialBetabinomial}{binomial compounding edge}:
+\begin{align*}
+ \mathbb P(X=k)=\binom nk \frac{B(a+k,b+n-k)}{B(a,b)},\qquad 0\le k\le n,\ k\in\mathbb Z.
+\end{align*}
+\item In the \distref{poisson}{Poisson distribution}, take a random intensity $\Lambda\sim\mathrm{Ga}(a,r)$, and given $\Lambda=\lambda$ let $X\sim\mathrm{Pois}(\lambda)$.
+After observing $X=k$, the posterior kernel in $\lambda$ is $\lambda^{a+k-1}e^{-(r+1)\lambda}$, so the posterior is $\mathrm{Ga}(a+k,r+1)$.
+Eliminating $\lambda$ via the gamma integral gives the \distref{gamma_poisson}{gamma-Poisson distribution}, the target of the \edgeref{PoissonGammapoisson}{Poisson compounding edge}:
+\begin{align*}
+ \mathbb P(X=k)=\frac{\Gamma(a+k)}{\Gamma(a)k!}
+       \left(\frac r{r+1}\right)^a\left(\frac1{r+1}\right)^k,\qquad k\ge0,\ k\in\mathbb Z.
+\end{align*}
+The law of total variance yields $\operatorname{Var}X=\mathbb E\Lambda+\operatorname{Var}\Lambda=a/r+a/r^2$; the excess over the mean is precisely the variance of the intensity.
+\item For the \distref{normal}{normal distribution}, take $\Lambda\sim\mathrm{Ga}(a,r)$ and $M\mid\Lambda=\lambda\sim N(m,1/(c\lambda))$ with $c>0$.
+The \distref{gamma_normal}{normal-gamma distribution} (labeled gamma-normal on the UDR chart) reached by the \edgeref{NormalGammanormal}{normal hierarchical edge} is the bivariate joint law of $(M,\Lambda)$.
+In terms of precision, its joint density and the marginal density of $M$ are
+\begin{align*}
+ p(u,\lambda)
+ &=\frac{r^a\sqrt c}{\Gamma(a)\sqrt{2\pi}}\,
+    \lambda^{a-1/2}e^{-\lambda[r+c(u-m)^2/2]},\qquad \lambda>0,\ u\in\mathbb R,\\
+ p_M(u)
+ &=\frac{\Gamma(a+1/2)\sqrt c}{\Gamma(a)\sqrt{2\pi r}}\,
+       \left(1+\frac{c(u-m)^2}{2r}\right)^{-(a+1/2)}.
+\end{align*}
+The first formula comes from multiplying the two densities, and the second from integrating the first over $\lambda$. Thus the univariate marginal of $M$ is a $t$ law with location $m$, scale $\sqrt{r/(ac)}$, and $2a$ degrees of freedom,
+while the posterior of precision given $M=u$ is $\mathrm{Ga}(a+1/2,r+c(u-m)^2/2)$.
+If $(M,\Lambda)$ is used as a joint prior for an unknown mean and precision and one additionally observes $n$ conditionally independent $N(M,1/\Lambda)$ data points $x_i$,
+the joint posterior can still be computed directly. Writing $c'=c+n$ and $m'=(cm+n\bar x)/c'$, completing the square gives
+\begin{align*}
+ c(u-m)^2+\sum_i(x_i-u)^2
+ =c'(u-m')^2+\sum_i(x_i-\bar x)^2+\frac{cn}{c'}(\bar x-m)^2.
+\end{align*}
+Substituting this identity into the product of prior and likelihood, the kernel for $u\mid\lambda,x$ is normal with mean $m'$ and precision $c'\lambda$.
+Factoring out the $\lambda^{1/2}$ normalization factor of that normal density leaves a gamma posterior for precision with shape $a+n/2$ and
+rate $r+\tfrac12\sum_i(x_i-\bar x)^2+\tfrac{cn}{2c'}(\bar x-m)^2$.
+\end{enumerate}
+\end{example}
+
+\subsection{Order Statistics, Reliability Functions, and Extreme-Value Limits}\label{sec:ch01-order-extreme}
+
+Sorting a sample in nondecreasing order produces $X_{(1)}\le\cdots\le X_{(n)}$, called the \newterm{mthorderstat}{order statistics}{order statistics}.
+A parallel system fails when its last component fails, whereas a series system fails when its first component fails, so the same collection of lifetimes gives rise to two opposite extreme-value operations.
+
+\begin{theorem}[Joint and marginal densities of order statistics]\label{thm:ch01-orderstat}
+Let $X_1,\ldots,X_n$ be independent and identically distributed with common absolutely continuous distribution function $F$ and density $f$.
+The joint density of all order statistics equals $n!\prod_i f(x_i)$ on $x_1<\cdots<x_n$, and vanishes elsewhere.
+More generally, choose ranks $1\le k_1<\cdots<k_m\le n$. Set $k_0=0$, $k_{m+1}=n+1$, and $d_j=k_{j+1}-k_j-1$,
+with the conventions $y_0=-\infty$ and $y_{m+1}=\infty$. The joint density of the selected ranks on $y_1<\cdots<y_m$ is
+\begin{align*}
+ n!\prod_{i=1}^m f(y_i)\prod_{j=0}^m
+ \frac{[F(y_{j+1})-F(y_j)]^{d_j}}{d_j!},
+\end{align*}
+with $0^0=1$. In particular,
+\begin{align*}
+ f_{(k)}(x)&=\frac{n!}{(k-1)!(n-k)!}F(x)^{k-1}[1-F(x)]^{n-k}f(x),\\
+ f_{(1)}(x)&=n[1-F(x)]^{n-1}f(x),&
+ f_{(n)}(x)&=nF(x)^{n-1}f(x).
+\end{align*}
+\end{theorem}
+\begin{proof}
+The original joint density is a symmetric product density, and the set where any two coordinates coincide has measure zero.
+Given a measurable subset of the strictly ordered region, its preimage under the sorting map consists of $n!$ disjoint coordinate permutations having identical integrals, giving the joint density of all ranks.
+Holding the chosen $y_i$ fixed, one must integrate out $d_j$ ordered coordinates in the $j$th gap.
+Over the $d_j$-fold Cartesian product of that gap, the product density integrates to $[F(y_{j+1})-F(y_j)]^{d_j}$;
+by symmetry, the ordered portion accounts for a fraction $1/d_j!$. When no coordinate lies in a gap, the factor is $1$.
+Multiplying across all gaps gives the second formula, and specializing to a single rank and then to $k=1,n$ gives the last three formulas.
+\end{proof}
+
+\begin{theorem}[Survival function, hazard rate, and reconstruction]\label{thm:ch01-hazard}
+Let $X$ be a real random variable with an absolutely continuous distribution of density $f$, and define its \newterm{mthsurvival}{survival function}{survival function} by $S(x)=\mathbb P(X>x)=1-F(x)$.
+Where $S(x)>0$, set $h(x)=f(x)/S(x)$, called the \newterm{mthhazard}{hazard rate}{hazard rate} (or failure rate).
+Then the \newterm{mthcumhazard}{cumulative hazard}{cumulative hazard} and reconstruction formulas are
+\begin{align*}
+ H(x)&=-\log S(x)=\int_{-\infty}^x h(v)\,dv,& S(x)&=e^{-H(x)},& f(x)&=h(x)e^{-H(x)}.
+\end{align*}
+Where $S(x)=0$, adopting the convention $H(x)=+\infty$ keeps the survival-function reconstruction valid.
+\end{theorem}
+\begin{proof}
+If $S(x)>0$, then $S$ is bounded below by the positive constant $S(x)$ on any interval $[a,x]$, so $-\log S$ is absolutely continuous there with derivative $-S'/S=f/S$ almost everywhere.
+Integrating and letting $a\to-\infty$, using $S(a)\to1$, yields the cumulative hazard formula. Exponentiating and multiplying by $h$ give the remaining two formulas.
+If the distribution has a finite right endpoint, $S$ decreases continuously to $0$, so the cumulative hazard tends to $+\infty$ from the left, consistent with the endpoint convention.
+\end{proof}
+
+At any point $x$ where $F$ is differentiable with $F'(x)=f(x)$ and $S(x)>0$,
+$\mathbb P(x<X\le x+\Delta\mid X>x)/\Delta\to h(x)$ as $\Delta\downarrow0$.
+If independent components have survival functions $S_i$, the lifetime of a series system has survival function $\prod_i S_i$, so wherever this product is positive, cumulative hazards add and hazard rates add almost everywhere.
+
+\begin{theorem}[Probability integral transform and quantile generation]\label{thm:ch01-pit}
+For any distribution function $F$ and $0<u<1$, define the \newterm{mthquantile}{quantile function}{quantile function}
+$Q(u)=F^{-1}(u)=\inf\{x:F(x)\ge u\}$. If $U$ is uniform on $(0,1)$, then $Q(U)$ has distribution $F$.
+If $X$ follows a continuous distribution function $F$, then $F(X)$ is uniform on $(0,1)$; this is the \newterm{mthpit}{probability integral transform}{probability integral transform}.
+\end{theorem}
+\begin{proof}
+The limits of $F$ at $\pm\infty$ ensure that the infimum is finite, while monotonicity and right-continuity give $\{x:F(x)\ge u\}=[Q(u),\infty)$.
+Hence $Q(u)\le x$ if and only if $u\le F(x)$, so $\mathbb P(Q(U)\le x)=\mathbb P(U\le F(x))=F(x)$.
+If $F$ is continuous, then $F(Q(u))\ge u$, and approaching $Q(u)$ from the left gives $F(Q(u))\le u$.
+Thus $F(Q(U))=U$. Since $X$ and $Q(U)$ have the same law, $F(X)$ also has the same law as $U$.
+\end{proof}
+
+\begin{example}[A common scale for order statistics]
+Suppose the population distribution function $F$ is continuous; then $U_i=F(X_i)$ are independent and uniform on $(0,1)$.
+Because $F$ is nondecreasing, sorting before transforming yields the same result as transforming before sorting, so $F(X_{(k)})=U_{(k)}$.
+Inserting the uniform density into Theorem~\ref{thm:ch01-orderstat} yields $F(X_{(k)})\sim\mathrm{Beta}(k,n+1-k)$.
+One may therefore determine rank probabilities on $(0,1)$ first and then map back via $Q$ to the original units of lifetime, intensity, or other measurements.
+\end{example}
+
+\begin{theorem}[Domains of attraction and the Fisher--Tippett--Gnedenko classification]\label{thm:ch01-extreme}
+Set $M_n=\max_{1\le i\le n}X_i$, where the $X_i$ are independent with common distribution function $F$.
+If there exist $a_n>0$ and $b_n\in\mathbb R$ such that $(M_n-b_n)/a_n$ converges weakly to a nondegenerate law $G$, we say that $F$ belongs to the \newterm{mthdoa}{domain of attraction}{domain of attraction} of $G$.
+For given $a_n,b_n$, and $G$, this convergence is equivalent to having, at every continuity point $x$ of $G$,
+\begin{align}
+ n[1-F(a_nx+b_n)]\longrightarrow-\log G(x),\qquad -\log 0=+\infty.
+ \label{eq:ch01-tailcriterion}
+\end{align}
+Up to location and positive scale transformations, the only nondegenerate limits are
+\begin{align*}
+ G_\xi(x)&=\exp\{-(1+\xi x)^{-1/\xi}\}\quad (1+\xi x>0,\ \xi\ne0),\\
+ G_0(x)&=\exp\{-e^{-x}\}\quad (x\in\mathbb R),
+\end{align*}
+extended by $0$ at and to the left of the left endpoint when $\xi>0$, and by $1$ at and to the right of the right endpoint when $\xi<0$.
+These three types are the Fréchet type ($\xi>0$), the reversed Weibull type ($\xi<0$), and the Gumbel type ($\xi=0$), respectively.
+\end{theorem}
+\begin{proof}
+Independence gives $\mathbb P(M_n\le z)=F(z)^n$. Write $p_n=1-F(a_nx+b_n)$.
+When $np_n$ has a finite limit, $p_n\to0$, and $-\log(1-p_n)\sim p_n$ yields the limit of $(1-p_n)^n$.
+When $np_n\to\infty$, the bound $(1-p_n)^n\le e^{-np_n}$ gives limit $0$.
+Conversely, if $(1-p_n)^n$ converges to a positive number, then $p_n\to0$ and taking logarithms gives the matching finite limit.
+If it converges to $0$ while $np_n$ had a bounded subsequence, we could extract a further convergent subsequence, which by the first case would yield a positive limit, a contradiction. This proves the criterion.
+
+For the classification, we first show how two affine normalizations compare. If $H_n\Rightarrow H$, their quantiles $Q_n$ satisfy $Q_n(p)\to Q_H(p)$ at every continuity point $0<p<1$ of $Q_H$.
+Indeed, in arbitrarily small left and right neighborhoods of $Q_H(p)$ we may pick continuity points $l,r$ of $H$ with $H(l)<p<H(r)$:
+the left inequality follows from the definition of the quantile, and failure of the right inequality would mean $Q_H$ has a jump to the right at $p$.
+Sandwiching with $H_n(l)<p<H_n(r)$ yields the claim. Consequently, if $Z_n\Rightarrow H$ and $c_n Z_n+d_n\Rightarrow J$ with $c_n>0$ and both $H$ and $J$ nondegenerate,
+we can pick two common quantile continuity points $p_1,p_2$ at which the corresponding quantile differences of both laws are positive (near $0$ and $1$, avoiding the countably many jump points).
+Dividing the two quantile differences yields $c_n\to c>0$, and substituting back into either quantile yields $d_n\to d$.
+Hence $J$ is the law of $cZ+d$ where $Z\sim H$, by applying Theorem~\ref{thm:ch01-slutsky} to scaling and translation; the affine constants are uniquely determined by the two quantiles.
+
+Fix $t>0$ and put $m=\lfloor nt\rfloor$. Normalized by $a_m$ and $b_m$, the law of $M_m$ converges to $G$, whereas under $a_n$ and $b_n$ its distribution function
+$F(a_nx+b_n)^m$ converges to $G(x)^t$ at every continuity point of $G$ (including points where $G(x)=0$ or $1$, since $m/n\to t>0$).
+By the preceding paragraph, there exist $A(t)>0$ and $B(t)$ such that $G^t$ is the law of $A(t)Z+B(t)$ with $Z\sim G$.
+Set $V(s)=Q_G(e^{-1/s})$ for $s>0$. Comparing the quantiles of the two laws at every probability level gives
+\begin{align*}
+ V(ts)=A(t)V(s)+B(t).
+\end{align*}
+Because $V$ is monotone and nonconstant, comparing the two expressions for $V(tus)$ gives
+$A(tu)=A(t)A(u)$ and $B(tu)=A(t)B(u)+B(t)$.
+Choose $s_1<s_2$ with $V(s_1)<V(s_2)$; then $A(t)$ is the ratio of $V(ts_2)-V(ts_1)$ to $V(s_2)-V(s_1)$,
+so $A(t)$ is bounded on $1/2\le t\le2$. Thus $v\mapsto\log A(e^v)$ is an additive function bounded on a neighborhood of $0$
+(a lower bound follows from $A(1/t)=1/A(t)$). If an additive function is bounded by $C$ on $|v|\le\delta$, it is bounded by $C/k$ on $|v|\le\delta/k$,
+so it is continuous at $0$; by density of the rationals, it must equal $\xi v$, whence $A(t)=t^\xi$.
+
+If $\xi=0$, then $B(tu)=B(t)+B(u)$ and $B(t)=V(t)-V(1)$ is monotone.
+The same additivity argument yields $V(s)=m_0+d\log s$ with $m_0=V(1)$ and $d>0$.
+If $\xi\ne0$, swapping $t$ and $u$ gives $(A(t)-1)B(u)=(A(u)-1)B(t)$, so $B(t)$ is a fixed multiple of $t^\xi-1$.
+Evaluating at $s=1$ and using that $V$ is monotone and nonconstant gives $V(s)=m_0+d(s^\xi-1)/\xi$ with $d>0$.
+Eliminating $s$ in both cases shows that the quantile function of $(Z-m_0)/d$ corresponds precisely to $G_\xi$; quantiles determine the distribution, including its behavior at the endpoints.
+Finally, to verify that every candidate is attained, set $F=G_\xi$,
+with $a_n=n^\xi$ and $b_n=(n^\xi-1)/\xi$ when $\xi\ne0$, and $a_n=1$ and $b_n=\log n$ when $\xi=0$.
+Direct substitution yields $F(a_nx+b_n)^n=G_\xi(x)$, including at points outside the support, so all three types occur.
+\end{proof}
+
+\begin{historynote}
+Fisher and Tippett investigated the possible limiting laws of sample maxima and minima via grouping, and Gnedenko provided a systematic treatment of extreme-value distributions and their domains of attraction~\cite{fisher-tippett-1928,gnedenko-1943}.
+For minima, one takes the maximum of $-X_i$ and reverses the sign. Returning to the standard uniform sample at the start of the chapter, for fixed $y\ge0$ and $n>y$, independence gives
+\begin{align*}
+ \mathbb P\bigl(n(1-X_{(n)})>y\bigr)
+ &=\mathbb P(X_1<1-y/n,\ldots,X_n<1-y/n)\\
+ &=(1-y/n)^n\longrightarrow e^{-y}.
+\end{align*}
+The right-hand side is precisely the survival function of the unit exponential law, proving the \edgeref{StandarduniformExponentialT}{limiting relation} in Figure~\ref{fig:ch01-unif-exp-excerpt}.
+\end{historynote}
+
+\clearpage
+\subsection{Ten UDR Property Badges and Guide to the Relationship Network}\label{sec:ch01-udr-guide}
+
+\begin{definition}[Families, properties, and relationships]
+A node represents a distribution family $\mathcal F=\{P_\theta:\theta\in\Theta\}$ with a specified parameter space, which may also consist of a single standardized distribution.
+A relationship pointing from a source node to a target node is called a \newterm{directededge}{directed edge}{directed edge}.
+A badge placed beside a node states a property of that family. For a closure property, the conclusion $\mathcal L(Y)\in\mathcal F$ allows the parameters to change, and the compatibility conditions on the input parameters must be checked entry by entry.
+\end{definition}
+
+\paragraph{Meaning of the ten letters.}
+The table below records badge counts as marked on the original chart; the rightmost column links directly to a representative distribution and its property entry.
+Throughout the table, the $X_i$ are mutually independent, $X$ and each $X_i$ belong to the family $\mathcal F$, $n$ is a positive integer, and $Q$ is the quantile function.
+Whenever identical distribution, shared parameters, or a specific time lattice is required, consult the definitions below and the parameter conditions in the corresponding distribution section.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}lc>{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+Badge & Count & Property & Mathematical statement & Distribution \& entry \\
+\midrule
+\badgetag{C} & 8 & Convolution closure & $\mathcal L(\sum_i X_i)\in\mathcal F$ under compatible parameters. & \distref{poisson}{Poisson} \badgeref{PoissonC}{sum} \\
+\badgetag{F} & 2 & Memorylessness & Given survival past $s$, remaining lifetime has the same law. & \distref{geometric}{Geometric} \badgeref{GeometricF}{conditional law} \\
+\badgetag{I} & 4 & Reciprocal closure & $\mathbb P(X=0)=0$ and $\mathcal L(1/X)\in\mathcal F$. & \distref{f}{$F$} \badgeref{FI}{reciprocal} \\
+\badgetag{L} & 2 & Linear-combination closure & $\mathcal L(\sum_i a_i X_i)\in\mathcal F$ for admissible coefficients, not all zero. & \distref{normal}{Normal} \badgeref{NormalL}{linear combination} \\
+\badgetag{M} & 8 & Minimum closure & $\mathcal L(\min_{i\le n} X_i)\in\mathcal F$ when identically distributed. & \distref{weibull}{Weibull} \badgeref{WeibullM}{minimum} \\
+\badgetag{P} & 2 & Product closure & $\mathcal L(\prod_i X_i)\in\mathcal F$ within stated parameter ranges. & \distref{bernoulli}{Bernoulli} \badgeref{BernoulliP}{product} \\
+\badgetag{R} & 2 & Left-truncation closure & If $s$ lies in the support and $\mathbb P(X>s)>0$, then $\mathcal L(X\mid X>s)\in\mathcal F$. & \distref{uniform}{Uniform} \badgeref{UniformR}{left truncation} \\
+\badgetag{S} & 15 & Positive-scaling closure & $\mathcal L(cX)\in\mathcal F$ for every $c>0$. & \distref{gamma}{Gamma} \badgeref{GammaS}{scaling} \\
+\badgetag{V} & 31 & Variate generation & Closed-form $Q$ if continuous; $O(1)$-step algorithm below if discrete. & \distref{arcsin}{Arcsin} \badgeref{ArcsinV}{quantile} \\
+\badgetag{X} & 3 & Maximum closure & $\mathcal L(\max_{i\le n} X_i)\in\mathcal F$ when identically distributed. & \distref{power}{Power} \badgeref{PowerX}{maximum} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For \badgetag{C}, one must verify which parameters must coincide; for instance, two binomial variables may have different trial counts, whereas closure under summation normally requires a common success probability.
+For \badgetag{L}, the admissible coefficient range must also be stated; the normal family permits arbitrary real coefficients as long as the resulting variance is positive.
+For \badgetag{M} and \badgetag{X}, one checks directly whether $1-(1-F)^n$ and $F^n$, respectively, are distribution functions in the family.
+
+The \newterm{mthmemoryless}{memorylessness}{memorylessness} property \badgetag{F} is written for continuous nonnegative lifetimes as
+$\mathbb P(X>s+t\mid X>s)=\mathbb P(X>t)$ for all $s,t\ge0$ such that the conditioning event has positive probability.
+For the geometric law counting failures and supported from zero, it takes the form $\mathbb P(X\ge s+t\mid X\ge s)=\mathbb P(X\ge t)$ for nonnegative integers $s,t$.
+By contrast, \badgetag{R} retains the original time coordinate and shifts only the truncation point and distribution parameters; for instance, if $U\sim\mathrm{Unif}(a,b)$, then
+$U\mid U>s\sim\mathrm{Unif}(s,b)$, whereas $U-s\mid U>s$ has right endpoint $b-s$ and in general no longer matches the original lifetime distribution.
+
+For \badgetag{V}, \newterm{mthvariategen}{random variate generation}{random variate generation} is understood according to the original chart's computational convention.
+For continuous laws, $Q(u)$ must be expressible in closed form over the parameter range stated in the entry, so that it can be evaluated directly on a uniform input.
+For discrete laws, starting from a basic uniform random number, a sample must be produced in $O(1)$ operations under the unit-cost arithmetic model, with step count independent of the support size and the generated value, without scanning the support point by point or invoking another special property.
+For example, sampling uniformly from $\{a,\ldots,b\}$ uses $a+\lfloor(b-a+1)U\rfloor$.
+For the Kolmogorov--Smirnov distribution, the chart's \badgeref{KolmogorovsmirnovV}{closed-form quantile entry} carries the restriction $n\le4$.
+
+\paragraph{How chart errata affect the counts.}
+The total of $77$ entries across the ten classes reflects the badges printed on the chart. The original website lists three \badgetag{S} badges as erroneous, namely
+\badgeref{StandardcauchyS}{standard Cauchy}, \badgeref{StandardwaldS}{standard Wald}, and \badgeref{VonmisesS}{von Mises}.
+Take any $c>0$ with $c\ne1$. Multiplying by $c$ changes the scale of the standard Cauchy and the mean of the standard Wald from $1$ to $c$; setting $c=2$, for example, yields a counterexample to each of those two scaling badges.
+A von Mises variable takes values on a fixed full circle as its angular domain, and a general positive rescaling of its real coordinate alters that domain. All three scaling badges keep their original chart entries and are logged as erroneous.
+
+Four further entries are listed on the original website without proofs and must be evaluated individually~\cite{leemis-mcqueston-udr}.
+\begin{enumerate}
+\item \badgeref{CauchyC}{Cauchy \badgetag{C}} can be supplied via characteristic functions. For $t\ge0$, integrating $e^{\mathrm i tz}/(1+z^2)$ around a semicircle in the upper half-plane,
+the integral over the arc of radius $R>1$ has modulus at most $\pi R/(R^2-1)\to0$, and the residue at the pole $\mathrm i$ yields the real-axis integral $\pi e^{-t}$.
+Conjugate symmetry gives the standard Cauchy characteristic function $e^{-|t|}$, so a Cauchy law with location $m$ and scale $s>0$ has characteristic function $e^{\mathrm i mt-s|t|}$.
+Summing independent variables adds their locations and adds their scales.
+\item \badgeref{CauchyI}{Cauchy \badgetag{I}} follows from Theorem~\ref{thm:ch01-piecewise}.
+If $f(x)=s/[\pi((x-m)^2+s^2)]$, then $f(1/y)/y^2=s/[\pi((1-my)^2+s^2y^2)]$.
+Completing the square yields the new location $m/(m^2+s^2)$ and new scale $s/(m^2+s^2)$.
+\item \badgeref{InversegaussianL}{Inverse Gaussian \badgetag{L}} as originally stated permits arbitrary nonzero real coefficients.
+Even choosing two coefficients $-1$ and $-1$ produces a linear combination of positive variables that is almost surely negative, giving a counterexample. Closure under positive coefficients further requires checking a constraint between the shape and scale parameters.
+\item \badgeref{LognormalP}{Lognormal \badgetag{P}} is proved immediately by taking logarithms. The logarithms of independent lognormal variables are independent normal variables;
+the logarithm of their product is their sum, which remains normal with means and variances adding separately.
+\end{enumerate}
+This section summarizes the ten badge classes and shows how to verify the original site's annotations against proofs, parameter restrictions, or counterexamples. Complete errata and supplementary proofs appear in Appendix~\ref{app:appC_badges_errata}.
+
+\paragraph{Four arrow types and the chapter map.}
+A \emph{Special Case} fixes a parameter at a specified value to obtain an exact target law, such as \edgeref{BinomialBernoulli}{taking a single binomial trial}.
+A \emph{Transformation} applies an operation to one variable or to a collection drawn jointly under stated conditions, such as \edgeref{GammaBeta}{taking the share of two gamma variables}.
+A \emph{Limiting} relation requires specifying both a parameter sequence and a normalization, such as \edgeref{BinomialNormal}{the normal limit of a standardized binomial}.
+A \emph{Bayesian} compounding assigns a prior to a conditional model, and one must check whether the arrow ends at a joint law or a marginal law, such as \edgeref{BinomialBetabinomial}{mixing a binomial law with a beta prior}.
+Both the fourth-edition master chart and the local relationship diagrams in each chapter distinguish these operations by the four line styles below, with every arrow pointing from source to target.
+
+\begin{udrgraph}
+ \draw[udrout,udrspecial] (0,0) -- (1.1,0) node[right]{Special Case};
+ \draw[udrout,udrtrans] (4.0,0) -- (5.1,0) node[right]{Transformation};
+ \draw[udrout,udrlimit] (8.5,0) -- (9.6,0) node[right]{Limiting};
+ \draw[udrout,udrbayes] (11.7,0) -- (12.8,0) node[right]{Bayesian};
+\end{udrgraph}
+
+Collapsing nodes of the same chapter in Figure~\ref{fig:udr-master-zoned} and selecting eleven cross-chapter relations yields a tree connecting Chapters~2--13; click any chapter box to jump to that chapter.
+For example, from Chapter~\ref{ch:ch05_uniform_bounded} to Chapter~\ref{ch:ch06_exponential_phase}, the tree draws only the solid line from Figure~\ref{fig:ch01-unif-exp-excerpt}, namely the $-\alpha\log X$ transformation edge; the other, dashed line corresponds to the sample-extreme limit.
+
+\begin{udrgraph}
+ \newcommand*{\udrchapterlink}[2]{\hyperref[#1]{\shortstack{Chapter~\ref*{#1}\\[2pt]#2}}}
+ \begin{scope}[every node/.style={draw,rounded corners=1pt,align=center,font=\footnotesize,
+     minimum width=2.9cm,minimum height=1.25cm,inner sep=3pt}]
+ \node (c2)  at (3.8,1.15)  {\udrchapterlink{ch:ch02_discrete_core}{Fundamental\\[-1pt]Discrete Counting}};
+ \node (c3)  at (3.8,-0.85) {\udrchapterlink{ch:ch05_uniform_bounded}{Uniform \&\\[-1pt]Bounded Support}};
+ \node (c4)  at (3.8,-2.85) {\udrchapterlink{ch:ch06_exponential_phase}{Exponential \&\\[-1pt]Phase-Type}};
+ \node (c5)  at (7.6,-0.85) {\udrchapterlink{ch:ch07_gamma_family}{Gamma Family}};
+ \node (c6)  at (7.6,1.15)  {\udrchapterlink{ch:ch08_normal_sampling}{Normal \&\\[-1pt]Classical Sampling}};
+ \node (c7)  at (0,-2.85)   {\udrchapterlink{ch:ch10_reliability_extreme}{Reliability \&\\[-1pt]Extreme Value}};
+ \node (c8)  at (7.6,-2.85) {\udrchapterlink{ch:ch11_heavy_tail_logistic}{Heavy-Tailed \&\\[-1pt]Pareto}};
+ \node (c9)  at (11.4,3.15) {\udrchapterlink{ch:ch12_cauchy_circular}{Cauchy \&\\[-1pt]Circular}};
+ \node (c10) at (0,1.15)    {\udrchapterlink{ch:ch03_discrete_sampling_mixture}{Sampling \&\\[-1pt]Mixtures}};
+ \node (c11) at (0,3.15)    {\udrchapterlink{ch:ch04_discrete_heavy_lifetime}{Heavy-Tailed\\[-1pt]Discrete}};
+ \node (c12) at (7.6,3.15)  {\udrchapterlink{ch:ch09_noncentral_sampling}{Noncentral\\[-1pt]Sampling}};
+ \node (c13) at (11.4,1.15) {\udrchapterlink{ch:ch13_inverse_gaussian}{First-Passage \&\\[-1pt]Inverse Gaussian}};
+ \end{scope}
+ \draw[udrout,udrspecial] (c11) -- (c2);
+ \draw[udrout,udrbayes] (c2) -- (c10);
+ \draw[udrout,udrlimit] (c2) -- (c6);
+ \draw[udrout,udrspecial] (c12) -- (c6);
+ \draw[udrout,udrtrans] (c6) -- (c9);
+ \draw[udrout,udrlimit] (c13) -- (c6);
+ \draw[udrout,udrlimit] (c5) -- (c6);
+ \draw[udrout,udrtrans] (c5) -- (c3);
+ \draw[udrout,udrtrans] (c3) -- (c4);
+ \draw[udrout,udrspecial] (c7) -- (c4);
+ \draw[udrout,udrtrans] (c8) -- (c4);
+\end{udrgraph}
+
+Starting from the upper left, \edgeref{ZipfDiscreteuniform}{setting the exponent of the Zipf distribution to zero} yields the discrete uniform law of Chapter~\ref{ch:ch02_discrete_core}. From that chapter, moving left leads to the \edgeref{PoissonGammapoisson}{gamma mixture of the Poisson intensity}, and moving right leads to the \edgeref{BinomialNormal}{normal limit of binomial counts}.
+Also feeding into the normal and classical sampling zone are the \edgeref{NoncentralchisquareChisquare}{chi-square law when the noncentrality parameter is zero}, the \edgeref{InversegaussianStandardnormal}{standardized limit of the inverse Gaussian}, and the \edgeref{GammaNormal1}{standardized limit of the gamma}. Moving upward and right from that zone, the \edgeref{StandardnormalStandardcauchy}{ratio of two independent standard normal variables} produces the standard Cauchy law.
+
+Two consecutive arrows on the chapter map may still omit an intermediate step in the master chart. For instance, the \edgeref{GammaBeta}{share $X/(X+Y)$} of two independent equal-rate gamma variables follows a beta distribution, whereas the next \edgeref{StandarduniformExponentialB}{negative-logarithm transformation} starts from the standard uniform distribution.
+To bridge the two, \edgeref{BetaStandarduniform}{set both shape parameters of the beta distribution to $1$}.
+The other two arrows entering the exponential node in the diagram are the \edgeref{WeibullExponential}{exponential special case of the Weibull} and the \edgeref{ParetoExponential}{logarithmic transformation of the Pareto}.
+
+Restoring all nodes of the original chart, one can travel between any of the $76$ nodes when ignoring direction; that is, the graph is weakly connected. When respecting direction, one may follow arrows only forward; for example, the \distref{benford}{Benford distribution} node in the master chart has only incoming edges.
+
+\paragraph{From a question to a proof.}
+Suppose, for example, we wish to see how a normal sample yields a chi-square variable. Open the \distref{chi_square}{chi-square distribution} section in Chapter~\ref{ch:ch08_normal_sampling} and check its support and degrees of freedom.
+In that section's local relationship diagram, locate the arrow pointing from the \distref{normal}{normal distribution} to the chi-square distribution, then click \edgeref{NormalChisquare}{\texttt{NormalChisquare}} in the corresponding row of the direct incoming-edge table.
+The link jumps straight to the proof in the normal distribution section: given $n$ independent observations from $N(\mu,\sigma^2)$, standardizing each by the known $\mu$ and $\sigma>0$ and summing their squares gives a chi-square distribution with $n$ degrees of freedom.
+Tracing incoming edges back from the chi-square node reveals the origin of this derivation; inferring a law in the reverse direction requires a suitable converse theorem. Appendices~\ref{app:appA_summary_table}--\ref{app:appC_badges_errata} provide, in turn, a quick-reference summary of formulas and moments, a shortest-path index, and a summary of property badges with errata and supplementary proofs, while individual proofs are accessible directly via edge identifiers in the main text.
