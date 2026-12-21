@@ -6,7 +6,7 @@
 
 **Univariate Probability Distributions and Their Relationship Network**
 
-第四版 · 全矢量中英双语教材与速查手册（中文 615 页 / 英文 687 页 · 76 种分布 · 124 条有向关系 · 77 项性质徽章）
+第四版 · 全矢量中英双语教材与速查手册（中文 617 页 / 英文 689 页 · 76 种分布 · 124 条有向关系 · 77 项性质徽章）
 
 [**在线交互图谱（中文）**](https://nbt0.github.io/udr-textbook-cn-/) · [**English Atlas**](https://nbt0.github.io/udr-textbook-cn-/en/) · [**下载完整 PDF（Releases）**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**下载离线网站压缩包**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**中英术语表**](GLOSSARY.md)
 
@@ -26,7 +26,7 @@
 本书以 Lawrence M. Leemis 与 Jacquelyn T. McQueston 的一元概率分布关系图（UDR）体系为蓝本，以<strong>中心极限定理（CLT）</strong>为主线重构为由浅入深的 13 章正文与 3 份速查附录，兼作系统学习教材与日常查阅工具手册。
 
 - **完整覆盖**：76 种一元概率分布、124 条有向关系（变换、特例、极限、贝叶斯混合）与 77 项性质徽章。
-- **纯矢量 PDF**：提供中文版（615 页）与英文版（687 页）两份全矢量 PDF 及完整 XeLaTeX 源码，均不含栅格插图；第 2–13 章均以全彩矢量关系图谱开篇，图中编号可直接点击跳转至对应证明。
+- **纯矢量 PDF**：提供中文版（617 页）与英文版（689 页）两份全矢量 PDF 及完整 XeLaTeX 源码，均不含栅格插图；第 2–13 章均以全彩矢量关系图谱开篇，图中编号可直接点击跳转至对应证明。
 - **独立小节与双向推导**：每个分布独立起页，包含密度/概率质量函数图、历史溯源、公式推导、局部关系图以及可双向跳转的入边表与出边表。
 - **三类速查附录**：附录 A（76 分布核心公式与数字特征总览）、附录 B（124 条边双向索引与任意两分布最短路径）、附录 C（十类性质徽章汇总与补充证明）。
 - **中英术语对照与索引**：正文 `\newterm` 登记 118 条核心术语，与 [GLOSSARY.md](GLOSSARY.md) 一一对应，文末附可点击页码索引。
@@ -182,23 +182,22 @@ LC_ALL=C xelatex -interaction=nonstopmode -output-directory=generated main.tex
 
 产物输出至 `manuscript/generated/main.pdf`。全书含大量纯矢量 TikZ 图谱，完整三遍编译在常规笔记本 CPU 上约需 20–30 分钟。局部修改某一章时，可在 `generated/only.tex` 中写入例如 `\includeonly{chapters/ch08_normal_sampling}` 进行单章快速编译（注意 `main.tex` 中部分源码文件名保留了早期编号，实际章次以 `main.tex` 的 `\include` 顺序为准）。
 
-### 构建核验记录（中文第四版，v1.0.0）
+### 构建核验记录（中文第四版，v1.1.1）
 
+- 页数与结构：`617` 页（`5,814,009` 字节，新增 2 页中英同步《序言》），结构校验 `17/17 PASS`，术语覆盖 `118/118` 条 `\newterm`
 - 严格审计（`audit_latex.py --strict`）：`0` 错误、`0` 警告
 - 编译日志（`main.log`）：`0` 告警、`0` `Overfull \hbox`、`0` 缺失字符
 - 嵌入字体：简体 `FandolSong` / `FandolKai` / `FandolFang`、`CMUSerif` 与标准 TeX `CM` / `AMS` 数学字体（无日文字形混入）
-- 术语对齐：`GLOSSARY.md` 覆盖全部 `118 / 118` 条 `\newterm`
 - 网页导出：124 / 124 条关系边推导与 76 / 76 种分布正文非空，零原始 TeX 宏泄漏
 
-### 英文版编译与核验记录（第四版，v1.1.0）
+### 英文版编译与核验记录（第四版，v1.1.1）
 
 英文版源码位于 `manuscript-en/`，基于标准 `article` 类，仅需 `xelatex`、`biber` 与 `CMUSerif`（无需 `ctex` 或 `xeCJK`），将上述命令中的工作目录切换为 `manuscript-en` 后按相同三遍 `xelatex` / `biber` 流程即可生成 `manuscript-en/generated/main.pdf`。
 
-- 页数与结构：`687` 页（`5,187,413` 字节），结构校验 `17/17 PASS`，术语覆盖 `118/118` 条 `\newterm`
+- 页数与结构：`689` 页（`5,195,270` 字节，同步新增 2 页 `Preface`），结构校验 `17/17 PASS`，术语覆盖 `118/118` 条 `\newterm`
 - 严格审计（`audit_latex.py --strict`）：`0` 错误、`0` 警告
 - 编译日志（`main.log`）：`0` 错误、`0` 警告、`0` 缺失字符、`0` `Overfull \hbox`、`0` `Overfull \vbox`
-- 嵌入字体与导航：`64` 个嵌入子集字体（`0` 个 Fandol 字体），`68,547` 条 GoTo 跳转链接，`138` 个 PDF 书签
-- 版本差异说明：中文版第 1 章残留的 1 处“第三版”字样已在英文版中修正；`v1.1.0` 附带的中文 PDF 与 `v1.0.0` 保持字节一致，未重新编译
+- 嵌入字体与导航：纯 `CMUSerif` 与标准数学字体（`0` 个 Fandol 字体），完整 GoTo 跳转链接与目录书签
 
 ---
 
