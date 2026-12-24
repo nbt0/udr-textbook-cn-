@@ -5,7 +5,7 @@
 
 \subsection{按字母查找性质命题}
 
-十类徽章的定义见第~\ref{sec:ch01-udr-guide} 节，关系图的体系出处见 Leemis 与 McQueston 的工作\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}. 下文按字母列出第六版核实的全部 76 项有效性质徽章：UDR 原图列有 77 项，第六版从正文、锚点与图谱中彻底删去了 3 个误标（Incorrect）的 S 徽章（标准柯西、标准沃尔德、冯·米塞斯），并补入 2 个原站勘误表列为 Potential（潜在遗漏性质）的 S 徽章（均匀、逆高斯），合计 $77-3+2=76$ 项；其中 4 项 Unproven（未证性质：柯西 C、柯西 I、逆高斯 L、对数正态 P；对数正态 P 原站勘误表列为 Unproven，原站讲义首页给出利用正态线性组合的短证，完整补证见本附录）与 2 项 Potential 性质均在正文与本附录标注对应勘误类别，其完整推导由 AI 生成，仅供参考. 第六版将全部 76 项有效性质徽章的完整证明统一收归本附录第~\ref{sec:appC-badge-proofs} 节，正文各分布小节保留精炼结论与双向跳转锚点. 有向关系边方面，原图 124 条边删去 1 条参数错误边（标准均匀到逻辑斯蒂–指数）后保留 123 条有效边，其中贝塔二项到负超几何已按 Jean Peyhardi 订正参数重新推导，8 条 Unproven 关系边均标注 AI 生成推导供参考；伽马–正态分布*作为二元联合分布以扩展内容保留. 点击下方分布名可跳至正文对应结论，再由正文链接直达第~\ref{sec:appC-badge-proofs} 节的完整证明. 记 $H$ 为分布函数，$\bar H=1-H$，$n$ 为正整数.
+十类徽章的定义见第~\ref{sec:ch01-udr-guide} 节，关系图的体系出处见 Leemis 与 McQueston 的工作\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}. 下文按字母列出第六版核实的全部 76 项有效性质徽章：UDR 原图列有 77 项，第六版从正文、锚点与图谱中彻底删去了 3 个误标（Incorrect）的 S 徽章（标准柯西、标准沃尔德、冯·米塞斯），并补入 2 个 UDR 公开勘误表列为 Potential（潜在遗漏性质）的 S 徽章（均匀、逆高斯），合计 $77-3+2=76$ 项；其中 4 项 Unproven（未证性质：柯西 C、柯西 I、逆高斯 L、对数正态 P）与 2 项 Potential 性质均在正文与本附录标注对应勘误类别，其完整推导由 AI 生成，仅供参考. 第六版将全部 76 项有效性质徽章的完整证明统一收归本附录第~\ref{sec:appC-badge-proofs} 节，正文各分布小节保留精炼结论与双向跳转锚点. 有向关系边方面，原图 124 条边删去 1 条参数错误边（标准均匀到逻辑斯蒂–指数）后保留 123 条有效边，其中贝塔二项到负超几何已按 Jean Peyhardi 订正参数重新推导，8 条 Unproven 关系边均标注 AI 生成推导供参考；伽马–正态分布*作为二元联合分布以扩展内容保留. 点击下方分布名可跳至正文对应结论，再由正文链接直达第~\ref{sec:appC-badge-proofs} 节的完整证明. 记 $H$ 为分布函数，$\bar H=1-H$，$n$ 为正整数.
 
 \begin{enumerate}
 \item \badgetag{C} 卷积（8）. 独立变量相加，检验各特征函数的乘积能否写成同族的一个特征函数. 例如二项计数须有相同成功概率，伽马变量须有相同尺度. 按 UDR 的定义，独立低指数变量相加时，只有拼接后所有指数阶段的速率两两不同，和才仍属低指数族. 例如，两个速率同为 $r>0$ 的独立指数阶段之和的拉普拉斯变换为 $r^2/(s+r)^2$，在 $s=-r$ 处有二阶极点，而速率两两不同时，变换 $\prod_j r_j/(s+r_j)$ 只有一阶极点. 允许阶段速率重复的扩展族对独立卷积无条件封闭.
@@ -58,18 +58,18 @@
  =\sqrt{\frac{c\lambda}{2\pi y^3}}\,
    \exp\!\left[-\frac{c\lambda(y-c\mu)^2}{2(c\mu)^2 y}\right].
 \end{align*}
-所以 $cX\sim\mathrm{IG}(c\mu,c\lambda)$，这对应\badgeref{InversegaussianS}{逆高斯族的 S 性质}（原站勘误表列为 Potential，本附录所附推导由 AI 生成，仅供参考）. 标准沃尔德子族限定 $\mu=1$；取 $c=2$，缩放后的均值为二，改变形状也无法恢复单位均值，故原图在标准沃尔德上的误标 S 已在第六版删去.
+所以 $cX\sim\mathrm{IG}(c\mu,c\lambda)$，这对应\badgeref{InversegaussianS}{逆高斯族的 S 性质}（UDR 公开勘误表列为 Potential，本附录所附推导由 AI 生成，仅供参考）. 标准沃尔德子族限定 $\mu=1$；取 $c=2$，缩放后的均值为二，改变形状也无法恢复单位均值，故原图在标准沃尔德上的误标 S 已在第六版删去.
 
 \item \textbf{冯·米塞斯 S（第六版已删去误标徽章）.}
 在周长 $2\pi$ 的圆上取 $[0,2\pi)$ 中的代表元 $\Theta$，按 $Y=c\Theta\bmod 2\pi$ 缩放. 取 $c=1/2$，则 $\Pr(\pi\le Y<2\pi)=0$，而任何有限集中度的冯·米塞斯律在这个半圆都有正质量. 若不指定代表元，$\theta$ 与 $\theta+2\pi$ 经非整数倍缩放还可能给出不同的点. 对代表元无关的二倍角映射 $2\Theta\bmod 2\pi$，偶性检验同样表明全族不封闭；故原图在冯·米塞斯上的误标 S 已在第六版删去. 圆周旋转只平移方向参数，集中度为零时分布保持均匀.
 
 \item \textbf{均匀族的 Potential 性质 S.}
-设 $X\sim U(a,b)$，$a<b$ 且 $c>0$. 变量 $cX$ 在 $(ca,cb)$ 上的密度为 $1/[c(b-a)]$，恰为 $U(ca,cb)$. 这对应两端点可变时\badgeref{UniformS}{均匀族的 S 性质}（原站勘误表列为 Potential，本附录所附推导由 AI 生成，仅供参考）.
+设 $X\sim U(a,b)$，$a<b$ 且 $c>0$. 变量 $cX$ 在 $(ca,cb)$ 上的密度为 $1/[c(b-a)]$，恰为 $U(ca,cb)$. 这对应两端点可变时\badgeref{UniformS}{均匀族的 S 性质}（UDR 公开勘误表列为 Potential，本附录所附推导由 AI 生成，仅供参考）.
 \end{enumerate}
 
-\subsubsection{四项典型族内封闭性证明（原站 Unproven 性质，AI 生成供参考）}
+\subsubsection{四项典型族内封闭性证明（UDR Unproven 性质，AI 生成供参考）}
 
-以下四项性质在原站 UDR 勘误表中列为 Unproven（未证性质），本附录给出的完整推导均由 AI 生成，仅供参考（其中对数正态 P 原站勘误表列为 Unproven，原站讲义首页给出利用正态线性组合的短证，完整补证见本附录第~\ref{sec:appC-badge-proofs} 节）.
+以下四项性质在 UDR 公开勘误表中列为 Unproven（未证性质），本附录给出的完整推导均由 AI 生成，仅供参考.
 
 \begin{enumerate}
 \item \badgeref{CauchyC}{柯西 C}. 位置尺度柯西律的特征函数为 $\exp(imt-s|t|)$；即使一阶矩不存在，特征函数仍可相乘. 若 $X_j\sim C(m_j,s_j)$ 相互独立，则
@@ -98,7 +98,7 @@
 \end{align*}
 所有 $m_i>0$，故 $q_i$ 相同也是必要条件. 例如两个均值为一、形状分别为一和二的独立变量，取单位权重相加就会离开此族.
 
-\item \badgeref{LognormalP}{对数正态 P}（原站勘误表列为 Unproven，原站讲义首页给出利用正态线性组合的短证，完整补证见本附录\hyperref[badgeproof:LognormalP]{对应条目}）. 设各 $X_i$ 独立且 $\log X_i\sim N(m_i,s_i^2)$，$s_i>0$. 则 $\log\prod_i X_i=\sum_i\log X_i$ 为正态，均值为 $\sum_i m_i$，方差为 $\sum_i s_i^2$. 在原图的中位数、对数标准差参数 $(\alpha_i,\beta_i)=(e^{m_i},s_i)$ 下，乘积的参数是 $(\prod_i\alpha_i,\sqrt{\sum_i\beta_i^2})$.
+\item \badgeref{LognormalP}{对数正态 P}（UDR 公开勘误表列为 Unproven，以下推导由 AI 生成，仅供参考，详见本附录\hyperref[badgeproof:LognormalP]{对应条目}）. 设各 $X_i$ 独立且 $\log X_i\sim N(m_i,s_i^2)$，$s_i>0$. 则 $\log\prod_i X_i=\sum_i\log X_i$ 为正态，均值为 $\sum_i m_i$，方差为 $\sum_i s_i^2$. 在原图的中位数、对数标准差参数 $(\alpha_i,\beta_i)=(e^{m_i},s_i)$ 下，乘积的参数是 $(\prod_i\alpha_i,\sqrt{\sum_i\beta_i^2})$.
 \end{enumerate}
 
 \subsection{关系边的参数辨析与补充推导}
@@ -115,7 +115,7 @@
 \end{align*}
 最后一式也是 $P\sim\mathrm{Beta}(r,s-r)$、$K\mid P\sim\mathrm{Bin}(N,P)$ 的边缘质量. 若题目改数总抽取次数，则统计量应为 $K+r$，支撑随之平移.
 
-\item \textbf{标准均匀到逻辑斯蒂–指数（第六版已删边）.} UDR 原站勘误表指出该边存在参数标注错误（Wrong parameter values）：原图在边上写 $(\lambda,\kappa)$，在目标框内写 $(\alpha,\beta)$. 第六版已将此有向边从全书关系网络、各章入出边表、关系图谱及附录 B 中彻底删除（全书有效有向边由此从 124 条调整为 123 条）. 若需由标准均匀变量生成速率 $\alpha>0$、形状 $\beta>0$ 的逻辑斯蒂–指数随机变量，仍可直接依据逻辑斯蒂–指数分布的分位数生成性质 V：在 $y>0$ 上目标分布函数的胜算为 $(e^{\alpha y}-1)^\beta$，解得
+\item \textbf{标准均匀到逻辑斯蒂–指数（第六版已删边）.} UDR 公开勘误表指出该边存在参数标注错误（Wrong parameter values）：原图在边上写 $(\lambda,\kappa)$，在目标框内写 $(\alpha,\beta)$. 第六版已将此有向边从全书关系网络、各章入出边表、关系图谱及附录 B 中彻底删除（全书有效有向边由此从 124 条调整为 123 条）. 若需由标准均匀变量生成速率 $\alpha>0$、形状 $\beta>0$ 的逻辑斯蒂–指数随机变量，仍可直接依据逻辑斯蒂–指数分布的分位数生成性质 V：在 $y>0$ 上目标分布函数的胜算为 $(e^{\alpha y}-1)^\beta$，解得
 \begin{align*}
  Q(u)&=\alpha^{-1}\log\!\left[1+\left(\frac{u}{1-u}\right)^{1/\beta}\right],
  &0<u<1 .
@@ -125,9 +125,9 @@
 
 重绘总图还订正了四条边. 按失败数计，\edgeref{PascalNormal}{帕斯卡到正态}取 $\mu=n(1-p)/p$，\edgeref{PascalPoisson}{帕斯卡到泊松}要求 $n\to\infty$ 且 $n(1-p)/p\to\mu$. \edgeref{PowerseriesPascal}{幂级数到帕斯卡}取 $A(c)=(1-c)^{-n}$、$c=1-p$，\edgeref{NormalLognormal}{正态到对数正态}用 $Y=e^X$.
 
-\subsubsection{八条典型极限与构造关系的补充证明（原站 Unproven 边，AI 生成供参考）}
+\subsubsection{八条典型极限与构造关系的补充证明（UDR Unproven 边，AI 生成供参考）}
 
-以下八条关系在原站 UDR 勘误表中列为 Unproven（未证关系），正文与本节所附推导均由 AI 生成，仅供参考. 下文以 $\Rightarrow$ 表示依分布收敛，并区分有限参数下精确成立的构造关系与渐近极限. 记 $\chi^2_\nu(\delta)$ 为自由度 $\nu$、非中心参数 $\delta$ 的卡方分布.
+以下八条关系在 UDR 公开勘误表中列为 Unproven（未证关系），正文与本节所附推导均由 AI 生成，仅供参考. 下文以 $\Rightarrow$ 表示依分布收敛，并区分有限参数下精确成立的构造关系与渐近极限. 记 $\chi^2_\nu(\delta)$ 为自由度 $\nu$、非中心参数 $\delta$ 的卡方分布.
 
 \begin{enumerate}
 \item \edgeref{DoublynoncentralfNoncentralf}{双重非中心 $F$ 到非中心 $F$}. 设独立的 $A\sim\chi^2_p(\delta_1)$、$B\sim\chi^2_q(\delta_2)$，其中 $p,q>0$、$\delta_1,\delta_2\ge0$. 比值 $(A/p)/(B/q)$ 在分母的 $\delta_2=0$ 时恰为 $F_{p,q}(\delta_1)$. 当 $\delta_2\downarrow0$ 时，分母中泊松混合指标取零的概率 $e^{-\delta_2/2}$ 趋于一，故 $B$ 依分布收敛到中心卡方变量. 由独立性及极限分母几乎必然为正，得比值的分布也收敛到 $F_{p,q}(\delta_1)$.
@@ -252,7 +252,7 @@ $Z_k$ 可写为 $k$ 个独立单位速率指数变量之和，故 $(Z_k-k)/\sqrt
 \subsection{七十六项有效性质徽章的完整证明}
 \label{sec:appC-badge-proofs}
 
-第六版将正文第~2--13 章中全部 76 项有效性质徽章的完整证明统一迁入本节集中归档，正文各分布小节仅保留命题结论与直达本节对应锚点的双向链接. 下文按徽章字母（C、F、I、L、M、P、R、S、V、X）顺次排列，点击每条标题右侧的“返回正文”即可跳回原分布小节；其中 4 项 Unproven 与 2 项 Potential 性质均保留对应的勘误类别标注与 AI 参考推导说明，并完整保留原校注中 8 条勘误译注.
+第六版将正文第~2--13 章中全部 76 项有效性质徽章的完整证明统一迁入本节集中归档，正文各分布小节仅保留命题结论与直达本节对应锚点的双向链接. 下文按徽章字母（C、F、I、L、M、P、R、S、V、X）顺次排列，点击每条标题右侧的“返回正文”即可跳回原分布小节；其中 4 项 Unproven 与 2 项 Potential 性质均保留对应的勘误类别标注与 AI 参考推导说明.
 
 \subsubsection{徽章 \texorpdfstring{\badgetag{C}}{[C]}：卷积（8 项）}
 
@@ -270,7 +270,7 @@ $Z_k$ 可写为 $k$ 个独立单位速率指数变量之和，故 $(Z_k-k)/\sqrt
 \end{align*}
 最后一步比较 $z^k$ 的系数，支撑随试验次数一同相加.
 
-\textbf{译注}\enspace 此性质需要相互独立. 原站证明中的单项质量应含 $q^{n_j-k}$. 若改为 $q^{1-k}$，对 $n_j>1$ 一般不能归一化.
+\textbf{注}\enspace 各变量须相互独立. 第 $j$ 项中有 $k$ 次成功和 $n_j-k$ 次失败，故失败概率的因子为 $q^{n_j-k}$.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -279,7 +279,7 @@ $Z_k$ 可写为 $k$ 个独立单位速率指数变量之和，故 $(Z_k-k)/\sqrt
 设 $X_j\sim C(a_j,s_j)$，$j=1,\ldots,n$，且各变量相互独立. 则 $\sum_j X_j\sim C(\sum_j a_j,\sum_j s_j)$.
 \end{proposition*}
 \begin{proof}
-（注：本性质在原站 UDR 勘误表中列为 Unproven（未证性质），以下性质推导由 AI 生成，仅供参考.）令 $T=\sum_{j=1}^n X_j$. 独立性给出乘积，而柯西特征函数的指数恰好对两个参数都是线性的，
+（注：本性质在 UDR 公开勘误表中列为 Unproven（未证性质），以下推导由 AI 生成，仅供参考.）令 $T=\sum_{j=1}^n X_j$. 独立性给出乘积，而柯西特征函数的指数恰好对两个参数都是线性的，
 \begin{align*}
  \varphi_T(t)&=\prod_{j=1}^n\varphi_{X_j}(t)\\
  &=\prod_{j=1}^n\exp(ia_jt-s_j|t|)\\
@@ -332,7 +332,7 @@ $Z_k$ 可写为 $k$ 个独立单位速率指数变量之和，故 $(Z_k-k)/\sqrt
  &=\prod_i\prod_{j=1}^{k_i}\frac{\lambda_{ij}}{s+\lambda_{ij}}.
 \end{align*}
 拼接向量中的每个阶段恰贡献一个因子，变换唯一性给出同律.
-\textbf{译注}\quad 单块内部互异不能排除跨块重合. 例如两个同速单阶段相加产生二重极点，互异速率的和只有简单极点. 无条件封闭的是允许重复速率的串联族.
+\textbf{注}\quad 单块内部互异不能排除跨块重合. 例如两个同速单阶段相加产生二重极点，互异速率的和只有简单极点. 无条件封闭的是允许重复速率的串联族.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -435,7 +435,7 @@ $Z_k$ 可写为 $k$ 个独立单位速率指数变量之和，故 $(Z_k-k)/\sqrt
 设 $X\sim C(a,s)$，$d=a^2+s^2$. 则 $1/X\sim C(a/d,s/d)$.
 \end{proposition*}
 \begin{proof}
-（注：本性质在原站 UDR 勘误表中列为 Unproven（未证性质），以下性质推导由 AI 生成，仅供参考.）除去零概率的零点，在两个开半轴上分别换元. 对 $y\ne0$，
+（注：本性质在 UDR 公开勘误表中列为 Unproven（未证性质），以下推导由 AI 生成，仅供参考.）除去零概率的零点，在两个开半轴上分别换元. 对 $y\ne0$，
 \begin{align*}
  f_{1/X}(y)&=y^{-2}f_{a,s}(1/y)\\
  &=\frac{s}{\pi[(1-ay)^2+s^2y^2]}.
@@ -448,7 +448,7 @@ $Z_k$ 可写为 $k$ 个独立单位速率指数变量之和，故 $(Z_k-k)/\sqrt
 \end{align*}
 $d>0$，故新尺度为正，支持仍为实线.
 \end{proof}
-\noindent\textbf{译注.} 原站倒数条目给出了变换思路和结论，配方这一步同时确定了新位置与新尺度.
+\textbf{注}\enspace 配方同时确定了新的位置参数和尺度参数.
 
 \par\medskip\Needspace{5\baselineskip}
 \noindent\phantomsection\label{badgeproof:FI}\textbf{\badgetag{I}\enspace\distref{f}{$F$ 分布}}\hspace{0.8em plus 1fill}{\small\badgeref{FI}{返回正文}}\par\nobreak
@@ -496,7 +496,7 @@ $1/Z$ 仍服从标准柯西分布.
 \end{align*}
 单点的密度取值不影响分布.
 \end{proof}
-\noindent\textbf{译注.} \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/StandardcauchyI.pdf}{原站的倒数证明}须订正映射的定义域、值域及导数符号. 倒数是 $\mathbb R\setminus\{0\}$ 到自身的双射. 逆映射 $x=1/y$ 的导数为 $dx/dy=-1/y^2$，密度换元取其绝对值 $|dx/dy|=1/y^2$.
+\textbf{注}\enspace 倒数是 $\mathbb R\setminus\{0\}$ 到自身的双射. 逆映射 $x=1/y$ 的导数为 $dx/dy=-1/y^2$，密度换元取其绝对值 $|dx/dy|=1/y^2$.
 
 \subsubsection{徽章 \texorpdfstring{\badgetag{L}}{[L]}：线性组合（2 项）}
 
@@ -506,7 +506,7 @@ $1/Z$ 仍服从标准柯西分布.
 设 $X_i\sim\mathrm{IG}(\mu_i,\lambda_i)$ 相互独立，$\mu_i,\lambda_i,a_i>0$，$1\le i\le n$. 令 $m_i=a_i\mu_i,\ q_i=a_i\mu_i^2/\lambda_i,\ m=\sum_i m_i$. 和 $S=\sum_i a_iX_i$ 服从逆高斯分布，当且仅当所有 $q_i$ 等于同一个 $q$. 此时参数为 $(m,m^2/q)$.
 \end{proposition*}
 \begin{proof}
-（注：本性质在原站 UDR 勘误表中列为 Unproven（未证性质），以下性质推导由 AI 生成，仅供参考.）记 $H_V(t)=\log\mathbb E e^{tV}$. 在零的一个公共邻域内，独立性把矩母函数的乘积化为对数的和，
+（注：本性质在 UDR 公开勘误表中列为 Unproven（未证性质），以下推导由 AI 生成，仅供参考.）记 $H_V(t)=\log\mathbb E e^{tV}$. 在零的一个公共邻域内，独立性把矩母函数的乘积化为对数的和，
 \begin{align*}
  H_{a_iX_i}(t)&=H_{X_i}(a_i t)\\
  &=\frac{m_i}{q_i}\left(1-\sqrt{1-2q_it}\right),\\
@@ -522,9 +522,9 @@ $1/Z$ 仍服从标准柯西分布.
 \end{align*}
 若 $S$ 属于逆高斯族，左端必为零. 每个 $m_i$ 都严格为正，故各 $q_i$ 必须相等.
 \end{proof}
-\noindent\textbf{译注}\enspace 图中 \badgetag{L} 若理解为任意非零实权重，就连支撑也可能改变，例如 $-X_1<0$. 更一般地，只要有一个负权项，由独立性，可使其观测任意大而其余观测都落在 $(1,2)$，这样的事件有正概率，和便可能为负. 即使取 $a_1=a_2=1$，独立的 $\mathrm{IG}(1,1)$ 与 $\mathrm{IG}(1,2)$ 的 $q_i$ 也分别为 $1$ 和 $1/2$，其和仍不满足上述恒等式. 同分布独立样本则确有 $\sum_i X_i\sim\mathrm{IG}(n\mu,n^2\lambda)$.
+\noindent\textbf{注}\enspace 图中 \badgetag{L} 若理解为任意非零实权重，就连支撑也可能改变，例如 $-X_1<0$. 更一般地，只要有一个负权项，由独立性，可使其观测任意大而其余观测都落在 $(1,2)$，这样的事件有正概率，和便可能为负. 即使取 $a_1=a_2=1$，独立的 $\mathrm{IG}(1,1)$ 与 $\mathrm{IG}(1,2)$ 的 $q_i$ 也分别为 $1$ 和 $1/2$，其和仍不满足上述恒等式. 同分布独立样本则确有 $\sum_i X_i\sim\mathrm{IG}(n\mu,n^2\lambda)$.
 
-原站 InversegaussianL 讲义在加权后仍沿用 $t<\lambda_i/2$ 的界限. 例如 $X\sim\mathrm{IG}(1,1)$ 时，$t=1/3$ 满足该界限，但 $M_{2X}(1/3)=M_X(2/3)=\infty$. 对正权重 $a_i$，由单项矩母函数的有限域及独立性可得
+加权后，条件 $t<\lambda_i/2$ 一般不足以保证矩母函数有限. 例如 $X\sim\mathrm{IG}(1,1)$ 时，$t=1/3$ 满足该界限，但 $M_{2X}(1/3)=M_X(2/3)=\infty$. 对正权重 $a_i$，由单项矩母函数的有限域及独立性可得
 \begin{align*}
  M_{a_iX_i}(t)=M_{X_i}(a_it)<\infty
  &\iff t\le\frac{\lambda_i}{2a_i\mu_i^2},\\
@@ -639,7 +639,7 @@ $1/Z$ 仍服从标准柯西分布.
 设 $n\ge1$，$a>0$，$k_i>0$，且 $X_i\sim\mathrm{Par}(a,k_i)$ 相互独立. 则 $\min_i X_i\sim\mathrm{Par}(a,\sum_{i=1}^n k_i)$.
 \end{proposition*}
 \begin{proof}
-\textbf{译注}\quad 原站性质 M 的证明从零起积分 $ka^kw^{-k-1}$，该积分在零点发散. 密度在 $w<a$ 时为零，故 $x\ge a$ 时应从门槛 $a$ 起积分，得到
+\textbf{注}\enspace 密度在 $w<a$ 时为零，故 $x\ge a$ 时从门槛 $a$ 起积分，得到
 \begin{align*}
  F(x)&=\int_a^x ka^kw^{-k-1}\,dw
       =\left[-a^kw^{-k}\right]_a^x=1-(a/x)^k .
@@ -702,15 +702,15 @@ $1/Z$ 仍服从标准柯西分布.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
-\noindent\phantomsection\label{badgeproof:LognormalP}\textbf{\badgetag{P}\enspace\distref{log_normal}{对数正态分布}}（Unproven，原站首页含短证，完整补证由 AI 生成、仅供参考）\hspace{0.8em plus 1fill}{\small\badgeref{LognormalP}{返回正文}}\par\nobreak
+\noindent\phantomsection\label{badgeproof:LognormalP}\textbf{\badgetag{P}\enspace\distref{log_normal}{对数正态分布}}（Unproven，推导由 AI 生成，仅供参考）\hspace{0.8em plus 1fill}{\small\badgeref{LognormalP}{返回正文}}\par\nobreak
 \begin{proposition*}[性质 P（Unproven）：乘积闭合性]
-设 $X_i\sim\mathrm{LN}(\alpha_i,\beta_i)$ 相互独立，$i=1,\ldots,k$. 按原站的尺度记法，其乘积满足
+设 $X_i\sim\mathrm{LN}(\alpha_i,\beta_i)$ 相互独立，$i=1,\ldots,k$. 以中位数为尺度参数，其乘积满足
 \begin{align*}
  \prod_{i=1}^k X_i&\sim\mathrm{LN}\!\left(\prod_{i=1}^k\alpha_i,\sqrt{\sum_{i=1}^k\beta_i^2}\right).
 \end{align*}
 \end{proposition*}
 \begin{proof}
-（注：本性质在原站 UDR 勘误表中列为 Unproven（未证性质），原站讲义首页给出利用正态线性组合的短证，以下完整补证由 AI 生成，仅供参考.）令 $Y_i=\log X_i$，各 $Y_i$ 仍相互独立. 记 $A=\prod_i\alpha_i,\ B^2=\sum_i\beta_i^2$，取 $B>0$. 逐个变回对数坐标并将特征函数相乘，得
+（注：本性质在 UDR 公开勘误表中列为 Unproven（未证性质），以下推导由 AI 生成，仅供参考.）令 $Y_i=\log X_i$，各 $Y_i$ 仍相互独立. 记 $A=\prod_i\alpha_i,\ B^2=\sum_i\beta_i^2$，取 $B>0$. 逐个变回对数坐标并将特征函数相乘，得
 \begin{align*}
  f_{Y_i}(v)&=e^v f_{X_i}(e^v)=\beta_i^{-1}\phi((v-\log\alpha_i)/\beta_i),\\
  \varphi_{\sum_i Y_i}(u)&=\prod_i\exp(iu\log\alpha_i-u^2\beta_i^2/2)
@@ -754,7 +754,7 @@ $1/Z$ 仍服从标准柯西分布.
 \end{align*}
 若条件改为 $X\ge c$，下端改为 $\max(a,\lceil c\rceil)$. 只剩一点时是退化边界，至少保留两点才属于严格的 UDR 参数空间.
 
-\textbf{译注}\enspace 原站在条件 $X>c$ 下使用了 $\Pr(X\ge c)$ 作分母，并遗漏右端点. 特别是 $c$ 为支撑内整数且 $c<b$ 时，严格截断后计数为 $b-c$，而 $X\ge c$ 才留下 $b-c+1$ 点.
+\textbf{注}\enspace 严格截断的分母为 $\Pr(X>c)$，右端点 $b$ 仍保留. 若 $c$ 是满足 $a\le c<b$ 的整数，则 $X>c$ 留下 $b-c$ 个点，$X\ge c$ 留下 $b-c+1$ 个点.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -802,7 +802,7 @@ $k>0$ 保持正半轴. 新参数的乘积 $(\lambda/k)(k\phi)=\lambda\phi$，所
 \end{align*}
 这正是 $C(ka,ks)$ 的分布函数.
 \end{proof}
-\noindent\textbf{译注.} 原站尺度证明中由密度求分布函数的积分下限应为 $-\infty$. 从 $0$ 积到 $x$ 得到的是 $F(x)-F(0)$.
+\textbf{注}\enspace 由密度求分布函数的积分下限应为 $-\infty$. 从 $0$ 积到 $x$ 得到的是 $F(x)-F(0)$.
 
 \par\medskip\Needspace{5\baselineskip}
 \noindent\phantomsection\label{badgeproof:ErlangS}\textbf{\badgetag{S}\enspace\distref{erlang}{埃尔朗分布}}\hspace{0.8em plus 1fill}{\small\badgeref{ErlangS}{返回正文}}\par\nobreak
@@ -832,7 +832,7 @@ $k>0$ 保持正半轴. 新参数的乘积 $(\lambda/k)(k\phi)=\lambda\phi$，所
  &=\frac{\exp[-\tfrac12(|y-ha|/(hb))^{2/c}]}{hb\,2^{1+c/2}\Gamma(1+c/2)},\qquad y\in\mathbb R.
 \end{align*}
 位置和尺度同乘 $h$，形状保持不变.
-\textbf{译注}\quad 原徽记页示例的变换区间应取整条实轴.
+\textbf{注}\enspace 正倍数缩放将整条实轴映到自身.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -870,7 +870,7 @@ $k>0$ 保持正半轴. 新参数的乘积 $(\lambda/k)(k\phi)=\lambda\phi$，所
 若 $X\sim\mathrm{IG}(\mu,\lambda)$ 且 $\mu,\lambda,c>0$，则 $cX\sim\mathrm{IG}(c\mu,c\lambda)$.
 \end{proposition*}
 \begin{proof}
-（注：本性质在原站 UDR 勘误表中列为 Potential（潜在遗漏性质），以下性质推导由 AI 生成，仅供参考.）在零的邻域内，$cX$ 的对数矩母函数为
+（注：本性质在 UDR 公开勘误表中列为 Potential（潜在遗漏性质），以下推导由 AI 生成，仅供参考.）在零的邻域内，$cX$ 的对数矩母函数为
 \begin{align*}
  H_{cX}(t)&=H_X(ct)
  =\frac{c\lambda}{c\mu}\left(1-\sqrt{1-\frac{2(c\mu)^2t}{c\lambda}}\right).
@@ -891,7 +891,7 @@ $k>0$ 保持正半轴. 新参数的乘积 $(\lambda/k)(k\phi)=\lambda\phi$，所
  \lambda'&=e^{-c\mu}=(e^{-\mu})^c=\lambda^c,\\
  \kappa'&=1/(cb)=\kappa/c .
 \end{align*}
-\textbf{译注}\quad 缩放后第一个 UDR 参数是 $\lambda$ 的 $c$ 次幂，不能写成 $c\lambda$. 变换的定义域始终是整条实轴.
+\textbf{注}\quad 缩放后第一个 UDR 参数是 $\lambda$ 的 $c$ 次幂，不能写成 $c\lambda$. 变换的定义域始终是整条实轴.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -960,7 +960,7 @@ $c>0$ 时，$cX$ 的 UDR 参数为 $c^2\alpha$.
 若 $X\sim U(a,b)$，$a<b$ 且 $c>0$，则 $cX\sim U(ca,cb)$.
 \end{proposition*}
 \begin{proof}
-（注：本性质在原站 UDR 勘误表中列为 Potential（潜在遗漏性质），以下性质推导由 AI 生成，仅供参考.）对 $ca<y<cb$，有 $\Pr(cX\le y)=\Pr(X\le y/c)=(y-ca)/(cb-ca)$. 在 $y\le ca$ 和 $y\ge cb$ 时，分布函数分别为 $0$ 和 $1$，故结论成立.
+（注：本性质在 UDR 公开勘误表中列为 Potential（潜在遗漏性质），以下推导由 AI 生成，仅供参考.）对 $ca<y<cb$，有 $\Pr(cX\le y)=\Pr(X\le y/c)=(y-ca)/(cb-ca)$. 在 $y\le ca$ 和 $y\ge cb$ 时，分布函数分别为 $0$ 和 $1$，故结论成立.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -1028,7 +1028,7 @@ $DU-B$ 在 $(-B,\pi/2)$ 均匀，正切在这个区间严格递增. 对 $0<u<1$�
 \end{align*}
 两个式子生成相同的分布，都只用固定次数的初等运算与取整，无须遍历数字. 独立重复生成时，对每个数字使用独立的均匀变量.
 \end{proof}
-\noindent\textbf{译注}\quad 原站用 $\lfloor10^u\rfloor$ 兼指生成式和分位数. 在 $u=\log_{10}2=F(1)$，它返回 $2$，左分位数则返回 $1$. 这不影响图中来自均匀分布的生成边，却会影响指定分位点的查询.
+\textbf{注}\enspace 取整式 $\lfloor10^u\rfloor$ 可用于抽样，但在 $u=\log_{10}2=F(1)$ 处返回 $2$，左连续分位数 $Q(u)=\inf\{x:F(x)\ge u\}$ 则返回 $1$.
 
 \par\medskip\Needspace{5\baselineskip}
 \noindent\phantomsection\label{badgeproof:CauchyV}\textbf{\badgetag{V}\enspace\distref{cauchy}{柯西分布}}\hspace{0.8em plus 1fill}{\small\badgeref{CauchyV}{返回正文}}\par\nobreak
@@ -1059,7 +1059,7 @@ $DU-B$ 在 $(-B,\pi/2)$ 均匀，正切在这个区间严格递增. 对 $0<u<1$�
 \end{align*}
 一次缩放和取整就选中了一个等长的区间，工作量与 $d$ 无关.
 
-\textbf{译注}\enspace 原站给出的取整式可直接抽样. 对 $0<u<1$，取首个累积概率达到 $u$ 的格点. 对 $j=0,\ldots,d-1$ 有
+\textbf{注}\enspace 取整式可直接抽样. 对 $0<u<1$，取首个累积概率达到 $u$ 的格点. 对 $j=0,\ldots,d-1$ 有
 \begin{align*}
  F(a+j)\ge u &\iff \frac{j+1}{d}\ge u \iff j+1\ge du,\\
  Q(u)&=a+\min\{j:j+1\ge du,\ j=0,\ldots,d-1\}
@@ -1092,7 +1092,7 @@ $Q(U)$ 服从相应的离散威布尔律.
 \end{align*}
 把初等函数与取整各计作一次运算，步数与返回的寿命无关. 若要生成独立样本，每次使用独立的均匀变量即可.
 \end{proof}
-\noindent\textbf{译注}\quad 原站分布页称逆分布函数难以求出，性质 V 页却给出了反演. 区分阶梯函数的通常反函数和上述广义分位数，即可消除歧义. 例如 $u=p=F(0)$ 时必须返回 $0$，上取整后减一正好保留这个端点.
+\textbf{注}\enspace 阶梯分布函数虽无通常意义下的反函数，却有左连续广义逆. 例如 $u=p=F(0)$ 时必须返回 $0$，上取整后减一正好保留这个端点.
 
 \par\medskip\Needspace{5\baselineskip}
 \noindent\phantomsection\label{badgeproof:ExponentialV}\textbf{\badgetag{V}\enspace\distref{exponential}{指数分布}}\hspace{0.8em plus 1fill}{\small\badgeref{ExponentialV}{返回正文}}\par\nobreak
@@ -1126,7 +1126,7 @@ $Q(U)$ 服从相应的离散威布尔律.
  \lambda x^\kappa&=\log(1+L(u)),\\
  x&=[\lambda^{-1}\log(1+L(u))]^{1/\kappa}.
 \end{align*}
-代入均匀变量便生成所求寿命，取 $u=1/2$ 则给出中位数. \textbf{译注}\quad 原站中位数的指数或倒数须按此式取值，$\lambda$ 在括号的分母.
+代入均匀变量便生成所求寿命，取 $u=1/2$ 则给出中位数.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -1143,7 +1143,7 @@ $Q(u)=a+b\log L(u)$.
 \end{align*}
 因此 $Q(U)\overset d=a+b\log E$.
 
-\textbf{译注}\quad \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/Extremevalue.pdf#page=1}{UDR 极值单页第 1 页}在逆分布函数旁列出了对数寿命的取值条件 $-\infty<x<\infty$. 分位数函数 $Q$ 的定义域是概率区间 $0<u<1$，值域是 $\mathbb R$.
+\textbf{注}\enspace 分位数函数 $Q$ 的定义域是概率区间 $0<u<1$，值域是 $\mathbb R$.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -1160,7 +1160,7 @@ $Q(u)=a+b\log L(u)$.
 \end{align*}
 将一次均匀抽样和基本实数函数视作常数次操作，所需工作量为 $O(1)$.
 
-\textbf{译注}\enspace 用同样均匀的 $1-U$ 代替 $U$，便得到原站的抽样式 $\lfloor\log(1-U)/\log q\rfloor$. 对 $0<u<1$，左连续广义逆取首个满足 $F(k)\ge u$ 的整数 $k$. 由于 $\log q<0$，
+\textbf{注}\enspace 用同样均匀的 $1-U$ 代替 $U$，便得到取整抽样式 $\lfloor\log(1-U)/\log q\rfloor$. 对 $0<u<1$，左连续广义逆取首个满足 $F(k)\ge u$ 的整数 $k$. 由于 $\log q<0$，
 \begin{align*}
  F(k)\ge u
  &\iff 1-q^{k+1}\ge u
@@ -1170,7 +1170,7 @@ $Q(u)=a+b\log L(u)$.
  Q(u)&=\min\{k\in\mathbb N_0:F(k)\ge u\}
       =\left\lceil\frac{\log(1-u)}{\log q}\right\rceil-1.
 \end{align*}
-当 $u=F(m)=1-q^{m+1}$（$m\in\mathbb N_0$）时，对数之比恰为 $m+1$，故 $Q(u)=m$，原站抽样式取 $m+1$. 在其余 $u$ 处两式相同.
+当 $u=F(m)=1-q^{m+1}$（$m\in\mathbb N_0$）时，对数之比恰为 $m+1$，故 $Q(u)=m$，取整抽样式取 $m+1$. 在其余 $u$ 处两式相同.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -1185,7 +1185,7 @@ $Q(u)=c^{-1}\log[1+(c/\delta)L(u)]$.
           &\iff e^{cx}=1+(c/\delta)L(u)\\
           &\iff x=c^{-1}\log[1+(c/\delta)L(u)].
 \end{align*}
-这是从 $(0,1)$ 到正半轴的递增双射. \textbf{译注}\quad 均匀入边有时按 $(\kappa,\delta)$ 排列符号，参数辨认应以 $h(0+)=\lim_{x\downarrow0}f(x)/S(x)=\delta$、$(\log h)'=\log\kappa$ 为准. 用 $-\log U$ 代替 $L(U)$ 同样生成此律，但对 $U$ 单调递减.
+这是从 $(0,1)$ 到正半轴的递增双射. \textbf{注}\quad 均匀入边有时按 $(\kappa,\delta)$ 排列符号，参数辨认应以 $h(0+)=\lim_{x\downarrow0}f(x)/S(x)=\delta$、$(\log h)'=\log\kappa$ 为准. 用 $-\log U$ 代替 $L(U)$ 同样生成此律，但对 $U$ 单调递减.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -1219,7 +1219,7 @@ $Q(u)=c^{-1}\log[1+(c/\delta)L(u)]$.
  Q_n(u)&=d.
 \end{align*}
 支撑内部任一开区间皆有正概率，故该段只有一个可取的根，分段端点由连续性确定. 当 $n\le4$ 时方程次数至多四，可用根式求出这一根.
-\textbf{译注}\quad 一般五次方程没有通用根式公式，不足以证明每个 $n>4$ 的每一段都不能反演. 对任意 $n$ 用 $n$ 个均匀数排序也能精确生成 $D_n$，此法与单个分位数的根式表达是两个不同命题.
+\textbf{注}\quad 一般五次方程没有通用根式公式，不足以证明每个 $n>4$ 的每一段都不能反演. 对任意 $n$ 用 $n$ 个均匀数排序也能精确生成 $D_n$，此法与单个分位数的根式表达是两个不同命题.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -1244,7 +1244,7 @@ a\log(u/q),&0<u<q,\\
  P(Q(U)\le x)&=P(U\le F(x))\\
  &=F(x),\qquad x\in\mathbb R.
 \end{align*}
-\textbf{译注}\quad 原徽记算法说明中的生成对象应为双侧拉普拉斯变量.
+\textbf{注}\quad 该算法生成双侧拉普拉斯变量.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -1277,7 +1277,7 @@ $Q$ 严格递增，两个端点的极限分别为 $-\infty$ 与 $+\infty$，故�
  e^{\alpha x}&=1+[u/(1-u)]^{1/\beta},\\
  x&=\alpha^{-1}\log\!\left[1+[u/(1-u)]^{1/\beta}\right].
 \end{align*}
-$Q$ 把 $(0,1)$ 严格递增地映到正半轴，故 $F(Q(U))=U$. \textbf{译注}\quad 本书统一采用速率 $\alpha$ 和形状 $\beta$，中位数 $\log(2)/\alpha$ 可用来核对时间尺度 $1/\alpha$（UDR 原站另有一条由标准均匀指向本分布的关系边，因参数标注错误已按第六版勘误统一删去\cite{ch08about}）.
+$Q$ 把 $(0,1)$ 严格递增地映到正半轴，故 $F(Q(U))=U$. \textbf{注}\quad 本书统一采用速率 $\alpha$ 和形状 $\beta$，中位数 $\log(2)/\alpha$ 可用来核对时间尺度 $1/\alpha$.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -1292,7 +1292,7 @@ $Q$ 把 $(0,1)$ 严格递增地映到正半轴，故 $F(Q(U))=U$. \textbf{译注
  Q(u)&=s[u/(1-u)]^{1/k},\\
  \Pr(Q(U)\le x)&=\Pr(U\le F(x))=F(x),\qquad x>0.
 \end{align*}
-第二行的反函数把 $(0,1)$ 递增地映至 $(0,\infty)$. 换用 $1-U$ 给出\edgeref{StandarduniformLoglogistic}{标准均匀节的等价生成式}. \textbf{译注}\quad 用 UDR 记号时，根号外的尺度是 $1/\lambda$，移入 $1/k$ 次幂内则必须写成 $1/\lambda^k$.
+第二行的反函数把 $(0,1)$ 递增地映至 $(0,\infty)$. 换用 $1-U$ 给出\edgeref{StandarduniformLoglogistic}{标准均匀节的等价生成式}. \textbf{注}\quad 用 UDR 记号时，根号外的尺度是 $1/\lambda$，移入 $1/k$ 次幂内则必须写成 $1/\lambda^k$.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -1336,7 +1336,7 @@ $Q(u)=[1-(1-u)^{1/q}]^{1/p}$，$0<u<1$.
  Q(u)&=a(1-u)^{-1/k},\\
  \Pr(Q(U)\le x)&=\Pr(U\le F(x))=F(x),\qquad x\ge a .
 \end{align*}
-$Q$ 把 $(0,1)$ 递增地映到 $(a,\infty)$. 换用同样均匀的 $1-U$ 即得\edgeref{StandarduniformPareto}{标准均匀节的递减变换}. \textbf{译注}\quad 该入边原证的变换值域应为 $(a,\infty)$，因为 $0<U<1$ 且 $U^{-1/k}>1$.
+$Q$ 把 $(0,1)$ 递增地映到 $(a,\infty)$. 换用同样均匀的 $1-U$ 即得\edgeref{StandarduniformPareto}{标准均匀节的递减变换}. \textbf{注}\quad 递减变换的值域也是 $(a,\infty)$，因为 $0<U<1$ 且 $U^{-1/k}>1$.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -1351,7 +1351,7 @@ $Q(u)=Au^{1/p}$，$0<u<1$.
  x/A&=u^{1/p},\\
  Q(u)&=Au^{1/p}.
 \end{align*}
-\textbf{译注}\quad 原性质页的幂式只适用于 $0<x<A$，不可将它延伸到整个正半轴.
+\textbf{注}\quad 该幂式只适用于 $0<x<A$，不可将它延伸到整个正半轴.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -1383,7 +1383,7 @@ $Q(u)=\sqrt{\alpha L(u)}$.
 \end{align*}
 运算次数与最大编号无关，计算量为 $O(1)$.
 
-\textbf{译注}\enspace 与\badgeref{DiscreteuniformV}{一般等长分箱}一样，令 $d=n+1$. 对 $0<u<1$ 及 $j=0,\ldots,n$，
+\textbf{注}\enspace 与\badgeref{DiscreteuniformV}{一般等长分箱}一样，令 $d=n+1$. 对 $0<u<1$ 及 $j=0,\ldots,n$，
 \begin{align*}
  F(j)\ge u &\iff \frac{j+1}{d}\ge u \iff j+1\ge du,\\
  Q(u)&=\min\{j:j+1\ge du,\ j=0,\ldots,n\}
@@ -1406,7 +1406,7 @@ $Q(u)=\sqrt{\alpha L(u)}$.
 \end{align*}
 $Q_0$ 严格递增，故 $\Pr(Q_0(U)\le z)=\Pr(U\le F_0(z))=F_0(z)$.
 \end{proof}
-\noindent\textbf{译注.} \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/StandardcauchyV.pdf}{原站的反演证明}将分布函数的被积式误写为 $1/[\pi(1+w)^2]$，它在 $w=-1$ 处有不可积的二阶极点. 分母应为 $\pi(1+w^2)$，积分给出
+\textbf{注}\enspace 标准柯西密度为 $1/[\pi(1+w^2)]$，积分给出
 \begin{align*}
  F_0(x)&=\int_{-\infty}^x\frac{dw}{\pi(1+w^2)}
         =\frac12+\frac{\arctan x}{\pi}.
@@ -1423,7 +1423,7 @@ $Q_0$ 严格递增，故 $\Pr(Q_0(U)\le z)=\Pr(U\le F_0(z))=F_0(z)$.
  F(x)=u&\iff x^p=u,\\
  Q(u)&=\exp[(\log u)/p]=u^{1/p}.
 \end{align*}
-\textbf{译注}\quad 原性质页把支撑写成正半轴，超过一以后 $x^p$ 大于一，必须截为 $F(x)=1$.
+\textbf{注}\enspace 当 $x>1$ 时，$x^p>1$，此时分布函数为 $F(x)=1$.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -1473,11 +1473,11 @@ $Q_0$ 严格递增，故 $\Pr(Q_0(U)\le z)=\Pr(U\le F_0(z))=F_0(z)$.
  Q(\theta)&=a+A=b-D=m.
 \end{align*}
 
-\textbf{译注}\quad UDR 性质 V 页的生成算法在 \texttt{else} 分支中把分母误写为 $(b-a)^{1-p}$. 由上式，右段的分位数为
+\textbf{注}\enspace 右段的分位数为
 \[
  Q(u)=b-\left[\frac{(1-u)(b-a)}{(b-m)^{1-p}}\right]^{1/p},
 \]
-故分母应为 $(b-m)^{1-p}$. 例如取 $(a,b,m,p)=(0,3,1,2)$，当 $u=1/3=\theta$ 时，原算法给出 $3-\sqrt{6}$，修正后得到 $Q(1/3)=1=m$.
+故分母应为 $(b-m)^{1-p}$. 例如取 $(a,b,m,p)=(0,3,1,2)$，当 $u=1/3=\theta$ 时，得到 $Q(1/3)=1=m$.
 \end{proof}
 
 \par\medskip\Needspace{5\baselineskip}
@@ -1572,85 +1572,3 @@ $n$ 个独立同分布的标准幂变量取最大，形状由 $p$ 变为 $np$.
 \end{proof}
 
 % === UDR_V6_BADGE_PROOFS_END ===
-\subsection{第六版原站 PDF 公式勘误归口摘要}
-\label{sec:appC-pdf-errata}
-
-第六版正文第~2--13 章采用统一的标准数学表述，不再在正文中夹注原站单页 PDF 文件名或源站排版笔误；现将正文校订时自原站 Leemis 单页 PDF 迁出的主要公式、收敛域与参数勘误按章归口备查，便于溯源核对\cite{leemis-mcqueston-udr,ch08about}.
-
-\begin{enumerate}
-\item \textbf{第 2 章（基础离散分布）.}\enspace
-\texttt{Bernoulli.pdf}：左连续分位数在 $u=q$ 处应为 $F^{-1}(q)=0$（原页印为 $1$），且 $p=1/2$ 时中位数为区间 $[0,1]$、众数为 $\{0,1\}$.
-\texttt{Binomial.pdf}（\texttt{BinomialC}）：原卷积证明将二项因子误印为 $q^{1-k}$（应为 $q^{n_j-k}$，见第~\ref{sec:appC-badge-proofs} 节）.
-\texttt{Geometric.pdf}：左连续分位数应为 $F^{-1}(u)=\lceil\log(1-u)/\log q\rceil-1$（原式 $\lfloor\log(1-u)/\log q\rfloor$ 在跳跃点 $u=1-q^{m+1}$ 处偏大 $1$）.
-\texttt{Pascal.pdf}：原页将若干函数标为难解，正文改给精确有限和与正则不完全贝塔函数 $I_p(r,k+1)$ 并注明 $r=1$ 退化为几何分布；关系图均值笔误（$\mu=n(1-p)$ 与 $\mu=n/p$）见第~\ref{sec:appC-edge-analysis} 节.
-\texttt{Poisson.pdf}：原页将均值参数误称作尺度参数，正文按离散格点分布口径改为均值/速率参数.
-\texttt{Discreteuniform.pdf}：峰度误印为 $-\gamma_2=6(d^2+1)/[5(d^2-1)]$（普通峰度应为 $3-6(d^2+1)/[5(d^2-1)]$）；$M(t)$ 与 $\varphi(t)$ 漏记 $t=0$ 及 $t\in 2\pi\mathbb Z$ 处的连续补值；左连续分位数 $F^{-1}(u)=a+\lceil du\rceil-1$ 在 $u=m/d$ 处与原式相差 $1$；偶数 $d$ 时中位数为区间 $[(a+b-1)/2,(a+b+1)/2]$.
-\texttt{Rectangular.pdf}：偶 $n$ 时中位数误写为 $(n-1)/2$（实为唯一点 $n/2$，奇 $n$ 时为区间 $[(n-1)/2,(n+1)/2]$）；$\varphi(t)$ 在 $t\in 2\pi\mathbb Z$ 处恒为 $1$；左连续分位数 $F^{-1}(u)=\lceil(n+1)u\rceil-1$ 在跳跃点 $u=m/(n+1)$ 处与原式相差 $1$.
-
-\item \textbf{第 3 章（有界支撑与均匀族）.}\enspace
-\texttt{Power.pdf}：偏度符号写反为 $2(p-1)\cdots$（应为 $2(1-p)\cdots$）.
-\texttt{Triangular.pdf}：$M(t)$ 与 $\varphi(t)$ 被限为 $t>0$（实对全体 $t\in\mathbb R$ 成立，且 $M(0)=\varphi(0)=1$）.
-\texttt{Arcsin.pdf} 与 \texttt{Minimax.pdf}：原页将累积风险函数 $H(x)$ 标作难解，实有初等闭式（反正弦为 $-\log(1-\frac{2}{\pi}\arcsin\sqrt x)$，极小极大为 $-q\log(1-x^p)$）；反正弦页并漏列贝塞尔函数式 $M(t)=e^{t/2}I_0(t/2)$ 与 $\varphi(t)=e^{it/2}J_0(t/2)$.
-其余边与徽章勘误（\texttt{Noncentralbeta} 参数顺序、\texttt{Gompertz} $(\kappa,\delta)$ 互换、\texttt{Pareto} 像集 $(a,\infty)$、\texttt{TSPV} 分母 $(b-m)^{1-p}$ 等）已在正文关系证明与第~\ref{sec:appC-badge-proofs} 节订正.
-
-\item \textbf{第 4 章（指数族与位相型分布）.}\enspace
-\texttt{Exponential.pdf}：将 $M(t)$ 收敛域 $t<1/\alpha$ 误套用于 $\varphi(t)$（实对全体 $t\in\mathbb R$ 成立）.
-\texttt{Erlang.pdf}：分布函数与生存函数求和通项将哑指标误印为固定 $x^n/(\alpha^n n!)$；误标 $H(x)$ 难解（闭式为 $x/\alpha-\log\sum_{j=0}^{k-1}(x/\alpha)^j/j!$）；误将 $t<1/\alpha$ 套用于 $\varphi(t)$；将超额峰度 $6/k$ 印作四阶标准矩（普通峰度应为 $3+6/k$）.
-\texttt{Laplace.pdf}：左尾风险函数分母符号误印为 $+a_1 e^{x/a_1}$（应为 $-a_1 e^{x/a_1}$）；误标 $M(t),\varphi(t)$ 难解（闭式分别为 $[(1+at)(1-bt)]^{-1}$，$t\in(-1/a,1/b)$，及 $[(1+iat)(1-ibt)]^{-1}$）.
-\texttt{Hypoexponential.pdf}：$n=2$ 分布函数符号写反致 $F(0)=2$（应为 $1-(\alpha_1 e^{-x/\alpha_1}-\alpha_2 e^{-x/\alpha_2})/(\alpha_1-\alpha_2)$）；偏度漏乘因子 $2$（应为 $2A_3/A_2^{3/2}$）；一般情形的 $F,S,M,\varphi$ 均有有限和或乘积闭式.
-\texttt{Hyperexponential.pdf}：生存函数误写为 $\Pr(X\le x)$（应为 $\Pr(X\ge x)$）；$M(t)$ 收敛域误印为 $|t|<1/\min_j\alpha_j$（实为 $t<1/\max_j\alpha_j$，下方无界）；$\varphi(t)$、偏度与峰度均有有限和闭式.
-\texttt{Error.pdf}：笼统将 $F,S,M,\varphi$ 标作难解，未区分 $c=1$（正态）与 $c=2$（拉普拉斯）初等特例及 $M(t)$ 随 $c$ 的有限域分段.
-
-\item \textbf{第 5 章（伽马族及其变换）.}\enspace
-\texttt{Gamma.pdf}：将 $M(t)$ 收敛域 $t<1/\alpha$ 误套用于 $\varphi(t)$（实对全体 $t\in\mathbb R$ 成立），且风险函数 $h(x)$ 分母多出 $\Gamma(\beta)$ 因子；关系页 \texttt{GammaInvertedgamma} 标题与证明末段的参数次序互换已在正文统一.
-\texttt{Invertedgamma.pdf}：众数误印为 $\beta/(\alpha+1)$（在原站尺度记法下应为 $1/[\beta(\alpha+1)]$，即正文 $\mathrm{IG}(k,b)$ 下的 $b/(k+1)$）.
-\texttt{Generalizedgamma.pdf}、\texttt{Invertedbeta.pdf} 与 \texttt{Loggamma.pdf}：原页笼统标作难解或将第二类贝塔形状限为 $a,b\ge 1$，正文改给精确特殊函数表达式与 $a,b>0$ 完整参数域.
-
-\item \textbf{第 6 章（正态族与抽样分布）.}\enspace
-\texttt{Standardnormal.pdf}：分位数端点已改写为 $u\downarrow 0\to-\infty$、$u\uparrow 1\to+\infty$.
-\texttt{NormalChisquare.pdf} 与 \texttt{NormalStandardnormalB.pdf}：前者对 $V_i=Y_i^2$ 再次平方、后者将像集误印为 $y>0$（应为 $\mathbb R$）之笔误均已在正文订正.
-\texttt{Chisquare.pdf}：第 2 页将 $M(t)$ 的 $t<1/2$ 误套用于 $\varphi(t)$（实对全体 $t\in\mathbb R$ 成立）.
-\texttt{T.pdf}：第 1 页分布函数与生存函数的被积式指数误印为 $(n+t^2)^{(n-1)/2}$（应为 $(n+t^2)^{-(n+1)/2}$）.
-\texttt{Lognormal.pdf}：密度与中位数采用尺度参数 $\alpha$，而 $F,S,h,H$ 误将 $\log(x/\alpha)$ 印作 $\ln x-\alpha$，且 $H(x)$ 残留复对数项 $\ln 2+i\pi-\ln(-1+\operatorname{erf}(\cdot))$；正文已全部改写为实值标准式.
-
-\item \textbf{第 7 章（可靠性寿命与极值族）.}\enspace
-\texttt{Weibull.pdf}：第 2 页均值与方差的尺度因子误印为 $\alpha,\alpha^2$（应为 $\alpha^{1/\beta},\alpha^{2/\beta}$），并将 $M(t),\varphi(t)$ 域误写为 $t>0$.
-\texttt{Rayleigh.pdf}：第 2 页将超额峰度 $[6\pi(4-\pi)-16]/(4-\pi)^2$ 标作四阶标准矩（普通峰度应为 $(32-3\pi^2)/(4-\pi)^2$）.
-\texttt{Extremevalue.pdf}：第 1 页 $F^{-1}(u)$ 后误标 $-\infty<x<\infty$（应为 $0<u<1$），且矩与 $M(t)$ 实有 $\Gamma$、$\gamma_{\mathrm E}$ 与 $\zeta(3)$ 精确表达式.
-\texttt{Exponentialpower.pdf}：第 2 页中位数误印为 $(\lambda\ln(1-\ln(1/2)))^{-1/\kappa}$（应为 $[\lambda^{-1}\ln(1+\ln 2)]^{1/\kappa}$）.
-\texttt{IDB.pdf}：第 1 页密度指数项误印为 $e^{-1/(2\delta x^2)}$（$\gamma=0$ 时发散，应为 $e^{-\delta x^2/2}$），且 $F,S,h,H$ 实有初等闭式.
-\texttt{Logisticexponential.pdf}：第 1 页在印出 $H(x)=\ln[1+(e^{\alpha x}-1)^\beta]$ 的正上方仍矛盾地声称 $H(x)$ 难解.
-
-\item \textbf{第 8 章（重尾分布与逻辑斯蒂族）.}\enspace
-\texttt{Pareto.pdf}：$M(t)$ 收敛域误印为 $-\infty<t<\infty$（实仅对 $t\le 0$ 有限，$t>0$ 发散）；峰度分子误印为 $3k^3+k+2$（应为 $3k^2+k+2$）.
-\texttt{Logistic.pdf}：$F,S,h$ 分母混用 $e^x$ 与 $e^{\kappa x}$（应统一为 $w=(\lambda e^x)^\kappa$）；$F^{-1}(u)$ 前项误加负号为 $-\frac{1}{\kappa}\ln\frac{u}{1-u}-\ln\lambda$（应为正号）；并漏列 $M(t),\varphi(t)$、偏度与峰度闭式.
-\texttt{Generalizedpareto.pdf}：参数域 $\gamma\ge 0, k\ge -d\gamma$ 未排除退化点 $(k,\gamma)=(0,0)$，且未区分 $\gamma=0$（洛马克斯）与 $k=0,\gamma>0$（指数）初等闭式子族.
-\texttt{Lomax.pdf}：密度采用逆尺度 $\lambda$，均值却误印为 $\lambda/(k-1)$（应为 $1/[\lambda(k-1)]$），并误标 $M(t)$ 与高阶矩难解.
-\texttt{Loglogistic.pdf}：将 $t>0$ 误标为 $M(t)$ 与 $\varphi(t)$ 的收敛域（实为 $M(t)$ 仅对 $t\le 0$ 有限，$\varphi(t)$ 对全体 $t\in\mathbb R$ 收敛），且漏记矩存在条件 $\kappa>1,2$.
-
-\item \textbf{第 9 章（柯西族、对称重尾与圆周分布）.}\enspace
-\texttt{Arctangent.pdf}：将逆尺度参数 $\lambda$ 误称作正位置参数（位置参数实为 $\phi$），且未区分 $\mathbb E[X]=+\infty$ 与 $-1<p<1$ 阶分数矩有限.
-\texttt{Hyperbolicsecant.pdf}：$M(t),\varphi(t)$ 积分混用 $x,t$ 且漏写 $e^{tx}/e^{itx}$；分位数误印为 $\arcsin(\cot(\pi u))/\pi$（应为 $\frac{1}{\pi}\log\tan(\pi u/2)$）；方差印作 $1$（实属 $2Y$，UDR 标准化下 $\operatorname{Var}(Y)=1/4$）；峰度印作超额值 $2$（普通峰度应为 $5$）.
-\texttt{Vonmises.pdf}：允许带号参数 $k\in\mathbb R$ 致密度重复表示，将圆周均值方向 $\mu$ 混作线性均值/中位数，且未注明 $\kappa=0$ 退化为 $U(0,2\pi)$ 及傅里叶–贝塞尔级数表示.
-徽章页 \texttt{StandardcauchyI.pdf}、\texttt{StandardcauchyV.pdf}、\texttt{CauchyI} 与 \texttt{CauchyS} 的具体译注已完整保留于第~\ref{sec:appC-badge-proofs} 节.
-
-\item \textbf{第 10 章（离散抽样、混合与幂级数族）.}\enspace
-\texttt{Hypergeometric.pdf}：${}_2F_1$ 形式的矩母函数在部分合法参数处（如 $N=4,K=n=3$）出现负整数分母奇异，正文改给精确有限和与条件边界.
-\texttt{Negativehypergeometric.pdf} 与 \texttt{Polya.pdf}：负超几何参数界写为 $n_1\le n_2$ 而非 $0<n_1<n_3$（贝塔–二项到负超几何边已按 Jean Peyhardi 订正为 $a=n_1,b=n_3-n_1,n=n_2$）；波利亚均值原页三角函数式在若干合法参数处出现 $0/0$，正文改给普适均值式.
-\texttt{Gammapoisson.pdf}、\texttt{Betapascal.pdf}、\texttt{Powerseries.pdf} 与 \texttt{Logarithm.pdf}：伽马–泊松 $M(t)$ 漏写正端点指数衰减界；贝塔–帕斯卡漏列矩存在条件 $a>1,2,3,4$；幂级数写 $a_x>0$（排除了对数级数出边所需的 $a_0=0$）且将 $M(t)$ 标为 $t>0$；对数分布 $M(t)$ 漏写 $\theta e^t<1$ 上界且支撑须为 $x\ge 1$.
-
-\item \textbf{第 11 章（离散重尾与离散寿命分布）.}\enspace
-\texttt{Benford.pdf}（\texttt{BenfordV}）：原页以 $\lfloor 10^u\rfloor$ 兼作分位数（在 $u=\log_{10}2=F(1)$ 处给出 $2$）；正文改给左连续分位数 $F^{-1}(u)=\lceil 10^u\rceil-1$，完整译注保留于第~\ref{sec:appC-badge-proofs} 节.
-\texttt{Zeta.pdf}：首个质量函数式起点误印为 $x=0$（$0^{-a}$ 无定义，应为 $k\ge 1$）；风险函数误印为 $1/\sum_{i=x+1}^\infty i^{-a}$（漏写分子 $x^{-a}$ 且下标误从 $x+1$ 起）；$M(t),\varphi(t)$ 后误印支撑 $x=1,2,\ldots$ 而非收敛域（应为 $M(t)$ 对 $t\le 0$ 有限，$\varphi(t)$ 对 $t\in\mathbb R$ 收敛）.
-\texttt{Discreteweibull.pdf}（\texttt{DiscreteweibullV}）：分布页称 $F^{-1}$ 及高阶矩难解，性质 V 页却给出反演；正文统一给出广义左连续分位数与尾和收敛级数，并区分 $\beta=1$ 几何特例.
-
-\item \textbf{第 12 章（非中心抽样分布族）.}\enspace
-\texttt{Noncentralchisquare.pdf}：将 $2t<1$ 误套用于 $\varphi(t)$（实对全体 $t\in\mathbb R$ 成立）.
-\texttt{Noncentralt.pdf} 与 \texttt{Noncentralf.pdf}：将 $M(t)$ 与 $\varphi(t)$ 一并标作难解（非中心 $t$ 的 $M(t)$ 对 $t\ne 0$ 发散、非中心 $F$ 的 $M(t)$ 仅在 $t\le 0$ 有限，而两者 $\varphi(t)$ 均对全体 $t\in\mathbb R$ 存在）；非中心 $F$ 分布函数为泊松–贝塔混合.
-\texttt{DoublynoncentraltNoncentralt.pdf}：第 1 页令 $Y$ 为非中心卡方变量，却在分母误写 $Y/\sqrt n$（应为 $\sqrt{Y/n}$）.
-\texttt{Doublynoncentralf.pdf}：误标均值、方差、偏度与峰度难解（在 $q>2,4,6,8$ 时存在收敛的泊松混合级数）.
-
-\item \textbf{第 13 章（逆高斯族）.}\enspace
-\texttt{Inversegaussian.pdf}：误标 $F,S,h,H$ 难解（实有以标准正态分布函数 $\Phi$ 表示的精确闭式），并将 $t<\lambda/2$ 误作 $M(t)$ 与 $\varphi(t)$ 的共同收敛域（应为 $M(t)$ 在 $t\le\lambda/(2\mu^2)$ 有限、在 $t<\lambda/(2\mu^2)$ 解析，$\varphi(t)$ 对全体 $t\in\mathbb R$ 成立）；\texttt{InversegaussianL.pdf}、\texttt{InversegaussianChisquare.pdf} 与 \texttt{InversegaussianStandardnormal.pdf} 的加权收敛域、双支平方与中心化订正已见第~\ref{sec:appC-badge-proofs} 节与第~\ref{sec:appC-edge-analysis} 节.
-\texttt{Standardwald.pdf}：将 $M(t)$ 的 $t<\lambda/2$ 误套用于 $\varphi(t)$（应为 $M(t)$ 在 $t\le\lambda/2$ 有限，$\varphi(t)$ 对全体 $t\in\mathbb R$ 成立）.
-\end{enumerate}

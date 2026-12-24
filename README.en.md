@@ -6,7 +6,7 @@
 
 **一元概率分布及其关系网络教程**
 
-Sixth Edition · Full-Vector Bilingual Textbook & Reference Handbook (English 668 pp · Simplified Chinese 637 pp · 76 distribution nodes · 123 directed relationships · 76 valid property badges)
+Sixth Edition · Full-Vector Bilingual Textbook & Reference Handbook (English 663 pp · Simplified Chinese 632 pp · 76 distribution nodes · 123 directed relationships · 76 valid property badges)
 
 [**Interactive Web Atlas (English)**](https://nbt0.github.io/udr-textbook-cn-/en/) · [**中文版图谱**](https://nbt0.github.io/udr-textbook-cn-/) · [**Download Full PDF (v2.0.0)**](https://github.com/nbt0/udr-textbook-cn-/releases/tag/v2.0.0) · [**Download Offline Web Bundle (v2.0.0)**](https://github.com/nbt0/udr-textbook-cn-/releases/tag/v2.0.0) · [**Bilingual Glossary**](GLOSSARY.md)
 
@@ -26,13 +26,13 @@ Sixth Edition · Full-Vector Bilingual Textbook & Reference Handbook (English 66
 Built around Lawrence M. Leemis and Jacquelyn T. McQueston's *Univariate Distribution Relationships* (UDR) chart, this project reorganizes the system along the **Central Limit Theorem (CLT)** into 13 progressive chapters and 3 quick-reference appendices. It is designed both as a streamlined textbook focused on distribution relationships and as a day-to-day lookup handbook, strictly open-source, free, and non-commercial.
 
 - **Complete coverage & Sixth Edition errata alignment**: 76 distribution nodes (75 univariate distributions plus 1 bivariate conjugate prior `6.8*` Gamma–normal*), 123 directed relationships (transformations, special cases, limiting cases, and Bayesian mixtures), and 76 valid property badges—audited against the public UDR errata page `about.html` (deleting 1 wrong-parameter edge and 3 incorrect S badges, adding 2 Potential S badges, and explicitly tagging unproven entries).
-- **Slim five-part restructure & pure-vector PDF**: 668 pages in English and 637 pages in Simplified Chinese, with no raster figures. Chapters 2–13 each open with a full-color vector relationship map whose numbered badges jump directly to the matching proofs.
+- **Slim five-part restructure & pure-vector PDF**: 663 pages in English and 632 pages in Simplified Chinese, with no raster figures. Chapters 2–13 each open with a full-color vector relationship map whose numbered badges jump directly to the matching proofs.
 - **Relationship-first main text & Appendix C badge proofs**: Every distribution begins on a fresh page with its definition and PDF/PMF vector plot, brief historical notes, a derivation-free basic properties lookup table, and 1–2 line property-badge conclusions (with complete proofs of all 76 property badges consolidated in Appendix C via two-way links), followed on a dedicated page by the local relationship diagram, standardized five-column incoming/outgoing edge tables, and complete derivations of all 123 directed relationships.
 - **Three reference appendices**: Appendix A (formulas and moments for all 76 UDR nodes), Appendix B (two-way index of all 123 directed edges plus shortest paths between any two distributions), and Appendix C (summary of the 10 property-badge classes, complete proofs of all 76 badges, bivariate prior structure, and errata disposition).
 - **Bilingual glossary & index**: 118 core terms registered via `\newterm`, mapped 1:1 to [GLOSSARY.md](GLOSSARY.md), with a clickable page index at the end of the book.
 - **Warm Parchment & Ink bilingual interactive atlas**: Browse live on GitHub Pages in [English](https://nbt0.github.io/udr-textbook-cn-/en/) or [Simplified Chinese](https://nbt0.github.io/udr-textbook-cn-/) with light/dark themes, zero-overflow mobile responsiveness, an in-page `EN / 中文` switcher preserving the active node or edge, inline expandable Appendix C proofs for all 76 property badges, and standalone offline HTML bundles.
 
-*Release `v2.0.0` delivers the Sixth Edition bilingual slim PDFs (`UDR_Textbook_v6_EN_Final_S1.pdf`, 668 pp; `UDR_Textbook_v6_CN_Final_S1.pdf`, 637 pp), full XeLaTeX sources, and the redesigned Warm Parchment & Ink bilingual web atlas (online and offline ZIP bundles).*
+*Release `v2.0.0` delivers the Sixth Edition bilingual slim PDFs (`UDR_Textbook_v6_EN_Final_S1.pdf`, 663 pp; `UDR_Textbook_v6_CN_Final_S1.pdf`, 632 pp), full XeLaTeX sources, and the redesigned Warm Parchment & Ink bilingual web atlas (online and offline ZIP bundles).*
 
 </td>
 </tr>
@@ -186,7 +186,7 @@ The output is written to `manuscript/generated/main.pdf`. Because the book conta
 
 ### Verification Record (`v2.0.0`, Chinese Sixth Edition)
 
-- Output file & structure: `UDR_Textbook_v6_CN_Final_S1.pdf`, `637` pages (`5,693,576` B), `17/17 PASS` unit validation, `118/118` `\newterm` glossary alignment
+- Output file & structure: `UDR_Textbook_v6_CN_Final_S1.pdf`, `632` pages (`5,665,366` B), `17/17 PASS` unit validation, `118/118` `\newterm` glossary alignment
 - Strict audit (`audit_latex.py --strict`): `0` errors, `0` warnings
 - Build log (`main.log`): `0` warnings, `0` `Overfull \hbox`, `0` `Overfull \vbox`, `0` missing characters
 - Embedded fonts: Simplified `FandolSong` / `FandolKai` / `FandolFang`, `CMUSerif`, and standard TeX `CM` / `AMS` math fonts (no Japanese CJK glyph fallback)
@@ -212,7 +212,7 @@ The output is written to `manuscript-en/generated/main.pdf`, and single-chapter 
 
 ### Verification Record (`v2.0.0`, English Sixth Edition)
 
-- Output file & structure: `UDR_Textbook_v6_EN_Final_S1.pdf`, `668` pages (`4,953,148` B), `17/17 PASS` unit validation, `118/118` `\newterm` glossary alignment
+- Output file & structure: `UDR_Textbook_v6_EN_Final_S1.pdf`, `663` pages (`4,926,848` B), `17/17 PASS` unit validation, `118/118` `\newterm` glossary alignment
 - Strict audit (`audit_latex.py --strict`): `0` errors, `0` warnings
 - Build log (`main.log`): `0` errors, `0` warnings, `0` missing characters, `0` `Overfull \hbox`, `0` `Overfull \vbox`
 - Embedded fonts & navigation: `CMUSerif` and standard TeX math fonts (`0` Fandol), full GoTo links and PDF bookmarks

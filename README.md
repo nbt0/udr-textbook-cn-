@@ -6,7 +6,7 @@
 
 **Univariate Probability Distributions and Their Relationship Network**
 
-第六版 · 全矢量中英双语教材与速查手册（中文 637 页 / 英文 668 页 · 76 个分布节点 · 123 条有向关系 · 76 项有效性质徽章）
+第六版 · 全矢量中英双语教材与速查手册（中文 632 页 / 英文 663 页 · 76 个分布节点 · 123 条有向关系 · 76 项有效性质徽章）
 
 [**在线交互图谱（中文）**](https://nbt0.github.io/udr-textbook-cn-/) · [**English Atlas**](https://nbt0.github.io/udr-textbook-cn-/en/) · [**下载完整 PDF（v2.0.0）**](https://github.com/nbt0/udr-textbook-cn-/releases/tag/v2.0.0) · [**下载离线网站压缩包（v2.0.0）**](https://github.com/nbt0/udr-textbook-cn-/releases/tag/v2.0.0) · [**中英术语表**](GLOSSARY.md)
 
@@ -26,7 +26,7 @@
 本书以 Lawrence M. Leemis 与 Jacquelyn T. McQueston 的一元概率分布关系图（UDR）体系为蓝本，以<strong>中心极限定理（CLT）</strong>为主线重构为由浅入深的 13 章正文与 3 份速查附录，兼作系统学习教材与日常查阅工具手册。
 
 - **完整覆盖与第六版勘误校订**：76 个分布节点（75 种一元概率分布 + 1 个二元共轭先验节点 `6.8*` 伽马–正态分布*）、123 条有向关系（变换、特例、极限、贝叶斯混合）与 76 项有效性质徽章；对照原站公开勘误页 `about.html` 删去 1 条参数错误边与 3 项误标 S 徽章，补入 2 项 Potential S 徽章，并对未证条目作明确标注。
-- **五段式瘦身重构与纯矢量 PDF**：提供中文版（637 页）与英文版（668 页）两份全矢量 PDF 及完整 XeLaTeX 源码，均不含栅格插图；第 2–13 章均以全彩矢量关系图谱开篇，图中编号可直接点击跳转至对应证明。
+- **五段式瘦身重构与纯矢量 PDF**：提供中文版（632 页）与英文版（663 页）两份全矢量 PDF 及完整 XeLaTeX 源码，均不含栅格插图；第 2–13 章均以全彩矢量关系图谱开篇，图中编号可直接点击跳转至对应证明。
 - **聚焦关系网络，徽章证明归口附录 C**：每个分布独立起页，精简为定义与密度/概率质量函数矢量图、背景故事、免推导基本性质速查表、1–2 行性质徽章结论（全部 76 项性质徽章完整证明统一归口附录 C 并支持双向跳转），随后专页呈现局部关系枢纽图、标准化五列直接入边/出边表及 123 条有向关系完整推导。
 - **三类速查附录**：附录 A（76 个节点核心公式与数字特征总览）、附录 B（123 条有向边双向索引与任意两分布最短路径）、附录 C（十类性质徽章汇总、全部 76 项完整证明、二元先验结构与勘误归口）。
 - **中英术语对照与索引**：正文 `\newterm` 登记 118 条核心术语，与 [GLOSSARY.md](GLOSSARY.md) 一一对应，文末附可点击页码索引。
@@ -184,7 +184,7 @@ LC_ALL=C xelatex -interaction=nonstopmode -output-directory=generated main.tex
 
 ### 构建核验记录（中文第六版，v2.0.0）
 
-- 成品文件与页数：`UDR_Textbook_v6_CN_Final_S1.pdf`，`637` 页（`5,693,576` 字节），结构校验 `17/17 PASS`，术语覆盖 `118/118` 条 `\newterm`
+- 成品文件与页数：`UDR_Textbook_v6_CN_Final_S1.pdf`，`632` 页（`5,665,366` 字节），结构校验 `17/17 PASS`，术语覆盖 `118/118` 条 `\newterm`
 - 严格审计（`audit_latex.py --strict`）：`0` 错误、`0` 警告
 - 编译日志（`main.log`）：`0` 告警、`0` `Overfull \hbox`、`0` `Overfull \vbox`、`0` 缺失字符
 - 嵌入字体：简体 `FandolSong` / `FandolKai` / `FandolFang`、`CMUSerif` 与标准 TeX `CM` / `AMS` 数学字体（无日文字形混入）
@@ -194,7 +194,7 @@ LC_ALL=C xelatex -interaction=nonstopmode -output-directory=generated main.tex
 
 英文版源码位于 `manuscript-en/`，基于标准 `article` 类，仅需 `xelatex`、`biber` 与 `CMUSerif`（无需 `ctex` 或 `xeCJK`），将上述命令中的工作目录切换为 `manuscript-en` 后按相同三遍 `xelatex` / `biber` 流程即可生成 `manuscript-en/generated/main.pdf`。
 
-- 成品文件与页数：`UDR_Textbook_v6_EN_Final_S1.pdf`，`668` 页（`4,953,148` 字节），结构校验 `17/17 PASS`，术语覆盖 `118/118` 条 `\newterm`
+- 成品文件与页数：`UDR_Textbook_v6_EN_Final_S1.pdf`，`663` 页（`4,926,848` 字节），结构校验 `17/17 PASS`，术语覆盖 `118/118` 条 `\newterm`
 - 严格审计（`audit_latex.py --strict`）：`0` 错误、`0` 警告
 - 编译日志（`main.log`）：`0` 错误、`0` 警告、`0` 缺失字符、`0` `Overfull \hbox`、`0` `Overfull \vbox`
 - 嵌入字体与导航：纯 `CMUSerif` 与标准数学字体（`0` 个 Fandol 字体），完整 GoTo 跳转链接与目录书签
