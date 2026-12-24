@@ -64,7 +64,7 @@
       \draw[outbound, dashed] (gg.west) -- (ln.east)
         node[btag,pos=.5] {\edgeref{GeneralizedgammaLognormal}{5.3-2}};
       \draw[inbound, solid] (b.south) -- (ib.north)
-        node[gtag,pos=.5] {\edgeref{BetaInvertedbeta}{I1}};
+        node[gtag,pos=.5] {\edgeref{BetaInvertedbeta}{3.5-2}};
 
       \begin{scope}[font=\footnotesize]
         \draw[rounded corners=2pt,fill=black!2,draw=black!30] (-6.8,-5.8) rectangle (6.8,-4.18);
@@ -72,7 +72,7 @@
         \node[ext,rounded corners=2pt] at (-1.7,-4.62) {外章分布};
         \draw[outbound,solid] (-.05,-4.62) -- (1.6,-4.62) node[btag,pos=.45] {5.x-k};
         \node[right] at (1.65,-4.62) {本章出边};
-        \draw[inbound,solid] (3.35,-4.62) -- (5,-4.62) node[gtag,pos=.45] {I1};
+        \draw[inbound,solid] (3.35,-4.62) -- (5,-4.62) node[gtag,pos=.45] {3.5-2};
         \node[right] at (5.05,-4.62) {外章入边};
         \foreach \xx/\pattern/\words in {-6.2/solid/变换,-2.8/densely dotted/特例,
             .6/dashed/极限,4/dash dot/贝叶斯}{
@@ -82,14 +82,14 @@
       \end{scope}
     \end{tikzpicture}
   \end{adjustbox}
-  \caption{第 5 章伽马族关系图. 蓝色编号 \texttt{5.x-k} 对应第~\texttt{5.x} 节直接出边表的第~$k$ 行，灰色编号 \texttt{I1} 指向胜算变换的证明.}
+  \caption{第 5 章伽马族关系图. 蓝色编号 \texttt{5.x-k} 对应第~\texttt{5.x} 节直接出边表的第~$k$ 行，灰色编号 \texttt{3.5-2} 指向胜算变换的证明.}
   \label{fig:ch07-map}
 \end{figure}
 
 \clearpage
 \subsection{伽马分布}
 \label{dist:gamma}
-两道工序依次完成，若两道工序的等待时间相互独立且服从同一指数分布，总耗时就有一个在零附近上升、在远处衰减的密度. 将工序数推广为任意正实数 $k$，便得到\newterm{ch07gamma}{伽马分布}{gamma distribution}. 本章以形状在前，记作 $G(k,\theta)$. UDR 以尺度在前，故 $(\alpha,\beta)=(\theta,k)$；若改用速率，则 $\lambda=1/\theta$. 把小时数换成分钟数，尺度扩大 $60$ 倍.
+两道工序依次完成，若两道工序的等待时间相互独立且服从同一指数分布，总耗时就有一个在零附近上升、在远处衰减的密度. 将工序数推广为任意正实数 $k$，便得到\newterm{ch07gamma}{伽马分布}{gamma distribution}. 本章以形状在前，记作 $G(k,\theta)$，其中 $k>0$ 为形状参数、$\theta>0$ 为尺度参数（若改用速率参数，则 $\lambda=1/\theta$；以尺度在前的记号 $(\alpha,\beta)$ 对应 $(\theta,k)$）. 把小时数换成分钟数，尺度扩大 $60$ 倍.
 \begin{align*}
  f_X(x)&=\frac{x^{k-1}e^{-x/\theta}}{\theta^k\Gamma(k)},\qquad x>0,\quad k,\theta>0 .
 \end{align*}
@@ -106,205 +106,101 @@
 \caption{伽马密度，$k=2$，$\theta=1$. 总耗时的众数为 $1$.}\label{fig:ch07-gamma-pdf}
 \end{figure}
 
-Pearson 在 1895 年研究同质材料中的偏斜频数曲线，指出即使材料只有一个总体，均值两侧的偏差也可不对称. 他给出的第 III 型曲线把有限端点平移到零、取向右延伸的方向，便是这里的密度. “伽马”这个现代名称对应归一化积分中的 $\Gamma(k)$，原文以曲线类型命名\cite{ch07pearson1895}.
+Pearson 在 1895 年研究同质材料中的偏斜频数曲线，指出即使材料只有一个总体，均值两侧的偏差也可不对称. 他给出的第 III 型曲线把有限端点平移到零、取向右延伸的方向，便是这里的密度. “伽马”这个现代名称对应归一化积分中的 $\Gamma(k)$，原文以曲线类型命名\cite{ch07pearson1895}. 伽马分布具有指数衰减的右尾，广泛用于刻画服务时间、部件寿命、设备维修耗时及排队累积等待时间等非负偏斜随机量.
 
 图~\ref{fig:ch07-map} 中，伽马分布的八条出边通往七个分布\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}. 通往卡方分布的实线表示\edgeref{GammaChisquareB}{改变计量单位}，点线表示\edgeref{GammaChisquareT}{选取特定参数}. 形状为正整数时，伽马分布就是第~\ref{ch:ch06_exponential_phase} 章的\distref{erlang}{埃尔朗分布}. 对伽马变量取倒数得到\distref{inverted_gamma}{逆伽马分布}，取对数得到\distref{log_gamma}{对数伽马分布}.
 
-设两道工序的耗时 $X_1,X_2$ 相互独立，服从尺度相同的伽马分布. 从这对耗时出发，有两条路径通往\distref{inverted_beta}{逆贝塔分布}. 一条直接取比值 $X_1/X_2$. 另一条先求第一道工序占总耗时的份额 $U=X_1/(X_1+X_2)$，它服从第~\ref{ch:ch05_uniform_bounded} 章的\distref{beta}{贝塔分布}. 再沿灰色箭头把份额换成胜算，就得到同一个比值 $U/(1-U)=X_1/X_2$.
+设两道工序的耗时 $X_1,X_2$ 相互独立，服从尺度相同的伽马分布. 从这对耗时出发，有两条路径通往\distref{inverted_beta}{逆贝塔分布}：一条直接取比值 $X_1/X_2$；另一条先求第一道工序占总耗时的份额 $U=X_1/(X_1+X_2)$，它服从第~\ref{ch:ch05_uniform_bounded} 章的\distref{beta}{贝塔分布}，再沿灰色箭头作胜算变换，同样得到 $U/(1-U)=X_1/X_2$. 此外，形状参数趋于无穷时，伽马变量经标准化后趋于正态分布；\distref{generalized_gamma}{广义伽马分布}在 $p=1$ 时化为伽马分布，并可在联合极限下通往对数正态分布.
 
-图中两条虚线的起点不同. 形状参数趋于无穷时，伽马变量经标准化后趋于正态分布. \distref{generalized_gamma}{广义伽马分布}在 $p=1$ 时化为伽马分布，若同时调节形状、尺度和幂指数，则可得到对数正态极限.
+\begin{proptable}[compact]
+支撑与参数 & 支撑 $x>0$（$x\le 0$ 处分布函数为 $0$，$x<0$ 处密度为 $0$）；形状参数 $k>0$，尺度参数 $\theta>0$（速率记号下 $\lambda=1/\theta$）. \proprowsep
+分布函数 $F(x)$ & $F(x)=\Pr(X\le x)=P(k,x/\theta)=\dfrac{1}{\Gamma(k)}\displaystyle\int_0^{x/\theta} u^{k-1}e^{-u}\,du$（$x>0$），其中 $\Gamma(k)=\int_0^\infty u^{k-1}e^{-u}\,du$；一般参数下无初等闭式（当 $k$ 为正整数时可写为有限和形式 $1-e^{-x/\theta}\sum_{j=0}^{k-1}\frac{(x/\theta)^j}{j!}$）. \proprowsep
+生存函数 $S(x)$ & $S(x)=\Pr(X\ge x)=Q(k,x/\theta)=1-P(k,x/\theta)=\dfrac{1}{\Gamma(k)}\displaystyle\int_{x/\theta}^\infty u^{k-1}e^{-u}\,du$（$x>0$）. \proprowsep
+风险函数 $h(x)$ & $h(x)=\dfrac{f_X(x)}{S(x)}=\dfrac{x^{k-1}e^{-x/\theta}}{\theta^k\int_{x/\theta}^\infty u^{k-1}e^{-u}\,du}=\dfrac{x^{k-1}e^{-x/\theta}}{\theta^k\Gamma(k)Q(k,x/\theta)}$（$x>0$）；$0<k<1$ 时递减，$k=1$ 时恒为 $1/\theta$，$k>1$ 时递增并趋于 $1/\theta$. \proprowsep
+累积风险 $H(x)$ & $H(x)=-\log S(x)=-\log Q(k,x/\theta)$（$x>0$）；一般参数下无初等闭式（$k=1$ 时为 $x/\theta$）. \proprowsep
+分位数与位置 & $F^{-1}(u)=\theta P^{-1}(k,u)$（$0<u<1$，按第二变量求逆），一般参数下无初等闭式（$k=1$ 时退化为指数分布，$F^{-1}(u)=-\theta\log(1-u)$）；中位数一般参数下无初等闭式（$k=1$ 时为 $\theta\log 2$）；\newline 众数：$k>1$ 时唯一众数为 $(k-1)\theta$；$k=1$ 时密度在正半轴上严格递减，上确界为 $f_X(0^+)=1/\theta$（在正半轴上不取到），按右连续延拓 $f_X(0)=f_X(0^+)$ 在闭支撑 $[0,\infty)$ 上取边界众数 $0$；$0<k<1$ 时 $x\downarrow 0$ 密度趋于 $+\infty$（无有限内点众数）. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=(1-\theta t)^{-k}$（收敛域 $t<1/\theta$，当 $t\ge 1/\theta$ 发散）；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=(1-i\theta t)^{-k}$（对一切 $t\in\mathbb{R}$ 有效，复幂取 $t=0$ 处值为 $1$ 的连续主分支）. \proprowsep
+数字特征 & $r$ 阶原点矩 $\mathbb{E}[X^r]=\theta^r\dfrac{\Gamma(k+r)}{\Gamma(k)}$（$r>-k$）；\newline 均值 $\mathbb{E}[X]=k\theta$，方差 $\operatorname{Var}(X)=k\theta^2$；\newline 偏度 $\dfrac{2}{\sqrt{k}}$，峰度 $3+\dfrac{6}{k}$（超额峰度 $\dfrac{6}{k}$）. \\
+\end{proptable}
 
-归一化常数与上下尾概率都可以用同一被积函数表示. 记
-\begin{align*}
- \Gamma(k)&=\int_0^\infty u^{k-1}e^{-u}\,du,\qquad k>0,\\
- P(k,z)&=\frac{1}{\Gamma(k)}\int_0^z u^{k-1}e^{-u}\,du,\qquad z\ge0,\\
- Q(k,z)&=1-P(k,z).
-\end{align*}
-凡取值在正半轴上的分布，本章均将其密度和分布函数在 $x\le0$ 处定义为零（端点的密度值任取）. 记 $M(t)=E e^{tX}$，$\varphi(s)=E e^{isX}$，$s\in\mathbb R$. 偏度 $g_1$ 和峰度 $g_2$ 分别是三阶和四阶标准化中心矩，峰度含正态分布的基准值 $3$.
-超额峰度为 $g_2-3$. 先把积分变量换为没有量纲的 $u=x/\theta$：
-\begin{align*}
- E X^r
- &=\frac{1}{\theta^k\Gamma(k)}\int_0^\infty x^{k+r-1}e^{-x/\theta}\,dx\\
- &=\frac{\theta^r}{\Gamma(k)}\int_0^\infty u^{k+r-1}e^{-u}\,du\\
- &=\theta^r\frac{\Gamma(k+r)}{\Gamma(k)},\qquad r>-k .
-\end{align*}
-无穷端有指数衰减，零端要求 $k+r-1>-1$；等号处积分也发散. 取 $r=0$ 得密度归一. 若积分只到 $x>0$，则
-\begin{align*}
- F(x)&=\frac1{\Gamma(k)}\int_0^{x/\theta}u^{k-1}e^{-u}\,du=P(k,x/\theta),\\
- 1-F(x)&=Q(k,x/\theta).
-\end{align*}
-对于 $\Re z<1/\theta$，同一积分给出
-\begin{align*}
- E e^{zX}
- &=\frac{1}{\theta^k\Gamma(k)}\int_0^\infty x^{k-1}e^{-(1/\theta-z)x}\,dx\\
- &=(1-\theta z)^{-k}.
-\end{align*}
-先对实 $z$ 换元，再由两侧在该半平面的解析性推广，复幂取在 $z=0$ 连续且值为 $1$ 的分支. 在实端点 $t=1/\theta$ 处，指数衰减消失，故实矩母函数的右端点不包括在内. 将 $z$ 分别取为实数和纯虚数，再展开对数，得
-\begin{align*}
- M(t)&=(1-\theta t)^{-k},\qquad t<1/\theta,\\
- \varphi(s)&=(1-i\theta s)^{-k},\qquad s\in\mathbb R,\\
- \log M(t)&=-k\log(1-\theta t)=k\sum_{j=1}^\infty\frac{(\theta t)^j}{j},
-              \qquad |\theta t|<1,\\
- \kappa_j&=k(j-1)!\theta^j,\qquad j\ge1 .
-\end{align*}
-前两个累积量给出位置和离散程度；后两个还需用标准差消去量纲：
-\begin{align*}
- E X&=k\theta,\qquad \operatorname{Var}(X)=k\theta^2,\\
- g_1&=\kappa_3/\kappa_2^{3/2}=2/\sqrt{k},\\
- g_2&=3+\kappa_4/\kappa_2^2=3+6/k .
-\end{align*}
+\par\vspace{0.25\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.38}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:GammaC}%
+\badgetag{C}\enspace\textbf{同尺度卷积}：设 $X_1,\ldots,X_m$ 相互独立且 $X_j\sim G(k_j,\theta)$（$k_j,\theta>0$），则 $\sum_{j=1}^m X_j\sim G\!\left(\sum_{j=1}^m k_j,\,\theta\right)$（证明见\hyperref[badgeproof:GammaC]{附录~\ref*{app:appC_badges_errata}}）.\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:GammaS}%
+\badgetag{S}\enspace\textbf{正倍数缩放}：若 $X\sim G(k,\theta)$ 且 $c>0$，则 $cX\sim G(k,c\theta)$（证明见\hyperref[badgeproof:GammaS]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.4\baselineskip}
 
-这些数字特征也可以直接用原点矩 $m_j=E X^j$ 计算. 这种方法对逆伽马分布尤其有用，因为它的矩母函数对一切 $t>0$ 都发散. 展开 $(X-m_1)^j$，在相应阶矩存在时可得方差 $V$、偏度 $S=g_1$ 和普通峰度 $H=g_2$. 后两项还要求 $V>0$.
-\begin{align}
- V&=m_2-m_1^2,\nonumber\\
- S&=(m_3-3m_1m_2+2m_1^3)/V^{3/2},\nonumber\\
- H&=(m_4-4m_1m_3+6m_1^2m_2-3m_1^4)/V^2 .\label{eq:ch07-central}
-\end{align}
-
-\noindent\textbf{译注}\quad 原站将矩母函数的上界也用于特征函数. 由于 $|e^{isX}|=1$，特征函数对所有实数 $s$ 都有定义. 该页的风险率分母中多了一个 $\Gamma(k)$. 由 $h=f/(1-F)$ 可直接得到
-\begin{align*}
- h(x)&=\frac{x^{k-1}e^{-x/\theta}}
-             {\theta^k\int_{x/\theta}^\infty u^{k-1}e^{-u}\,du},\qquad x>0.
-\end{align*}
-
-\paragraph{由样本恢复形状和尺度}\leavevmode\par\nobreak
-以下各节的估计均以支持集内的独立同分布完整样本 $x_1,\ldots,x_n$ 为前提. 对任意函数 $g$，以 $\overline{g(x)}=n^{-1}\sum_i g(x_i)$ 表示样本平均，令 $v_x=\overline{x^2}-\bar x^2$. 样本方差在矩方程中用分母 $n$. 匹配前两个矩，先用方差与均值之比确定尺度：
-\begin{align*}
- \bar x&=\widetilde k\widetilde\theta,\qquad v_x=\widetilde k\widetilde\theta^2,\\
- \widetilde\theta&=v_x/\bar x,\qquad \widetilde k=\bar x^2/v_x \quad(v_x>0).
-\end{align*}
-若形状已知，只用一阶矩得 $\widetilde\theta=\bar x/k$；若尺度已知，则 $\widetilde k=\bar x/\theta$.
-
-样本对数似然及其得分方程为
-\begin{align*}
- \ell/n&=(k-1)\overline{\log x}-\bar x/\theta-k\log\theta-\log\Gamma(k),\\
- \partial_\theta\ell/n&=\bar x/\theta^2-k/\theta,\\
- \partial_k\ell/n&=\overline{\log x}-\log\theta-\psi(k).
-\end{align*}
-这里 $\psi=(\log\Gamma)'$，并记 $\psi_j=\psi^{(j)}$. 自然参数 $(k-1,-1/\theta)$ 在 $(-1,\infty)\times(-\infty,0)$ 内变化，这是满秩正则指数族，由因子分解，$(\sum\log x_i,\sum x_i)$ 充分. 在固定形状或固定尺度的子族，只保留分别与自由自然参数相乘的一项，即 $\sum x_i$ 或 $\sum\log x_i$.
-
-固定 $k$ 最大化给出 $\widehat\theta=\bar x/k$. 代回后，形状的轮廓得分除以 $n$ 为 $h(k)-D$，其中
-\begin{align*}
- h(k)&=\log k-\psi(k),& D&=\log\bar x-\overline{\log x}.
-\end{align*}
-要判定驻点，比较严格递减的函数 $u\mapsto(k+u)^{-2}$ 的级数与积分：
-\begin{align*}
- \psi_1(k)&=\sum_{j=0}^\infty(k+j)^{-2}\\
- &>\int_0^\infty(k+u)^{-2}\,du=1/k,\\
- h'(k)&=1/k-\psi_1(k)<0 .
-\end{align*}
-由 $\psi(k+1)=\psi(k)+1/k$ 可知 $h(0+)=\infty$；斯特林展开给出 $h(k)\sim 1/(2k)$（$k\to\infty$）. 非常量样本由对数的严格凹性满足 $D>0$，故轮廓得分仅在 $h(\widehat k)=D$ 处由正变负，给出唯一全局极大值. 若尺度已知，则由 $\psi(\widehat k)=\overline{\log x}-\log\theta$ 唯一确定形状. 样本全为 $x_0$ 时，双参数矩方程无正解；沿着 $\theta=x_0/k$ 有
-\begin{align*}
- f_X(x_0)&=\frac{k^k e^{-k}}{x_0\Gamma(k)}\\
- &\sim\frac{\sqrt{k}}{\sqrt{2\pi}\,x_0},\qquad k\to\infty .
-\end{align*}
-于是似然无界，有限的双参数最大似然估计不存在.
-
-独立同尺度的伽马等待时间之和仍服从伽马分布. 改变时间单位只改变尺度. 图~\ref{fig:ch07-map} 中伽马节点的两个字母分别表示\badgeref{GammaC}{\badgetag{C} 同尺度卷积}与\badgeref{GammaS}{\badgetag{S} 正倍数缩放}.
-
-\Needspace{6\baselineskip}
-\begin{proposition*}[同尺度卷积]
-\refstepcounter{udrbadge}\label{badge:GammaC}
-设 $X_j\sim G(k_j,\theta)$ 相互独立，$k_j,\theta>0$，则 $\sum_{j=1}^m X_j\sim G(\sum_jk_j,\theta)$.
-\end{proposition*}
-\begin{proof}
-令 $T=\sum_{j=1}^m X_j$. 对 $t<1/\theta$，独立性使期望分解：
-\begin{align*}
- M_T(t)&=E\prod_{j=1}^m e^{tX_j}\\
-       &=\prod_{j=1}^m M_{X_j}(t)\\
-       &=\prod_{j=1}^m(1-\theta t)^{-k_j}\\
-       &=(1-\theta t)^{-\sum_{j=1}^m k_j}.
-\end{align*}
-零点邻域内矩母函数的唯一性给出结论. 各项尺度不同时，乘积中的线性因子不同，一般不能合并.
-\end{proof}
-
-\Needspace{6\baselineskip}
-\begin{proposition*}[尺度变换]
-\refstepcounter{udrbadge}\label{badge:GammaS}
-若 $X\sim G(k,\theta)$ 且 $c>0$，则 $cX\sim G(k,c\theta)$.
-\end{proposition*}
-\begin{proof}
-在 $y>0$ 上，逆变换 $x=y/c$ 的导数为 $1/c$. 故
-\begin{align*}
- f_{cX}(y)&=f_X(y/c)/c\\
- &=\frac{(y/c)^{k-1}e^{-y/(c\theta)}}{c\theta^k\Gamma(k)}\\
- &=\frac{y^{k-1}e^{-y/(c\theta)}}{(c\theta)^k\Gamma(k)}.
-\end{align*}
-取 $c=0$ 则所有观测都变为零，所得分布是点质量.
-\end{proof}
-
-\par\medskip\Needspace{11cm}\noindent\textbf{局部关系枢纽}\par\nobreak
-\begin{udrgraph}
-  \begin{scope}[box/.style={text width=2.42cm,minimum height=.94cm,font=\footnotesize}]
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
+\begin{udrgraph}[0.32\textheight]
+  \begin{scope}[box/.style={text width=2.42cm,minimum height=.84cm,font=\footnotesize}]
     \node[udrnode,box] (gg) at (-4,0)
       {\distref{generalized_gamma}{\shortstack[c]{广义伽马\\[-1pt]$\mathrm{GG}(a,k,p)$}}};
-    \node[udrcenter,box,minimum height=1.8cm] (g) at (0,0)
+    \node[udrcenter,box,minimum height=1.65cm] (g) at (0,0)
       {\distref{gamma}{\shortstack[c]{伽马\\[-1pt]$G(k,\theta)$}}};
-    \node[udrnode,box] (b) at (5.4,4.2)
+    \node[udrnode,box] (b) at (5.4,3.36)
       {\distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}}};
-    \node[udrnode,box] (chi) at (5.4,2.8)
+    \node[udrnode,box] (chi) at (5.4,2.24)
       {\distref{chi_square}{\shortstack[c]{卡方\\[-1pt]$\chi^2_\nu$}}};
-    \node[udrnode,box] (er) at (5.4,1.4)
+    \node[udrnode,box] (er) at (5.4,1.12)
       {\distref{erlang}{\shortstack[c]{埃尔朗\\[-1pt]$\mathrm{Erlang}(\theta,m)$}}};
     \node[udrnode,box] (ib) at (5.4,0)
       {\distref{inverted_beta}{\shortstack[c]{逆贝塔\\[-1pt]$\mathrm{BP}(a,b)$}}};
-    \node[udrnode,box] (ig) at (5.4,-1.4)
+    \node[udrnode,box] (ig) at (5.4,-1.12)
       {\distref{inverted_gamma}{\shortstack[c]{逆伽马\\[-1pt]$\mathrm{IG}(k,b)$}}};
-    \node[udrnode,box] (lg) at (5.4,-2.8)
+    \node[udrnode,box] (lg) at (5.4,-2.24)
       {\distref{log_gamma}{\shortstack[c]{对数伽马\\[-1pt]$\mathrm{LG}(m,k)$}}};
-    \node[udrnode,box] (n) at (5.4,-4.2)
+    \node[udrnode,box] (n) at (5.4,-3.36)
       {\distref{normal}{\shortstack[c]{正态\\[-1pt]$N(0,1)$}}};
     \draw[udrin,densely dotted] (gg.east) -- (g.west);
-    \draw[udrout,solid] ([yshift=.74cm]g.east) -- (b.west);
-    \draw[udrout,solid] ([yshift=.55cm]g.east) -- ([yshift=0.22cm]chi.west);
-    \draw[udrout,densely dotted] ([yshift=.36cm]g.east) -- ([yshift=-0.22cm]chi.west);
-    \draw[udrout,densely dotted] ([yshift=.18cm]g.east) -- (er.west);
+    \draw[udrout,solid] ([yshift=.66cm]g.east) -- (b.west);
+    \draw[udrout,solid] ([yshift=.49cm]g.east) -- ([yshift=0.18cm]chi.west);
+    \draw[udrout,densely dotted] ([yshift=.32cm]g.east) -- ([yshift=-0.18cm]chi.west);
+    \draw[udrout,densely dotted] ([yshift=.16cm]g.east) -- (er.west);
     \draw[udrout,solid] (g.east) -- (ib.west);
-    \draw[udrout,solid] ([yshift=-.24cm]g.east) -- (ig.west);
-    \draw[udrout,solid] ([yshift=-.48cm]g.east) -- (lg.west);
-    \draw[udrout,dashed] ([yshift=-.72cm]g.east) -- (n.west);
+    \draw[udrout,solid] ([yshift=-.22cm]g.east) -- (ig.west);
+    \draw[udrout,solid] ([yshift=-.44cm]g.east) -- (lg.west);
+    \draw[udrout,dashed] ([yshift=-.66cm]g.east) -- (n.west);
   \end{scope}
 \end{udrgraph}
 
-\par\smallskip\Needspace{6\baselineskip}
+\par\smallskip\Needspace{5\baselineskip}
 \noindent\textbf{直接入边}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
-\toprule 序号 & 来源 & 证明 & 类型 & 条件与结论 \\ \midrule
-1 & \distref{generalized_gamma}{\shortstack[c]{广义伽马\\[-1pt]$\mathrm{GG}(a,k,p)$}}
-  & \edgeref{GeneralizedgammaGamma}{5.3-1} & 特例 & 取 $p=1$，$\mathrm{GG}(a,k,1)=G(k,a)$. \\
+\toprule
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{generalized_gamma}{\shortstack[c]{广义伽马\\[-1pt]$\mathrm{GG}(a,k,p)$}} & \edgeref{GeneralizedgammaGamma}{5.3-1} & 特例 & 取 $p=1$，$\mathrm{GG}(a,k,1)=G(k,a)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
-\par\smallskip\Needspace{6\baselineskip}
+\par\smallskip\Needspace{5\baselineskip}
 \noindent\textbf{直接出边}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
-\toprule 序号 & 目标 & 证明 & 类型 & 条件与结论 \\ \midrule
-1 & \distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}}
-  & \edgeref{GammaBeta}{5.1-1} & 变换 & $X_1\sim G(a,\theta)$、$X_2\sim G(b,\theta)$ 独立，$X_1/(X_1+X_2)\sim\mathrm{Beta}(a,b)$. \\
-2 & \distref{chi_square}{\shortstack[c]{卡方\\[-1pt]$\chi^2_\nu$}}
-  & \edgeref{GammaChisquareB}{5.1-2} & 变换 & $X\sim G(k,\theta)$，则 $2X/\theta\sim\chi^2_{2k}$. \\
-3 & \distref{chi_square}{\shortstack[c]{卡方\\[-1pt]$\chi^2_\nu$}}
-  & \edgeref{GammaChisquareT}{5.1-3} & 特例 & 取 $\theta=2$、$k=\nu/2$，$\nu>0$，则 $X\sim\chi^2_\nu$. \\
-4 & \distref{erlang}{\shortstack[c]{埃尔朗\\[-1pt]$\mathrm{Erlang}(\theta,m)$}}
-  & \edgeref{GammaErlang}{5.1-4} & 特例 & $k=m$ 为正整数，$G(m,\theta)$ 是尺度为 $\theta$ 的 $m$ 阶埃尔朗分布. \\
-5 & \distref{inverted_beta}{\shortstack[c]{逆贝塔\\[-1pt]$\mathrm{BP}(a,b)$}}
-  & \edgeref{GammaInvertedbeta}{5.1-5} & 变换 & $X_1\sim G(a,\theta)$、$X_2\sim G(b,\theta)$ 独立，$X_1/X_2\sim\mathrm{BP}(a,b)$. \\
-6 & \distref{inverted_gamma}{\shortstack[c]{逆伽马\\[-1pt]$\mathrm{IG}(k,b)$}}
-  & \edgeref{GammaInvertedgamma}{5.1-6} & 变换 & $X\sim G(k,\theta)$，则 $1/X\sim\mathrm{IG}(k,1/\theta)$. \\
-7 & \distref{log_gamma}{\shortstack[c]{对数伽马\\[-1pt]$\mathrm{LG}(m,k)$}}
-  & \edgeref{GammaLoggamma}{5.1-7} & 变换 & $X\sim G(k,\theta)$，则 $\log X\sim\mathrm{LG}(\log\theta,k)$. \\
-8 & \distref{normal}{\shortstack[c]{正态\\[-1pt]$N(0,1)$}}
-  & \edgeref{GammaNormal1}{5.1-8} & 极限 & $X_k\sim G(k,\theta_k)$，$\theta_k>0$，$k\to\infty$ 时，$(X_k-k\theta_k)/(\theta_k\sqrt{k})\Rightarrow N(0,1)$. \\
+\toprule
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{GammaBeta}{5.1-1} & 变换 & $X_1\sim G(a,\theta)$、$X_2\sim G(b,\theta)$ 独立，$X_1/(X_1+X_2)\sim\mathrm{Beta}(a,b)$. \\\addlinespace[2.5pt]
+2 & \distref{chi_square}{\shortstack[c]{卡方\\[-1pt]$\chi^2_\nu$}} & \edgeref{GammaChisquareB}{5.1-2} & 变换 & $X\sim G(k,\theta)$，则 $2X/\theta\sim\chi^2_{2k}$. \\\addlinespace[2.5pt]
+3 & \distref{chi_square}{\shortstack[c]{卡方\\[-1pt]$\chi^2_\nu$}} & \edgeref{GammaChisquareT}{5.1-3} & 特例 & 取 $\theta=2$、$k=\nu/2$，$\nu>0$，则 $X\sim\chi^2_\nu$. \\\addlinespace[2.5pt]
+4 & \distref{erlang}{\shortstack[c]{埃尔朗\\[-1pt]$\mathrm{Erlang}(\theta,m)$}} & \edgeref{GammaErlang}{5.1-4} & 特例 & $k=m$ 为正整数，$G(m,\theta)$ 是尺度为 $\theta$ 的 $m$ 阶埃尔朗分布. \\\addlinespace[2.5pt]
+5 & \distref{inverted_beta}{\shortstack[c]{逆贝塔\\[-1pt]$\mathrm{BP}(a,b)$}} & \edgeref{GammaInvertedbeta}{5.1-5} & 变换 & $X_1\sim G(a,\theta)$、$X_2\sim G(b,\theta)$ 独立，$X_1/X_2\sim\mathrm{BP}(a,b)$. \\\addlinespace[2.5pt]
+6 & \distref{inverted_gamma}{\shortstack[c]{逆伽马\\[-1pt]$\mathrm{IG}(k,b)$}} & \edgeref{GammaInvertedgamma}{5.1-6} & 变换 & $X\sim G(k,\theta)$，则 $1/X\sim\mathrm{IG}(k,1/\theta)$. \\\addlinespace[2.5pt]
+7 & \distref{log_gamma}{\shortstack[c]{对数伽马\\[-1pt]$\mathrm{LG}(m,k)$}} & \edgeref{GammaLoggamma}{5.1-7} & 变换 & $X\sim G(k,\theta)$，则 $\log X\sim\mathrm{LG}(\log\theta,k)$. \\\addlinespace[2.5pt]
+8 & \distref{normal}{\shortstack[c]{正态\\[-1pt]$N(0,1)$}} & \edgeref{GammaNormal1}{5.1-8} & 极限 & $X_k\sim G(k,\theta_k)$，$\theta_k>0$，$k\to\infty$ 时，$(X_k-k\theta_k)/(\theta_k\sqrt{k})\Rightarrow N(0,1)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[出边 1：总量与份额]
+\Needspace{10\baselineskip}
+\begin{edgeprop*}[5.1-1 伽马分布 $G(k,\theta)\to$ 贝塔分布 $\mathrm{Beta}(a,b)$]
 \refstepcounter{udredge}\label{edge:GammaBeta}
 设 $X_1\sim G(a,\theta)$、$X_2\sim G(b,\theta)$ 独立，$a,b,\theta>0$. 则 $U=X_1/(X_1+X_2)\sim\mathrm{Beta}(a,b)$，且 $U$ 与 $S=X_1+X_2$ 独立.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 从 $(x_1,x_2)$ 换到份额 $u$ 与总量 $s$，正象限恰好映成 $0<u<1$、$s>0$. 在这个直积区域上，
 \begin{align*}
@@ -319,11 +215,10 @@ Pearson 在 1895 年研究同质材料中的偏斜频数曲线，指出即使材
 后一个因子积分为 $1$，于是前一个因子归一化，这同时给出贝塔积分和所称独立性. 两个尺度相等使指数项只依赖总量 $s$.
 \end{proof}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[出边 2：换单位得到卡方]
+\begin{edgeprop*}[5.1-2 伽马分布 $G(k,\theta)\to$ 卡方分布 $\chi^2_\nu$]
 \refstepcounter{udredge}\label{edge:GammaChisquareB}
 若 $X\sim G(k,\theta)$，则 $2X/\theta\sim\chi^2_{2k}$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 对 $y>0$，逆变换为 $x=\theta y/2$，其导数为 $\theta/2$. 于是
 \begin{align*}
@@ -334,11 +229,10 @@ Pearson 在 1895 年研究同质材料中的偏斜频数曲线，指出即使材
 实数自由度 $\nu>0$ 按此密度定义，独立标准正态的平方和表示要求自由度为正整数.
 \end{proof}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[出边 3：卡方作为参数特例]
+\begin{edgeprop*}[5.1-3 伽马分布 $G(k,\theta)\to$ 卡方分布 $\chi^2_\nu$]
 \refstepcounter{udredge}\label{edge:GammaChisquareT}
 固定 $\theta=2$ 并取 $k=\nu/2$，$\nu>0$，则 $X$ 本身服从 $\chi^2_\nu$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 在同一正半轴上，先将尺度固定为 $2$，再以自由度表示形状：
 \begin{align*}
@@ -348,11 +242,10 @@ Pearson 在 1895 年研究同质材料中的偏斜频数曲线，指出即使材
 这一次观测值保持原单位，限制的是参数空间.
 \end{proof}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[出边 4：整数形状与等待阶段]
+\begin{edgeprop*}[5.1-4 伽马分布 $G(k,\theta)\to$ 埃尔朗分布 $\mathrm{Erlang}(\theta,m)$]
 \refstepcounter{udredge}\label{edge:GammaErlang}
 当 $k=m$ 为正整数时，$G(m,\theta)$ 是 $m$ 阶、每阶速率为 $1/\theta$ 的埃尔朗分布.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 由 $\Gamma(m)=(m-1)!$，令 $\lambda=1/\theta$，便有
 \begin{align*}
@@ -362,11 +255,10 @@ Pearson 在 1895 年研究同质材料中的偏斜频数曲线，指出即使材
 取 $m=1$ 得速率为 $\lambda$ 的指数密度. 由\badgeref{GammaC}{卷积性质}，$m$ 个独立同速率指数阶段的总等待时间正有此密度.
 \end{proof}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[出边 5：两个伽马量的比]
+\begin{edgeprop*}[5.1-5 伽马分布 $G(k,\theta)\to$ 逆贝塔分布 $\mathrm{BP}(a,b)$]
 \refstepcounter{udredge}\label{edge:GammaInvertedbeta}
 设 $X_1\sim G(a,\theta)$ 与 $X_2\sim G(b,\theta)$ 独立，则 $R=X_1/X_2$ 服从形状次序为 $(a,b)$、尺度为 $1$ 的逆贝塔分布.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 由\edgeref{GammaBeta}{份额分解}，$U=X_1/(X_1+X_2)$ 服从贝塔分布. 份额的胜算 $R=U/(1-U)$ 取遍正半轴. 逆变换及密度依次为
 \begin{align*}
@@ -378,11 +270,10 @@ Pearson 在 1895 年研究同质材料中的偏斜频数曲线，指出即使材
 图上使用的单位尺度是共同尺度的一种取法. 若两尺度分别为 $\theta_1,\theta_2$，先将原比值乘以 $\theta_2/\theta_1$ 才具有上述单位尺度.
 \end{proof}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[出边 6：倒数与参数次序]
+\begin{edgeprop*}[5.1-6 伽马分布 $G(k,\theta)\to$ 逆伽马分布 $\mathrm{IG}(k,b)$]
 \refstepcounter{udredge}\label{edge:GammaInvertedgamma}
-若 $X\sim G(k,\theta)$，则 $Y=1/X$ 的标准逆伽马形状为 $k$、尺度为 $1/\theta$，在 UDR 逆伽马页记作 $(k,\theta)$.
-\end{proposition*}
+若 $X\sim G(k,\theta)$，则 $Y=1/X\sim\mathrm{IG}(k,1/\theta)$（形状参数为 $k$、尺度参数为 $1/\theta$）.
+\end{edgeprop*}
 \begin{proof}
 逆变换 $x=1/y$ 在正半轴上递减，绝对雅可比为 $y^{-2}$. 代入得
 \begin{align*}
@@ -392,13 +283,11 @@ Pearson 在 1895 年研究同质材料中的偏斜频数曲线，指出即使材
 \end{align*}
 比较指数项即可读出标准尺度.
 \end{proof}
-\noindent\textbf{译注}\quad 原站关系页的标题沿用伽马分布的参数次序，直到证明末尾才交换符号. UDR 伽马 $(\alpha,\beta)$ 的倒数应写成 UDR 逆伽马 $(\beta,\alpha)$.
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[出边 7：将乘法尺度变为位置]
+\begin{edgeprop*}[5.1-7 伽马分布 $G(k,\theta)\to$ 对数伽马分布 $\mathrm{LG}(m,k)$]
 \refstepcounter{udredge}\label{edge:GammaLoggamma}
 若 $X\sim G(k,\theta)$，则 $Y=\log X$ 是位置 $\log\theta$、形状 $k$ 的对数伽马量.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 正半轴经自然对数映为整条实轴. 对任意 $y\in\mathbb R$，逆变换 $x=e^y$ 的导数为 $e^y$，故
 \begin{align*}
@@ -409,14 +298,13 @@ Pearson 在 1895 年研究同质材料中的偏斜频数曲线，指出即使材
 写 $X=\theta Z$，$Z\sim G(k,1)$，即见 $Y=\log\theta+\log Z$.
 \end{proof}
 
-\Needspace{9\baselineskip}
-\begin{proposition*}[出边 8：大形状的正态近似]
+\begin{edgeprop*}[5.1-8 伽马分布 $G(k,\theta)\to$ 正态分布 $N(0,1)$]
 \refstepcounter{udredge}\label{edge:GammaNormal1}
 令 $k\to\infty$，并允许尺度 $\theta_k>0$ 随 $k$ 变化. 若 $X_k\sim G(k,\theta_k)$，则
 \begin{align*}
  Z_k=\frac{X_k-k\theta_k}{\theta_k\sqrt{k}}\ \xrightarrow{d}\ N(0,1).
 \end{align*}
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 变换后的取值为 $z>-\sqrt{k}$. 对每个固定实数 $t$，充分大的 $k$ 满足 $t<\sqrt{k}$，于是
 \begin{align*}
@@ -427,12 +315,12 @@ Pearson 在 1895 年研究同质材料中的偏斜频数曲线，指出即使材
 \end{align*}
 矩母函数在零点邻域收敛到标准正态的矩母函数，故依分布收敛\cite{curtiss-1942}. 各 $X_k$ 之间无须独立.
 \end{proof}
-\noindent\textbf{译注}\quad 原图的 $N(k\theta,k\theta^2)$ 是在原单位下随 $k$ 改变的近似分布. 固定 $\theta>0$ 时，$X_k/(k\theta)$ 的方差为 $1/k$、均值为 $1$，原变量将依概率趋于无穷，有固定极限律的是上式的标准化量.
+\noindent\textbf{注}\quad 若不作标准化，常将大形状伽马分布近似写作 $N(k\theta,k\theta^2)$，但这只是在原单位下随 $k$ 改变的近似分布；固定 $\theta>0$ 时 $X_k$ 依概率趋于无穷，具有固定极限律的是上述标准化量 $Z_k$.
 
 \clearpage
 \subsection{逆伽马分布}
 \label{dist:inverted_gamma}
-一个伽马量偶尔很接近零，它的倒数就可能极大. 因此\newterm{ch07invgamma}{逆伽马分布}{inverse gamma distribution}的正阶矩只存在到有限阶数. 用 $Y=b/Z$（$Z\sim G(k,1)$）定义 $\mathrm{IG}(k,b)$，其中 $b$ 是尺度参数；给定 $Z$ 后，$b$ 扩大几倍，$Y$ 就扩大几倍. UDR 的 $(\alpha,\beta)$ 对应标准形状 $k=\alpha$、尺度 $b=1/\beta$. 倒数 $1/Y$ 服从 $G(k,1/b)$，而 $Y$ 的密度为
+一个伽马量偶尔很接近零，它的倒数就可能极大. 因此\newterm{ch07invgamma}{逆伽马分布}{inverse gamma distribution}具有重右尾，正阶矩只存在到有限阶数. 用 $Y=b/Z$（$Z\sim G(k,1)$）定义 $\mathrm{IG}(k,b)$，其中 $k>0$ 为形状参数、$b>0$ 为尺度参数（倒数 $1/Y\sim G(k,1/b)$；在以另一尺度约定记作 $(\alpha,\beta)$ 的文献中对应 $k=\alpha$、$b=1/\beta$）. 密度函数为
 \begin{align*}
  f_Y(y)&=\frac{b^k}{\Gamma(k)}y^{-k-1}e^{-b/y},
              \qquad y>0,\quad k,b>0 .
@@ -450,96 +338,21 @@ Pearson 在 1895 年研究同质材料中的偏斜频数曲线，指出即使材
 \caption{逆伽马密度，$k=b=1$. 众数为 $1/2$，右尾按 $y^{-2}$ 衰减.}\label{fig:ch07-ig-pdf}
 \end{figure}
 
-Pearson 在 1901 年补充偏斜曲线分类，第 V 型在端点平移和尺度选择后给出这里的密度. 分类所要解决的是哪些曲线能表示不同偏度、峰度的频数资料. “逆伽马”则按构造命名，指出在正半轴上取倒数，不能据曲线分类的年代断定这个名称也起于同年\cite{ch07pearson1901}.
+Pearson 在 1901 年补充偏斜曲线分类，第 V 型在端点平移和尺度选择后给出这里的密度，用来刻画具有不同偏度与峰度的实证频数资料；“逆伽马”则按取倒数的构造命名\cite{ch07pearson1901}. 在现代统计中，逆伽马分布常作为正态总体方差 $\sigma^2$ 的共轭先验分布，也用于刻画受极小分母影响而呈现幂律重尾的正值观测量.
 
-令 $u=b/y$，当 $y$ 从零增至无穷时，$u$ 从无穷降至零. 因此归一化用完整伽马积分，分布函数则用上尾积分：
-\begin{align*}
- f_Y(y)\,dy&=-u^{k-1}e^{-u}\,du/\Gamma(k),\\
- \int_0^\infty f_Y(y)\,dy&=\Gamma(k)/\Gamma(k)=1,\\
- F(y)&=\Pr(Z\ge b/y)=Q(k,b/y),\qquad y>0 .
-\end{align*}
-同一换元把 $Y$ 的正阶矩变成 $Z$ 的负阶矩：
-\begin{align*}
- m_r=E Y^r&=\frac{b^r}{\Gamma(k)}\int_0^\infty u^{k-r-1}e^{-u}\,du\\
- &=b^r\frac{\Gamma(k-r)}{\Gamma(k)},\qquad r<k .
-\end{align*}
-若 $r\ge k$，积分在零点发散. 取正整数 $j<k$，递推得 $m_j=b^j/\prod_{h=1}^j(k-h)$. 按式~\eqref{eq:ch07-central} 逐阶计算时，所需的形状参数下界也逐阶提高. 先求均值和方差.
-\begin{align*}
- E Y&=b/(k-1), && k>1,\\
- V&=m_2-m_1^2=b^2/[(k-1)^2(k-2)], && k>2 .
-\end{align*}
-记 $\mu_j=E[(Y-m_1)^j]$. 当 $k>3$ 时，由 $m_3=bm_2/(k-3)$ 及 $m_2=(k-1)V$ 得
-\begin{align*}
- \mu_3&=(m_3-m_1m_2)-2m_1V\\
- &=\frac{2bV}{k-1}\left(\frac{k-1}{k-3}-1\right)
-   =\frac{4b^3}{(k-1)^3(k-2)(k-3)},\\
- S&=\frac{\mu_3}{V^{3/2}}=\frac{4\sqrt{k-2}}{k-3}.
-\end{align*}
-当 $k>4$ 时，再用 $m_4=bm_3/(k-4)$，按同样的差分整理四阶中心矩：
-\begin{align*}
- \mu_4&=(m_4-m_1m_3)-3m_1(m_3-m_1m_2)+3m_1^2V\\
- &=\frac{3b^2V}{(k-1)^2}
-   \left[\frac{(k-1)^2}{(k-3)(k-4)}-\frac{2(k-1)}{k-3}+1\right]\\
- &=3V^2\,\frac{(k-2)(k+5)}{(k-3)(k-4)},\\
- \mu_4-3V^2&=3V^2\,\frac{(k-2)(k+5)-(k-3)(k-4)}{(k-3)(k-4)}\\
- &=\frac{6b^4(5k-11)}{(k-1)^4(k-2)^2(k-3)(k-4)},\\
- H&=3+\frac{\mu_4-3V^2}{V^2}=3+\frac{6(5k-11)}{(k-3)(k-4)} .
-\end{align*}
-定义 $L_{k,b}(z)=E e^{-zY}$. 即使 $Y$ 的均值为无穷，右半平面上的拉普拉斯积分仍然收敛：
-\begin{align*}
- L_{k,b}(z)&=\frac{1}{\Gamma(k)}\int_0^\infty
-          u^{k-1}\exp(-u-zb/u)\,du,\qquad \Re z\ge0 .
-\end{align*}
-当 $z>0$ 时，令 $u=\sqrt{bz}\,v$，并用积分表示
-\begin{align*}
- K_k(w)&=\tfrac12\int_0^\infty v^{k-1}
-               \exp[-w(v+v^{-1})/2]\,dv,\qquad w>0 ,
-\end{align*}
-其中 $K_k$ 是第二类修正贝塞尔函数\cite{ch07dlmf}. 比较两个积分可得
-\begin{align*}
- L_{k,b}(z)&=\frac{(bz)^{k/2}}{\Gamma(k)}
-   \int_0^\infty v^{k-1}e^{-\sqrt{bz}(v+1/v)}\,dv\\
- &=\frac{2(bz)^{k/2}}{\Gamma(k)}K_k(2\sqrt{bz}) .
-\end{align*}
-两个解析函数在正实轴上相等，故在右半平面相等，复幂与平方根取主值. 趋近虚轴时原积分由 $u^{k-1}e^{-u}$ 控制，取连续边界值，$L_{k,b}(0)=1$. 原密度在右尾等价于 $b^k y^{-k-1}/\Gamma(k)$，乘以任意 $e^{ty}$（$t>0$）后不可积，故
-\begin{align*}
- M(t)&=L_{k,b}(-t),\qquad t\le0,\\
- \varphi(s)&=L_{k,b}(-is),\qquad s\in\mathbb R .
-\end{align*}
-\noindent\textbf{译注}\quad UDR 密度中指数为 $-1/(\beta y)$，对数密度求导得 $-(k+1)/y+b/y^2$，其符号在 $b/(k+1)$ 由正变负. 众数应为 $1/[\beta(\alpha+1)]$，原页所列 $\beta/(\alpha+1)$ 使用了另一尺度约定.
+\begin{proptable}
+支撑与参数 & 支撑 $y>0$（$y\le 0$ 处密度与分布函数均为 $0$）；形状参数 $k>0$，尺度参数 $b>0$（与倒数关系 $1/Y\sim G(k,1/b)$ 对应）. \proprowsep
+分布函数 $F(y)$ & $F(y)=\Pr(Y\le y)=Q(k,b/y)=\dfrac{1}{\Gamma(k)}\displaystyle\int_{b/y}^\infty u^{k-1}e^{-u}\,du$（$y>0$）；一般参数下无初等闭式（$k=1$ 时为 $e^{-b/y}$）. \proprowsep
+生存函数 $S(y)$ & $S(y)=\Pr(Y\ge y)=P(k,b/y)=1-Q(k,b/y)=\dfrac{1}{\Gamma(k)}\displaystyle\int_0^{b/y} u^{k-1}e^{-u}\,du$（$y>0$）；一般参数下无初等闭式（$k=1$ 时为 $1-e^{-b/y}$）. \proprowsep
+风险函数 $h(y)$ & $h(y)=\dfrac{f_Y(y)}{S(y)}=\dfrac{b^k y^{-k-1}e^{-b/y}}{\int_0^{b/y} u^{k-1}e^{-u}\,du}=\dfrac{b^k y^{-k-1}e^{-b/y}}{\Gamma(k)P(k,b/y)}$（$y>0$）；一般参数下无初等闭式（$k=1$ 时为 $\dfrac{b e^{-b/y}}{y^2(1-e^{-b/y})}$）. \proprowsep
+累积风险 $H(y)$ & $H(y)=-\log S(y)=-\log P(k,b/y)$（$y>0$）；一般参数下无初等闭式（$k=1$ 时为 $-\log(1-e^{-b/y})$）. \proprowsep
+分位数与位置 & $F^{-1}(u)=\dfrac{b}{Q^{-1}(k,u)}$（$0<u<1$，按第二变量求逆），一般参数下无初等闭式（$k=1$ 时为 $-b/\log u$，中位数为 $b/\log 2$）；\newline 众数为 $\dfrac{b}{k+1}$（对一切 $k,b>0$ 唯一）. \proprowsep
+矩母与特征函数 & 对一切 $t>0$，$M(t)=\mathbb{E}[e^{tY}]$ 发散（$M(0)=1$）；对 $t<0$ 有 $M(t)=\dfrac{2(-bt)^{k/2}}{\Gamma(k)}K_k\!\bigl(2\sqrt{-bt}\bigr)$，其中 $K_k$ 为第二类修正贝塞尔函数\cite{ch07dlmf}；\newline 特征函数 $\varphi(t)=\mathbb{E}[e^{itY}]=\dfrac{2(-ibt)^{k/2}}{\Gamma(k)}K_k\!\bigl(2\sqrt{-ibt}\bigr)$（$t\ne 0$，取主值分支；$\varphi(0)=1$）. \proprowsep
+数字特征 & $r$ 阶原点矩 $\mathbb{E}[Y^r]=b^r\dfrac{\Gamma(k-r)}{\Gamma(k)}$（仅 $r<k$ 有限）；\newline 均值 $\mathbb{E}[Y]=\dfrac{b}{k-1}$（$k>1$），方差 $\operatorname{Var}(Y)=\dfrac{b^2}{(k-1)^2(k-2)}$（$k>2$）；\newline 偏度 $\dfrac{4\sqrt{k-2}}{k-3}$（$k>3$），峰度 $3+\dfrac{6(5k-11)}{(k-3)(k-4)}=\dfrac{3(k-2)(k+5)}{(k-3)(k-4)}$（$k>4$，超额峰度 $\dfrac{6(5k-11)}{(k-3)(k-4)}$）. \\
+\end{proptable}
 
-\paragraph{用倒数估计重尾总体}
-样本的对数似然为
-\begin{align*}
- \ell/n=k\log b-\log\Gamma(k)-(k+1)\overline{\log y}-b\,\overline{1/y}.
-\end{align*}
-自然参数 $(-(k+1),-b)$ 遍及 $(-\infty,-1)\times(-\infty,0)$，故为满秩正则指数族.
-充分统计量为 $(\sum\log y_i,\sum 1/y_i)$. 若 $k$ 已知，只需 $\sum 1/y_i$；若 $b$ 已知，只需 $\sum\log y_i$.
-
-若 $k>2$ 且 $v_y>0$，可用 $Y$ 的均值与方差作矩估计：
-\begin{align*}
- \bar y&=b/(k-1),\qquad v_y=\bar y^2/(k-2),\\
- \widetilde k&=2+\bar y^2/v_y,\\
- \widetilde b&=(\widetilde k-1)\bar y .
-\end{align*}
-若总体可能没有方差，则改用 $w_i=1/y_i$. 因 $W\sim G(k,1/b)$，无论右尾多重，倒数总体的前两矩均存在：
-\begin{align*}
- E W&=k/b,\qquad \operatorname{Var}(W)=k/b^2,\\
- \widetilde b&=\bar w/v_w,\qquad \widetilde k=\bar w^2/v_w \quad (v_w>0).
-\end{align*}
-固定一个参数时，仅匹配 $E W$ 即可. 最大似然法则给出
-\begin{align*}
- \partial_b\ell/n&=k/b-\bar w,\\
- \partial_k\ell/n&=\log b-\psi(k)-\overline{\log y}.
-\end{align*}
-令 $b_k=k/\bar w$，代入形状得分可得
-\begin{align*}
- h(\widehat k)&=\log\bar w-\overline{\log w},&
- \widehat b&=\widehat k/\bar w .
-\end{align*}
-倒数变换的样本雅可比只依赖数据，所以非常量样本时，上述唯一根仍是全局最大似然解. 固定 $k$ 直接取 $b_k$，固定 $b$ 仅解形状得分. 全相等时，两矩不能匹配正方差，两参数似然亦如伽马情形沿 $k\to\infty$ 无界.
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \begin{scope}[box/.style={text width=2.42cm,minimum height=.94cm,font=\footnotesize}]
     \node[udrnode,box] (g) at (-5,0)
@@ -550,20 +363,22 @@ Pearson 在 1901 年补充偏斜曲线分类，第 V 型在端点平移和尺度
   \end{scope}
 \end{udrgraph}
 
-\par\smallskip\Needspace{6\baselineskip}
+\par\smallskip\Needspace{5\baselineskip}
 \noindent\textbf{直接入边}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
-\toprule 序号 & 来源 & 证明 & 类型 & 条件与结论 \\ \midrule
-1 & \distref{gamma}{\shortstack[c]{伽马\\[-1pt]$G(k,\theta)$}}
-  & \edgeref{GammaInvertedgamma}{5.1-6} & 变换 & $X\sim G(k,\theta)$，则 $1/X\sim\mathrm{IG}(k,1/\theta)$. \\
+\toprule
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{gamma}{\shortstack[c]{伽马\\[-1pt]$G(k,\theta)$}} & \edgeref{GammaInvertedgamma}{5.1-6} & 变换 & $X\sim G(k,\theta)$，则 $1/X\sim\mathrm{IG}(k,1/\theta)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
+\tablenote{注：关系网络中逆伽马分布无直接出边.}
 
 \clearpage
 \subsection{广义伽马分布}
 \label{dist:generalized_gamma}
-从单位尺度的 $Z\sim G(k,1)$ 出发，对正数 $a,p$，令 $X=aZ^{1/p}$. 所得的\newterm{ch07gengamma}{广义伽马分布}{generalized gamma distribution}中，$a$ 决定计量单位，$p$ 决定把 $X/a$ 提到几次幂才得到 $Z$. 将这个分布记作 $\mathrm{GG}(a,k,p)$. UDR 的 $(\alpha,\beta,\gamma)=(a,k,p)$. 在 Stacy 参数化 $(a,d,p)$ 中，第二个参数为 $d=pk$. 密度为
+从单位尺度的 $Z\sim G(k,1)$ 出发，对正数 $a,p$ 令 $X=aZ^{1/p}$，所得即为\newterm{ch07gengamma}{广义伽马分布}{generalized gamma distribution}，记作 $\mathrm{GG}(a,k,p)$，其中 $a>0$ 为尺度参数，$k,p>0$ 为形状参数（$p$ 控制幂指数变换；在 Stacy 参数化 $(a,d,p)$ 中，$d=pk$）. 密度函数为
 \begin{align*}
  f_X(x)&=\frac{p}{a\Gamma(k)}(x/a)^{pk-1}\exp[-(x/a)^p],
            \qquad x>0,\quad a,k,p>0 .
@@ -581,112 +396,21 @@ Pearson 在 1901 年补充偏斜曲线分类，第 V 型在端点平移和尺度
 \caption{广义伽马密度，$a=k=1$，$p=2$. 此时 $X^2$ 服从单位指数律.}\label{fig:ch07-gg-pdf}
 \end{figure}
 
-Amoroso 在 1925 年为拟合收入曲线研究了带位置参数的幂指数密度，本节取其端点为零的正幂形式\cite{ch07amoroso1925}. Stacy 在 1962 年以 Liouville 对狄利克雷积分的推广为线索，研究了这种含幂指数的密度，并以“伽马分布的推广”为题给出概率积分与矩. 常用的 Stacy 参数化把原点附近的幂直接写成 $d-1$，因此 $d$ 对应这里的 $pk$\cite{ch07stacy1962}.
+Amoroso 在 1925 年为拟合收入曲线研究了带位置参数的幂指数密度，本节取其端点为零的正幂形式\cite{ch07amoroso1925}. Stacy 在 1962 年以 Liouville 对狄利克雷积分的推广为线索，研究了这种含幂指数的密度，并以“伽马分布的推广”为题给出概率积分与矩；常用的 Stacy 参数化把原点附近的幂直接写成 $d-1$，故 $d$ 对应这里的 $pk$\cite{ch07stacy1962}. 作为三参数超族，广义伽马分布将\distref{gamma}{伽马分布}（$p=1$）、\distref{weibull}{威布尔分布}（$k=1$）与\distref{rayleigh}{瑞利分布}（$k=1,p=2$）纳入同一框架，并在联合极限下通往\distref{log_normal}{对数正态分布}，广泛用于收入建模、加速寿命试验与生存分析.
 
-在正半轴上，$x\mapsto u=(x/a)^p$ 严格递增. 其导数把密度恰好还原为单位尺度伽马密度：
-\begin{align*}
- du&=(p/a)(x/a)^{p-1}\,dx,\\
- f_X(x)\,dx&=u^{k-1}e^{-u}\,du/\Gamma(k),\\
- \int_0^\infty f_X(x)\,dx&=\Gamma(k)/\Gamma(k)=1,\\
- F(x)&=P(k,(x/a)^p),\qquad x>0 .
-\end{align*}
-因 $x^r=a^ru^{r/p}$，实幂矩的存在性只受零端限制：
-\begin{align*}
- m_r=E X^r&=\frac{a^r}{\Gamma(k)}\int_0^\infty u^{k+r/p-1}e^{-u}\,du\\
- &=a^r\frac{\Gamma(k+r/p)}{\Gamma(k)},\qquad r>-pk .
-\end{align*}
-当 $r\le-pk$ 时积分发散. 均值是 $m_1=a\Gamma(k+1/p)/\Gamma(k)$. 把前两阶矩代入式~\eqref{eq:ch07-central} 的第一行，得到
-\begin{align*}
- \operatorname{Var}(X)&=a^2\left[
- \frac{\Gamma(k+2/p)}{\Gamma(k)}-
- \left(\frac{\Gamma(k+1/p)}{\Gamma(k)}\right)^2\right].
-\end{align*}
-偏度和峰度分别由式~\eqref{eq:ch07-central} 中的 $S,H$ 给出，超额峰度为 $H-3$. 指数矩和特征函数则来自 $J(z)=E\exp(zaZ^{1/p})$：
-\begin{align*}
- J(z)&=\frac1{\Gamma(k)}\int_0^\infty
-      u^{k-1}\exp\{-u+za u^{1/p}\}\,du .
-\end{align*}
-取 $z=is$ 可由原伽马密度控制绝对值. 取 $z=t>0$，若 $p>1$，则 $ta u^{1/p}=o(u)$，若 $p<1$，正项最终超过 $2u$. 若 $p=1$，在 $t=1/a$ 处被积函数只剩 $u^{k-1}/\Gamma(k)$，积分发散. 对 $t\le0$ 总有 $e^{tX}\le1$.
-因此对一切实数 $s$ 有 $\varphi(s)=J(is)$；实变换 $M(t)=J(t)$ 的有限域依次为
-\begin{align*}
- \{t:E e^{tX}<\infty\}&=
- \begin{cases}
- \mathbb R,&p>1,\\
- (-\infty,1/a),&p=1,\\
- (-\infty,0],&0<p<1 .
- \end{cases}
-\end{align*}
-\noindent\textbf{译注}\quad 原站把本分布的分布函数和变换列为难以处理. 换元后分布函数可直接用正则化不完全伽马函数计算，分位数为 $a[P^{-1}(k,q)]^{1/p}$（按第二变量求逆，$0<q<1$）. 当 $p<1$ 时，所有正整数矩存在，却没有包含零点开邻域的矩母函数.
+\begin{proptable}
+支撑与参数 & 支撑 $x>0$（$x\le 0$ 处分布函数为 $0$，$x<0$ 处密度为 $0$）；尺度参数 $a>0$，形状参数 $k>0$、$p>0$（$p=1$ 为伽马分布 $G(k,a)$，$k=1$ 为威布尔分布）. \proprowsep
+分布函数 $F(x)$ & $F(x)=\Pr(X\le x)=P\!\bigl(k,(x/a)^p\bigr)=\dfrac{1}{\Gamma(k)}\displaystyle\int_0^{(x/a)^p} u^{k-1}e^{-u}\,du$（$x>0$）；一般参数下无初等闭式（$k=1$ 时为 $1-\exp\!\bigl[-(x/a)^p\bigr]$）. \proprowsep
+生存函数 $S(x)$ & $S(x)=\Pr(X\ge x)=Q\!\bigl(k,(x/a)^p\bigr)=1-P\!\bigl(k,(x/a)^p\bigr)$（$x>0$）；一般参数下无初等闭式（$k=1$ 时为 $\exp\!\bigl[-(x/a)^p\bigr]$）. \proprowsep
+风险函数 $h(x)$ & $h(x)=\dfrac{f_X(x)}{S(x)}=\dfrac{p(x/a)^{pk-1}\exp\!\bigl[-(x/a)^p\bigr]}{a\Gamma(k)Q\!\bigl(k,(x/a)^p\bigr)}$（$x>0$）；一般参数下无初等闭式（$k=1$ 时为 $\dfrac{p}{a}(x/a)^{p-1}$）. \proprowsep
+累积风险 $H(x)$ & $H(x)=-\log S(x)=-\log Q\!\bigl(k,(x/a)^p\bigr)$（$x>0$）；一般参数下无初等闭式（$k=1$ 时为 $(x/a)^p$）. \proprowsep
+分位数与位置 & $F^{-1}(u)=a\bigl[P^{-1}(k,u)\bigr]^{1/p}$（$0<u<1$，按第二变量求逆），一般参数下无初等闭式（$k=1$ 时为 $a\bigl[-\log(1-u)\bigr]^{1/p}$，中位数为 $a(\log 2)^{1/p}$）；\newline 众数：$pk>1$ 时唯一众数为 $a\bigl(\tfrac{pk-1}{p}\bigr)^{1/p}$；$pk=1$ 时密度在正半轴上严格递减，上确界为 $f_X(0^+)=\dfrac{p}{a\Gamma(1/p)}$（在正半轴上不取到），按右连续延拓 $f_X(0)=f_X(0^+)$ 在闭支撑 $[0,\infty)$ 上取边界众数 $0$；$0<pk<1$ 时 $x\downarrow 0$ 密度趋于 $+\infty$（无有限内点众数）. \proprowsep
+矩母与特征函数 & 一般参数下 $M(t)=\mathbb{E}[e^{tX}]$ 与 $\varphi(t)=\mathbb{E}[e^{itX}]$ 无初等闭式（$p=1$ 时分别为 $(1-at)^{-k}$ 与 $(1-iat)^{-k}$）；\newline $M(t)$ 的有限收敛域为：$p>1$ 时 $\mathbb{R}$，$p=1$ 时 $(-\infty,1/a)$，$0<p<1$ 时 $(-\infty,0]$（此时一切正整数矩有限，但 $t>0$ 发散）；$\varphi(t)$ 对一切 $t\in\mathbb{R}$ 存在. \proprowsep
+数字特征 & $r$ 阶原点矩 $m_r=\mathbb{E}[X^r]=a^r\dfrac{\Gamma(k+r/p)}{\Gamma(k)}$（$r>-pk$，一切正阶矩恒存在）；\newline 均值 $\mathbb{E}[X]=a\dfrac{\Gamma(k+1/p)}{\Gamma(k)}$，方差 $\operatorname{Var}(X)=a^2\!\left[\dfrac{\Gamma(k+2/p)}{\Gamma(k)}-\left(\dfrac{\Gamma(k+1/p)}{\Gamma(k)}\right)^2\right]$；\newline 偏度 $\dfrac{m_3-3m_1m_2+2m_1^3}{\operatorname{Var}(X)^{3/2}}$，峰度 $\dfrac{m_4-4m_1m_3+6m_1^2m_2-3m_1^4}{\operatorname{Var}(X)^2}$（减 $3$ 为超额峰度）. \\
+\end{proptable}
 
-\paragraph{充分统计量为何取决于幂指数}
-固定 $p$ 时，$X^p\sim G(k,a^p)$，样本对数似然的参数部分可写成
-\begin{align*}
- \ell/n&=(pk-1)\overline{\log x}-a^{-p}\overline{x^p}
-            +\log p-pk\log a-\log\Gamma(k).
-\end{align*}
-自然参数 $(pk-1,-a^{-p})$ 取遍开集 $(-1,\infty)\times(-\infty,0)$，因此固定 $p$ 的子族是满秩正则指数族. 充分统计量为 $(\sum\log x_i,\sum x_i^p)$. 已知 $k$ 时只需保留后一项，已知 $a$ 时只需保留前一项.
-
-若 $p$ 也未知，不同正指数的函数 $x^p$ 线性无关：把一个有限线性组合除以最高次幂，令 $x\to\infty$，再逐次去掉系数为零的项即可. 即使固定 $k$，在每个 $p$ 下比较两个尺度的对数密度也会产生 $x^p$ 项，故全族不属于固定有限维指数族. 取等长的正样本 $\boldsymbol x,\boldsymbol w$，若其似然比与参数无关，比较 $a^{-p}$ 的系数必有
-\begin{align*}
- T_p(\boldsymbol x)&=\sum_i x_i^p=\sum_i w_i^p=T_p(\boldsymbol w),\qquad p>0,\\
- \lim_{p\to\infty}T_p(\boldsymbol x)^{1/p}&=\max_i x_i=M,\\
- \lim_{p\to\infty}T_p(\boldsymbol x)/M^p&=\#\{i:x_i=M\}.
-\end{align*}
-删去所有最大值，依次恢复其余观测及其重数，两组样本的次序统计量因而相同. 反过来，重排不改变似然. 由似然比判据，排序样本是最小充分统计量.
-
-\paragraph{在对数尺度上作矩估计}
-记 $y_i=\log x_i$，$v_y=\overline{y^2}-\bar y^2$. 因为 $\log X=\log a+p^{-1}\log Z$，求对数样本的矩只需在零点求导：
-\begin{align*}
- \log E e^{t\log X}&=t\log a+\log\Gamma(k+t/p)-\log\Gamma(k),\qquad t>-pk,\\
- \kappa_1(\log X)&=\log a+\psi(k)/p,\\
- \kappa_2(\log X)&=\psi_1(k)/p^2,\\
- \kappa_3(\log X)&=\psi_2(k)/p^3 .
-\end{align*}
-设 $v_y>0$，将样本偏度 $s_y=\overline{(y-\bar y)^3}/v_y^{3/2}$ 与总体偏度相匹配. 尺度和平移均从偏度中消去，因而可按形状、幂指数、尺度的顺序求解：
-\begin{align*}
- s_y &= \psi_2(\widetilde k)/\psi_1(\widetilde k)^{3/2},\\
- \widetilde p &= \sqrt{\psi_1(\widetilde k)/v_y},\\
- \log\widetilde a &= \bar y-\psi(\widetilde k)/\widetilde p .
-\end{align*}
-令 $A_j(k)=\sum_{h=0}^\infty(k+h)^{-j}$，$j>1$. 总体偏度及其导数为
-\begin{align*}
- s(k)&=-2A_3/A_2^{3/2},\\
- s'(k)&=6(A_4A_2-A_3^2)/A_2^{5/2}>0 .
-\end{align*}
-严格不等式来自柯西不等式，因为相应两列不成比例. 当 $k\downarrow0$ 时首项占优，偏度趋于 $-2$；当 $k\to\infty$ 时，积分比较给出 $A_j\sim k^{1-j}/(j-1)$，偏度趋于 $0$. 因而这组三个方程恰在 $-2<s_y<0$ 时有唯一正解. 若 $p$ 给定，令 $w_i=x_i^p$，只需两条伽马矩方程：
-\begin{align*}
- \widetilde k&=\bar w^2/v_w,\\
- \widetilde a&=(v_w/\bar w)^{1/p},\qquad v_w>0 .
-\end{align*}
-
-\paragraph{轮廓似然及边界}
-固定 $p$ 时 $x_i^p$ 的变换雅可比与 $(k,a)$ 无关，故伽马估计给出
-\begin{align*}
- D_p &= \log\overline{x^p}-p\bar y,\\
- h(k_p)&=D_p,\\
- a_p&=(\overline{x^p}/k_p)^{1/p}.
-\end{align*}
-对非常量样本，$D_p>0$. 在原密度中先代入 $a^p=\overline{x^p}/k$，再取 $k=k_p$. 此处从 $x_i$ 到 $x_i^p$ 的雅可比随 $p$ 改变，必须保留. 消去尺度和形状后，每个观测的轮廓对数似然及其导数为
-\begin{align*}
- L(p)&=\log p-\bar y+k_p\log k_p-\log\Gamma(k_p)-k_p-k_pD_p,\\
- L'(p)&=1/p-k_p\left(\frac{\overline{x^p\log x}}{\overline{x^p}}-\bar y\right).
-\end{align*}
-求导时 $k_p'$ 的系数由形状得分方程为零. 内点驻点还要与边界比较. 当 $p\downarrow0$ 时，$D_p$ 是对数样本中心化后的经验累积量母函数在 $p$ 处的值，所以
-\begin{align*}
- D_p&=\log\overline{\exp(p(y-\bar y))}=p^2v_y/2+O(p^3),\\
- k_p&\sim (2D_p)^{-1},\qquad k_pD_p\to1/2,\\
- L(p)&=\log(p\sqrt{k_p})-\bar y-\tfrac12\log(2\pi)-k_pD_p+o(1)\\
- &\longrightarrow-\bar y-\tfrac12\{\log(2\pi v_y)+1\}.
-\end{align*}
-第三行用了斯特林公式. 另一端由最大对数观测支配. 记 $\Delta=\max_i y_i-\bar y>0$，利用 $h(k)\sim1/k$、$\Gamma(k)\sim1/k$（$k\downarrow0$），得到
-\begin{align*}
- D_p/p&\longrightarrow\Delta,\qquad k_p\sim1/(p\Delta),\\
- L(p)&=\log(pk_p)-\bar y-k_pD_p+o(1)\\
- &\longrightarrow-\bar y-\log\Delta-1,\qquad p\to\infty .
-\end{align*}
-比较全部正驻点以及上述两个极限. 若上确界只在端点逼近，三参数正开域内就没有最大似然估计；若在内点达到全局最大值，则取该处的 $(a_p,k_p,p)$. 样本全相等时，仅固定 $p=1$ 已可使似然无界，且对数方差方程无解.
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \begin{scope}[box/.style={text width=2.42cm,minimum height=.94cm,font=\footnotesize}]
     \node[udrcenter,box] (gg) at (0,0)
@@ -700,23 +424,23 @@ Amoroso 在 1925 年为拟合收入曲线研究了带位置参数的幂指数密
   \end{scope}
 \end{udrgraph}
 
-\par\smallskip\Needspace{6\baselineskip}
+\par\smallskip\Needspace{5\baselineskip}
 \noindent\textbf{直接出边}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
-\toprule 序号 & 目标 & 证明 & 类型 & 条件与结论 \\ \midrule
-1 & \distref{gamma}{\shortstack[c]{伽马\\[-1pt]$G(k,\theta)$}}
-  & \edgeref{GeneralizedgammaGamma}{5.3-1} & 特例 & 取 $p=1$，$\mathrm{GG}(a,k,1)=G(k,a)$. \\
-2 & \distref{log_normal}{\shortstack[c]{对数正态\\[-1pt]$\mathrm{LN}(e^\mu,\sigma)$}}
-  & \edgeref{GeneralizedgammaLognormal}{5.3-2} & 极限 & $k\to\infty$，$p_k\sqrt{k}\to1/\sigma$，$\sigma>0$，$\log a_k+(\log k)/p_k\to\mu$，则 $\mathrm{GG}(a_k,k,p_k)$ 趋于 $\mathrm{LN}(e^\mu,\sigma)$. \\
+\toprule
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{gamma}{\shortstack[c]{伽马\\[-1pt]$G(k,\theta)$}} & \edgeref{GeneralizedgammaGamma}{5.3-1} & 特例 & 取 $p=1$，$\mathrm{GG}(a,k,1)=G(k,a)$. \\\addlinespace[2.5pt]
+2 & \distref{log_normal}{\shortstack[c]{对数正态\\[-1pt]$\mathrm{LN}(e^\mu,\sigma)$}} & \edgeref{GeneralizedgammaLognormal}{5.3-2} & 极限 & $k\to\infty$，$p_k\sqrt{k}\to1/\sigma$，$\sigma>0$，$\log a_k+(\log k)/p_k\to\mu$，则 $\mathrm{GG}(a_k,k,p_k)$ 趋于 $\mathrm{LN}(e^\mu,\sigma)$（Unproven）. \\
 \bottomrule
 \end{tabularx}\par\endgroup
+\tablenote{注：关系网络中广义伽马分布无直接入边.}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[出边 1：幂指数为一]
+\begin{edgeprop*}[5.3-1 广义伽马分布 $\mathrm{GG}(a,k,p)\to$ 伽马分布 $G(k,\theta)$]
 \refstepcounter{udredge}\label{edge:GeneralizedgammaGamma}
 若 $p=1$，则广义伽马 $(a,k,1)$ 就是 $G(k,a)$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 在 $x>0$ 上将 $p=1$ 代入密度：
 \begin{align*}
@@ -726,18 +450,17 @@ Amoroso 在 1925 年为拟合收入曲线研究了带位置参数的幂指数密
 此时构造式也化为 $X=aZ$，其中 $Z\sim G(k,1)$，由\badgeref{GammaS}{正倍数缩放}读出同一组形状和尺度.
 \end{proof}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[出边 2：对数正态的极限路径]
+\begin{edgeprop*}[5.3-2 广义伽马分布 $\mathrm{GG}(a,k,p)\to$ 对数正态分布 $\mathrm{LN}(e^\mu,\sigma)$（Unproven）]
 \refstepcounter{udredge}\label{edge:GeneralizedgammaLognormal}
 设 $k\to\infty$，$X_k=a_kZ_k^{1/p_k}$，$Z_k\sim G(k,1)$，且 $a_k,p_k>0$. 给定 $\mu\in\mathbb R,\sigma>0$，若
 \begin{align*}
  \log a_k+\frac{\log k}{p_k}\longrightarrow\mu,\qquad
  p_k\sqrt{k}\longrightarrow 1/\sigma ,
 \end{align*}
-则 $X_k\xrightarrow{d}e^{N}$，其中 $N\sim N(\mu,\sigma^2)$. 目标分布在 UDR 对数正态页的参数为中位数 $e^\mu$ 和对数标准差 $\sigma$.
-\end{proposition*}
+则 $X_k\xrightarrow{d}e^{N}$，其中 $N\sim N(\mu,\sigma^2)$，即目标分布为中位数 $e^\mu$、对数标准差 $\sigma$ 的对数正态分布 $\mathrm{LN}(e^\mu,\sigma)$.
+\end{edgeprop*}
 \begin{proof}
-由\edgeref{GammaNormal1}{伽马正态极限}，$W_k=(Z_k-k)/\sqrt{k}\xrightarrow{d}N(0,1)$，故 $Z_k/k\to1$ 依概率成立. 因为 $\log(1+u)/u\to1$，有
+（注：本关系标为 Unproven，以下推导由 AI 生成，仅供参考.）由\edgeref{GammaNormal1}{伽马正态极限}，$W_k=(Z_k-k)/\sqrt{k}\xrightarrow{d}N(0,1)$，故 $Z_k/k\to1$ 依概率成立. 因为 $\log(1+u)/u\to1$，有
 \begin{align*}
  \sqrt{k}\log(Z_k/k)&=W_k\frac{\log(1+W_k/\sqrt{k})}{W_k/\sqrt{k}}\\
  &=W_k+o_{\mathsf P}(1),\\
@@ -752,7 +475,7 @@ Amoroso 在 1925 年为拟合收入曲线研究了带位置参数的幂指数密
 \clearpage
 \subsection{逆贝塔分布}
 \label{dist:inverted_beta}
-当 $U$ 是一个随机比例时，$R=U/(1-U)$ 表示该比例相对于剩余部分的大小. 若 $U$ 服从贝塔分布，则 $R$ 具有\newterm{ch07betaprime}{逆贝塔分布}{beta prime distribution}，也称第二类贝塔分布. 此处“逆”指上述胜算变换. 以 $\mathrm{BP}(a,b)$ 表示形状 $(a,b)=(\beta,\gamma)$、尺度为 $1$ 的情形. UDR 分布页取 $a,b\ge1$，归一化积分允许两者取任意正值：
+当 $U$ 是一个随机比例时，$R=U/(1-U)$ 表示该比例相对于剩余部分的胜算. 若 $U\sim\mathrm{Beta}(a,b)$，则 $R$ 服从\newterm{ch07betaprime}{逆贝塔分布}{beta prime distribution}（亦称第二类贝塔分布），记作 $\mathrm{BP}(a,b)$，其中 $a,b>0$ 为形状参数（部分文献限定 $a,b\ge 1$，而归一化积分对一切 $a,b>0$ 均成立）. 密度函数为
 \begin{align*}
  f_R(r)&=\frac{r^{a-1}(1+r)^{-a-b}}{B(a,b)},\qquad r>0,\quad a,b>0 .
 \end{align*}
@@ -769,122 +492,21 @@ Amoroso 在 1925 年为拟合收入曲线研究了带位置参数的幂指数密
 \caption{逆贝塔密度，$a=b=2$. 右尾按 $r^{-3}$ 衰减，均值有限，二阶矩发散.}\label{fig:ch07-bp-pdf}
 \end{figure}
 
-Pearson 在 1901 年的补篇中研究第 VI 型曲线，以补足先前偏斜曲线系统的适用范围. 把其有限端点移到零，再选择单位，可将密度写成一个幂乘以 $(1+r)$ 的负幂. 第 VI 型是分类名，第二类贝塔强调归一化所用的贝塔积分，UDR 采用的英文名为 inverted beta\cite{ch07pearson1901,leemis-mcqueston-udr}.
+Pearson 在 1901 年的补篇中研究第 VI 型曲线，以补足先前偏斜曲线系统的适用范围；把其有限端点移到零并选定单位后，密度即写成一个幂乘以 $(1+r)$ 的负幂\cite{ch07pearson1901,leemis-mcqueston-udr}. 在实际建模中，逆贝塔分布可用于刻画随机胜算、两段独立且同尺度（$\theta_1=\theta_2$）伽马耗时之比，以及计量经济与贝叶斯先验中的重尾正值比例.
 
-记 $I_u(a,b)$ 为正则化不完全贝塔函数. 换元 $u=r/(1+r)$ 有 $du=dr/(1+r)^2$，且事件 $R\le r$ 等价于 $U\le r/(1+r)$. 因此
-\begin{align*}
- f_R(r)\,dr&=u^{a-1}(1-u)^{b-1}\,du/B(a,b),\\
- \int_0^\infty f_R(r)\,dr&=B(a,b)/B(a,b)=1,\\
- F(r)&=\frac{1}{B(a,b)}\int_0^{r/(1+r)}u^{a-1}(1-u)^{b-1}\,du
-      =I_{r/(1+r)}(a,b).
-\end{align*}
-把胜算的 $j$ 次幂乘进积分即得
-\begin{align*}
- m_j&=\frac{1}{B(a,b)}\int_0^1 u^{a+j-1}(1-u)^{b-j-1}\,du\\
- &=\frac{B(a+j,b-j)}{B(a,b)},\qquad -a<j<b .
-\end{align*}
-两端的可积条件给出这个开区间，触及任一端点便发散. 对存在的正整数阶，由 $m_0=1$ 起递推，$m_j/m_{j-1}=(a+j-1)/(b-j)$. 第一步得 $E R=a/(b-1)$（$b>1$），第二步给出方差（$b>2$）：
-\begin{align*}
- V&=m_2-m_1^2\\
- &=\frac{a(a+1)}{(b-1)(b-2)}-\frac{a^2}{(b-1)^2}\\
- &=\frac{a(a+b-1)}{(b-1)^2(b-2)} .
-\end{align*}
-记 $\mu_j=E[(R-m_1)^j]$，并将方差的分子记为 $D=a(a+b-1)$. 当 $b>3$ 时，将递推所得的 $m_3$ 代入式~\eqref{eq:ch07-central}：
-\begin{align*}
- m_3&=m_2\frac{a+2}{b-3}
-     =\frac{a(a+1)(a+2)}{(b-1)(b-2)(b-3)},\\
- \mu_3&=m_3-3m_1m_2+2m_1^3\\
- &=m_2\left(\frac{a+2}{b-3}-\frac{3a}{b-1}\right)
-   +\frac{2a^3}{(b-1)^3}
-   =\frac{2D(2a+b-1)}{(b-1)^3(b-2)(b-3)},\\
- S&=\frac{\mu_3}{V^{3/2}}=\frac{2(2a+b-1)\sqrt{b-2}}{(b-3)\sqrt{a(a+b-1)}}.
-\end{align*}
-当 $b>4$ 时，再递推一步. 从四阶中心矩中减去 $3V^2$，通分后得到
-\begin{align*}
- m_4&=m_3\frac{a+3}{b-4}
-     =\frac{a(a+1)(a+2)(a+3)}{(b-1)(b-2)(b-3)(b-4)},\\
- \mu_4-3V^2&=m_4-4m_1m_3+6m_1^2m_2-3m_1^4-3V^2\\
- &=m_3\left(\frac{a+3}{b-4}-\frac{4a}{b-1}\right)
-   +\frac{6a^2m_2}{(b-1)^2}-\frac{3a^4}{(b-1)^4}-3V^2\\
- &=\frac{6D\bigl[D(5b-11)+(b-1)^2(b-2)\bigr]}
-         {(b-1)^4(b-2)^2(b-3)(b-4)},\\
- H&=3+\frac{\mu_4-3V^2}{V^2}\\
-  &=3+6\,\frac{a(a+b-1)(5b-11)+(b-1)^2(b-2)}
-                    {a(a+b-1)(b-3)(b-4)},\qquad b>4 .
-\end{align*}
-在贝塔变量上，拉普拉斯变换 $T_{a,b}(z)=E e^{-zR}$ 与特征函数共用一个有限区间积分：
-\begin{align*}
- T_{a,b}(z)&=\frac1{B(a,b)}\int_0^1
-    u^{a-1}(1-u)^{b-1}\exp\!\left(-\frac{zu}{1-u}\right)\,du .
-\end{align*}
-在 $\Re z\ge0$ 时由贝塔密度控制. 换回 $r=u/(1-u)$，即可与 Tricomi 函数的定义积分比较
-\begin{align*}
- U_{\mathrm T}(a,c,z)
- &=\frac{1}{\Gamma(a)}\int_0^\infty e^{-zr}r^{a-1}(1+r)^{c-a-1}\,dr
- \qquad (a>0,\ \Re z>0).
-\end{align*}
-取 $c=1-b$，归一化常数之比正好是 $\Gamma(a+b)/\Gamma(b)$\cite{ch07dlmf}. 原密度在无穷处的等价量为 $r^{-b-1}/B(a,b)$，故任何正的实指数矩均发散.
-于是用 $U_{\mathrm T}$ 表示 Tricomi 合流超几何函数时，
-\begin{align*}
- T_{a,b}(z)&=\frac{\Gamma(a+b)}{\Gamma(b)}U_{\mathrm T}(a,1-b,z),\qquad \Re z>0,\\
- M(t)&=T_{a,b}(-t),\qquad t\le0,\\
- \varphi(s)&=T_{a,b}(-is),\qquad s\in\mathbb R .
-\end{align*}
-虚轴上取右半平面的连续极限，$T_{a,b}(0)=1$.
-\noindent\textbf{译注}\quad 原分布页的形状下界 $1$ 可放宽为严格正数，这才覆盖来自伽马比值和贝塔胜算的整条边. 原页所列难以处理的累计概率可由上式的变量替换直接化为 $I$ 函数.
+\begin{proptable}
+支撑与参数 & 支撑 $r>0$（$r\le 0$ 处分布函数为 $0$，$r<0$ 处密度为 $0$）；形状参数 $a>0$、$b>0$，其中 $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$（部分表格将参数域缩限为 $a,b\ge 1$）. \proprowsep
+分布函数 $F(r)$ & $F(r)=\Pr(R\le r)=I_{r/(1+r)}(a,b)=\dfrac{1}{B(a,b)}\displaystyle\int_0^{r/(1+r)} u^{a-1}(1-u)^{b-1}\,du$（$r>0$），其中 $I_z(a,b)$ 为正则化不完全贝塔函数；一般参数下无初等闭式（$a=1$ 时为 $1-(1+r)^{-b}$，$b=1$ 时为 $\bigl(\frac{r}{1+r}\bigr)^a$）. \proprowsep
+生存函数 $S(r)$ & $S(r)=\Pr(R\ge r)=1-I_{r/(1+r)}(a,b)=I_{1/(1+r)}(b,a)$（$r>0$）；一般参数下无初等闭式（$a=1$ 时为 $(1+r)^{-b}$）. \proprowsep
+风险函数 $h(r)$ & $h(r)=\dfrac{f_R(r)}{S(r)}=\dfrac{r^{a-1}(1+r)^{-a-b}}{B(a,b)\,I_{1/(1+r)}(b,a)}$（$r>0$）；一般参数下无初等闭式（$a=1$ 时为 $\dfrac{b}{1+r}$）. \proprowsep
+累积风险 $H(r)$ & $H(r)=-\log S(r)=-\log I_{1/(1+r)}(b,a)$（$r>0$）；一般参数下无初等闭式（$a=1$ 时为 $b\log(1+r)$）. \proprowsep
+分位数与位置 & 设 $q_u$ 为 $\mathrm{Beta}(a,b)$ 的 $u$ 分位数（$0<u<1$），则 $F^{-1}(u)=\dfrac{q_u}{1-q_u}$，一般参数下无初等闭式（$a=1$ 时为 $(1-u)^{-1/b}-1$；$a=b$ 时由倒数对称性 $R\stackrel{d}{=}1/R$ 得中位数为 $1$）；\newline 众数：$a>1$ 时唯一众数为 $\dfrac{a-1}{b+1}$；$a=1$ 时密度在正半轴上严格递减，上确界为 $f_R(0^+)=b$（在正半轴上不取到），按右连续延拓 $f_R(0)=f_R(0^+)$ 在闭支撑 $[0,\infty)$ 上取边界众数 $0$；$0<a<1$ 时 $r\downarrow 0$ 密度趋于 $+\infty$（无有限内点众数）. \proprowsep
+矩母与特征函数 & 对一切 $t>0$，$M(t)=\mathbb{E}[e^{tR}]$ 发散（$M(0)=1$）；对 $t<0$ 有 $M(t)=\dfrac{\Gamma(a+b)}{\Gamma(b)}U_{\mathrm{T}}(a,1-b,-t)$，其中 $U_{\mathrm{T}}$ 为 Tricomi 合流超几何函数\cite{ch07dlmf}；\newline 特征函数 $\varphi(t)=\mathbb{E}[e^{itR}]=\dfrac{\Gamma(a+b)}{\Gamma(b)}U_{\mathrm{T}}(a,1-b,-it)$（$t\ne 0$，取右半平面连续边界值；$\varphi(0)=1$）. \proprowsep
+数字特征 & $j$ 阶原点矩 $\mathbb{E}[R^j]=\dfrac{B(a+j,b-j)}{B(a,b)}$（仅 $-a<j<b$ 有限）；\newline 均值 $\mathbb{E}[R]=\dfrac{a}{b-1}$（$b>1$），方差 $\operatorname{Var}(R)=\dfrac{a(a+b-1)}{(b-1)^2(b-2)}$（$b>2$）；\newline 偏度 $\dfrac{2(2a+b-1)\sqrt{b-2}}{(b-3)\sqrt{a(a+b-1)}}$（$b>3$）；\newline 峰度 $3+6\,\dfrac{a(a+b-1)(5b-11)+(b-1)^2(b-2)}{a(a+b-1)(b-3)(b-4)}$（$b>4$，减 $3$ 为超额峰度）. \\
+\end{proptable}
 
-\paragraph{矩匹配、得分与约束}
-在 $b>2$ 的模型中，记 $m=\bar r$，$v=v_r>0$. 用一阶矩消去 $a$，可得
-\begin{align*}
- a&=m(b-1),\\
- v&=m(1+m)/(b-2),\\
- \widetilde b&=2+m(1+m)/v,\qquad \widetilde a=m(\widetilde b-1).
-\end{align*}
-对 $b\le2$ 的重尾总体，可先将胜算还原为有界的 $u_i=r_i/(1+r_i)$. 贝塔积分给出
-\begin{align*}
- \mu_U=E U&=a/(a+b),\\
- \operatorname{Var}(U)&=\mu_U(1-\mu_U)/(a+b+1).
-\end{align*}
-已知一个形状时，仅用 $\bar u$ 匹配 $\mu_U$ 即可求另一形状. 两者未知时先求形状之和，再依份额分开：
-\begin{align*}
- c&=\bar u(1-\bar u)/v_u-1,&
- \widetilde a&=c\bar u,& \widetilde b&=c(1-\bar u).
-\end{align*}
-非常量样本有 $0<v_u<\bar u(1-\bar u)$，解始终为正. 若另限 $a,b\ge1$，仅在解落入该域时相应矩方程才有可行解.
-
-写 $A=\overline{\log u}$、$B_0=\overline{\log(1-u)}$. 作为原观测 $r_i$ 的似然，其参数部分来自贝塔密度，因为 $du_i/dr_i$ 与参数无关. 自然参数 $(a-1,b-1)$ 在 $(-1,\infty)^2$ 内变化，是满秩正则指数族，$(nA,nB_0)$ 充分. 固定任一形状时，仅须保留与另一形状相乘的统计量. 对数似然及内点方程为
-\begin{align*}
- \ell/n&=(a-1)A+(b-1)B_0-\log B(a,b)+\text{与参数无关的项},\\
- \psi(a)-\psi(a+b)&=A,\\
- \psi(b)-\psi(a+b)&=B_0 .
-\end{align*}
-$\log B$ 的海森矩阵为 $(\log U,\log(1-U))$ 的协方差阵；这两个随机变量的任意非零线性组合均非常量，故矩阵正定，对数似然严格凹. 还需检查参数趋于边界时似然的行为. 对非常量样本，算术平均与几何平均的不等式给出
-\begin{align*}
- e^A&<\bar u,\qquad e^{B_0}<1-\bar u,\\
- e^A+e^{B_0}&<1 .
-\end{align*}
-在 $(e^A,1-e^{B_0})$ 内取正长度闭区间 $J$，则对某个 $\epsilon>0$，其上处处有 $\log u>A+\epsilon$、$\log(1-u)>B_0+\epsilon$. 只在 $J$ 上积分就得到下界
-\begin{align*}
- B(a,b)&\ge \int_J\frac{\exp\{a\log u+b\log(1-u)\}}{u(1-u)}\,du\\
- &\ge C\exp\{aA+bB_0+(a+b)\epsilon\},
- \qquad C=\int_J\frac{du}{u(1-u)}>0 .
-\end{align*}
-因此当 $a+b\to\infty$ 时 $\ell\to-\infty$. 若参数有界而某个形状趋零，对应端点的贝塔积分趋于无穷. 内点最大值因而存在且唯一，可数值求解. 固定一个形状时仅解剩下的得分方程.
-
-对非常量样本，若按原页限制 $a,b\ge1$，利用 $B(1,b)=1/b$ 和 $B(a,1)=1/a$ 可分别求两条边界上的极大值. 略去与参数无关的常数，两条边界上的对数似然及得分为
-\begin{align*}
- \ell(1,b)/n&=\log b+(b-1)B_0, & \partial_b\ell(1,b)/n&=1/b+B_0,\\
- \ell(a,1)/n&=\log a+(a-1)A,   & \partial_a\ell(a,1)/n&=1/a+A .
-\end{align*}
-因 $A,B_0<0$，两个得分分别随自由参数严格递减，在 $b=-1/B_0$、$a=-1/A$ 处为零. 若零点小于 $1$，该边界上的对数似然在自由参数取 $1$ 时最大. 因此在
-\begin{align*}
- (1,\max\{1,-1/B_0\}),\qquad (\max\{1,-1/A\},1)
-\end{align*}
-以及满足 $a>1,b>1$ 的内点得分方程解（若存在）处比较 $\ell$，取值最大者即为约束最大似然估计. 两个边界候选式已包含角点 $(1,1)$ 的情形；若最优点的某参数取下界，该参数的得分应非正.
-
-若样本全相等为同一胜算，对应 $u_0\in(0,1)$，令 $(a,b)=c(u_0,1-u_0)$、$c\to\infty$，斯特林公式给出 $f_U(u_0)\sim\sqrt{c/[2\pi u_0(1-u_0)]}$，故无有限的双形状最大似然解，正方差矩方程也无解.
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \begin{scope}[box/.style={text width=2.42cm,minimum height=.94cm,font=\footnotesize}]
     \node[udrnode,box] (b) at (-5.4,1)
@@ -898,22 +520,23 @@ $\log B$ 的海森矩阵为 $(\log U,\log(1-U))$ 的协方差阵；这两个随�
   \end{scope}
 \end{udrgraph}
 
-\par\smallskip\Needspace{6\baselineskip}
+\par\smallskip\Needspace{5\baselineskip}
 \noindent\textbf{直接入边}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
-\toprule 序号 & 来源 & 证明 & 类型 & 条件与结论 \\ \midrule
-1 & \distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}}
-  & \edgeref{BetaInvertedbeta}{胜算变换} & 变换 & $U\sim\mathrm{Beta}(a,b)$，则 $U/(1-U)\sim\mathrm{BP}(a,b)$，$a,b>0$. \\
-2 & \distref{gamma}{\shortstack[c]{伽马\\[-1pt]$G(k,\theta)$}}
-  & \edgeref{GammaInvertedbeta}{5.1-5} & 变换 & $X_1\sim G(a,\theta)$、$X_2\sim G(b,\theta)$ 独立，$X_1/X_2\sim\mathrm{BP}(a,b)$. \\
+\toprule
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{beta}{\shortstack[c]{贝塔\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{BetaInvertedbeta}{3.5-2} & 变换 & $U\sim\mathrm{Beta}(a,b)$，则 $U/(1-U)\sim\mathrm{BP}(a,b)$，$a,b>0$. \\\addlinespace[2.5pt]
+2 & \distref{gamma}{\shortstack[c]{伽马\\[-1pt]$G(k,\theta)$}} & \edgeref{GammaInvertedbeta}{5.1-5} & 变换 & $X_1\sim G(a,\theta)$、$X_2\sim G(b,\theta)$ 独立，$X_1/X_2\sim\mathrm{BP}(a,b)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
+\tablenote{注：关系网络中逆贝塔分布无直接出边；由伽马独立比值进入单位尺度 $\mathrm{BP}(a,b)$ 时须两分量同尺度（$\theta_1=\theta_2$）.}
 
 \clearpage
 \subsection{对数伽马分布}
 \label{dist:log_gamma}
-令 $Y=\log X$，其中 $X\sim G(k,\theta)$. 由此定义的\newterm{ch07loggamma}{对数伽马分布}{log gamma distribution}以整个实轴为取值范围. 例如，将 $X$ 的数值乘以 $c>0$，$Y$ 的每个分位数都增加 $\log c$，而方差不变. 令 $m=\log\theta$，将此分布记作 $\mathrm{LG}(m,k)$，其中 $m$ 是位置参数，对数坐标的伸缩系数固定为 $1$. UDR 的 $(\alpha,\beta)=(e^m,k)$. 密度为
+令 $Y=\log X$，其中 $X\sim G(k,\theta)$. 由此定义的\newterm{ch07loggamma}{对数伽马分布}{log gamma distribution}取值于整条实轴：将 $X$ 乘以 $c>0$，则 $Y$ 的每个分位数均平移增加 $\log c$，而方差不变. 令 $m=\log\theta\in\mathbb{R}$，将此分布记作 $\mathrm{LG}(m,k)$，其中 $m$ 为位置参数、$k>0$ 为形状参数（对数坐标的伸缩系数固定为 $1$；在以原尺度参数化的记号 $(\alpha,\beta)$ 中对应 $(e^m,k)$）. 密度函数为
 \begin{align*}
  f_Y(y)&=\frac{\exp\{k(y-m)-e^{y-m}\}}{\Gamma(k)},\qquad
              y\in\mathbb R,\quad m\in\mathbb R,\quad k>0 .
@@ -931,58 +554,21 @@ $\log B$ 的海森矩阵为 $(\log U,\log(1-U))$ 的协方差阵；这两个随�
 \caption{对数伽马密度，$m=0$，$k=1$. 众数为零，左尾比右尾长.}\label{fig:ch07-lg-pdf}
 \end{figure}
 
-“对数伽马”指对伽马观测取自然对数. Prentice 于 1974 年用 log gamma 命名一个研究极大似然估计及回归的模型，其出发点是广义伽马变量的对数，并重新参数化、扩展为三参数族. 这里固定对数尺度的伸缩系数，只保留平移与伽马形状. 该论文记录了这一名称在统计建模中的用法，不能据此确定简单对数变换的首创者\cite{ch07prentice1974}.
+“对数伽马”指对伽马观测取自然对数. Prentice 于 1974 年以 log gamma 命名一类用于极大似然估计与生存回归的三参数对数广义伽马模型；本节固定对数尺度的伸缩系数，仅保留平移参数 $m$ 与伽马形状 $k$\cite{ch07prentice1974}. 在加速失效时间模型与对数线性寿命回归中，对数伽马分布自然作为误差项分布（$k=1$ 时即退化为最小值型极值分布）.
 
-换元 $u=e^{y-m}$，有 $dy=du/u$. 从负无穷开始的积分恰好对应从零开始的伽马积分：
-\begin{align*}
- f_Y(y)\,dy&=u^{k-1}e^{-u}\,du/\Gamma(k),\\
- \int_{-\infty}^\infty f_Y(y)\,dy&=\Gamma(k)/\Gamma(k)=1,\\
- F(y)&=P(k,e^{y-m}).
-\end{align*}
-写 $Y=m+\log Z$，其中 $Z\sim G(k,1)$. 对数的指数矩可直接换成伽马的幂矩：
-\begin{align*}
- E e^{zY} &= e^{mz}E Z^z\\
- &=e^{mz}\frac{\Gamma(k+z)}{\Gamma(k)},\qquad \Re z>-k,\\
- M(t)&=e^{mt}\Gamma(k+t)/\Gamma(k),\qquad t>-k,\\
- \varphi(s)&=e^{ims}\Gamma(k+is)/\Gamma(k),\qquad s\in\mathbb R,\\
- K(t)&=\log M(t)=mt+\log\Gamma(k+t)-\log\Gamma(k).
-\end{align*}
-在 $t=-k$ 时，积分在零端呈 $u^{-1}$，更小的 $t$ 同样发散. 在零点逐阶求导可读出全部累积量：
-\begin{align*}
- \kappa_1&=m+\psi(k),\\
- \kappa_j&=\psi_{j-1}(k),\qquad j\ge2,\\
- E Y&=m+\psi(k),\qquad \operatorname{Var}(Y)=\psi_1(k),\\
- g_1&=\psi_2(k)/\psi_1(k)^{3/2},\\
- g_2&=3+\psi_3(k)/\psi_1(k)^2 .
-\end{align*}
-对于实幂绝对矩，$f(0)$ 有限且严格为正，局部可积恰需 $r>-1$. 左尾按 $e^{ky}$ 衰减，右尾的 $\exp(-e^{y-m})$ 比任何指数下降得都快，故 $E|Y|^r$ 恰在 $r>-1$ 时有限，所有非负整数阶矩都存在.
-\noindent\textbf{译注}\quad 原页因符号计算未返回结果而将变换与矩列为难以处理. 上式表明，对数伽马的指数矩恰是原伽马的幂矩，取对数再求导即可得到任意阶累积量.
+\begin{proptable}
+支撑与参数 & 支撑 $-\infty<y<\infty$；位置参数 $m\in\mathbb{R}$，形状参数 $k>0$（与 $X\sim G(k,e^m)$ 满足 $Y=\log X$）. \proprowsep
+分布函数 $F(y)$ & $F(y)=\Pr(Y\le y)=P(k,e^{y-m})=\dfrac{1}{\Gamma(k)}\displaystyle\int_0^{e^{y-m}} u^{k-1}e^{-u}\,du$（$y\in\mathbb{R}$）；一般参数下无初等闭式（$k=1$ 时为 $1-\exp(-e^{y-m})$）. \proprowsep
+生存函数 $S(y)$ & $S(y)=\Pr(Y\ge y)=Q(k,e^{y-m})=1-P(k,e^{y-m})$（$y\in\mathbb{R}$）；一般参数下无初等闭式（$k=1$ 时为 $\exp(-e^{y-m})$）. \proprowsep
+风险函数 $h(y)$ & $h(y)=\dfrac{f_Y(y)}{S(y)}=\dfrac{\exp\{k(y-m)-e^{y-m}\}}{\Gamma(k)Q(k,e^{y-m})}$（$y\in\mathbb{R}$）；一般参数下无初等闭式（$k=1$ 时为 $e^{y-m}$）. \proprowsep
+累积风险 $H(y)$ & $H(y)=-\log S(y)=-\log Q(k,e^{y-m})$（$y\in\mathbb{R}$）；一般参数下无初等闭式（$k=1$ 时为 $e^{y-m}$）. \proprowsep
+分位数与位置 & $F^{-1}(u)=m+\log P^{-1}(k,u)$（$0<u<1$，按第二变量求逆），一般参数下无初等闭式（$k=1$ 时为 $m+\log\bigl[-\log(1-u)\bigr]$，中位数为 $m+\log\log 2$）；\newline 众数为 $m+\log k$（对一切 $m\in\mathbb{R},\,k>0$ 唯一）. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tY}]=e^{mt}\dfrac{\Gamma(k+t)}{\Gamma(k)}$（收敛域 $t>-k$，当 $t\le -k$ 发散）；\newline $\varphi(t)=\mathbb{E}[e^{itY}]=e^{imt}\dfrac{\Gamma(k+it)}{\Gamma(k)}$（对一切 $t\in\mathbb{R}$ 有效）. \proprowsep
+数字特征 & 记双伽马函数 $\psi(k)=(\log\Gamma)'(k)$ 及多伽马函数 $\psi_j(k)=\psi^{(j)}(k)$；一切非负整数阶矩均存在（$\mathbb{E}|Y|^r<\infty$ 当且仅当 $r>-1$）；\newline 均值 $\mathbb{E}[Y]=m+\psi(k)$，方差 $\operatorname{Var}(Y)=\psi_1(k)$；\newline 偏度 $\dfrac{\psi_2(k)}{\psi_1(k)^{3/2}}$（恒负，左偏），峰度 $3+\dfrac{\psi_3(k)}{\psi_1(k)^2}$（超额峰度 $\dfrac{\psi_3(k)}{\psi_1(k)^2}$）. \\
+\end{proptable}
 
-\paragraph{由对数方差识别形状}
-对样本 $y_1,\ldots,y_n$，先用对数方差求形状，再用均值确定位置：
-\begin{align*}
- \psi_1(\widetilde k)&=v_y,\\
- \widetilde m&=\bar y-\psi(\widetilde k).
-\end{align*}
-由于 $\psi_1(k)=\sum_{j\ge0}(k+j)^{-2}$ 从无穷连续严格递减至零，$v_y>0$ 时形状解唯一，原尺度估计为 $e^{\widetilde m}$. 若 $k$ 已知，一阶矩直接估计 $m$；若 $m$ 已知，可由 $\psi(\widetilde k)=\bar y-m$ 匹配一阶矩.
-
-每个观测的对数似然为
-\begin{align*}
- \ell/n&=k\bar y-e^{-m}\overline{e^y}-km-\log\Gamma(k).
-\end{align*}
-自然参数 $(k,-e^{-m})$ 取遍 $(0,\infty)\times(-\infty,0)$. 这是满秩正则指数族，充分统计量为 $(\sum y_i,\sum e^{y_i})$. 固定 $k$ 时只需后一项，固定 $m$ 时只需前一项. 分别对位置与形状求导得
-\begin{align*}
- \partial_m\ell/n&=e^{-m}\overline{e^y}-k,\\
- \partial_k\ell/n&=\bar y-m-\psi(k).
-\end{align*}
-前式令零得到 $e^m=\overline{e^y}/k$；代入后式，化成同一伽马形状方程：
-\begin{align*}
- h(\widehat k)&=\log\overline{e^y}-\bar y,&
- \widehat m&=\log(\overline{e^y}/\widehat k).
-\end{align*}
-这也可由 $x_i=e^{y_i}$ 的伽马似然乘以与参数无关的 $\prod_i e^{y_i}$ 得到. 非常量样本有唯一有限最大值，固定任一参数则只解另一参数的得分方程. 若 $v_y=0$ 且两个参数皆未知，矩方程不能成立，似然沿 $k\to\infty$、$m=\bar y-\log k$ 无界.
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \begin{scope}[box/.style={text width=2.42cm,minimum height=.94cm,font=\footnotesize}]
     \node[udrnode,box] (g) at (-5,0)
@@ -993,15 +579,17 @@ $\log B$ 的海森矩阵为 $(\log U,\log(1-U))$ 的协方差阵；这两个随�
   \end{scope}
 \end{udrgraph}
 
-\par\smallskip\Needspace{6\baselineskip}
+\par\smallskip\Needspace{5\baselineskip}
 \noindent\textbf{直接入边}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
-\toprule 序号 & 来源 & 证明 & 类型 & 条件与结论 \\ \midrule
-1 & \distref{gamma}{\shortstack[c]{伽马\\[-1pt]$G(k,\theta)$}}
-  & \edgeref{GammaLoggamma}{5.1-7} & 变换 & $X\sim G(k,\theta)$，则 $\log X\sim\mathrm{LG}(\log\theta,k)$. \\
+\toprule
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
+\midrule
+1 & \distref{gamma}{\shortstack[c]{伽马\\[-1pt]$G(k,\theta)$}} & \edgeref{GammaLoggamma}{5.1-7} & 变换 & $X\sim G(k,\theta)$，则 $\log X\sim\mathrm{LG}(\log\theta,k)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
+\tablenote{注：关系网络中对数伽马分布无直接出边.}
 
 \clearpage
 \subsection{伽马族的共同构造与两条比值路径}
@@ -1019,24 +607,14 @@ $\log B$ 的海森矩阵为 $(\log U,\log(1-U))$ 的协方差阵；这两个随�
  X_1/X_2&=U/(1-U)\sim\mathrm{BP}(2,3),\\
  E[X_1/X_2]&=2/(3-1)=1,\qquad E X_1/E X_2=2/3 .
 \end{align*}
-耗时比也是独立于 $S$ 的随机量. 图~\ref{fig:ch07-synthesis} 中通往逆贝塔的两条路径说明，直接相除与先求份额再求胜算得到同一随机量；若先取两段耗时的期望再相除，分母的随机性就已被消去.
-
-\paragraph{检验构造所用的条件}
-\begin{enumerate}
-\item 令 $X_1,X_2$ 独立，分别服从 $G(a,\theta_1)$ 和 $G(b,\theta_2)$. 求 $U=X_1/(X_1+X_2)$ 与 $S=X_1+X_2$ 的联合密度，并求给定 $U=u$ 时 $S$ 的条件分布. 用条件尺度证明 $U$ 与 $S$ 独立当且仅当 $\theta_1=\theta_2$.
-\item 若 $X_i\sim G(k_i,\theta)$ 相互独立，求 $2\sum_i X_i/\theta$ 的分布. 设各 $k_i$ 已知，用卡方分位数为 $\theta$ 构造一个覆盖概率为 $1-\delta$ 的精确置信区间，并检验时间单位改变后该区间如何变化.
-\item 设 $Y\sim\mathrm{IG}(k,b)$ 且 $1<k<2$. 从密度推出 $\Pr(Y>y)$ 的首项渐近式，再比较用 $Y$ 的前两矩和用 $1/Y$ 的前两矩估计参数所需的条件. 证明后一组矩估计强相合.
-\item 对非常量正样本，用严格凹性解释为什么伽马双参数似然要求 $\log\bar x-\overline{\log x}>0$. 当该差趋于零时求 $\widehat k$ 的一阶近似. 再将结论改写成对数伽马样本的估计式，指出两种样本的充分统计量如何对应.
-\item 设 $Z_k\sim G(k,1)$，$p_k=1/(\sigma\sqrt{k})$，$X_k=e^\mu(Z_k/k)^{1/p_k}$. 除了证明弱收敛，试用斯特林展开证明下面的矩极限. 对任意固定实数 $r$，从足够大的 $k$ 起 $E X_k^r$ 有限，且趋于 $\exp(r\mu+r^2\sigma^2/2)$. 解释为什么仅凭弱收敛不能推出这一矩极限.
-\item 一组广义伽马观测的对数样本偏度为正. 说明本章的三条对数矩方程为何无正参数解. 在 $p$ 固定时推导轮廓尺度与形状估计，并说明解除此限制后，为什么必须把内点似然值和 $p$ 的两个边界极限一同检查.
-\end{enumerate}
+耗时比也是独立于 $S$ 的随机量（份额 $U$ 与总耗时 $S$ 相互独立恰要求两段伽马工序具有相同的尺度参数）. 图~\ref{fig:ch07-synthesis} 中通往逆贝塔的两条路径说明，直接相除（同样要求两伽马分量同尺度 $\theta_1=\theta_2$）与先求份额再求胜算得到同一随机量；若先取两段耗时的期望再相除，分母的随机性就已被消去.
 
 由两种极限还可以看出，同一形状参数 $k$ 趋于无穷时，保留哪种波动取决于测量坐标. 在原坐标上减去 $k\theta_k$、除以 $\theta_k\sqrt{k}$，相对总量很小的波动显出正态形状. 在广义伽马的对数坐标上，用 $1/p_k$ 放大这种相对波动，同时用 $\log a_k$ 抵消位置的漂移，返回原坐标便得到对数正态. 图~\ref{fig:ch07-synthesis} 用实线标出对正值变量的精确变换，用点线标出参数特例，用虚线标出这两条极限路径.
 
-\par\medskip\Needspace{11.5cm}
+\par\medskip\Needspace{8\baselineskip}
 \refstepcounter{figure}\label{fig:ch07-synthesis}
 \noindent\textbf{图~\thefigure\quad 伽马族的变换、参数特例与两种极限律}\par\nobreak
-\begin{udrgraph}
+\begin{udrgraph}[0.55\textheight]
   \begin{scope}[box/.style={udrnode,text width=2.45cm,minimum height=1.12cm,font=\footnotesize},
     op/.style={fill=white,inner sep=1pt,font=\scriptsize}]
       \node[box] (g) at (0,0)

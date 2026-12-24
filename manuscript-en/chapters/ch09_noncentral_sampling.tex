@@ -38,7 +38,7 @@
       \node[ext,box] (cf) at (13.0,1.6)
         {\distref{f}{\atlasbox{\shortstack[c]{Central $F$\\[-1pt]$F_{p,q}$}}}};
       \draw[inbound,solid] (norm.east) -- (ncchi.west)
-        node[gtag,midway] {\edgeref{NormalNoncentralchisquare}{I1}};
+        node[gtag,midway] {\edgeref{NormalNoncentralchisquare}{6.2-4}};
       \draw[outbound,densely dotted] (ncchi.east) -- (chi.west)
         node[btag,midway] {\edgeref{NoncentralchisquareChisquare}{12.1-1}};
       \draw[outbound,densely dotted] (nt.east) -- (ct.west)
@@ -59,7 +59,7 @@
         \node[anchor=west] at (3.32,-.02) {Other chapter};
         \draw[outbound,solid] (7.10,-.02) -- (8.95,-.02) node[btag,pos=.44] {12.x-k};
         \node[anchor=west] at (9.07,-.02) {Outgoing};
-        \draw[inbound,solid] (11.65,-.02) -- (13.15,-.02) node[gtag,pos=.45] {I1};
+        \draw[inbound,solid] (11.65,-.02) -- (13.15,-.02) node[gtag,pos=.45] {6.2-4};
         \node[anchor=west] at (13.27,-.02) {Incoming};
         \foreach \a/\b/\word/\pattern in
           {-1.80/-.75/Transformation/solid,2.60/3.65/Special case/densely dotted,
@@ -78,11 +78,11 @@
 \subsection{Noncentral Chi-Square Distribution}
 \label{dist:noncentral_chi_square}
 
-Let $Z_1,\ldots,Z_\nu$ be independent $N(0,1)$ random variables, and let $m_1,\ldots,m_\nu$ be constants. The sum of squares $X=\sum_i(Z_i+m_i)^2$ follows the \newterm{ch09ncchi}{noncentral chi-square distribution}{noncentral chi-square distribution}, with \newterm{ch09ncp}{noncentrality parameter}{noncentrality parameter} $\lambda=\sum_i m_i^2$. UDR writes the parameters as $(\delta,n)$; this book writes $\chi^2_\nu(\lambda)$, so that $(\nu,\lambda)=(n,\delta)$. The sum-of-squares construction assumes positive integer degrees of freedom, whereas the mixture density below permits arbitrary $\nu>0$ and $\lambda\ge0$. Set $a=\nu/2$, let $g_a$ denote the gamma density with scale $2$, and let $w_j$ denote the Poisson weights with mean $\lambda/2$, using the convention $w_0(0)=1$ and $w_j(0)=0$ for $j>0$. Then
+Let $Z_1,\ldots,Z_\nu$ be independent $N(0,1)$ random variables, and let $m_1,\ldots,m_\nu$ be constants. The sum of squares $X=\sum_i(Z_i+m_i)^2$ follows the \newterm{ch09ncchi}{noncentral chi-square distribution}{noncentral chi-square distribution}, with \newterm{ch09ncp}{noncentrality parameter}{noncentrality parameter} $\lambda=\sum_i m_i^2$. UDR writes the parameters as $(\delta,n)$; this book writes $\chi^2_\nu(\lambda)$, so that $(\nu,\lambda)=(n,\delta)$. The sum-of-squares construction assumes positive integer degrees of freedom, whereas the mixture density below permits arbitrary $\nu>0$ and $\lambda\ge0$. Set $a=\nu/2$, let $g_a$ denote the gamma density with scale $2$, and let $w_j(\lambda)$ denote the Poisson weights with mean $\lambda/2$---that is, draw a Poisson count $J\sim\operatorname{Pois}(\lambda/2)$ and, conditional on $J=j$, take $X\sim\chi^2_{\nu+2j}$---with the convention $w_0(0)=1$ and $w_j(0)=0$ for $j>0$. Then
 \begin{align*}
  g_a(x)&=\frac{x^{a-1}e^{-x/2}}{2^a\Gamma(a)},\qquad
  w_j(\lambda)=e^{-\lambda/2}\frac{(\lambda/2)^j}{j!},\\
- f_X(x)&=h_{\nu,\lambda}(x)=\sum_{j=0}^\infty w_j(\lambda)g_{a+j}(x),
+ f_X(x)&=p_{\nu,\lambda}(x)=\sum_{j=0}^\infty w_j(\lambda)g_{a+j}(x),
  \qquad x>0.
 \end{align*}
 \begin{figure}[htbp]\centering
@@ -101,123 +101,29 @@ Let $Z_1,\ldots,Z_\nu$ be independent $N(0,1)$ random variables, and let $m_1,\l
 \caption{Density of the sum of squares for $\nu=3$ and $\lambda=1$. Here $f(x)=[\phi(\sqrt x-1)-\phi(\sqrt x+1)]/2$, where $\phi$ is the standard normal density. There is no probability mass at zero.}\label{fig:ch09-ncchi-pdf}
 \end{figure}
 
-The density vanishes on the negative half-line, so the closed support is $[0,\infty)$. The first row of Figure~\ref{fig:ch09-map} starts from the \distref{normal}{normal distribution}, forms a standardized sum of squares relative to hypothesized centers, and then lets the true centers coincide with the hypothesized ones to recover the \distref{chi_square}{chi-square distribution}. The original paper explains the arrow classification~\cite{leemis-mcqueston-2008}, and the online atlas lists each node together with its direct relationships~\cite{leemis-mcqueston-udr}. For fixed degrees of freedom, the distribution of the sum of squares is governed solely by the length of the standardized shift vector.
+The density vanishes on the negative half-line, so the closed support is $[0,\infty)$. The first row of Figure~\ref{fig:ch09-map} starts from the \distref{normal}{normal distribution}, forms a standardized sum of squares relative to hypothesized centers, and then lets the true centers coincide with the hypothesized ones to recover the \distref{chi_square}{chi-square distribution}. The original paper explains the arrow classification~\cite{leemis-mcqueston-2008}, and the online atlas lists each node together with its direct relationships~\cite{leemis-mcqueston-udr}. For fixed degrees of freedom, the distribution of the sum of squares is governed solely by the length of the standardized shift vector: if independent observations satisfy $X_i\sim N(\mu_i,\sigma_i^2)$ ($\sigma_i>0$), then relative to specified values $c_i$, the standardized sum of squares $\sum_{i=1}^\nu[(X_i-c_i)/\sigma_i]^2$ follows $\chi^2_\nu(\lambda)$ with $\lambda=\sum_{i=1}^\nu[(\mu_i-c_i)/\sigma_i]^2$, which forms the constructive basis of the \edgeref{NormalNoncentralchisquare}{incoming edge from the normal distribution}.
 
-In 1928, Fisher studied the sampling law of the sample multiple correlation coefficient when the population multiple correlation is nonzero, obtaining the shifted sum-of-squares distribution as a limiting case~\cite{ch09fisher1928}. By 1949, Patnaik used ``non-central $\chi^2$'' and ``non-central $F$'' side by side in his title, investigating moment-matching approximations to these sampling laws~\cite{ch09patnaik1949}. Here ``noncentral'' refers to the fact that the normal means prior to squaring may depart from zero.
+In 1928, Fisher studied the sampling law of the sample multiple correlation coefficient when the population multiple correlation is nonzero, obtaining the shifted sum-of-squares distribution as a limiting case~\cite{ch09fisher1928}. By 1949, Patnaik used ``non-central $\chi^2$'' and ``non-central $F$'' side by side in his title, investigating moment-matching approximations to these sampling laws~\cite{ch09patnaik1949}. Here ``noncentral'' refers to the fact that the normal means prior to squaring may depart from zero; in statistical hypothesis testing, this distribution characterizes the power of chi-square goodness-of-fit tests and quadratic-form tests under alternative hypotheses.
 
-The exponential moment of a single squared normal variable is obtained by completing the square. For $s<1/2$,
-\begin{align*}
- -z^2/2+s(z+m)^2
- &=-\tfrac{1-2s}{2}\left(z-\tfrac{2sm}{1-2s}\right)^2
-      +\tfrac{s m^2}{1-2s},\\
- \mathbb E e^{s(Z+m)^2}
- &=(1-2s)^{-1/2}\exp\{sm^2/(1-2s)\},\\
- \mathbb E e^{sX}
- &=\prod_i\mathbb E e^{s(Z_i+m_i)^2}\\
- &=(1-2s)^{-\nu/2}\exp\{\lambda s/(1-2s)\}=:L(s).
-\end{align*}
-If the raw observations are independent $X_i\sim N(\mu_i,\sigma_i^2)$ with $\sigma_i>0$, then relative to specified values $c_i$ we take $m_i=(\mu_i-c_i)/\sigma_i$. When all means and variances coincide and $c_i=0$, we have $\lambda=\nu\mu^2/\sigma^2$. This is precisely the standardization required by the \edgeref{NormalNoncentralchisquare}{incoming edge from the normal distribution}.
+\begin{proptable}
+Support and parameters & Support $x>0$ (closed support $[0,\infty)$); degrees of freedom $\nu>0$ (positive integers $\nu=1,2,\ldots$ in the normal sum-of-squares construction), noncentrality parameter $\lambda\ge 0$, with $a=\nu/2$ (corresponding to UDR parameters $(\delta,n)=(\lambda,\nu)$). \proprowsep
+Distribution function $F_X(x)$ & No elementary closed form for general parameters; expressed as the Poisson mixture series $F_X(x)=\sum_{j=0}^{\infty} w_j(\lambda)\,P(a+j,\,x/2)$ ($x>0$; $0$ for $x\le 0$), where $P(A,y)=\Gamma(A)^{-1}\int_0^y s^{A-1}e^{-s}\,ds$ is the regularized lower incomplete gamma function (in particular, when $\lambda=0$ and $\nu=2$, it reduces to the exponential distribution with mean $2$, with elementary closed form $F_X(x)=1-e^{-x/2}$). \proprowsep
+Survival function $S_X(x)$ & $S_X(x)=1-F_X(x)=\sum_{j=0}^{\infty} w_j(\lambda)\bigl[1-P(a+j,\,x/2)\bigr]$ ($x>0$); no elementary closed form for general parameters ($e^{-x/2}$ when $\lambda=0$ and $\nu=2$). \proprowsep
+Hazard and cumulative hazard & $h_X(x)=p_{\nu,\lambda}(x)/S_X(x)$ and $H_X(x)=-\log S_X(x)$ ($x>0$) have no elementary closed form for general parameters ($h_X(x)=1/2$ and $H_X(x)=x/2$ when $\lambda=0$ and $\nu=2$). \proprowsep
+Quantiles and location & $F_X^{-1}(u)$ ($0<u<1$), median, and mode have no elementary closed form for general parameters (when $\lambda=0$, it reduces to the central chi-square distribution: for example, at $\nu=2$, $F_X^{-1}(u)=-2\log(1-u)$ with median $2\log 2$; for $\lambda=0$ and $\nu>2$ the mode is $\nu-2$, while for $\lambda=0$ and $0<\nu\le 2$ the density decreases on the positive half-line and the mode is taken as $0$ by closed-support endpoint convention; for any $\lambda\ge 0$ and $0<\nu<2$, the density diverges as $x\downarrow 0$). \proprowsep
+MGF and characteristic function & $M_X(t)=\mathbb{E}[e^{tX}]=(1-2t)^{-\nu/2}\exp\!\left(\dfrac{\lambda t}{1-2t}\right)$ ($t<1/2$; diverges for $t\ge 1/2$);\newline $\varphi_X(t)=\mathbb{E}[e^{itX}]=(1-2it)^{-\nu/2}\exp\!\left(\dfrac{\lambda it}{1-2it}\right)$ (valid for all $t\in\mathbb{R}$, taking the continuous branch of the complex power equal to $1$ at $t=0$). \proprowsep
+Moments and shape & Mean $\mathbb{E}[X]=\nu+\lambda$, variance $\operatorname{Var}(X)=2(\nu+2\lambda)$;\newline skewness $\dfrac{2^{3/2}(\nu+3\lambda)}{(\nu+2\lambda)^{3/2}}$, kurtosis $3+\dfrac{12(\nu+4\lambda)}{(\nu+2\lambda)^2}$ (excess kurtosis $\dfrac{12(\nu+4\lambda)}{(\nu+2\lambda)^2}$; positive integer moments of all orders exist for all $\nu>0$ and $\lambda\ge 0$). \\
+\end{proptable}
 
-Where is the restriction to integer degrees of freedom actually used? Only when counting normal coordinates. For general $\nu>0$, first draw $J\sim\operatorname{Pois}(\lambda/2)$, and given $J=j$, assign $X$ the density $g_{a+j}$. Let $P(A,y)=\Gamma(A)^{-1}\int_0^y t^{A-1}e^{-t}\,dt$ denote the regularized incomplete gamma function. Since all terms are nonnegative, summation and integration may be interchanged, yielding
-\begin{align*}
- \int_0^\infty h_{\nu,\lambda}(x)\,dx
- &=\sum_{j\ge0}w_j(\lambda)\int_0^\infty g_{a+j}(x)\,dx\\
- &=\sum_{j\ge0} w_j(\lambda)=1,\\
- F_X(x)&=\sum_{j\ge0}w_j(\lambda)P(a+j,x/2),\qquad x>0 .
-\end{align*}
-For $x\le0$, we have $F_X(x)=0$. Averaging the conditional exponential moments and applying the Poisson probability generating function gives
-\begin{align*}
- M_X(s)&=\sum_{j\ge0} w_j(\lambda)(1-2s)^{-a-j}\\
- &=(1-2s)^{-a}\exp\!\left\{\tfrac{\lambda}{2}[(1-2s)^{-1}-1]\right\}\\
- &=L(s),\qquad s<1/2,\\
- \varphi_X(u)&=(1-2iu)^{-a}\exp\{\lambda iu/(1-2iu)\}=L(iu),\qquad u\in\mathbb R .
-\end{align*}
-Because a moment generating function (MGF) on a neighborhood of zero uniquely determines the distribution, the two constructions define the same law for integer degrees of freedom. For $s\ge1/2$, the exponential integral of the $j=0$ component already diverges. For the characteristic function (CF), each conditional integral converges absolutely, with the complex power taken on the continuous branch equal to $1$ at $u=0$. Expanding the log-MGF about zero and reading off the coefficient of $s^r/r!$ yields the cumulants $\kappa_r$:
-\begin{align*}
- \log M_X(s)&=-\tfrac{\nu}{2}\log(1-2s)+\frac{\lambda s}{1-2s}\\
- &=\sum_{r\ge1}2^{r-1}(\nu/r+\lambda)s^r,\qquad |s|<1/2,\\
- \kappa_r&=2^{r-1}(r-1)!(\nu+r\lambda).
-\end{align*}
-The first two cumulants directly give the mean and variance, while the third and fourth give the standardized shape coefficients:
-\begin{align*}
- \mathbb E X&=\kappa_1=\nu+\lambda,\\
- \operatorname{Var}X&=\kappa_2=2(\nu+2\lambda),\\
- b_1&=\kappa_3/\kappa_2^{3/2}=2^{3/2}(\nu+3\lambda)/(\nu+2\lambda)^{3/2},\\
- b_2&=3+\kappa_4/\kappa_2^2=3+12(\nu+4\lambda)/(\nu+2\lambda)^2.
-\end{align*}
-Here $b_1$ is the skewness, $b_2$ is the kurtosis, and the excess kurtosis is $b_2-3$. When treating ratios later, we will also need negative moments of sums of squares. Conditional on the count, the exponent in the integral shifts from $a+j-1$ to $a+j+r-1$, so
-\begin{align}
- H_r(\nu,\lambda):=\mathbb E X^r
- &=\sum_{j\ge0}w_j(\lambda)\int_0^\infty x^r g_{a+j}(x)\,dx \nonumber\\
- &=2^r\sum_{j\ge0}w_j(\lambda)
-       \frac{\Gamma(a+j+r)}{\Gamma(a+j)},\qquad r>-a. \label{eq:ch09-H}
-\end{align}
-The ratio of gamma functions grows at most polynomially in $j$, so the Poisson weights ensure convergence. When $r\le-a$, the integral of the $j=0$ component diverges at the origin.
+\par\vspace{0.35\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.45}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:NoncentralchisquareC}%
+\badgetag{C}\enspace\textbf{Convolution}: If $X_1,\ldots,X_k$ are mutually independent with $X_i\sim\chi^2_{\nu_i}(\lambda_i)$ ($\nu_i>0,\ \lambda_i\ge 0$), then $\sum_{i=1}^k X_i\sim\chi^2_{\sum_{i=1}^k \nu_i}\!\left(\sum_{i=1}^k \lambda_i\right)$ (proof in \hyperref[badgeproof:NoncentralchisquareC]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-\noindent\textbf{Note.}\enspace The original site attaches the real MGF domain restriction to the characteristic function. In fact, the characteristic function is well defined for every real frequency. The distribution function can also be evaluated directly via the regularized incomplete gamma series above. The original site's proof from the normal to the noncentral chi-square stops at the density of a single squared variable~\cite{ch08about}; completing the square and taking the independent product above supplies the step from one term to a sum of squares.
-
-\paragraph{Estimating the Noncentrality Parameter from Sum-of-Squares Samples}
-Throughout this chapter, estimation problems refer to independent and identically distributed observations $x_1,\ldots,x_N$, where only the final test statistic is recorded on each occasion. The degrees of freedom are ordinarily fixed by the experimental design. Write $\bar x_r=N^{-1}\sum_i x_i^r$ and $\bar x=\bar x_1$. With $\nu$ fixed, setting $\bar x=\nu+\lambda$ yields the method-of-moments estimate $\bar x-\nu$. If this value is negative, the moment equation has no feasible solution, and minimizing the squared discrepancy in the mean yields zero. When both $\nu$ and $\lambda$ are unknown, write $v_N=\bar x_2-\bar x^2$, match the mean and variance, and subtract to eliminate:
-\begin{align*}
- \bar x&=\nu+\lambda,\qquad v_N/2=\nu+2\lambda,\\
- \widehat\lambda&=v_N/2-\bar x,\\
- \widehat\nu&=2\bar x-v_N/2.
-\end{align*}
-Feasibility requires $\widehat\lambda\ge0$ and $\widehat\nu>0$, and in an integer-degree-of-freedom model one must also check integrality.
-
-For $x_i>0$, the log-likelihood is $\ell=\sum_i\log h_{\nu,\lambda}(x_i)$. Let $\pi_{ij}=w_j(\lambda)g_{a+j}(x_i)/h_{\nu,\lambda}(x_i)$ denote the posterior probability of the count given the observation. Differentiating the Poisson weights term by term (the series and its derivative converge uniformly on compact parameter intervals) yields, at an interior point,
-\begin{align}
- \partial_\lambda w_j(\lambda)&=w_j(\lambda)(j/\lambda-1/2),\qquad \lambda>0,\nonumber\\
- \partial_\lambda\ell&=\sum_{i,j}\pi_{ij}(j/\lambda-1/2)\nonumber\\
- &=\sum_i\left(\frac{\sum_j j\pi_{ij}}{\lambda}-\frac12\right),\nonumber\\
- \lambda&=\frac{2}{N}\sum_{i,j}j\pi_{ij}\quad\text{(stationary point)}. \label{eq:ch09-countscore}
-\end{align}
-The right derivative at zero is $\tfrac12\sum_i(x_i/\nu-1)$, since $g_{a+1}/g_a=x/\nu$. For fixed $x_i$, the sequence $g_{a+j}(x_i)$ is bounded and tends to $0$, while as $\lambda\to\infty$ the Poisson mass escapes to large $j$; hence the likelihood tends to zero, and the maximum likelihood estimate is found by comparing the likelihood at interior roots and at zero. For example, if all $x_i\le\nu$, then $g_{a+j+1}(x_i)/g_{a+j}(x_i)=x_i/[2(a+j)]\le1$, so the global maximum is attained at zero. If $\nu$ is also unknown, take the supremum of the same likelihood for each candidate degree of freedom and compare the resulting profile likelihood.
-
-\paragraph{Exponential Family and Sufficiency}
-For any model in this chapter, let $\theta$ denote the unknown parameter and $x_{(i)}$ the $i$th order statistic. The i.i.d.\ assumption yields the factorization
-\begin{align*}
- L(\theta;x_1,\ldots,x_N)&=\prod_{i=1}^N f_\theta(x_i)\\
- &=\prod_{i=1}^N f_\theta(x_{(i)}).
-\end{align*}
-Because the joint density depends on the observations through the sorted sample, the full vector of order statistics is sufficient. If all parameters are specified, the model consists of a single distribution; a constant statistic is already sufficient and no parameter remains to be estimated. When latent counts are present, the complete-data experiment and the experiment observing only the statistic can have different sufficient statistics.
-
-With the degrees of freedom fixed, can the likelihood of the noncentral family be written in terms of finitely many natural statistics? Write $(a)_j=\Gamma(a+j)/\Gamma(a)$ and divide the density by the central density:
-\begin{align*}
- \frac{h_{\nu,\lambda}(x)}{g_a(x)}
- &=e^{-\lambda/2}A(\lambda x/4),\qquad
- A(z)=\sum_{j\ge0}\frac{z^j}{j!(a)_j},\\
- 1\le A(z)&\le e^{z/a},\qquad z\ge0,\\
- A''(0)&=1/[a(a+1)]\ne A'(0)^2 .
-\end{align*}
-If the power-series expansion of $\log A$ at zero were a polynomial, real-analytic continuation and the growth bound above would force its degree to be at most one, which the last line rules out. Thus the expansion has infinitely many nonzero terms. If a fixed finite set of natural statistics existed, then all log-density ratios would lie in the span of those statistics and the constants, and every right derivative with respect to the parameter at zero would also lie in that span (a finite-dimensional function space is closed under pointwise convergence, as coefficients can be solved from a linearly independent set of evaluation points). Yet these derivatives contain distinct monomials $x^j$ of arbitrarily high degree, which are linearly independent. Therefore, even for fixed $\nu$, the observed model with varying $\lambda$ is not a finite-dimensional exponential family. Fixing $\lambda=0$ and letting $\nu$ vary restores the gamma exponential family. For $x_1,\ldots,x_N>0$, the joint density factors as
-\begin{align*}
- L(\nu;x)&=\prod_{i=1}^N g_{\nu/2}(x_i)\\
- &=\bigl[2^{\nu/2}\Gamma(\nu/2)\bigr]^{-N}
-   \exp\!\left\{(\nu/2-1)\sum_i\log x_i-\tfrac12\sum_i x_i\right\}.
-\end{align*}
-The factor $\exp(-\tfrac12\sum_i x_i)$ is free of $\nu$, while the remaining factor depends on the sample only through $\sum_i\log x_i$. By the factorization theorem, $\sum_i\log x_i$ is sufficient for $\nu$.
-
-Sums of squares from independent experiments can be added together. \badgeref{NoncentralchisquareC}{Property~\badgetag{C}} gives the two parameters after pooling the experiments.
-
-\begin{proposition*}[Convolution of Independent Sums of Squares]
-\refstepcounter{udrbadge}\label{badge:NoncentralchisquareC}
-If $X_i\sim\chi^2_{\nu_i}(\lambda_i)$ are mutually independent with $\nu_i>0$ and $\lambda_i\ge0$, then
-\begin{align*}
- \sum_{i=1}^k X_i\ \sim\ \chi^2_{\sum_i\nu_i}\!\left(\sum_i\lambda_i\right).
-\end{align*}
-\end{proposition*}
-\begin{proof}
-Each summand shares the common scale $2$. Set $S=\sum_i X_i$, factor the exponential moment by independence, and combine the two products separately. For $s<1/2$,
-\begin{align*}
- M_S(s)&=\mathbb E\prod_i e^{sX_i}\\
- &=\prod_i\mathbb E e^{sX_i}\\
- &=\prod_i(1-2s)^{-\nu_i/2}\exp\{\lambda_i s/(1-2s)\}\\
- &=(1-2s)^{-(\sum_i\nu_i)/2}\exp\!\left\{\frac{s\sum_i\lambda_i}{1-2s}\right\}.
-\end{align*}
-On a neighborhood of zero this coincides with the moment generating function of the noncentral chi-square distribution with parameters $\sum_i\nu_i$ and $\sum_i\lambda_i$. Uniqueness yields the conclusion.
-\end{proof}
-
+\clearpage
 % Size the boxes to the longest name before udrgraph scales the whole picture.
 \tikzset{noncentral graph/.style={
   x=6.5cm, y=1.95cm,
@@ -233,35 +139,37 @@ On a neighborhood of zero this coincides with the moment generating function of 
   \draw[udrout,udrspecial] (b.east) -- node[op,above] {$\lambda=0$} (c.west);
 \end{udrgraph}
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\small\setlength{\tabcolsep}{4pt}\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source & Type & Conditions and Result & Proof \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{normal}{\shortstack[c]{Normal\\[-1pt]$N(\mu,\sigma^2)$}} & Transformation & Independent $X_i\sim N(\mu_i,\sigma_i^2)$ with $\sigma_i>0$. The standardized sum of squares $\sum_i[(X_i-c_i)/\sigma_i]^2$ has $\nu$ degrees of freedom (the number of terms) and $\lambda=\sum_i[(\mu_i-c_i)/\sigma_i]^2$. & \edgeref{NormalNoncentralchisquare}{6.2-4} \\
+1 & \distref{normal}{\shortstack[c]{Normal\\[-1pt]$N(\mu,\sigma^2)$}} & \edgeref{NormalNoncentralchisquare}{6.2-4} & Transformation & Independent $X_i\sim N(\mu_i,\sigma_i^2)$ with $\sigma_i>0$. The standardized sum of squares $\sum_i[(X_i-c_i)/\sigma_i]^2$ has $\nu$ degrees of freedom (the number of terms) and $\lambda=\sum_i[(\mu_i-c_i)/\sigma_i]^2$ (Unproven). \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\endgroup
 \end{minipage}\par
 
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\small\setlength{\tabcolsep}{4pt}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target & Type & Conditions and Result & Proof \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{chi_square}{\shortstack[c]{Chi-Square\\[-1pt]$\chi^2_\nu$}} & Special case & For fixed $\nu>0$, $\chi^2_\nu(0)=\chi^2_\nu$ (in distribution). & \edgeref{NoncentralchisquareChisquare}{12.1-1} \\
+1 & \distref{chi_square}{\shortstack[c]{Chi-Square\\[-1pt]$\chi^2_\nu$}} & \edgeref{NoncentralchisquareChisquare}{12.1-1} & Special case & For fixed $\nu>0$, $\chi^2_\nu(0)=\chi^2_\nu$ (in distribution). \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\endgroup
 \end{minipage}\par
 
-\begin{proposition*}[Outgoing Edge 1: Central Special Case of a Sum of Squares]
+\begin{edgeprop*}[12.1-1 Noncentral Chi-Square $\chi^2_\nu(\lambda)\to$ Chi-Square $\chi^2_\nu$]
 \refstepcounter{udredge}\label{edge:NoncentralchisquareChisquare}
 For fixed $\nu>0$, $\chi^2_\nu(0)$ is the central $\chi^2_\nu$ distribution.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 In the mixture construction, fix $\nu>0$ and set $\lambda=0$, so that $J=0$ almost surely. For $x>0$,
 \begin{align*}
- h_{\nu,0}(x)&=\sum_{j\ge0}w_j(0)g_{\nu/2+j}(x)\\
+ p_{\nu,0}(x)&=\sum_{j\ge0}w_j(0)g_{\nu/2+j}(x)\\
  &=g_{\nu/2}(x)\\
  &=\frac{x^{\nu/2-1}e^{-x/2}}{2^{\nu/2}\Gamma(\nu/2)}.
 \end{align*}
@@ -272,10 +180,13 @@ This is the central chi-square density with the same degrees of freedom, and bot
 \subsection{Noncentral \texorpdfstring{$t$}{t} Distribution}
 \label{dist:noncentral_t}
 
-Let $Z\sim N(0,1)$ and $V\sim\chi^2_\nu$ be independent, and set $R=\sqrt{V/\nu}$. Dividing a shifted normal variable by this independent scale estimate yields $T=(Z+d)/R$, which follows the \newterm{ch09nct}{noncentral $t$ distribution}{noncentral t distribution}. UDR's $(n,\delta)$ corresponds to $(\nu,d)=(n,\delta)$ in $t_\nu(d)$; the original atlas takes positive integer $n$, whereas the chi-square density allows any $\nu>0$, and $d\in\mathbb R$ preserves the direction of the shift. Let $\phi$ and $\Phi$ denote the standard normal density and distribution function. Given positive $R$, the inverse transformation $z=Rx-d$ has Jacobian $R$, so the density is
+Let $Z\sim N(0,1)$ and $V\sim\chi^2_\nu$ be independent, and set $R=\sqrt{V/\nu}$. Dividing a shifted normal variable by this independent scale estimate yields $T=(Z+d)/R$, which follows the \newterm{ch09nct}{noncentral $t$ distribution}{noncentral t distribution}. UDR's $(n,\delta)$ corresponds to $(\nu,d)=(n,\delta)$ in $t_\nu(d)$; the original atlas takes positive integer $n$, whereas the chi-square density allows any $\nu>0$, and $d\in\mathbb R$ preserves the direction of the shift. Let $\phi$ and $\Phi$ denote the standard normal density and distribution function; its density can be written equivalently as a conditional normal integral or a power series:
 \begin{align*}
- f_{\nu,d}(x)&=\mathbb E[R\phi(Rx-d)]\\
- &=\int_0^\infty \sqrt{v/\nu}\,\phi(x\sqrt{v/\nu}-d)g_{\nu/2}(v)\,dv,
+ f_{\nu,d}(x)&=\mathbb E[R\phi(Rx-d)]
+ =\int_0^\infty \sqrt{v/\nu}\,\phi(x\sqrt{v/\nu}-d)\,g_{\nu/2}(v)\,dv\\
+ &=\frac{\nu^{\nu/2}e^{-d^2/2}}{\sqrt{\pi}\,\Gamma(\nu/2)(\nu+x^2)^{(\nu+1)/2}}
+   \sum_{j=0}^{\infty}\frac{\Gamma\bigl((\nu+j+1)/2\bigr)}{j!}
+   \left(\frac{\sqrt{2}\,dx}{\sqrt{\nu+x^2}}\right)^j,
  \qquad x\in\mathbb R.
 \end{align*}
 \begin{figure}[htbp]\centering
@@ -294,14 +205,11 @@ Let $Z\sim N(0,1)$ and $V\sim\chi^2_\nu$ be independent, and set $R=\sqrt{V/\nu}
 \caption{Central special case of the noncentral $t$ family at $\nu=2$. Setting $d=0$ gives $f(x)=(2+x^2)^{-3/2}$.}\label{fig:ch09-nct-pdf}
 \end{figure}
 
-Draw $n\ge2$ independent observations from a normal population $N(\mu,\sigma^2)$ with $\sigma>0$, and let $S^2$ denote the sample variance with denominator $n-1$. When testing $\mu=\mu_0$, we estimate $\sigma$ by the sample standard deviation $S$. Expressing the test statistic in terms of a normal variable and an independent residual sum of squares gives
-\begin{align*}
- Z&=\frac{\sqrt n(\bar X-\mu)}{\sigma},\qquad
- V=\frac{(n-1)S^2}{\sigma^2},\qquad \nu=n-1,\\
- d&=\frac{\sqrt n(\mu-\mu_0)}{\sigma},\\
- \frac{\bar X-\mu_0}{S/\sqrt n}&=\frac{Z+d}{\sqrt{V/\nu}}.
-\end{align*}
-Independence here follows from the independence of the sample mean and the residual vector in a normal sample. The support of the statistic is the entire real line, and the power of the right-tailed test with critical value $c$ is $1-F_{\nu,d}(c)$. Figure~\ref{fig:ch09-nct-comparison} compares zero shift with a positive shift at the same degrees of freedom.
+Draw $k\ge2$ independent observations from a normal population $N(\mu,\sigma^2)$ ($\sigma>0$), and let $\widehat{\sigma}^2$ denote the unbiased sample variance with denominator $k-1$. When testing $\mu=\mu_0$, by the independence of the sample mean and the residual vector, setting $Z=\sqrt{k}(\bar X-\mu)/\sigma$, $V=(k-1)\widehat{\sigma}^2/\sigma^2$, $\nu=k-1$, and $d=\sqrt{k}(\mu-\mu_0)/\sigma$ yields the test statistic
+\[
+ \frac{\bar X-\mu_0}{\widehat{\sigma}/\sqrt{k}}=\frac{Z+d}{\sqrt{V/\nu}}\sim t_\nu(d).
+\]
+The support of the statistic is the entire real line, and the power of the right-tailed test with critical value $c$ is $1-F_{\nu,d}(c)$. Figure~\ref{fig:ch09-nct-comparison} compares zero shift with a positive shift at the same degrees of freedom.
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=.92cm,y=4.5cm,font=\footnotesize]
   \draw[->] (-5.3,0) -- (5.45,0) node[right] {$x$};
@@ -334,72 +242,21 @@ Independence here follows from the independence of the sample mean and the resid
 \caption{Effect of a numerator shift at $\nu=2$. The dashed curve shows the $d=0$ density $(2+x^2)^{-3/2}$, while the solid curve evaluates the conditional normal integral at $d=1$. The area under the solid curve to the right of zero is $\Phi(1)$.}\label{fig:ch09-nct-comparison}
 \end{figure}
 
-In his 1908 paper~\cite{ch08student1908}, Student investigated how to assess the probable error of a mean using the sample standard deviation in small samples. To compute the probability of failing to reject a false null when the true mean departs from the hypothesized value, Neyman and Tokarska studied errors of the second kind in testing Student's hypothesis in 1936~\cite{ch09neymantokarska1936}. By 1940, Johnson and Welch published ``Applications of the non-central $t$-distribution''~\cite{ch09johnsonwelch1940}. This historical line separates the origin of the central test statistic from the emergence of the name for its alternative distribution.
+In his 1908 paper~\cite{ch08student1908}, Student investigated how to assess the error of a mean using the sample standard deviation in small samples. To compute the probability of failing to reject a false null when the true mean departs from the hypothesized value, Neyman and Tokarska studied errors of the second kind in testing Student's hypothesis in 1936~\cite{ch09neymantokarska1936}. By 1940, Johnson and Welch published ``Applications of the non-central $t$-distribution''~\cite{ch09johnsonwelch1940}, applying it systematically to power calculations, sample-size determination, and one-sided tolerance limits. This historical line separates the origin of the central test statistic from the emergence of the name for its alternative distribution.
 
-The distribution function follows from the conditional event $Z\le Rx-d$. Changing variables in the conditional density for each $R$ and taking exponential moments of the conditional normal distribution give
-\begin{align*}
- F_{\nu,d}(x)&=\mathbb E[\Phi(Rx-d)],\\
- \int_{\mathbb R} f_{\nu,d}(x)\,dx
- &=\mathbb E\int_{\mathbb R} R\phi(Rx-d)\,dx=1,\\
- \varphi_T(u)&=\mathbb E\exp\{iud/R-u^2/(2R^2)\},\qquad u\in\mathbb R,\\
- M_T(s)&=\mathbb E\exp\{sd/R+s^2/(2R^2)\}.
-\end{align*}
-The last expectation equals $1$ at $s=0$. If $s\ne0$, choose $\epsilon>0$ small enough that the exponent is at least $s^2/(4R^2)$ whenever $0<R<\epsilon$. Near zero, the density of $R$ is asymptotic to a positive constant times $r^{\nu-1}$, and $\int_0^\epsilon r^{\nu-1}e^{s^2/(4r^2)}\,dr=\infty$. Thus no nonzero real argument lies in the finite domain of the MGF.
+\clearpage
+\begin{proptable}
+Support and parameters & Support $-\infty<x<\infty$; degrees of freedom $\nu>0$ (positive integers $\nu=1,2,\ldots$ in most applications), noncentrality parameter $d\in\mathbb{R}$ (corresponding to UDR parameters $(n,\delta)=(\nu,d)$). \proprowsep
+Distribution function $F_{\nu,d}(x)$ & No elementary closed form for general parameters $(\nu,d)$; expressed as the conditional normal expectation $F_{\nu,d}(x)=\mathbb{E}[\Phi(Rx-d)]$ ($x\in\mathbb{R}$; in particular, $F_{\nu,d}(0)=\Phi(-d)$ holds identically for all $\nu>0$; when $d=0$ and $\nu=1$, it reduces to the standard Cauchy distribution, with elementary closed form $F_{1,0}(x)=\tfrac{1}{2}+\tfrac{1}{\pi}\arctan x$). \proprowsep
+Survival function $S_T(x)$ & $S_T(x)=1-F_{\nu,d}(x)=\mathbb{E}[\Phi(d-Rx)]$ ($x\in\mathbb{R}$); no elementary closed form for general parameters ($\tfrac{1}{2}-\tfrac{1}{\pi}\arctan x$ when $d=0$ and $\nu=1$). \proprowsep
+Hazard and cumulative hazard & $h_T(x)=f_{\nu,d}(x)/S_T(x)$ and $H_T(x)=-\log S_T(x)$ have no elementary closed form for general parameters (elementary closed form when $d=0$ and $\nu=1$, reducing to the standard Cauchy distribution). \proprowsep
+Quantiles and location & $F_{\nu,d}^{-1}(u)$ ($0<u<1$), median, and mode have no elementary closed form for general parameters (when $d=0$, the density is symmetric about $0$ and strictly decreasing in $|x|$, so both median and mode equal $0$; when $d=0$ and $\nu=1$, $F_{1,0}^{-1}(u)=\tan[\pi(u-1/2)]$; for general $d\ne 0$, the distribution is skewed and the median has the same sign as $d$). \proprowsep
+MGF and characteristic function & The moment generating function $M_T(t)=\mathbb{E}[e^{tT}]$ equals $1$ at $t=0$ and diverges for all $t\ne 0$ (the $r$th absolute moment exists if and only if $-1<r<\nu$);\newline the characteristic function $\varphi_T(t)=\mathbb{E}[e^{itT}]=\mathbb{E}\!\left[\exp\!\left(\dfrac{itd}{R}-\dfrac{t^2}{2R^2}\right)\right]$ exists for all $t\in\mathbb{R}$, with no elementary closed form for general parameters ($e^{-|t|}$ when $d=0$ and $\nu=1$). \proprowsep
+Mean and variance & $\mu_T=\mathbb{E}[T]=d\sqrt{\dfrac{\nu}{2}}\,\dfrac{\Gamma\bigl((\nu-1)/2\bigr)}{\Gamma(\nu/2)}$ ($\nu>1$);\newline $\sigma_T^2=\operatorname{Var}(T)=\dfrac{\nu(1+d^2)}{\nu-2}-\mu_T^2$ ($\nu>2$). \proprowsep
+Higher moments, skewness, and kurtosis & Raw moments $m_r=\mathbb{E}[T^r]=q_r(d)\left(\dfrac{\nu}{2}\right)^{r/2}\dfrac{\Gamma\bigl((\nu-r)/2\bigr)}{\Gamma(\nu/2)}$ (positive integer $r<\nu$), where $q_r(d)=\mathbb{E}[(Z+d)^r]$ with $Z\sim N(0,1)$, so the first four are $q_1(d)=d$, $q_2(d)=1+d^2$, $q_3(d)=3d+d^3$, and $q_4(d)=3+6d^2+d^4$;\newline skewness $\dfrac{m_3-3\mu_T m_2+2\mu_T^3}{\sigma_T^3}$ exists for $\nu>3$; kurtosis $\dfrac{m_4-4\mu_T m_3+6\mu_T^2 m_2-3\mu_T^4}{\sigma_T^4}$ exists for $\nu>4$ (excess kurtosis is kurtosis minus $3$). \\
+\end{proptable}
 
-Write $B_r=\mathbb E R^{-r}$ and $p_r(d)=\mathbb E(Z+d)^r$ for nonnegative integers $r$. Independence gives
-\begin{align*}
- \mathbb E|T|^r&=\mathbb E|Z+d|^r\,B_r,\\
- B_r&=\nu^{r/2}H_{-r/2}(\nu,0)\\
- &=(\nu/2)^{r/2}\frac{\Gamma((\nu-r)/2)}{\Gamma(\nu/2)},\qquad r<\nu .
-\end{align*}
-Since the normal density is strictly positive at $-d$, the first factor is finite if and only if $r>-1$; the second factor is finite if and only if $r<\nu$. The integral diverges at both endpoints; even when $d=0$, one must establish absolute integrability before invoking symmetry to conclude that an odd moment vanishes. Differentiating $\exp(dt+t^2/2)$ four times at zero and multiplying by the corresponding $B_r$ yields the raw moments that exist:
-\begin{align*}
- p_1(d)&=d,\qquad p_2(d)=1+d^2,\\
- p_3(d)&=3d+d^3,\qquad p_4(d)=3+6d^2+d^4,\\
- m_r&=\mathbb E T^r=p_r(d)B_r,\qquad r=1,2,\ldots,\quad r<\nu .
-\end{align*}
-Specifically, $\mu=dB_1$ for $\nu>1$; since $B_2=\nu/(\nu-2)$, we have $v=(1+d^2)B_2-d^2B_1^2$ for $\nu>2$. So that subsequent sections can read off shape coefficients directly from raw moments, we expand $(T-\mu)^r$:
-\begin{align}
- \mu&=m_1,\qquad v=m_2-m_1^2,\nonumber\\
- b_1&=(m_3-3m_1m_2+2m_1^3)/v^{3/2},\nonumber\\
- b_2&=(m_4-4m_1m_3+6m_1^2m_2-3m_1^4)/v^2. \label{eq:ch09-shape}
-\end{align}
-Substituting the $m_r$ above, the skewness $b_1$ exists for $\nu>3$, while the kurtosis $b_2$ and excess kurtosis $b_2-3$ exist for $\nu>4$.
-
-\noindent\textbf{Note.}\enspace The original site groups several transforms together as intractable. In reality their statuses differ: the MGF fails to exist on any open interval containing zero, whereas the conditional normal integral for the CF is valid for all real frequencies.
-
-\paragraph{Inference for the Shift}
-When $\nu>1$ is known, solving $\bar x=dB_1$ yields the method-of-moments estimate $\bar x/B_1$. For any $\nu>0$, the positive denominator preserves the sign, so $\Pr(T>0)=\Phi(d)$. Applying $\Phi^{-1}$ to the proportion of positive observations yields a bounded-indicator moment estimate, which has no finite solution if all observations share the same sign. This differs from the maximum likelihood equation using the full observed values. Let $E_i$ denote expectation with respect to the marginal distribution of $R$ reweighted by $R\phi(Rx_i-d)/f(x_i)$. Differentiating $\ell=\sum_i\log f(x_i)$ gives
-\begin{align*}
- \partial_d f(x_i)&=\mathbb E\{R(Rx_i-d)\phi(Rx_i-d)\},\\
- \partial_d\ell&=\sum_i E_i(Rx_i-d),\\
- d&=N^{-1}\sum_i x_i E_iR\quad\text{(interior stationary point)}.
-\end{align*}
-Differentiation passes under the integral sign because the first derivative of the normal kernel is bounded and $\mathbb E R<\infty$. For a fixed sample, each density tends to zero as $|d|\to\infty$ by dominated convergence with dominating function $R/\sqrt{2\pi}$. Hence a finite maximizer exists and can be located by comparing the likelihood across stationary points.
-
-With $\nu$ fixed, if the $R_i$ were also observed, then the $R_ix_i$ would be independent $N(d,1)$ observations and $\sum_i R_ix_i$ would be sufficient for $d$. When only the ratios are recorded, the likelihood integrates out each $R_i$. Substituting $y=R\sqrt{\nu+x^2}$ in the density integral and dividing by the central density and $e^{-d^2/2}$ leaves $A(dq)/A(0)$, where
-\begin{align*}
- q&=\frac{x}{\sqrt{\nu+x^2}},&
- A(z)&=\int_0^\infty y^\nu e^{-y^2/2+zy}\,dy .
-\end{align*}
-This also produces the density series listed in UDR. Expanding $e^{zy}$, the sum of absolute values of the terms is dominated by the integrable function $y^\nu e^{-y^2/2+|z|y}$. Substituting $u=y^2/2$ term by term yields
-\begin{align*}
- \int_0^\infty y^{\nu+j}e^{-y^2/2}\,dy
- &=2^{(\nu+j-1)/2}\Gamma((\nu+j+1)/2),\\
- f_{\nu,d}(x)&=f_{\nu,0}(x)e^{-d^2/2}\frac{A(dq)}{A(0)}\\
- &=\frac{\nu^{\nu/2}e^{-d^2/2}}
- {\sqrt\pi\,\Gamma(\nu/2)(\nu+x^2)^{(\nu+1)/2}}
- \sum_{j\ge0}\frac{\Gamma((\nu+j+1)/2)}{j!}(\sqrt2\,dq)^j.
-\end{align*}
-The central density $f_{\nu,0}$ here is also computed directly by a gamma integral in \edgeref{NoncentraltT}{this section's outgoing-edge proof}.
-
-Returning to sufficiency, $A$ is real-analytic and strictly positive everywhere. For $s>0$, setting $y=v/s$ leaves an integrand dominated by $v^\nu e^{-v}$, so
-\begin{align*}
- s^{\nu+1}A(-s)&=\int_0^\infty v^\nu e^{-v-v^2/(2s^2)}\,dv\\
- &\longrightarrow\Gamma(\nu+1),\qquad s\to+\infty .
-\end{align*}
-Hence $\log A$ cannot be a polynomial, and its series at zero has infinitely many nonzero coefficients. As in the chi-square case, the derivatives of the log-density of all orders span infinitely many linearly independent powers $q^j$ (modulo constants), so the marginal family with unknown shift is not a finite-dimensional exponential family. The vector of order statistics is sufficient.
-
+\clearpage
 \par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
   \tikzset{noncentral graph}
@@ -410,31 +267,33 @@ Hence $\log A$ cannot be a polynomial, and its series at zero has infinitely man
   \draw[udrout,udrspecial] (b.east) -- node[op,above] {$d=0$} (c.west);
 \end{udrgraph}
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\small\setlength{\tabcolsep}{4pt}\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source & Type & Conditions and Result & Proof \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{doubly_noncentral_t}{\shortstack[c]{Doubly Noncentral $t$\\[-1pt]$t''_\nu(d,\gamma)$}} & Special case & For fixed $\nu>0$ and $d\in\mathbb R$, setting $\gamma=0$ yields $t_\nu(d)$. & \edgeref{DoublynoncentraltNoncentralt}{12.4-1} \\
+1 & \distref{doubly_noncentral_t}{\shortstack[c]{Doubly Noncentral $t$\\[-1pt]$t''_\nu(d,\gamma)$}} & \edgeref{DoublynoncentraltNoncentralt}{12.4-1} & Special case & For fixed $\nu>0$ and $d\in\mathbb R$, setting $\gamma=0$ yields $t_\nu(d)$. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\endgroup
 \end{minipage}\par
 
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\small\setlength{\tabcolsep}{4pt}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target & Type & Conditions and Result & Proof \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{t}{\shortstack[c]{Student's $t$\\[-1pt]$t_\nu$}} & Special case & For fixed $\nu>0$, setting the numerator shift $d=0$ reduces $t_\nu(0)$ to $t_\nu$. & \edgeref{NoncentraltT}{12.2-1} \\
+1 & \distref{t}{\shortstack[c]{Student's $t$\\[-1pt]$t_\nu$}} & \edgeref{NoncentraltT}{12.2-1} & Special case & For fixed $\nu>0$, setting the numerator shift $d=0$ reduces $t_\nu(0)$ to $t_\nu$. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\endgroup
 \end{minipage}\par
 
-\begin{proposition*}[Outgoing Edge 1: Removing the Normal Shift]
+\begin{edgeprop*}[12.2-1 Noncentral $t$ Distribution $t_\nu(d)\to$ Student's $t$ Distribution $t_\nu$]
 \refstepcounter{udredge}\label{edge:NoncentraltT}
 For fixed $\nu>0$, if $T\sim t_\nu(0)$, then $T$ follows the central $t_\nu$ distribution.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 In the independent representation, the numerator reverts to standard normal while the denominator remains the positive variable $\sqrt{V/\nu}$. For $x\in\mathbb R$, substitute $d=0$ into the conditional density integral. Setting $A=(\nu+1)/2$, $b=(1+x^2/\nu)/2$, and $t=bv$ gives
 \begin{align*}
@@ -452,10 +311,10 @@ This is the central $t_\nu$ density. If we let $d\to0$ on the same pair $(Z,V)$,
 \subsection{Noncentral \texorpdfstring{$F$}{F} Distribution}
 \label{dist:noncentral_f}
 
-In a fixed-design normal linear model, the design specifies the effect subspace and the error subspace prior to observation. Project the observation vector onto each of these two subspaces. If the two subspaces are orthogonal and the errors are independent $N(0,\sigma^2)$ with $\sigma>0$, then the two projections are mutually independent. Suppose their ranks are $p$ and $q$, and the projections of the true mean onto the two subspaces are $m$ and $0$, respectively. Dividing the squared norms of the projections by $\sigma^2$ yields $U\sim\chi^2_p(\lambda)$ and $V\sim\chi^2_q$, where $\lambda=\|m\|^2/\sigma^2$. The mean-square ratio $X=(U/p)/(V/q)$ follows the \newterm{ch09ncf}{noncentral $F$ distribution}{noncentral F distribution}. UDR's $(n_1,n_2,\delta)$ corresponds to $(p,q,\lambda)=(n_1,n_2,\delta)$ in $F_{p,q}(\lambda)$. The original atlas takes positive integer degrees of freedom and $\delta>0$, whereas the mixture representation allows $p,q>0$ and $\lambda\ge0$. Set $a=p/2$, $b=q/2$, and $c=p/q$, and let $\mathrm B$ denote the beta function; the density on the positive half-line is
+In a fixed-design normal linear model, the design specifies the effect subspace and the error subspace prior to observation. Project the observation vector onto each of these two subspaces. If the two subspaces are orthogonal and the errors are independent $N(0,\sigma^2)$ with $\sigma>0$, then the two projections are mutually independent. Suppose their ranks are $p$ and $q$, and the projections of the true mean onto the two subspaces are $\boldsymbol{\theta}$ and $\mathbf{0}$, respectively. Dividing the squared norms of the projections by $\sigma^2$ yields $U\sim\chi^2_p(\lambda)$ and $V\sim\chi^2_q$, where $\lambda=\|\boldsymbol{\theta}\|^2/\sigma^2$. The mean-square ratio $X=(U/p)/(V/q)$ follows the \newterm{ch09ncf}{noncentral $F$ distribution}{noncentral F distribution}. UDR's $(n_1,n_2,\delta)$ corresponds to $(p,q,\lambda)=(n_1,n_2,\delta)$ in $F_{p,q}(\lambda)$. The original atlas takes positive integer degrees of freedom and $\delta>0$, whereas the mixture representation allows $p,q>0$ and $\lambda\ge0$, introducing a numerator Poisson count $J\sim\operatorname{Pois}(\lambda/2)$. Set $a=p/2$, $b=q/2$, and $c=p/q$, and let $\mathrm B$ denote the beta function; the density on the positive half-line is
 \begin{align*}
  k_{A,B}(x)&=\frac{c(cx)^{A-1}}{\mathrm B(A,B)(1+cx)^{A+B}},\qquad A,B>0,\\
- f(x)&=\sum_{j\ge0}w_j(\lambda)k_{a+j,b}(x),\qquad x>0.
+ f_X(x)&=\sum_{j=0}^\infty w_j(\lambda)\,k_{a+j,b}(x),\qquad x>0.
 \end{align*}
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=1.25cm,y=4.4cm,font=\footnotesize]
@@ -473,87 +332,21 @@ In a fixed-design normal linear model, the design specifies the effect subspace 
 \caption{Noncentral $F$ density for $p=q=2$ and $\lambda=2$. Summing at $a=b=1$ yields $f(x)=e^{-1/(1+x)}[1+x/(1+x)]/(1+x)^2$.}\label{fig:ch09-ncf-pdf}
 \end{figure}
 
-Every conditional component uses the same ratio $c$, determined by the original degrees of freedom. The variable $X$ is positive almost surely, with closed support $[0,\infty)$. Set $y(x)=cx/(1+cx)$, and let $I_y(A,B)$ denote the regularized incomplete beta function. The complex exponential integral of a conditional component is
-\begin{align}
- D_{A,B}(z)&=\frac{1}{\mathrm B(A,B)}\int_0^1
-   \exp\!\left(\frac{z y}{c(1-y)}\right)y^{A-1}(1-y)^{B-1}\,dy ,
- \quad \Re z\le0. \label{eq:ch09-beta-kernel}
-\end{align}
+Every conditional component uses the same ratio $c=p/q$, determined by the original degrees of freedom; the variable $X$ is positive almost surely, with closed support $[0,\infty)$. Conditional on the numerator Poisson count $J=j$, the share $Y=U/(U+V)=cX/(1+cX)$ follows $\operatorname{Beta}(a+j,b)$.
 
-In 1928, while studying the sampling distribution of multiple correlation, Fisher obtained a variance-ratio limit associated with a nonzero effect~\cite{ch09fisher1928}. Snedecor introduced the letter $F$ in his 1934 book on analysis of variance and covariance in honor of Fisher~\cite{ch08snedecor1934}. By Patnaik's 1949 paper, ``noncentral $F$'' already appeared as the name of the distribution, alongside methods for approximating probabilities under alternative hypotheses~\cite{ch09patnaik1949}. In analysis of variance, the same critical value delivers the significance level under the central model and the power under a model with a nonzero effect.
+In 1928, while studying the sampling distribution of multiple correlation, Fisher obtained a variance-ratio limit associated with a nonzero effect~\cite{ch09fisher1928}. Snedecor introduced the letter $F$ in his 1934 book on analysis of variance and covariance in honor of Fisher~\cite{ch08snedecor1934}. By Patnaik's 1949 paper, ``noncentral $F$'' already appeared as the name of the distribution, alongside methods for approximating probabilities under alternative hypotheses~\cite{ch09patnaik1949}. In analysis of variance and overall tests in linear regression, the same critical value delivers the significance level under the central model and the test power under a model with a nonzero effect.
 
-Given the numerator Poisson count $J=j$, the variables $U/2$ and $V/2$ are independent unit-scale gamma variables with shapes $A=a+j$ and $B=b$. Change variables to $S=(U+V)/2$ and $Y=U/(U+V)$, recording respectively the total and the numerator's share. The Jacobian of the inverse transformation splits the joint density into two factors:
-\begin{align*}
- (U/2,V/2)&=(SY,S(1-Y)),\\
- \left|\frac{\partial(U/2,V/2)}{\partial(S,Y)}\right|&=S,\\
- f_{S,Y\mid j}(s,y)&=\frac{s^{A+B-1}e^{-s}}{\Gamma(A+B)}
- \frac{y^{A-1}(1-y)^{B-1}}{\mathrm B(A,B)},\qquad s>0,\quad 0<y<1 .
-\end{align*}
-Integrating out $s$ leaves $Y$ with a beta distribution. Converting back to the ratio scale, $X=Y/[c(1-Y)]$ is strictly increasing, so
-\begin{align*}
- y&=y(x)=cx/(1+cx),\qquad \frac{dy}{dx}=\frac{c}{(1+cx)^2},\\
- f_{X\mid j}(x)&=\frac{y^{A-1}(1-y)^{B-1}}{\mathrm B(A,B)}\frac{dy}{dx}
-                 = k_{A,B}(x),\\
- \int_0^\infty f(x)\,dx&=\sum_{j\ge0} w_j(\lambda)\int_0^1
-                 \frac{y^{a+j-1}(1-y)^{b-1}}{\mathrm B(a+j,b)}\,dy=1,\\
- F(x)&=\sum_{j\ge0} w_j(\lambda) I_{y(x)}(a+j,b),\qquad x>0 .
-\end{align*}
-For $x\le0$, we have $F(x)=0$. Integrating $e^{zX}$ against the same beta density produces $D_{A,B}$ in Equation~\eqref{eq:ch09-beta-kernel}, whose modulus is at most $1$ for $\Re z\le0$. Averaging over the count gives
-\begin{align*}
- L(z)&=\sum_{j\ge0}w_j(\lambda) D_{a+j,b}(z),\\
- M_X(s)&=L(s),\qquad s\le0,\\
- \varphi_X(u)&=L(iu),\qquad u\in\mathbb R .
-\end{align*}
-When $s>0$, the $j=0$ component carries positive weight and its density is asymptotic to a positive constant times $x^{-b-1}$ at infinity, so the exponential moment diverges.
+\begin{proptable}[compact]
+Support and parameters & Support $x>0$ (closed support $[0,\infty)$); numerator degrees of freedom $p>0$, denominator degrees of freedom $q>0$ (positive integers in most applications), noncentrality parameter $\lambda\ge 0$ (corresponding to UDR parameters $(n_1,n_2,\delta)=(p,q,\lambda)$); set $a=p/2$, $b=q/2$, $c=p/q$, and $y(x)=cx/(1+cx)$. \proprowsep
+CDF and survival function & No elementary closed form for general parameters; expressed as a Poisson mixture of regularized incomplete beta functions $I_y(A,B)$: $F_X(x)=\sum_{j=0}^{\infty} w_j(\lambda)\,I_{y(x)}(a+j,b)$ ($x>0$; $0$ for $x\le 0$), $S_X(x)=1-F_X(x)$ (in particular, when $\lambda=0$ and $p=q=2$, it reduces to $F_{2,2}$, with elementary closed forms $F_X(x)=x/(1+x)$ and $S_X(x)=1/(1+x)$). \proprowsep
+Hazard and cumulative hazard & $h_X(x)=f_X(x)/S_X(x)$ and $H_X(x)=-\log S_X(x)$ ($x>0$) have no elementary closed form for general parameters ($h_X(x)=1/(1+x)$ and $H_X(x)=\log(1+x)$ when $\lambda=0$ and $p=q=2$). \proprowsep
+Quantiles and location & $F_X^{-1}(u)$ ($0<u<1$), median, and mode have no elementary closed form for general parameters (when $\lambda=0$, it reduces to the central $F_{p,q}$ distribution: for example, the median is $1$ when $p=q$, $F_X^{-1}(u)=u/(1-u)$ when $p=q=2$, the mode is $\tfrac{q(p-2)}{p(q+2)}$ for $p>2$, and for $0<p\le 2$ the mode is taken as $0$ by closed-support endpoint convention; for any $\lambda\ge 0$ and $0<p<2$, the density diverges as $x\downarrow 0$). \proprowsep
+MGF and characteristic function & Because the $j=0$ component has a right tail decaying as $x^{-q/2-1}$, the moment generating function $M_X(t)=\mathbb{E}[e^{tX}]$ diverges for all $t>0$ and is finite for $t\le 0$ ($M_X(0)=1$, not finite on any open neighborhood of the origin), with no elementary closed form in general; the characteristic function $\varphi_X(t)=\mathbb{E}[e^{itX}]$ exists for all $t\in\mathbb{R}$, with no elementary closed form in general. \proprowsep
+Mean and variance & $\mu_X=\mathbb{E}[X]=\dfrac{q(p+\lambda)}{p(q-2)}$ ($q>2$);\newline $\sigma_X^2=\operatorname{Var}(X)=2\!\left(\dfrac{q}{p}\right)^2\dfrac{(p+\lambda)^2+(p+2\lambda)(q-2)}{(q-2)^2(q-4)}$ ($q>4$). \proprowsep
+Higher moments, skewness, and kurtosis & The $r$th raw moment $m_r=\mathbb{E}[X^r]$ is finite if and only if $-p/2<r<q/2$; for positive integers $r<q/2$, $m_r=\eta_r/D_r$, where $D_r=c^r\prod_{i=1}^r(q-2i)$ and $\eta_r=\mathbb{E}[U^r]=\displaystyle\sum_{h=0}^{r}\binom rh\lambda^h\prod_{i=h}^{r-1}(p+2i)$ (empty product taken as $1$);\newline skewness $\dfrac{m_3-3\mu_X m_2+2\mu_X^3}{\sigma_X^3}$ exists for $q>6$; kurtosis $\dfrac{m_4-4\mu_X m_3+6\mu_X^2 m_2-3\mu_X^4}{\sigma_X^4}$ exists for $q>8$ (excess kurtosis is kurtosis minus $3$). \\
+\end{proptable}
 
-Independence splits the $r$th moment into a positive moment of the numerator and a negative moment of the denominator. Taking the intersection of the two domains of finiteness gives
-\begin{align*}
- m_r&=c^{-r}\mathbb E U^r\,\mathbb E V^{-r}\\
- &=c^{-r}H_r(p,\lambda)H_{-r}(q,0),\qquad -p/2<r<q/2.
-\end{align*}
-The integral diverges both outside the interval and at its endpoints. We have $\mathbb E V^{-1}=1/(q-2)$ for $q>2$ and $\mathbb E V^{-2}=1/[(q-2)(q-4)]$ for $q>4$. Using $\mathbb E U^2=(p+\lambda)^2+2(p+2\lambda)$ gives, in turn,
-\begin{align*}
- \mu&=\frac{p+\lambda}{c(q-2)},\qquad q>2,\\
- v&=\frac{(p+\lambda)^2+2(p+2\lambda)}{c^2(q-2)(q-4)}-\mu^2\\
- &=\frac{2[(p+\lambda)^2+(q-2)(p+2\lambda)]}
-          {c^2(q-2)^2(q-4)},\qquad q>4.
-\end{align*}
-Write $u_r=\mathbb E U^r$ and $\kappa_r=2^{r-1}(r-1)!(p+r\lambda)$ for the cumulants of the numerator sum of squares $U$. Expanding $M_U(s)=\exp(\log M_U(s))$ to fourth order gives
-\begin{align*}
- u_3&=\kappa_1^3+3\kappa_1\kappa_2+\kappa_3,\\
- u_4&=\kappa_1^4+6\kappa_1^2\kappa_2+3\kappa_2^2+4\kappa_1\kappa_3+\kappa_4 .
-\end{align*}
-For the central denominator, Equation~\eqref{eq:ch09-H} yields $\mathbb E V^{-r}=1/\prod_{i=1}^r(q-2i)$ for positive integers $r<q/2$. Setting $D_r=c^r\prod_{i=1}^r(q-2i)$, independence of the two sums of squares and Equation~\eqref{eq:ch09-shape} yield
-\begin{align*}
- m_3&=c^{-3}u_3\,\mathbb E V^{-3}=u_3/D_3, & q&>6,\\
- m_4&=c^{-4}u_4\,\mathbb E V^{-4}=u_4/D_4, & q&>8,\\
- b_1&=\frac{u_3/D_3-3\mu\,u_2/D_2+2\mu^3}{v^{3/2}}, & q&>6,\\
- b_2&=\frac{u_4/D_4-4\mu\,u_3/D_3+6\mu^2 u_2/D_2-3\mu^4}{v^2}, & q&>8 .
-\end{align*}
-Here $b_1$ is the skewness, $b_2$ is the kurtosis, and the excess kurtosis is $b_2-3$.
-
-\noindent\textbf{Note.}\enspace The original site gives no explicit algorithm for the distribution function or the transforms. The beta CDF mixture above has nonnegative weights, so the probability error from truncation is at most the discarded Poisson mass. On the positive real axis the exponential moment indeed diverges, whereas all integrals on the negative half-line are finite.
-
-\paragraph{Estimating Numerator Signal Strength}
-With $p$ and $q$ fixed and $q>2$, matching the mean directly estimates the numerator signal:
-\begin{align*}
- \bar x&=(p+\lambda)/[c(q-2)],\\
- \widehat\lambda&=c(q-2)\bar x-p.
-\end{align*}
-A negative value indicates that no feasible exact mean-matching solution exists, and the constrained minimum squared discrepancy is attained at zero. When $q\le2$, this moment equation does not exist. Instead, one may fix $x_0>0$ and match the sample proportion with $x_i\le x_0$ to $F(x_0)$. Because the numerator Poisson count can be coupled to increase with $\lambda$, adding strictly positive chi-square increments, this probability is continuous and strictly decreasing to zero. Only frequencies lying in its range yield a finite solution.
-
-The likelihood is $\prod_i\sum_j w_j(\lambda)k_{a+j,b}(x_i)$. Replacing $\pi_{ij}$ in Equation~\eqref{eq:ch09-countscore} by posterior weights proportional to $w_j(\lambda)k_{a+j,b}(x_i)$ yields the interior stationary equation. Since $k_{a+1,b}/k_{a,b}=(a+b)y/a$, the right score at zero is
-\begin{align*}
- \ell'(0+)=\tfrac12\sum_i[(a+b)y(x_i)/a-1].
-\end{align*}
-Compare the likelihood at zero and at interior stationary points. For fixed $0<x_i<\infty$, the ratio of consecutive conditional densities is $y(x_i)(a+b+j)/(a+j)$, whose limit is strictly less than $1$. Thus as $\lambda\to\infty$ the Poisson average tends to zero, so the maximum is attained.
-
-After factoring out the central density and $e^{-\lambda/2}$, the density becomes $A(\lambda y/2)$, where
-\begin{align*}
- A(z)=\sum_{j\ge0}\frac{(a+b)_j}{(a)_j}\frac{z^j}{j!}.
-\end{align*}
-Since $1\le A(z)\le\exp((a+b)z/a)$ for $z\ge0$, if $\log A$ were a polynomial it would have degree at most one. However, $(a+b+1)/(a+1)\ne(a+b)/a$, so the first two coefficients are incompatible with an exponential function. Hence the log-density derivatives contain infinitely many independent powers $y^j$, and when the noncentrality parameter varies, this marginal family admits no finite-dimensional exponential family representation. The sorted sample is sufficient.
-
+\clearpage
 \par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
   \tikzset{noncentral graph}
@@ -564,31 +357,33 @@ Since $1\le A(z)\le\exp((a+b)z/a)$ for $z\ge0$, if $\log A$ were a polynomial it
   \draw[udrout,udrlimit] (b.east) -- node[op,above] {$\lambda\downarrow0$} (c.west);
 \end{udrgraph}
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\small\setlength{\tabcolsep}{4pt}\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source & Type & Conditions and Result & Proof \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{doubly_noncentral_f}{\shortstack[c]{Doubly Noncentral $F$\\[-1pt]$F''_{p,q}(\lambda,\gamma)$}} & Limiting & For fixed $p,q>0$ and $\lambda\ge0$, converges to $F_{p,q}(\lambda)$ as $\gamma\downarrow0$, with equality in distribution at the endpoint. & \edgeref{DoublynoncentralfNoncentralf}{12.5-1} \\
+1 & \distref{doubly_noncentral_f}{\shortstack[c]{Doubly Noncentral $F$\\[-1pt]$F''_{p,q}(\lambda,\gamma)$}} & \edgeref{DoublynoncentralfNoncentralf}{12.5-1} & Limiting & For fixed $p,q>0$ and $\lambda\ge0$, converges to $F_{p,q}(\lambda)$ as $\gamma\downarrow0$, with equality in distribution at the endpoint (Unproven). \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\endgroup
 \end{minipage}\par
 
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\small\setlength{\tabcolsep}{4pt}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target & Type & Conditions and Result & Proof \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{f}{\shortstack[c]{Central $F$\\[-1pt]$F_{p,q}$}} & Limiting & For fixed $p,q>0$, converges to $F_{p,q}$ as $\lambda\downarrow0$, with equality in distribution at the endpoint. & \edgeref{NoncentralfF}{12.3-1} \\
+1 & \distref{f}{\shortstack[c]{Central $F$\\[-1pt]$F_{p,q}$}} & \edgeref{NoncentralfF}{12.3-1} & Limiting & For fixed $p,q>0$, converges to $F_{p,q}$ as $\lambda\downarrow0$, with equality in distribution at the endpoint. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\endgroup
 \end{minipage}\par
 
-\begin{proposition*}[Outgoing Edge 1: Central Limit of the Noncentral \texorpdfstring{$F$}{F}]
+\begin{edgeprop*}[12.3-1 Noncentral $F$ Distribution $F_{p,q}(\lambda)\to$ Central $F$ Distribution $F_{p,q}$]
 \refstepcounter{udredge}\label{edge:NoncentralfF}
 For fixed $p,q>0$, $F_{p,q}(\lambda)$ converges to the central $F_{p,q}$ distribution as $\lambda\downarrow0$, and the two coincide at $\lambda=0$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Conditional on $J=0$, the ratio on the positive half-line is precisely the ratio of two independent central chi-square variables divided by their respective degrees of freedom. For any measurable event $E$, write $P_j(E)=\Pr(X\in E\mid J=j)$ for the probability assigned by the $j$th conditional kernel. Separating the $j=0$ component gives
 \begin{align*}
@@ -604,10 +399,11 @@ This establishes convergence in total variation. At the endpoint only the densit
 \subsection{Doubly Noncentral \texorpdfstring{$t$}{t} Distribution}
 \label{dist:doubly_noncentral_t}
 
-Retaining the signed shifted normal numerator $Z+d$ with $Z\sim N(0,1)$, and replacing the independent sum of squares in the denominator by $V\sim\chi^2_\nu(\gamma)$, yields the \newterm{ch09dnct}{doubly noncentral $t$ distribution}{doubly noncentral t distribution}. UDR's $(n,\delta,\gamma)$ corresponds to $(\nu,d,\gamma)=(n,\delta,\gamma)$ in $t''_\nu(d,\gamma)$. The original table lists positive integer degrees of freedom and positive noncentrality parameters, while the mixture definition of the sum of squares allows $\nu>0$, $d\in\mathbb R$, and $\gamma\ge0$. Setting $R=\sqrt{V/\nu}$, the density of $T=(Z+d)/R$ on the real line is
+Retaining the signed shifted normal numerator $Z+d$ with $Z\sim N(0,1)$, and replacing the independent sum of squares in the denominator by $V\sim\chi^2_\nu(\gamma)$, yields the \newterm{ch09dnct}{doubly noncentral $t$ distribution}{doubly noncentral t distribution}. UDR's $(n,\delta,\gamma)$ corresponds to $(\nu,d,\gamma)=(n,\delta,\gamma)$ in $t''_\nu(d,\gamma)$. The original table lists positive integer degrees of freedom and positive parameters, while the mixture definition of the sum of squares allows $\nu>0$, $d\in\mathbb R$, and $\gamma\ge0$. Set $R=\sqrt{V/\nu}$ (also written in the literature via the noncentral chi variable $\chi'(\nu,\gamma)=\sqrt{V}$ as $R=\chi'(\nu,\gamma)/\sqrt{\nu}$), introduce a denominator Poisson count $K\sim\operatorname{Pois}(\gamma/2)$, and put $\nu_k=\nu+2k$ and $c_k=\sqrt{\nu/\nu_k}$; then the density of $T=(Z+d)/R$ on the real line is
 \begin{align*}
- f(x)&=\mathbb E[R\phi(Rx-d)]\\
- &=\int_0^\infty\sqrt{v/\nu}\,\phi(x\sqrt{v/\nu}-d)h_{\nu,\gamma}(v)\,dv,
+ f_T(x)&=\mathbb E[R\phi(Rx-d)]
+ =\int_0^\infty\sqrt{v/\nu}\,\phi(x\sqrt{v/\nu}-d)\,p_{\nu,\gamma}(v)\,dv\\
+ &=\sum_{k=0}^\infty w_k(\gamma)\,c_k^{-1}f_{\nu_k,d}(x/c_k),
  \qquad x\in\mathbb R.
 \end{align*}
 \begin{figure}[htbp]\centering
@@ -626,22 +422,7 @@ Retaining the signed shifted normal numerator $Z+d$ with $Z\sim N(0,1)$, and rep
 \caption{Density of the doubly noncentral $t$ family at $d=\gamma=0$. For $\nu=2$, we have $f(x)=(2+x^2)^{-3/2}$.}\label{fig:ch09-dnct-pdf}
 \end{figure}
 
-Even when the denominator is noncentral, $\Pr(T\le0)=\Phi(-d)$ still holds exactly. From the sign alone, one cannot tell whether the denominator is noncentral.
-
-In 1968, under the title ``Series representations of the doubly noncentral $t$-distribution,'' Krishnan studied how to compute the distribution function when both shifts are present simultaneously, providing representations in terms of incomplete beta and hypergeometric functions as well as numerical tables~\cite{ch09krishnan1968}. The word ``doubly'' refers to the shifts entering from both the numerator and the denominator. This paper confirms that the name was already in use at that time, though it does not by itself establish the year of coinage.
-
-\noindent\textbf{Note.}\enspace UDR's \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/Doublynoncentralt.pdf}{distribution page} writes the denominator in terms of a noncentral chi variable $\chi'(n,\gamma)$ as $\chi'(n,\gamma)/\sqrt n$. The \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/DoublynoncentraltNoncentralt.pdf\#page=1}{relationship proof} from the doubly to the singly noncentral case, however, defines $Y$ as a noncentral chi-square variable yet uses $Y/\sqrt n$ as the denominator in both ratios. Given that definition of $Y$, both occurrences of $Y/\sqrt n$ should be corrected to $\sqrt{Y/n}$, including at $\gamma=0$. Here $\gamma/2$ is the Poisson mean of the mixing count, and $\gamma$ is the noncentrality parameter of the sum of squares. The shift of the normal numerator may be any real number; flipping its sign reflects the entire distribution about zero.
-
-Introduce $K\sim\operatorname{Pois}(\gamma/2)$, take $V\mid K=k\sim\chi^2_{\nu+2k}$, and let $Z$ be independent of both. Set $\nu_k=\nu+2k$ and $c_k=\sqrt{\nu/\nu_k}$. Since the original divisor remains $\nu$, conditioning requires a scale adjustment:
-\begin{align*}
- T\mid K=k &\ \stackrel{\mathcal D}{=}\ \sqrt{\nu/\nu_k}\,
-                     \frac{Z+d}{\sqrt{\chi^2_{\nu_k}/\nu_k}}
-              \ \stackrel{\mathcal D}{=}\ c_k\,t_{\nu_k}(d),\\
- f(x)&=\sum_{k\ge0}w_k(\gamma)c_k^{-1} f_{\nu_k,d}(x/c_k),\\
- \int_{\mathbb R} f(x)\,dx&=\sum_{k\ge0} w_k(\gamma)\int_{\mathbb R} f_{\nu_k,d}(t)\,dt=1,\\
- F(x)&=\sum_{k\ge0}w_k(\gamma) F_{\nu_k,d}(x/c_k)=\mathbb E[\Phi(Rx-d)] .
-\end{align*}
-Figure~\ref{fig:ch09-dnct-comparison} compares this mixture density with the central density.
+Even when the denominator is noncentral, $\Pr(T\le0)=\Phi(-d)$ still holds exactly, so from the sign alone one cannot tell whether the denominator is noncentral; increasing the denominator noncentrality parameter $\gamma$, however, stochastically enlarges the denominator $R$ and thereby concentrates the distribution of the ratio $T$ more tightly near zero. Figure~\ref{fig:ch09-dnct-comparison} compares this doubly noncentral mixture density with the central density.
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=.92cm,y=4.5cm,font=\footnotesize]
   \draw[->] (-5.3,0) -- (5.45,0) node[right] {$x$};
@@ -674,44 +455,19 @@ Figure~\ref{fig:ch09-dnct-comparison} compares this mixture density with the cen
 \caption{Fixed $\nu=2$. The solid curve shows $d=1$ and $\gamma=4$, evaluated from the mixture of conditional noncentral $t$ densities; the dashed curve shows the $d=\gamma=0$ density $(2+x^2)^{-3/2}$. Compared with the solid curve in Figure~\ref{fig:ch09-nct-comparison}, increasing the denominator noncentrality parameter concentrates the ratio more tightly near zero.}\label{fig:ch09-dnct-comparison}
 \end{figure}
 
-Conditional on $R$, the numerator remains normal, so just as in the singly noncentral case,
-\begin{align*}
- \varphi_T(u)&=\mathbb E\exp\{iud/R-u^2/(2R^2)\},\qquad u\in\mathbb R,\\
- M_T(s)&\ge e^{-\gamma/2}\mathbb E[e^{sT}\mid K=0]=\infty,\qquad s\ne0 .
-\end{align*}
-Here $M_T(0)=1$. Because the $k=0$ component always carries positive weight, increasing any finite $\gamma$ cannot raise the highest order of finite moments. By independence and Equation~\eqref{eq:ch09-H},
-\begin{align*}
- B_r(\gamma)&=\mathbb E R^{-r}=\nu^{r/2} H_{-r/2}(\nu,\gamma),\qquad r<\nu,\\
- \mathbb E|T|^r&=\mathbb E|Z+d|^r\,B_r(\gamma)<\infty\quad\Longleftrightarrow\quad -1<r<\nu,\\
- m_r&=p_r(d)B_r(\gamma),\qquad r=1,2,\ldots,\quad r<\nu,\\
- \mu&=d B_1(\gamma)\quad(\nu>1),\\
- v&=(1+d^2)B_2(\gamma)-d^2 B_1(\gamma)^2\quad(\nu>2).
-\end{align*}
-The skewness and kurtosis follow from Equation~\eqref{eq:ch09-shape} using moments up to order three ($\nu>3$) and four ($\nu>4$), respectively, with the excess kurtosis obtained by subtracting $3$.
+In 1968, under the title ``Series representations of the doubly noncentral $t$-distribution,'' Krishnan studied how to compute the distribution function when shifts in both the numerator and denominator are present simultaneously, providing representations in terms of incomplete beta and hypergeometric functions as well as numerical tables~\cite{ch09krishnan1968}; Johnson, Kotz, and Balakrishnan (1994, Vol.~1, p.~533) also systematically organized several equivalent representations of the distribution. The word ``doubly'' refers to the shifts entering separately from the numerator mean and the denominator sum of squares. In a normal linear model, when the standardized numerator follows $N(d,1)$, the variance-standardized error sum of squares follows $\chi^2_\nu(\gamma)$, and the two are mutually independent, the resulting studentized statistic follows the doubly noncentral $t$ distribution; this situation can arise when unmodeled systematic effects influence both the numerator mean and the residual sum of squares.
 
-\paragraph{Separating the Two Shifts}
-With $\nu>2$ fixed, match the first two raw moments to $\bar x$ and $\bar x_2$. Eliminating $d$ from $\bar x=dB_1(\gamma)$ yields an equation in $\gamma$ alone:
-\begin{align*}
- d(\gamma)&=\bar x/B_1(\gamma),\\
- \bar x_2&=[1+d(\gamma)^2]B_2(\gamma).
-\end{align*}
-Retain only roots with $\gamma\ge0$. A cleaner way to distinguish the two shifts is to estimate $d$ first from the proportion of positive signs, and then fix $c>0$ and match the sample proportion with $|x_i|\le c$ to
-\begin{align*}
- \mathbb E[\Phi(cR-d)-\Phi(-cR-d)].
-\end{align*}
-Both indicator moments exist for every $\nu>0$. The bracketed function is strictly increasing in $R$. Increasing $\gamma$ adds an independent Poisson increment to the mixing count, and each added unit adds an independent $\chi^2_2$ variable to $V$; therefore this probability is continuous and strictly increasing in $\gamma$, approaching $1$. Consequently, for any finite $d$, an empirical frequency equal to the $\gamma=0$ probability yields the boundary estimate $\gamma=0$, a frequency strictly between that probability and $1$ yields a unique interior root, and any frequency outside the attainable range has no exact moment solution.
+\begin{proptable}
+Support and parameters & Support $-\infty<x<\infty$; degrees of freedom $\nu>0$ (positive integers $\nu=1,2,\ldots$ in most applications), numerator noncentrality parameter $d\in\mathbb{R}$, denominator noncentrality parameter $\gamma\ge 0$ (corresponding to UDR parameters $(n,\delta,\gamma)=(\nu,d,\gamma)$); set $\nu_k=\nu+2k$ and $c_k=\sqrt{\nu/\nu_k}$. \proprowsep
+CDF and survival function & No elementary closed form for general parameters; expressed as the Poisson mixture $F_T(x)=\sum_{k=0}^\infty w_k(\gamma)\,F_{\nu_k,d}(x/c_k)=\mathbb{E}[\Phi(Rx-d)]$, $S_T(x)=1-F_T(x)$ ($x\in\mathbb{R}$; in particular, $F_T(0)=\Phi(-d)$ holds identically; when $d=\gamma=0$ and $\nu=1$, it reduces to the standard Cauchy distribution, with elementary closed form). \proprowsep
+Hazard and cumulative hazard & $h_T(x)=f_T(x)/S_T(x)$ and $H_T(x)=-\log S_T(x)$ have no elementary closed form for general parameters (elementary closed form when $d=\gamma=0$ and $\nu=1$, reducing to the standard Cauchy distribution). \proprowsep
+Quantiles and location & $F_T^{-1}(u)$ ($0<u<1$), median, and mode have no elementary closed form for general parameters (when $d=0$, the density is symmetric about $0$ and strictly decreasing in $|x|$, so both median and mode equal $0$; when $d=\gamma=0$ and $\nu=1$, $F_T^{-1}(u)=\tan[\pi(u-1/2)]$; for general $d\ne 0$, the distribution is skewed and the median has the same sign as $d$). \proprowsep
+MGF and characteristic function & Because the $k=0$ component carries positive weight $e^{-\gamma/2}>0$, the moment generating function $M_T(t)=\mathbb{E}[e^{tT}]$ equals $1$ at $t=0$ and diverges for all $t\ne 0$ (the $r$th absolute moment exists if and only if $-1<r<\nu$);\newline the characteristic function $\varphi_T(t)=\mathbb{E}[e^{itT}]=\mathbb{E}\!\left[\exp\!\left(\dfrac{itd}{R}-\dfrac{t^2}{2R^2}\right)\right]$ exists for all $t\in\mathbb{R}$, with no elementary closed form for general parameters ($e^{-|t|}$ when $d=\gamma=0$ and $\nu=1$). \proprowsep
+Mean and variance & Let $B_r(\gamma)=\mathbb{E}[R^{-r}]=\left(\dfrac{\nu}{2}\right)^{r/2}\sum_{k=0}^{\infty} w_k(\gamma)\dfrac{\Gamma\bigl((\nu+2k-r)/2\bigr)}{\Gamma\bigl((\nu+2k)/2\bigr)}$ ($r<\nu$) denote the denominator inverse moments; then\newline $\mu_T=\mathbb{E}[T]=d\,B_1(\gamma)$ ($\nu>1$), $\sigma_T^2=\operatorname{Var}(T)=(1+d^2)B_2(\gamma)-d^2 B_1(\gamma)^2$ ($\nu>2$). \proprowsep
+Higher moments, skewness, and kurtosis & Positive integer raw moments $m_r=\mathbb{E}[T^r]=q_r(d)B_r(\gamma)$ ($r<\nu$), where $q_r(d)=\mathbb{E}[(Z+d)^r]$ with $Z\sim N(0,1)$, so the first four are $q_1(d)=d$, $q_2(d)=1+d^2$, $q_3(d)=3d+d^3$, and $q_4(d)=3+6d^2+d^4$;\newline skewness $\dfrac{m_3-3\mu_T m_2+2\mu_T^3}{\sigma_T^3}$ exists for $\nu>3$; kurtosis $\dfrac{m_4-4\mu_T m_3+6\mu_T^2 m_2-3\mu_T^4}{\sigma_T^4}$ exists for $\nu>4$ (excess kurtosis is kurtosis minus $3$). \\
+\end{proptable}
 
-For the full-value sample, let $E_i$ denote conditional expectation of $(K,R)$ given $x_i$, formed by reweighting the joint mixture law by $R\phi(Rx_i-d)$ and normalizing. Differentiating the normal kernel and the Poisson weights gives
-\begin{align*}
- \partial_d\ell&=\sum_i(x_i E_iR-d),\\
- \partial_\gamma\ell&=\sum_i(E_iK/\gamma-1/2)\quad(\gamma>0).
-\end{align*}
-These equations yield interior candidates. Writing $q_k(x)=c_k^{-1}f_{\nu_k,d}(x/c_k)$, the right score at $\gamma=0$ is
-\begin{align*}
- \partial_\gamma\ell(0+)&=\tfrac12\sum_i(q_1(x_i)/q_0(x_i)-1),
-\end{align*}
-and a boundary maximizer requires this quantity to be nonpositive while maximizing over $d$. One must compare the boundary, interior candidates, and the supremum as the parameters escape to infinity. For example, if every observation equals zero, setting $d=0$ gives $f(0)=\phi(0)\mathbb E R$, which grows without bound as $\gamma$ increases (since $V/\gamma\to1$ in probability by its mean and variance), so no finite maximum likelihood estimate exists. The vector of order statistics remains sufficient. Setting $\gamma=0$ recovers the noncentral $t$ family of Section~\ref{dist:noncentral_t}; because that subfamily admits no finite-dimensional exponential family representation, neither does the full observed model. Even when restricting to $\gamma>0$, pointwise boundary limits of log-density ratios would have to lie in the same finite-dimensional space.
-
+\clearpage
 \par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
   \tikzset{noncentral graph}
@@ -720,20 +476,21 @@ and a boundary maximizer requires this quantity to be nonpositive while maximizi
   \draw[udrout,udrspecial] (b.east) -- node[op,above] {$\gamma=0$} (c.west);
 \end{udrgraph}
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\small\setlength{\tabcolsep}{4pt}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target & Type & Conditions and Result & Proof \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{noncentral_t}{\shortstack[c]{Noncentral $t$\\[-1pt]$t_\nu(d)$}} & Special case & For fixed $\nu>0$ and $d\in\mathbb R$, setting $\gamma=0$ yields $t_\nu(d)$. & \edgeref{DoublynoncentraltNoncentralt}{12.4-1} \\
+1 & \distref{noncentral_t}{\shortstack[c]{Noncentral $t$\\[-1pt]$t_\nu(d)$}} & \edgeref{DoublynoncentraltNoncentralt}{12.4-1} & Special case & For fixed $\nu>0$ and $d\in\mathbb R$, setting $\gamma=0$ yields $t_\nu(d)$. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\endgroup
 \end{minipage}\par
 
-\begin{proposition*}[Outgoing Edge 1: Fixing the Numerator and Removing the Denominator Noncentrality]
+\begin{edgeprop*}[12.4-1 Doubly Noncentral $t$ Distribution $t''_\nu(d,\gamma)\to$ Noncentral $t$ Distribution $t_\nu(d)$]
 \refstepcounter{udredge}\label{edge:DoublynoncentraltNoncentralt}
 For $\nu>0$ and $d\in\mathbb R$, $t''_\nu(d,0)$ has the same distribution as $t_\nu(d)$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Setting $\gamma=0$ in the independent construction gives $\Pr(K=0)=1$, so $V$ is central chi-square while the numerator remains $N(d,1)$. Writing $c_k=\sqrt{\nu/(\nu+2k)}$ and noting that $c_0=1$, we have for all $x\in\mathbb R$,
 \begin{align*}
@@ -754,10 +511,10 @@ The denominator is strictly positive. Passing to the limit from $\gamma>0$ with 
 \subsection{Doubly Noncentral \texorpdfstring{$F$}{F} Distribution}
 \label{dist:doubly_noncentral_f}
 
-When two independent sums of squares are each centered around values displaced from their true means, their mean-square ratio follows the \newterm{ch09dncf}{doubly noncentral $F$ distribution}{doubly noncentral F distribution}. Set $X=(U/p)/(V/q)$, where $U\sim\chi^2_p(\lambda)$ and $V\sim\chi^2_q(\gamma)$ are independent. UDR's $(n_1,n_2,\delta,\gamma)$ corresponds to $(p,q,\lambda,\gamma)=(n_1,n_2,\delta,\gamma)$ in $F''_{p,q}(\lambda,\gamma)$. The original atlas takes positive integer degrees of freedom and positive noncentrality parameters; the extension allows $p,q>0$ and $\lambda,\gamma\ge0$. Retaining $a=p/2$, $b=q/2$, and $c=p/q$, and summing over both Poisson counts, we obtain
+When two independent normal sums of squares are computed about specified centers displaced from their true means and standardized by their respective variances, the ratio of the two resulting noncentral chi-square variables, each divided by its corresponding degrees of freedom, follows the \newterm{ch09dncf}{doubly noncentral $F$ distribution}{doubly noncentral F distribution}. Set $X=(U/p)/(V/q)$, where $U\sim\chi^2_p(\lambda)$ and $V\sim\chi^2_q(\gamma)$ are independent. UDR's $(n_1,n_2,\delta,\gamma)$ corresponds to $(p,q,\lambda,\gamma)=(n_1,n_2,\delta,\gamma)$ in $F''_{p,q}(\lambda,\gamma)$. The original atlas takes positive integer degrees of freedom and positive noncentrality parameters; the extension allows $p,q>0$ and $\lambda,\gamma\ge0$. Retaining $a=p/2$, $b=q/2$, and $c=p/q$, introducing independent Poisson counts $J\sim\operatorname{Pois}(\lambda/2)$ and $K\sim\operatorname{Pois}(\gamma/2)$ for $U$ and $V$, respectively, and summing over both counts, we obtain
 \begin{align*}
  W_{jk}&=w_j(\lambda)w_k(\gamma),\qquad A_j=a+j,\quad B_k=b+k,\\
- f(x)&=\sum_{j,k\ge0}W_{jk}\,k_{A_j,B_k}(x),\qquad x>0.
+ f_X(x)&=\sum_{j,k\ge0}W_{jk}\,k_{A_j,B_k}(x),\qquad x>0.
 \end{align*}
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=1.25cm,y=2.25cm,font=\footnotesize]
@@ -777,18 +534,7 @@ When two independent sums of squares are each centered around values displaced f
 \caption{Two boundary densities of the mean-square ratio for $p=q=2$. The solid curve shows $(\lambda,\gamma)=(0,2)$ and the dashed curve shows $(2,0)$. Swapping numerator and denominator yields $f_{0,2}(x)=x^{-2}f_{2,0}(1/x)$.}\label{fig:ch09-dncf-pdf}
 \end{figure}
 
-The closed support of $X$ is $[0,\infty)$, with no atom at zero. With the other sum of squares held fixed, increasing the numerator noncentrality parameter increases the ratio stochastically, whereas increasing the denominator noncentrality parameter decreases it stochastically.
-
-In 1971, Bulgren investigated representations of the doubly noncentral $F$ distribution~\cite{ch09bulgren1971}. The computational problem is to evaluate probabilities for a ratio of two independent noncentral sums of squares, which tables for a single noncentrality parameter cannot cover. Because the paper's title already uses ``doubly noncentral $F$,'' it confirms the name and subject of study at that date without presuming first coinage.
-
-Introduce independent Poisson counts $J$ and $K$ for $U$ and $V$, with means $\lambda/2$ and $\gamma/2$, respectively. Given $j$ and $k$, the variables $U/2$ and $V/2$ are independent unit-scale gamma variables with shapes $A_j$ and $B_k$. Applying the total-and-share transformation of Section~\ref{dist:noncentral_f}, $Y=cX/(1+cX)$ has conditional distribution $\operatorname{Beta}(A_j,B_k)$, so
-\begin{align*}
- f_{X\mid j,k}(x)&=k_{A_j,B_k}(x),\\
- \int_0^\infty f(x)\,dx&=\sum_{j,k\ge0}W_{jk}\int_0^\infty k_{A_j,B_k}(x)\,dx\\
- &=\bigg(\sum_{j\ge0}w_j(\lambda)\bigg)\bigg(\sum_{k\ge0}w_k(\gamma)\bigg)=1,\\
- F(x)&=\sum_{j,k\ge0}W_{jk}I_{y(x)}(A_j,B_k),\qquad x>0.
-\end{align*}
-Figure~\ref{fig:ch09-dncf-comparison} compares this double Poisson mixture density with the two boundary cases.
+The closed support of $X$ is $[0,\infty)$, with no atom at zero. With the other sum of squares held fixed, increasing the numerator noncentrality parameter increases the ratio stochastically, whereas increasing the denominator noncentrality parameter decreases it stochastically; swapping numerator and denominator gives the reciprocal symmetry $1/X\sim F''_{q,p}(\gamma,\lambda)$. Figure~\ref{fig:ch09-dncf-comparison} compares this double Poisson mixture density with the two boundary cases.
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=1.25cm,y=2.25cm,font=\footnotesize]
   \draw[->] (0,0) -- (7.6,0) node[right] {$x$};
@@ -819,80 +565,20 @@ Figure~\ref{fig:ch09-dncf-comparison} compares this double Poisson mixture densi
 \caption{Fixed $p=q=2$, illustrating the density when the shift lies in the denominator, the numerator, or both. The solid curve shows $(\lambda,\gamma)=(0,2)$, the dashed curve shows $(2,0)$, and the dotted curve shows $(2,2)$ from the double Poisson mixture. The first two cases swap numerator and denominator, so their densities satisfy $f_{0,2}(x)=x^{-2}f_{2,0}(1/x)$.}\label{fig:ch09-dncf-comparison}
 \end{figure}
 
-For $x\le0$, we have $F(x)=0$. When the conditional law is expressed in terms of a central $F$ variable, the scale factor depends on both counts:
-\begin{align*}
- X\mid(J=j,K=k)
- &\ \stackrel{\mathcal D}{=}\ \frac{q(p+2j)}{p(q+2k)}
-               \frac{\chi^2_{p+2j}/(p+2j)}{\chi^2_{q+2k}/(q+2k)}\\
- &\ \stackrel{\mathcal D}{=}\ \frac{q(p+2j)}{p(q+2k)}F_{p+2j,q+2k}.
-\end{align*}
-Here the chi-square variables in the numerator and denominator are independent. Because the conditional transform $D$ is bounded on the closed left half-plane, it may be interchanged with the mixture:
-\begin{align*}
- L(z)&=\sum_{j,k\ge0}W_{jk}D_{A_j,B_k}(z),\qquad \Re z\le0,\\
- M_X(s)&=L(s),\qquad s\le0,\\
- \varphi_X(u)&=L(iu),\qquad u\in\mathbb R.
-\end{align*}
-On the positive real axis, the $(j,k)=(0,0)$ component already causes the exponential moment to diverge. Integrating $[y/(c(1-y))]^r$ against the conditional beta density, or using the moments of the independent sums of squares directly, yields
-\begin{align*}
- m_r&=c^{-r}\sum_{j,k\ge0}W_{jk}
-   \frac{\mathrm B(A_j+r,B_k-r)}{\mathrm B(A_j,B_k)}\\
- &=c^{-r}H_r(p,\lambda)H_{-r}(q,\gamma),\qquad -p/2<r<q/2 .
-\end{align*}
-Both endpoints are governed by the zero-count numerator or denominator component, and the integral also diverges at equality. In particular,
-\begin{align*}
- \mu=m_1&=c^{-1}(p+\lambda)H_{-1}(q,\gamma),\qquad q>2,\\
- m_2&=c^{-2}[(p+\lambda)^2+2(p+2\lambda)]H_{-2}(q,\gamma),\qquad q>4,\\
- v&=m_2-m_1^2,\qquad q>4.
-\end{align*}
-The numerator sum of squares is identical to that in the singly noncentral case, so we retain its cumulants $\kappa_r$ and raw moments $u_r$. The inverse moments of the denominator must be averaged over the count $K$. For positive integers $r<q/2$, set
-\begin{align*}
- I_r&=c^{-r}H_{-r}(q,\gamma)
-     =c^{-r}\sum_{k\ge0}\frac{w_k(\gamma)}{\prod_{i=1}^r(q+2k-2i)} .
-\end{align*}
-By independence, $m_2=u_2 I_2$, and the third and fourth raw moments are
-\begin{align*}
- m_3&=(\kappa_1^3+3\kappa_1\kappa_2+\kappa_3)I_3=u_3 I_3, & q&>6,\\
- m_4&=(\kappa_1^4+6\kappa_1^2\kappa_2+3\kappa_2^2+4\kappa_1\kappa_3+\kappa_4)I_4=u_4 I_4, & q&>8 .
-\end{align*}
-Centering via Equation~\eqref{eq:ch09-shape} and standardizing by the variance $v$ yields the skewness and kurtosis:
-\begin{align*}
- b_1&=\frac{u_3 I_3-3\mu u_2 I_2+2\mu^3}{v^{3/2}}, & q&>6,\\
- b_2&=\frac{u_4 I_4-4\mu u_3 I_3+6\mu^2 u_2 I_2-3\mu^4}{v^2}, & q&>8 .
-\end{align*}
-The excess kurtosis is $b_2-3$.
+In his 1971 paper, Bulgren systematically studied series representations and numerical computation of the doubly noncentral $F$ distribution~\cite{ch09bulgren1971}. When two independent noncentral sums of squares depart from centrality simultaneously, probability tables for the singly noncentral $F$ distribution no longer apply; this distribution arises in analysis of variance, model-misspecification assessments, and power analysis of variance-ratio tests when the error sum of squares is affected by systematic offsets.
 
-\noindent\textbf{Note.}\enspace The original site classifies the mean, variance, and shape coefficients of the doubly noncentral $F$ distribution collectively as intractable. The conditional beta integral supplies convergent series for all of these quantities and determines the exact domain of existence for each.
+\clearpage
+\begin{proptable}[compact]
+Support and parameters & Support $x>0$ (closed support $[0,\infty)$); numerator and denominator degrees of freedom $p,q>0$ (positive integers in most applications), numerator and denominator noncentrality parameters $\lambda,\gamma\ge 0$ (corresponding to UDR parameters $(n_1,n_2,\delta,\gamma)=(p,q,\lambda,\gamma)$); set $a=p/2$, $b=q/2$, $c=p/q$, $A_j=a+j$, $B_k=b+k$, and $y(x)=cx/(1+cx)$. \proprowsep
+CDF and survival function & No elementary closed form for general parameters; expressed as a double Poisson mixture of regularized incomplete beta functions: $F_X(x)=\sum_{j,k\ge 0} W_{jk}\,I_{y(x)}(A_j,B_k)$ ($x>0$; $0$ for $x\le 0$), $S_X(x)=1-F_X(x)$ (in particular, when $\lambda=\gamma=0$ and $p=q=2$, it reduces to $F_{2,2}$, with elementary closed forms $F_X(x)=x/(1+x)$ and $S_X(x)=1/(1+x)$). \proprowsep
+Hazard and cumulative hazard & $h_X(x)=f_X(x)/S_X(x)$ and $H_X(x)=-\log S_X(x)$ ($x>0$) have no elementary closed form for general parameters ($h_X(x)=1/(1+x)$ and $H_X(x)=\log(1+x)$ when $\lambda=\gamma=0$ and $p=q=2$). \proprowsep
+Quantiles and location & $F_X^{-1}(u)$ ($0<u<1$), median, and mode have no elementary closed form for general parameters (when $p=q$ and $\lambda=\gamma$, reciprocal symmetry $1/X\stackrel{\mathcal{D}}{=}X$ implies median $1$; when $\lambda=\gamma=0$ and $p=q=2$, $F_X^{-1}(u)=u/(1-u)$; for any $\lambda,\gamma\ge 0$ and $0<p<2$, the density diverges as $x\downarrow 0$). \proprowsep
+MGF and characteristic function & Because the $(j,k)=(0,0)$ component carries positive weight $e^{-(\lambda+\gamma)/2}$ and has a right tail decaying as $x^{-q/2-1}$, the moment generating function $M_X(t)=\mathbb{E}[e^{tX}]$ diverges for all $t>0$ and is finite for $t\le 0$ ($M_X(0)=1$, not finite on any open neighborhood of the origin), with no elementary closed form in general; the characteristic function $\varphi_X(t)=\mathbb{E}[e^{itX}]$ exists for all $t\in\mathbb{R}$, with no elementary closed form in general. \proprowsep
+Mean and variance & Let $\rho_r=c^{-r}\mathbb{E}[V^{-r}]=c^{-r}\sum_{k=0}^{\infty}\dfrac{w_k(\gamma)}{\prod_{i=1}^r(q+2k-2i)}$ (positive integer $r<q/2$) denote the scaled denominator inverse moments; then\newline $\mu_X=\mathbb{E}[X]=(p+\lambda)\rho_1$ ($q>2$);\newline $m_2=\mathbb{E}[X^2]=\bigl[(p+\lambda)^2+2(p+2\lambda)\bigr]\rho_2$, $\sigma_X^2=\operatorname{Var}(X)=m_2-\mu_X^2$ ($q>4$). \proprowsep
+Higher moments, skewness, and kurtosis & The $r$th raw moment $m_r=\mathbb{E}[X^r]$ is finite if and only if $-p/2<r<q/2$; for positive integers $r<q/2$, $m_r=\eta_r\rho_r$, where $\eta_r=\mathbb{E}[U^r]=\displaystyle\sum_{h=0}^{r}\binom rh\lambda^h\prod_{i=h}^{r-1}(p+2i)$ (empty product taken as $1$);\newline skewness $\dfrac{m_3-3\mu_X m_2+2\mu_X^3}{\sigma_X^3}$ exists for $q>6$; kurtosis $\dfrac{m_4-4\mu_X m_3+6\mu_X^2 m_2-3\mu_X^4}{\sigma_X^4}$ exists for $q>8$ (excess kurtosis is kurtosis minus $3$). \\
+\end{proptable}
 
-\paragraph{Estimating Both Signal Strengths}
-With $p$ and $q$ fixed and $q>4$, equate $m_1$ and $m_2$ above to $\bar x$ and $\bar x_2$. Eliminating $\lambda$ from the first equation and substituting into the second gives
-\begin{align*}
- \lambda(\gamma)&=c\bar x/H_{-1}(q,\gamma)-p,\\
- c^2\bar x_2&=\big[(p+\lambda(\gamma))^2+2(p+2\lambda(\gamma))\big]H_{-2}(q,\gamma).
-\end{align*}
-Solve the second equation for nonnegative roots and retain those with $\lambda(\gamma)\ge0$. The mean alone traces out only a curve and cannot determine both parameters by itself. For $q\le4$, this two-raw-moment method is unavailable. Empirical CDF values at two distinct thresholds can also furnish bounded moment equations, though one must check whether a unique feasible solution exists.
-
-Setting $\pi_{ijk}=W_{jk}k_{A_j,B_k}(x_i)/f(x_i)$ and differentiating the mixture log-likelihood $\ell=\sum_i\log f(x_i)$ term by term, any interior stationary point satisfies
-\begin{align*}
- \partial_\lambda\ell&=\sum_{i,j,k}\pi_{ijk}(j/\lambda-1/2),\\
- \partial_\gamma\ell&=\sum_{i,j,k}\pi_{ijk}(k/\gamma-1/2),\\
- \lambda&=\frac2N\sum_{i,j,k}j\pi_{ijk},\\
- \gamma&=\frac2N\sum_{i,j,k}k\pi_{ijk}.
-\end{align*}
-On the boundary face $\gamma=0$, first fit $\lambda$ as a singly noncentral $F$ model, then inspect the right score along $\gamma$. Writing
-\begin{align*}
- f_k(x)&=\sum_j w_j(\lambda)k_{a+j,b+k}(x),
-\end{align*}
-this score equals $\tfrac12\sum_i[f_1(x_i)/f_0(x_i)-1]$, and a necessary condition for boundary optimality is that it be nonpositive. On the face $\lambda=0$, swap numerator and denominator and fit the singly noncentral model to $1/x_i$; the Jacobian of the transformation is free of the parameters. One must compare both boundary faces, the origin, interior stationary points, and the supremum of the likelihood at infinity to identify the global optimum. The submodel with $\gamma=0$ fixed already rules out a finite-dimensional exponential family representation for the full family, and on the open parameter space the same conclusion follows by taking pointwise boundary limits. Factorization establishes sufficiency of the sorted sample.
-
-The maximum need not be attained at finite parameters. For instance, take $p=q$ with all repeated observations equal to $1$. Along $\lambda=\gamma=L$, write $h=h_{p,L}$; the density of the ratio at $1$ is $\int_0^\infty v h(v)^2\,dv$. Denote the mean and standard deviation of $U$ by $m=p+L$ and $\sigma_L=\sqrt{2(p+2L)}$. By Chebyshev's inequality, the interval $I=[m-2\sigma_L,m+2\sigma_L]$ carries probability at least $3/4$. For sufficiently large $L$, the Cauchy--Schwarz inequality gives
-\begin{align*}
- f(1)&=\int_0^\infty v h(v)^2\,dv\\
- &\ge(m-2\sigma_L)\int_I h(v)^2\,dv\\
- &\ge(m-2\sigma_L)\frac{(\int_I h(v)\,dv)^2}{4\sigma_L}\\
- &\ge\frac{9(m-2\sigma_L)}{64\sigma_L}\ \longrightarrow\ \infty .
-\end{align*}
-Hence the likelihood is unbounded for this sample.
-
+\clearpage
 \par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
   \tikzset{noncentral graph}
@@ -901,17 +587,18 @@ Hence the likelihood is unbounded for this sample.
   \draw[udrout,udrlimit] (b.east) -- node[op,above] {$\gamma\downarrow0$} (c.west);
 \end{udrgraph}
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\small\setlength{\tabcolsep}{4pt}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}cll>{\raggedright\arraybackslash}Xl@{}}
+\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target & Type & Conditions and Result & Proof \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{noncentral_f}{\shortstack[c]{Noncentral $F$\\[-1pt]$F_{p,q}(\lambda)$}} & Limiting & For fixed $p,q>0$ and $\lambda\ge0$, converges to $F_{p,q}(\lambda)$ as $\gamma\downarrow0$, with equality in distribution at the endpoint. & \edgeref{DoublynoncentralfNoncentralf}{12.5-1} \\
+1 & \distref{noncentral_f}{\shortstack[c]{Noncentral $F$\\[-1pt]$F_{p,q}(\lambda)$}} & \edgeref{DoublynoncentralfNoncentralf}{12.5-1} & Limiting & For fixed $p,q>0$ and $\lambda\ge0$, converges to $F_{p,q}(\lambda)$ as $\gamma\downarrow0$, with equality in distribution at the endpoint (Unproven). \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\endgroup
 \end{minipage}\par
 
-\begin{proposition*}[Outgoing Edge 1: Singly Noncentral Limit of the Doubly Noncentral \texorpdfstring{$F$}{F}]
+\begin{edgeprop*}[12.5-1 Doubly Noncentral $F$ Distribution $F''_{p,q}(\lambda,\gamma)\to$ Noncentral $F$ Distribution $F_{p,q}(\lambda)$ (Unproven)]
 \refstepcounter{udredge}\label{edge:DoublynoncentralfNoncentralf}
 For fixed $p,q>0$ and numerator parameter $\lambda\ge0$,
 \begin{align*}
@@ -919,9 +606,9 @@ For fixed $p,q>0$ and numerator parameter $\lambda\ge0$,
  F_{p,q}(\lambda).
 \end{align*}
 At $\gamma=0$, equality holds identically.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
-By independence, conditional on $K=0$ the numerator remains $U\sim\chi^2_p(\lambda)$ while the denominator reverts to $V\sim\chi^2_q$, so the mean-square ratio on the positive half-line has the target distribution. Let $P_{jk}(E)$ denote the probability assigned to a measurable set $E$ by the conditional kernel $k_{a+j,b+k}$. Averaging first over all numerator counts, set $Q_k(E)=\sum_j w_j(\lambda)P_{jk}(E)$; then
+(Note: Listed as Unproven in the original UDR errata; the following derivation is generated by AI for reference only.) By independence, conditional on $K=0$ the numerator remains $U\sim\chi^2_p(\lambda)$ while the denominator reverts to $V\sim\chi^2_q$, so the mean-square ratio on the positive half-line has the target distribution. Let $P_{jk}(E)$ denote the probability assigned to a measurable set $E$ by the conditional kernel $k_{a+j,b+k}$. Averaging first over all numerator counts, set $Q_k(E)=\sum_j w_j(\lambda)P_{jk}(E)$; then
 \begin{align*}
  \Pr_{\lambda,\gamma}(X\in E)&=\sum_{k\ge0}w_k(\gamma)Q_k(E),\\
  \Pr_{\lambda,\gamma}(X\in E)-Q_0(E)&=\sum_{k\ge1}w_k(\gamma)[Q_k(E)-Q_0(E)],\\
@@ -930,8 +617,6 @@ By independence, conditional on $K=0$ the numerator remains $U\sim\chi^2_p(\lamb
 \end{align*}
 This bound directly gives convergence in total variation. When $\gamma=0$, only the entire $k=0$ column remains, and $Q_0$ is precisely the law of $F_{p,q}(\lambda)$.
 \end{proof}
-
-\noindent\textbf{Note.}\enspace The original site marks this limiting edge as incomplete~\cite{ch08about}. It is the denominator parameter $\gamma$ that is removed, while all numerator indices $j$ must be retained. Centering the numerator instead produces a different law: when $\lambda=0$, we have $1/X\sim F_{q,p}(\gamma)$.
 
 \clearpage
 \subsection{Family Synthesis and Test Power}
@@ -958,68 +643,6 @@ Draw $16$ independent observations from $N(\mu,\sigma^2)$. If the true mean exce
 \end{align*}
 If the direction of the effect is reversed, the power of the squared statistic remains $0.4649$, whereas the power of the right-tailed test changes.
 \end{example*}
-
-\paragraph{When the Degrees of Freedom Must Also Be Fitted}
-Above, the degrees of freedom were fixed by the experimental design. When the design does not supply them, they may also be treated as unknown. In the integer-parameter models of the original atlas, one may compute the profile likelihood for each candidate degree of freedom (or pair of degrees of freedom) using the score equations and boundary comparisons of the preceding sections, and then take the supremum; a corresponding maximum likelihood estimate exists only when the supremum is attained at an admissible integer point. In the positive-real extensions, one can also write interior likelihood equations for the degrees of freedom. Set $\psi=(\log\Gamma)'$. For each observation, first compute the log-derivative of the conditional component and then average with respect to the posterior distribution of the latent variables, since $\partial\log f=(\partial f)/f$. On a compact neighborhood of any interior point, the gamma integral acquires at most an integrable logarithmic factor near zero, and the Poisson series controls every power of the counts, so the differentiations below may be performed inside the integral or sum.
-\begin{enumerate}
-\item For the chi-square family, $a=\nu/2$. Given $J=j$, differentiating $\log g_{a+j}(x)$ gives the degree-of-freedom score $[\log(x/2)-\psi(a+j)]/2$.
-\item For the $t$ families, integrate with respect to the positive scale $r=\sqrt{V/\nu}$. Given $K=k$ (with $k=0$ in the singly noncentral case), set $A=\nu/2+k$. Then $R$ has density $2(\nu/2)^A r^{2A-1}\exp(-\nu r^2/2)/\Gamma(A)$, and the conditional observation kernel is $r\phi(rx-d)$. For fixed $r$ and $k$, the observation kernel is free of $\nu$, while $dA/d\nu=1/2$. Therefore
-\begin{align*}
- \log f_{R\mid K=k}(r)
- &=\log 2+A\log(\nu/2)+(2A-1)\log r-\nu r^2/2-\log\Gamma(A),\\
- s_\nu(r,k)
- &=\frac{dA}{d\nu}\,[\log(\nu/2)+2\log r-\psi(A)]
-     +\frac{A}{\nu}-\frac{r^2}{2}\\
- &=\tfrac12[\log(\nu r^2/2)-\psi(A)]+A/\nu-r^2/2 .
-\end{align*}
-\item For the $F$ families, given $j$ and $k$, write $A=a+j$, $B=b+k$, $y=cx/(1+cx)$, and $D=A-(A+B)y$. After taking the logarithm of the density, the dependence of $c=p/q$ on $p$ and $q$ contributes one term to each score:
-\begin{align*}
- \log k_{A,B}(x)&=-\log x-\log\mathrm B(A,B)+A\log y+B\log(1-y),\\
- \frac{\partial y}{\partial\log c}&=y(1-y),\\
- \frac{\partial\log k_{A,B}(x)}{\partial\log c}\bigg|_{A,B}
- &=A(1-y)-By=D .
-\end{align*}
-Adding the variation of the shape parameters with respect to the degrees of freedom gives
-\begin{align*}
- s_p&=D/p+\tfrac12[\log y-\psi(A)+\psi(A+B)],\\
- s_q&=-D/q+\tfrac12[\log(1-y)-\psi(B)+\psi(A+B)] .
-\end{align*}
-\end{enumerate}
-For each unknown degree of freedom, set the sum of the corresponding posterior-averaged scores across observations to zero and solve jointly with the noncentrality-parameter equations. These are interior necessary conditions for the continuous models; one must still check feasibility, the boundaries of the noncentrality parameters, and limits at the endpoints of the parameter space.
-
-One can also construct equations from the exact moments derived above. For example, in the singly noncentral $t$ model with both parameters unknown and $\nu>2$, treat $B_1$ as a function of $\nu$ and substitute $d=\bar x/B_1(\nu)$ into $(1+d^2)\nu/(\nu-2)=\bar x_2$ to solve for $\nu$. More generally, with $k$ unknown parameters, choose $k$ finite moments, set $m_{r_j}(\theta)=\bar x_{r_j}$, and verify that each solution satisfies the parameter constraints. When the existence of these moments cannot be guaranteed in advance, one may instead choose $k$ fixed thresholds and match the corresponding empirical cumulative frequencies. Such equations define a unique exact estimate only when the resulting probability vector identifies the parameters and the observed vector lies in its image.
-
-\paragraph{Checking Inference from Sums of Squares and Ratios}
-The calculations below separate two common forms of information loss: squaring discards the sign, and recording only counts or proportions below a threshold discards magnitude information as well.
-\begin{enumerate}
-\item Let $X_1\sim N(2,4)$ and $X_2\sim N(-3,9)$ be independent, and set $Q=X_1^2/4+X_2^2/9$. The standardized shifts are $1$ and $-1$, so
-\begin{align*}
- Q&\sim\chi^2_2(1^2+(-1)^2)=\chi^2_2(2),\\
- \mathbb E Q&=4,\qquad b_1=2^{3/2}(2+6)/6^{3/2}=8/(3\sqrt3).
-\end{align*}
-Changing the signs of either or both means leaves the noncentrality parameter unchanged, and the likelihood of a sum-of-squares sample is likewise unchanged.
-\item Take $\nu=2$ with observations $1/2,1,3/2$. Since $\bar x=1<2$, the constrained mean-matching solution is zero. Writing the derivative of the Poisson weights at interior points as a difference of adjacent weights and letting $\lambda\downarrow0$ gives
-\begin{align*}
- \partial_\lambda h_{\nu,\lambda}(x)
- &=\tfrac12\sum_{j\ge0}w_j(\lambda)[g_{a+j+1}(x)-g_{a+j}(x)],\\
- \ell'(0+)&=\tfrac12\sum_i[g_{a+1}(x_i)/g_a(x_i)-1]=-\tfrac34 .
-\end{align*}
-The negative right score shows that the likelihood decreases initially. In this example every $x_i<\nu$, so every conditional density decreases with the count, and zero is in fact the global maximizer of the likelihood.
-\item For $T\sim t''_\nu(d,\gamma)$, one may record both $\mathbf1_{\{T>0\}}$ and $\mathbf1_{\{|T|\le c\}}$, where $c>0$. When $\gamma$ increases, an independent $\chi^2_2$ variable for each added Poisson count is added to the denominator sum of squares; whenever a count is added, $R$ increases strictly. For any finite $d$,
-\begin{align*}
- \frac{d}{dr}\{\Phi(cr-d)-\Phi(-cr-d)\}
- &=c[\phi(cr-d)+\phi(-cr-d)]>0.
-\end{align*}
-Hence the second probability increases strictly. For example, when $c=1$ and the observations are $-2$ and $2$, the sign equation yields $d=0$, while the empirical frequency in the interval is zero; because the interval probability is strictly positive for every finite $\gamma$, no joint moment solution exists.
-\item Interchanging the independent sums of squares and their degrees of freedom gives $1/X\sim F''_{q,p}(\gamma,\lambda)$. When $p=4$ and $q=7$, finite positive moments of $X$ require $r<7/2$, so the mean and skewness exist while the kurtosis does not. Finite positive moments of the reciprocal require $r<2$, so only the mean exists among these quantities. Finite noncentrality parameters always place positive weight on the zero-count component and cannot move these endpoints.
-\item To evaluate the CDF of a doubly noncentral $F$ distribution, let $F_{J,K}$ denote the partial sum retaining only $0\le j\le J$ and $0\le k\le K$, and set $S_J(\lambda)=\sum_{j=0}^J w_j(\lambda)$. Since every conditional CDF lies between $0$ and $1$,
-\begin{align*}
- 0\le F(x)-F_{J,K}(x)&\le1-S_J(\lambda)S_K(\gamma)\\
- &\le [1-S_J(\lambda)]+[1-S_K(\gamma)].
-\end{align*}
-For instance, when $\lambda=4$ and $\gamma=2$, one may take $J=12$ and $K=9$. The Poisson means are $2$ and $1$, respectively; applying the recurrence $w_{j+1}=w_j\lambda/[2(j+1)]$ shows that the sum of the two tails is less than $4\cdot10^{-7}$, meeting an error tolerance of $10^{-5}$ uniformly over all $x$.
-\item For the same normal sample, set $c=t_{\nu,1-\alpha/2}$ with $0<\alpha<1$. Symmetry of the central law implies that $c^2$ is the $(1-\alpha)$-quantile of $F_{1,\nu}$. Under every true mean, the rejection events $\{|T|>c\}$ and $\{T^2>c^2\}$ coincide, so their rejection probabilities are equal. For a right-tailed test at the same level $\alpha$, take the critical value $c_R=t_{\nu,1-\alpha}$. The conditional rejection probability $1-\Phi(c_R R-d)$ given $R$ is strictly increasing in $d$; when $d>0$, the power for a positive shift exceeds that for a shift of the same magnitude in the opposite direction.
-\end{enumerate}
 
 \par\medskip\Needspace{14\baselineskip}
 The six horizontal arrows below correspond one-to-one with those in Figure~\ref{fig:ch09-map}. The vertical arrows denote squaring the $t$ statistic built from the same set of independent variables, so the parameters along the $F$ row are $p=1$, $q=\nu$, and $\lambda=d^2$. The right column is the \edgeref{TF}{central squaring relationship} from the original atlas, while the left and middle columns are supplementary relationships deduced from the constructions of this chapter.

@@ -23,7 +23,7 @@
       \node[core] (standard_uniform) at (0,0)
         {\distref{standard_uniform}{\chThreeAtlasBox[1.46cm]{\textbf{Standard uniform}\\[-1pt]$U(0,1)$~{\scriptsize[V]}}}};
       \node[core] (uniform) at (0,-4.8)
-        {\distref{uniform}{\chThreeAtlasBox{\textbf{Uniform}\\[-1pt]$U(a,b)$~{\scriptsize[R,V]}}}};
+        {\distref{uniform}{\chThreeAtlasBox{\textbf{Uniform}\\[-1pt]$U(a,b)$~{\scriptsize[R,S,V]}}}};
       \node[core] (standard_triangular) at (5.1,-4.8)
         {\distref{standard_triangular}{\chThreeAtlasBox{\textbf{Standard triangular}\\[-1pt]$\mathrm{Tri}(-1,0,1)$~{\scriptsize[V]}}}};
       \node[core] (triangular) at (9.8,-4.8)
@@ -46,15 +46,13 @@
         {\distref{kolmogorov_smirnov}{\chThreeAtlasBox{\textbf{Two-sided K--S}\\[-1pt]$D_n$~{\scriptsize[V]}}}};
       \node[ext] (benford) at (-6.3,4.8)
         {\distref{benford}{\chThreeAtlasBox{Benford\\[-1pt]$\mathrm{Benford}_{10}$}}};
-      \node[ext] (exponential) at (-6.3,3.2)
+      \node[ext] (exponential) at (-6.3,2.9)
         {\distref{exponential}{\chThreeAtlasBox{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
-      \node[ext] (exponential_power) at (-6.3,1.6)
+      \node[ext] (exponential_power) at (-6.3,1.0)
         {\distref{exponential_power}{\chThreeAtlasBox{Exponential power\\[-1pt]$\mathrm{EP}(\lambda,\kappa)$}}};
-      \node[ext] (gompertz) at (-6.3,0)
+      \node[ext] (gompertz) at (-6.3,-0.9)
         {\distref{gompertz}{\chThreeAtlasBox{Gompertz\\[-1pt]$\mathrm{Gompertz}(\delta,\kappa)$}}};
-      \node[ext] (logistic_exponential) at (-6.3,-1.6)
-        {\distref{logistic_exponential}{\chThreeAtlasBox{Logistic--exponential\\[-1pt]$\mathrm{LE}(\lambda,\kappa)$}}};
-      \node[ext] (log_logistic) at (-6.3,-3.2)
+      \node[ext] (log_logistic) at (-6.3,-2.8)
         {\distref{log_logistic}{\chThreeAtlasBox{Log-logistic\\[-1pt]$\mathrm{LL}(\lambda,\kappa)$}}};
       \node[ext] (pareto) at (-6.3,-4.8)
         {\distref{pareto}{\chThreeAtlasBox{Pareto\\[-1pt]$\mathrm{Pareto}(\lambda,\kappa)$}}};
@@ -67,40 +65,37 @@
       \node[ext] (gamma) at (-6.3,6.4)
         {\distref{gamma}{\chThreeAtlasBox{Gamma\\[-1pt]$\Gamma(a,\theta)$}}};
 
-      \draw[outbound, solid] ([yshift=.56cm]standard_uniform.west)
+      \draw[outbound, solid] ([yshift=.54cm]standard_uniform.west)
         .. controls (-1.96,2.45) and (-2.23,4.8) .. (-2.95,4.8) -- (benford.east)
         node[btag, pos=.45] {\edgeref{StandarduniformBenford}{3.1-1}};
       \draw[outbound, solid] ([xshift=-.65cm]standard_uniform.north) -- ([xshift=-.65cm]beta.south)
         node[btag, midway] {\edgeref{StandarduniformBeta}{3.1-2}};
-      \draw[outbound, solid] ([yshift=.40cm]standard_uniform.west)
-        .. controls (-1.96,1.82) and (-2.23,3.5) .. (-2.95,3.5) -- ([yshift=.30cm]exponential.east)
+      \draw[outbound, solid] ([yshift=.36cm]standard_uniform.west)
+        .. controls (-1.96,1.72) and (-2.23,3.2) .. (-2.95,3.2) -- ([yshift=.30cm]exponential.east)
         node[btag, pos=.45] {\edgeref{StandarduniformExponentialB}{3.1-3}};
-      \draw[outbound, dashed] ([yshift=.24cm]standard_uniform.west)
-        .. controls (-1.96,1.34) and (-2.23,2.9) .. (-2.95,2.9) -- ([yshift=-.30cm]exponential.east)
+      \draw[outbound, dashed] ([yshift=.18cm]standard_uniform.west)
+        .. controls (-1.96,1.22) and (-2.23,2.6) .. (-2.95,2.6) -- ([yshift=-.30cm]exponential.east)
         node[btag, pos=.45] {\edgeref{StandarduniformExponentialT}{3.1-4}};
-      \draw[outbound, solid] ([yshift=.08cm]standard_uniform.west)
-        .. controls (-1.96,.72) and (-2.23,1.6) .. (-2.95,1.6) -- (exponential_power.east)
+      \draw[outbound, solid] (standard_uniform.west)
+        .. controls (-1.96,.52) and (-2.23,1.0) .. (-2.95,1.0) -- (exponential_power.east)
         node[btag, pos=.45] {\edgeref{StandarduniformExponentialpower}{3.1-5}};
-      \draw[outbound, solid] ([yshift=-.08cm]standard_uniform.west)
-        .. controls (-1.96,-.08) and (-2.23,0) .. (-2.95,0) -- (gompertz.east)
+      \draw[outbound, solid] ([yshift=-.18cm]standard_uniform.west)
+        .. controls (-1.96,-.55) and (-2.23,-.9) .. (-2.95,-.9) -- (gompertz.east)
         node[btag, pos=.45] {\edgeref{StandarduniformGompertz}{3.1-6}};
-      \draw[outbound, solid] ([yshift=-.24cm]standard_uniform.west)
-        .. controls (-1.96,-.91) and (-2.23,-1.6) .. (-2.95,-1.6) -- (logistic_exponential.east)
-        node[btag, pos=.45] {\edgeref{StandarduniformLogisticexponential}{3.1-7}};
-      \draw[outbound, solid] ([yshift=-.40cm]standard_uniform.west)
-        .. controls (-1.96,-1.78) and (-2.23,-3.2) .. (-2.95,-3.2) -- (log_logistic.east)
-        node[btag, pos=.45] {\edgeref{StandarduniformLoglogistic}{3.1-8}};
-      \draw[outbound, solid] ([yshift=-.56cm]standard_uniform.west)
+      \draw[outbound, solid] ([yshift=-.36cm]standard_uniform.west)
+        .. controls (-1.96,-1.60) and (-2.23,-2.8) .. (-2.95,-2.8) -- (log_logistic.east)
+        node[btag, pos=.45] {\edgeref{StandarduniformLoglogistic}{3.1-7}};
+      \draw[outbound, solid] ([yshift=-.54cm]standard_uniform.west)
         .. controls (-1.96,-2.45) and (-2.23,-4.8) .. (-2.95,-4.8) -- (pareto.east)
-        node[btag, pos=.45] {\edgeref{StandarduniformPareto}{3.1-9}};
+        node[btag, pos=.45] {\edgeref{StandarduniformPareto}{3.1-8}};
       \draw[outbound, solid] ([yshift=.52cm]standard_uniform.east) -- ([yshift=.52cm]standard_power.west)
-        node[btag, pos=.46] {\edgeref{StandarduniformStandardpowerB}{3.1-10}};
+        node[btag, pos=.46] {\edgeref{StandarduniformStandardpowerB}{3.1-9}};
       \draw[outbound, solid] (standard_uniform.east) -- (standard_power.west)
-        node[btag, pos=.46] {\edgeref{StandarduniformStandardpowerT}{3.1-11}};
+        node[btag, pos=.46] {\edgeref{StandarduniformStandardpowerT}{3.1-10}};
       \draw[outbound, solid] ([xshift=1.12cm]standard_uniform.south) -- ([xshift=-.86cm]standard_triangular.north)
-        node[btag, midway] {\edgeref{StandarduniformStandardtriangular}{3.1-12}};
+        node[btag, midway] {\edgeref{StandarduniformStandardtriangular}{3.1-11}};
       \draw[outbound, solid] ([xshift=.65cm]standard_uniform.south) -- ([xshift=.65cm]uniform.north)
-        node[btag, midway] {\edgeref{StandarduniformUniform}{3.1-13}};
+        node[btag, midway] {\edgeref{StandarduniformUniform}{3.1-12}};
       \draw[outbound, densely dotted] ([xshift=-.70cm]uniform.south) -- ([xshift=-.70cm]kolmogorov_smirnov.north)
         node[btag, midway] {\edgeref{UniformKolmogorovsmirnov}{3.2-1}};
       \draw[outbound, densely dotted] ([xshift=-.65cm]uniform.north) -- ([xshift=-.65cm]standard_uniform.south)
@@ -130,19 +125,19 @@
       \draw[outbound, densely dotted] ([xshift=.70cm]kolmogorov_smirnov.north) -- ([xshift=.70cm]uniform.south)
         node[btag, midway] {\edgeref{KolmogorovsmirnovUniform}{3.12-1}};
       \draw[inbound, densely dotted] ([xshift=.80cm]von_mises.north) -- ([yshift=-.34cm]uniform.west)
-        node[gtag, midway] {\edgeref{VonmisesUniform}{I1}};
+        node[gtag, midway] {\edgeref{VonmisesUniform}{9.5-1}};
       \draw[inbound, solid] (gamma.east) -- ([yshift=.31cm]beta.west)
-        node[gtag, midway] {\edgeref{GammaBeta}{I2}};
+        node[gtag, midway] {\edgeref{GammaBeta}{5.1-1}};
 
       \begin{scope}[xshift=-7.71cm,yshift=-11.1cm,font=\small]
         \draw[rounded corners=3pt,draw=black!30,fill=black!2] (0,-.05) rectangle (18.92,1.94);
         \draw[draw=blue!72!black,fill=blue!8,line width=1.1pt] (.30,1.15) rectangle (.98,1.55);
         \node[anchor=west] at (1.10,1.35) {This chapter (12)};
         \draw[outbound,solid] (4.65,1.35) -- (6.25,1.35) node[btag,pos=.43] {3.x-k};
-        \node[anchor=west] at (6.37,1.35) {Outgoing (27)};
+        \node[anchor=west] at (6.37,1.35) {Outgoing (26)};
         \draw[draw=black!62,fill=black!4,line width=.8pt] (9.40,1.15) rectangle (10.08,1.55);
-        \node[anchor=west] at (10.20,1.35) {Other chapters (11)};
-        \draw[inbound,solid] (14.20,1.35) -- (15.90,1.35) node[gtag,pos=.43] {I1--I2};
+        \node[anchor=west] at (10.20,1.35) {Other chapters (10)};
+        \draw[inbound,solid] (14.20,1.35) -- (15.90,1.35) node[gtag,pos=.43] {c.x-k};
         \node[anchor=west] at (16.02,1.35) {Incoming (2)};
         \foreach \x/\pattern/\relationname in {.30/solid/Transformation,4.65/densely dotted/Special case,9.40/dashed/Limiting,14.20/dash dot/Bayesian}{
           \draw[\pattern,line width=.95pt] (\x,.52) -- ++(1.20,0) node[right,solid] {\relationname};
@@ -150,7 +145,7 @@
       \end{scope}
     \end{tikzpicture}
   \end{adjustbox}
-  \caption{The standard uniform and families of distributions with bounded support in Chapter~3. Blue labels give the source distribution's subsection number and the outgoing edge's sequence number. Gray labels mark incoming edges from other chapters. Click a label to see the proof.}
+  \caption{The standard uniform and families of distributions with bounded support in Chapter~3. Blue labels give the source distribution's subsection number and the outgoing edge's sequence number. Gray labels give the proof code of incoming edges from other chapters. Click a label to see the proof.}
   \label{fig:ch05-map}
 \end{figure}
 
@@ -158,9 +153,9 @@
 
 \subsection{Standard Uniform Distribution}
 \label{dist:standard_uniform}
-The \newterm{ch05-standard-uniform}{standard uniform distribution}{Standard uniform} assigns probabilities to events by length on the unit interval. The endpoints are fixed at zero and one, and both UDR and the usual notation use $U(0,1)$. The probability of a subinterval is its length, so the density is:
+The \newterm{ch05-standard-uniform}{standard uniform distribution}{Standard uniform} assigns probabilities to events by length on the unit interval, written $X\sim U(0,1)$. The probability of any subinterval equals its length, and the probability density function is
 \begin{align*}
- f_U(x)&=\mathbf1_{\{0<x<1\}}.
+ f(x)&=\mathbf{1}_{\{0<x<1\}}.
 \end{align*}
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=6.8cm,y=2.35cm,font=\footnotesize]
@@ -175,59 +170,31 @@ The \newterm{ch05-standard-uniform}{standard uniform distribution}{Standard unif
 \caption{Standard uniform density. The rectangle of height one over the unit interval has area one.}
 \end{figure}
 
-Bayes's posthumous manuscript, submitted by Price in 1763, uses the position of a random landing point on a tabletop to determine the probability of success on subsequent ball tosses. If the edge of the table has length one, the coordinate of that point is what we now call a standard uniform variable. ``Standard'' refers to the choice of unit length and origin\cite{ch05bayes1763}.
+Bayes's posthumous manuscript, communicated by Price in 1763, uses the position of a random point on a tabletop to determine the success probability in subsequent ball tosses; taking the table width as unit length makes this coordinate the standard uniform variable~\cite{ch05bayes1763}. Here ``standard'' refers to fixing the left endpoint at zero and the right endpoint at one.
 
-Thirteen arrows lead out of the standard uniform distribution in Figure~\ref{fig:ch05-map}\cite{leemis-mcqueston-2008}. Consider first the two leading to the \distref{exponential}{exponential distribution}. Along the solid line, applying the \edgeref{StandarduniformExponentialB}{negative logarithm transformation} to a standard uniform variate yields a unit exponential variable. Along the dashed line, take the maximum of $n$ independent standard uniform variates, multiply its distance from the right endpoint by $n$, and let $n\to\infty$ to obtain the \edgeref{StandarduniformExponentialT}{unit exponential limit}. The left side of the figure also contains several lifetime distributions and heavy-tailed distributions. For the discrete \distref{benford}{Benford distribution}, the probability of a leading digit equals the length of the corresponding logarithmic interval.
+Within the distribution relationship network, the standard uniform distribution serves as the central hub for random variate generation~\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}: via quantile transforms, order statistics, and extreme-value transforms, it generates the \distref{exponential}{exponential}, \distref{beta}{beta}, \distref{standard_power}{standard power}, and \distref{standard_triangular}{standard triangular} distributions as well as numerous lifetime and heavy-tailed families.
 
-Along the upward solid line, the \edgeref{StandarduniformBeta}{$k$th smallest value} in an independent standard uniform sample yields a beta variable with integer shape parameters. If $X,Y$ are two independent gamma variables with the same scale, the \edgeref{GammaBeta}{proportion $X/(X+Y)$} also has a beta distribution. The beta node also shows a transformation to the beta prime distribution and a limit leading to the normal distribution.
+\begin{proptable}
+Support \& parameters & Support $0<x<1$; no free parameters (endpoints fixed at $0$ and $1$). \proprowsep
+CDF $F(x)$ & $F(x)=\Pr(X\le x)=x$, $0<x<1$ ($0$ for $x\le 0$, $1$ for $x\ge 1$). \proprowsep
+Survival $S(x)$ & $S(x)=\Pr(X\ge x)=1-x$, $0<x<1$. \proprowsep
+Hazard $h(x)$ & $h(x)=\dfrac{f(x)}{S(x)}=\dfrac{1}{1-x}$, $0<x<1$. \proprowsep
+Cum.\ hazard $H(x)$ & $H(x)=-\log S(x)=-\log(1-x)$, $0<x<1$. \proprowsep
+Quantile \& location & $F^{-1}(u)=u$ ($0<u<1$); median $\dfrac{1}{2}$; density is constant ($1$) on the support, with no unique mode (every point in the support attains the maximum). \proprowsep
+MGF \& CF & Exist for all $t\in\mathbb{R}$:\newline $M(t)=\mathbb{E}[e^{tX}]=\begin{cases}1,&t=0,\\ \dfrac{e^t-1}{t},&t\ne 0,\end{cases}$\quad $\varphi(t)=\mathbb{E}[e^{itX}]=\begin{cases}1,&t=0,\\ \dfrac{e^{it}-1}{it},&t\ne 0.\end{cases}$ \proprowsep
+Moments \& shape & Mean $\mu=\mathbb{E}[X]=\dfrac{1}{2}$, variance $\sigma^2=\operatorname{Var}(X)=\dfrac{1}{12}$;\newline skewness $\mathbb{E}\!\left[\left(\tfrac{X-\mu}{\sigma}\right)^3\right]=0$, kurtosis $\mathbb{E}\!\left[\left(\tfrac{X-\mu}{\sigma}\right)^4\right]=\dfrac{9}{5}$ (excess kurtosis $-\dfrac{6}{5}$). \\
+\end{proptable}
 
-Along the two downward solid lines, an affine transformation yields the general \distref{uniform}{uniform distribution}, and subtracting two independent standard uniform variates yields the \distref{standard_triangular}{standard triangular distribution}. The \distref{standard_power}{standard power distribution} on the right can be generated by a single power transformation or, when the shape is a positive integer, by taking a sample maximum. Later, we also obtain the standard power distribution by fixing either the upper endpoint of the \distref{power}{power distribution} or the second shape parameter of the \distref{minimax}{minimax distribution} at one. The arrow directions follow the conventions of the online UDR relationship diagram\cite{leemis-mcqueston-udr}.
+\par\vspace{0.35\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.3\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:StandarduniformV}%
+\badgetag{V}\enspace\textbf{Random variate generation:} The quantile function is the identity map $F^{-1}(u)=u$ ($0<u<1$), making a single standard uniform draw the starting point for inverse-transform variate generation (proof in \hyperref[badgeproof:StandarduniformV]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.4\baselineskip}
 
-Hereafter, we generally give the density $f$ and the distribution function $F$ only in the interior of the support. Outside the interval the density is zero, and $F$ extends to zero on the left and one on the right. The values of the density at the endpoints do not affect probabilities. When estimating endpoints, we specify which version is used for the likelihood. Write $m_j=E(X^j)$, with $m_0=1$. Collect the mean, variance, skewness, and ordinary kurtosis (without subtracting three) in the four-tuple $\mathcal C(m)$. With $v=m_2-m_1^2$, we have:
-\begin{align*}
- \mathcal C(m)&=(m_1,v,c_3/v^{3/2},c_4/v^2),\\
- c_3&=m_3-3m_1m_2+2m_1^3,\\
- c_4&=m_4-4m_1m_3+6m_1^2m_2-3m_1^4.
-\end{align*}
-These formulas follow by expanding $(X-m_1)^j$. Excess kurtosis is ordinary kurtosis minus three. Write $G(z)=E(e^{zX})$. The moment generating function is $M(t)=G(t)$ and the characteristic function is $\varphi(t)=G(it)$; both have real argument domain $\mathbb R$, and $G(0)=1$. Indeed, if $|X|\le C$, then for $|z|\le R$ the sum of the absolute values of the terms in the exponential series is bounded by $e^{RC}$. Thus:
-\begin{align*}
- G(z)=\mathcal E(m;z):=\sum_{j=0}^{\infty}m_j z^j/j!
-\end{align*}
-is entire on the complex plane. In this chapter, $B(u,v)=\int_0^1 t^{u-1}(1-t)^{v-1}\,dt$ denotes the beta function, where $u,v>0$. We also give the exact range of real orders $r$ for which the absolute moment $E|X|^r$ exists. All inference is based on $N$ independent and identically distributed observations. Write $s_j=N^{-1}\sum_i x_i^j$ and $v_N=s_2-s_1^2$, and let $x_{(i)}$ denote the $i$th order statistic.
-
-Intervals of equal length have equal probability. Integrating for $0<x<1$ and then substituting successive integer orders gives:
-\begin{align*}
- F(x)&=\int_0^x 1\,du=x,\qquad F(1)=1,\\
- E(U^r)&=\int_0^1 u^r\,du=\frac1{r+1},\qquad r>-1,\\
- (m_1,m_2,m_3,m_4)&=(1/2,1/3,1/4,1/5),\\
- \mathcal C(m)&=(1/2,1/12,0,9/5),\\
- G(z)&=\int_0^1e^{zu}\,du=\frac{e^z-1}{z},\qquad z\ne0.
-\end{align*}
-For $r\le-1$, the moment integral diverges at zero. Because the endpoints are fixed, this is a zero-dimensional exponential family. A constant statistic is sufficient, and there are no parameters to estimate by the method of moments or maximum likelihood.
-
-In the following univariate transformations, $U$ always denotes a single standard uniform draw. If $Q$ is strictly monotone and ranges over the entire target support, the target probability is the length of the preimage:
-\begin{align*}
- P\{Q(U)\le y\}&=P\{U\le Q^{-1}(y)\}=Q^{-1}(y) &&(Q\text{ increasing}),\\
- P\{Q(U)>y\}&=P\{U<Q^{-1}(y)\}=Q^{-1}(y) &&(Q\text{ decreasing}).
-\end{align*}
-
-The quantile function for a single uniform draw is given in Property \badgeref{StandarduniformV}{\badgetag{V}}.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property V: Identity quantile function]
-\refstepcounter{udrbadge}\label{badge:StandarduniformV}
-For $0<u<1$, $Q(u)=u$.
-\end{proposition*}
-\begin{proof}
-On the unit interval, the distribution function is just length:
-\begin{align*}
- F(x)&=\int_0^x dv=x,\\
- F(x)=u&\iff x=u=Q(u).
-\end{align*}
-Thus $Q(U)$ has the standard uniform distribution.
-\end{proof}
-
-\par\medskip\Needspace{\dimexpr12.5cm+2\baselineskip\relax}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[
   box/.style={text width=3.35cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt},
@@ -237,102 +204,97 @@ Thus $Q(U)$ has the standard uniform distribution.
   \node[udrnode,box] (in0) at (-5.2,1.14) {\distref{beta}{\shortstack[c]{Beta\\[-1pt]$\mathrm{Beta}(a,b)$}}};
   \node[udrnode,box] (in1) at (-5.2,0) {\distref{standard_power}{\shortstack[c]{Standard power\\[-1pt]$\mathrm{Pow}(1,p)$}}};
   \node[udrnode,box] (in2) at (-5.2,-1.14) {\distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}}};
-  \node[udrnode,box] (out0) at (7.1,5.7) {\distref{benford}{\shortstack[c]{Benford\\[-1pt]$\mathrm{Benford}_{10}$}}};
-  \node[udrnode,box] (out1) at (7.1,4.56) {\distref{beta}{\shortstack[c]{Beta\\[-1pt]$\mathrm{Beta}(a,b)$}}};
-  \node[udrnode,box] (out2) at (7.1,3.42) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
-  \node[udrnode,box] (out3) at (7.1,2.28) {\distref{exponential_power}{\shortstack[c]{Exponential power\\[-1pt]$\mathrm{EP}(\lambda,\kappa)$}}};
-  \node[udrnode,box] (out4) at (7.1,1.14) {\distref{gompertz}{\shortstack[c]{Gompertz\\[-1pt]$\mathrm{Gompertz}(\delta,\kappa)$}}};
-  \node[udrnode,box] (out5) at (7.1,0) {\distref{logistic_exponential}{\shortstack[c]{Logistic--exponential\\[-1pt]$\mathrm{LE}(\lambda,\kappa)$}}};
-  \node[udrnode,box] (out6) at (7.1,-1.14) {\distref{log_logistic}{\shortstack[c]{Log-logistic\\[-1pt]$\mathrm{LL}(\lambda,\kappa)$}}};
-  \node[udrnode,box] (out7) at (7.1,-2.28) {\distref{pareto}{\shortstack[c]{Pareto\\[-1pt]$\mathrm{Pareto}(\lambda,\kappa)$}}};
-  \node[udrnode,box] (out8) at (7.1,-3.42) {\distref{standard_power}{\shortstack[c]{Standard power\\[-1pt]$\mathrm{Pow}(1,p)$}}};
-  \node[udrnode,box] (out9) at (7.1,-4.56) {\distref{standard_triangular}{\shortstack[c]{Standard triangular\\[-1pt]$\mathrm{Tri}(-1,0,1)$}}};
-  \node[udrnode,box] (out10) at (7.1,-5.7) {\distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}}};
+  \node[udrnode,box] (out0) at (7.1,5.4) {\distref{benford}{\shortstack[c]{Benford\\[-1pt]$\mathrm{Benford}_{10}$}}};
+  \node[udrnode,box] (out1) at (7.1,4.2) {\distref{beta}{\shortstack[c]{Beta\\[-1pt]$\mathrm{Beta}(a,b)$}}};
+  \node[udrnode,box] (out2) at (7.1,3.0) {\distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}}};
+  \node[udrnode,box] (out3) at (7.1,1.8) {\distref{exponential_power}{\shortstack[c]{Exponential power\\[-1pt]$\mathrm{EP}(\lambda,\kappa)$}}};
+  \node[udrnode,box] (out4) at (7.1,0.6) {\distref{gompertz}{\shortstack[c]{Gompertz\\[-1pt]$\mathrm{Gompertz}(\delta,\kappa)$}}};
+  \node[udrnode,box] (out5) at (7.1,-0.6) {\distref{log_logistic}{\shortstack[c]{Log-logistic\\[-1pt]$\mathrm{LL}(\lambda,\kappa)$}}};
+  \node[udrnode,box] (out6) at (7.1,-1.8) {\distref{pareto}{\shortstack[c]{Pareto\\[-1pt]$\mathrm{Pareto}(\lambda,\kappa)$}}};
+  \node[udrnode,box] (out7) at (7.1,-3.0) {\distref{standard_power}{\shortstack[c]{Standard power\\[-1pt]$\mathrm{Pow}(1,p)$}}};
+  \node[udrnode,box] (out8) at (7.1,-4.2) {\distref{standard_triangular}{\shortstack[c]{Standard triangular\\[-1pt]$\mathrm{Tri}(-1,0,1)$}}};
+  \node[udrnode,box] (out9) at (7.1,-5.4) {\distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}}};
 
   \draw[udrin,udrspecial] (in0.east) -- ([yshift=0.6cm]hub.west); % BetaStandarduniform
   \draw[udrin,udrspecial] (in1.east) -- (hub.west); % StandardpowerStandarduniform
   \draw[udrin,udrspecial] (in2.east) -- ([yshift=-0.6cm]hub.west); % UniformStandarduniform
 
-  \draw[udrout,udrtrans] ([yshift=1.08cm]hub.east)
-        .. controls (2.40,3.39) and (2.95,5.7) .. (3.70,5.7) -- (out0.west)
+  \draw[udrout,udrtrans] ([yshift=1.05cm]hub.east)
+        .. controls (2.40,3.22) and (2.95,5.4) .. (3.70,5.4) -- (out0.west)
         node[code,pos=.45] {\edgeref{StandarduniformBenford}{3.1-1}};
-  \draw[udrout,udrtrans] ([yshift=0.9cm]hub.east)
-        .. controls (2.40,2.73) and (2.95,4.56) .. (3.70,4.56) -- (out1.west)
+  \draw[udrout,udrtrans] ([yshift=0.86cm]hub.east)
+        .. controls (2.40,2.53) and (2.95,4.2) .. (3.70,4.2) -- (out1.west)
         node[code,pos=.45] {\edgeref{StandarduniformBeta}{3.1-2}};
-  \draw[udrout,udrtrans] ([yshift=0.72cm]hub.east)
-        .. controls (2.40,2.19) and (2.95,3.65) .. (3.70,3.65) -- ([yshift=0.23cm]out2.west)
+  \draw[udrout,udrtrans] ([yshift=0.67cm]hub.east)
+        .. controls (2.40,1.95) and (2.95,3.23) .. (3.70,3.23) -- ([yshift=0.23cm]out2.west)
         node[code,pos=.45] {\edgeref{StandarduniformExponentialB}{3.1-3}};
-  \draw[udrout,udrlimit] ([yshift=0.54cm]hub.east)
-        .. controls (2.40,1.86) and (2.95,3.19) .. (3.70,3.19) -- ([yshift=-0.23cm]out2.west)
+  \draw[udrout,udrlimit] ([yshift=0.48cm]hub.east)
+        .. controls (2.40,1.62) and (2.95,2.77) .. (3.70,2.77) -- ([yshift=-0.23cm]out2.west)
         node[code,pos=.45] {\edgeref{StandarduniformExponentialT}{3.1-4}};
-  \draw[udrout,udrtrans] ([yshift=0.36cm]hub.east)
-        .. controls (2.40,1.32) and (2.95,2.28) .. (3.70,2.28) -- (out3.west)
+  \draw[udrout,udrtrans] ([yshift=0.29cm]hub.east)
+        .. controls (2.40,1.04) and (2.95,1.8) .. (3.70,1.8) -- (out3.west)
         node[code,pos=.45] {\edgeref{StandarduniformExponentialpower}{3.1-5}};
-  \draw[udrout,udrtrans] ([yshift=0.18cm]hub.east)
-        .. controls (2.40,0.66) and (2.95,1.14) .. (3.70,1.14) -- (out4.west)
+  \draw[udrout,udrtrans] ([yshift=0.10cm]hub.east)
+        .. controls (2.40,0.35) and (2.95,0.6) .. (3.70,0.6) -- (out4.west)
         node[code,pos=.45] {\edgeref{StandarduniformGompertz}{3.1-6}};
-  \draw[udrout,udrtrans] (hub.east) -- (3.70,0) -- (out5.west)
-        node[code,pos=.45] {\edgeref{StandarduniformLogisticexponential}{3.1-7}};
-  \draw[udrout,udrtrans] ([yshift=-0.18cm]hub.east)
-        .. controls (2.40,-0.66) and (2.95,-1.14) .. (3.70,-1.14) -- (out6.west)
-        node[code,pos=.45] {\edgeref{StandarduniformLoglogistic}{3.1-8}};
-  \draw[udrout,udrtrans] ([yshift=-0.36cm]hub.east)
-        .. controls (2.40,-1.32) and (2.95,-2.28) .. (3.70,-2.28) -- (out7.west)
-        node[code,pos=.45] {\edgeref{StandarduniformPareto}{3.1-9}};
-  \draw[udrout,udrtrans] ([yshift=-0.54cm]hub.east)
-        .. controls (2.40,-1.86) and (2.95,-3.19) .. (3.70,-3.19) -- ([yshift=0.23cm]out8.west)
-        node[code,pos=.45] {\edgeref{StandarduniformStandardpowerB}{3.1-10}};
-  \draw[udrout,udrtrans] ([yshift=-0.72cm]hub.east)
-        .. controls (2.40,-2.19) and (2.95,-3.65) .. (3.70,-3.65) -- ([yshift=-0.23cm]out8.west)
-        node[code,pos=.45] {\edgeref{StandarduniformStandardpowerT}{3.1-11}};
-  \draw[udrout,udrtrans] ([yshift=-0.9cm]hub.east)
-        .. controls (2.40,-2.73) and (2.95,-4.56) .. (3.70,-4.56) -- (out9.west)
-        node[code,pos=.45] {\edgeref{StandarduniformStandardtriangular}{3.1-12}};
-  \draw[udrout,udrtrans] ([yshift=-1.08cm]hub.east)
-        .. controls (2.40,-3.39) and (2.95,-5.7) .. (3.70,-5.7) -- (out10.west)
-        node[code,pos=.45] {\edgeref{StandarduniformUniform}{3.1-13}};
+  \draw[udrout,udrtrans] ([yshift=-0.10cm]hub.east)
+        .. controls (2.40,-0.35) and (2.95,-0.6) .. (3.70,-0.6) -- (out5.west)
+        node[code,pos=.45] {\edgeref{StandarduniformLoglogistic}{3.1-7}};
+  \draw[udrout,udrtrans] ([yshift=-0.29cm]hub.east)
+        .. controls (2.40,-1.04) and (2.95,-1.8) .. (3.70,-1.8) -- (out6.west)
+        node[code,pos=.45] {\edgeref{StandarduniformPareto}{3.1-8}};
+  \draw[udrout,udrtrans] ([yshift=-0.48cm]hub.east)
+        .. controls (2.40,-1.62) and (2.95,-2.77) .. (3.70,-2.77) -- ([yshift=0.23cm]out7.west)
+        node[code,pos=.45] {\edgeref{StandarduniformStandardpowerB}{3.1-9}};
+  \draw[udrout,udrtrans] ([yshift=-0.67cm]hub.east)
+        .. controls (2.40,-1.95) and (2.95,-3.23) .. (3.70,-3.23) -- ([yshift=-0.23cm]out7.west)
+        node[code,pos=.45] {\edgeref{StandarduniformStandardpowerT}{3.1-10}};
+  \draw[udrout,udrtrans] ([yshift=-0.86cm]hub.east)
+        .. controls (2.40,-2.53) and (2.95,-4.2) .. (3.70,-4.2) -- (out8.west)
+        node[code,pos=.45] {\edgeref{StandarduniformStandardtriangular}{3.1-11}};
+  \draw[udrout,udrtrans] ([yshift=-1.05cm]hub.east)
+        .. controls (2.40,-3.22) and (2.95,-5.4) .. (3.70,-5.4) -- (out9.west)
+        node[code,pos=.45] {\edgeref{StandarduniformUniform}{3.1-12}};
 \end{scope}
 \end{udrgraph}
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source distribution & Type and proof & Conditions and conclusion \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{beta}{\shortstack[c]{Beta\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{BetaStandarduniform}{Special case} & Setting $a=b=1$ yields $U(0,1)$. \\
-2 & \distref{standard_power}{\shortstack[c]{Standard power\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{StandardpowerStandarduniform}{Special case} & For $p=1$, $F(x)=x$ for $0<x<1$. \\
-3 & \distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}} & \edgeref{UniformStandarduniform}{Special case} & Fixing $(a,b)=(0,1)$ yields a constant density on the unit interval. \\
+1 & \distref{beta}{\shortstack[c]{Beta\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{BetaStandarduniform}{3.5-4} & Special case & Setting $a=b=1$ yields $U(0,1)$. \\
+2 & \distref{standard_power}{\shortstack[c]{Standard power\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{StandardpowerStandarduniform}{3.7-1} & Special case & For $p=1$, $F(x)=x$ for $0<x<1$. \\
+3 & \distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}} & \edgeref{UniformStandarduniform}{3.2-2} & Special case & Fixing $(a,b)=(0,1)$ yields a constant density on the unit interval. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target distribution & Type and proof & Conditions and conclusion \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{benford}{\shortstack[c]{Benford\\[-1pt]$\mathrm{Benford}_{10}$}} & \edgeref{StandarduniformBenford}{Transformation} & If $U\sim U(0,1)$, then $\lfloor10^U\rfloor$ is a base-ten Benford leading digit. \\
-2 & \distref{beta}{\shortstack[c]{Beta\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{StandarduniformBeta}{Transformation} & The $k$th smallest of $n$ independent standard uniform variates has distribution $\mathrm{Beta}(k,n+1-k)$, where $1\le k\le n$. \\
-3 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{StandarduniformExponentialB}{Transformation} & For $\alpha>0$, $-\alpha\log U$ is exponential with scale $\alpha$. \\
-4 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{StandarduniformExponentialT}{Limiting} & The maximum $M_n$ of $n$ independent standard uniform variates satisfies $n(1-M_n)\Rightarrow\mathrm{Exp}(1)$ as $n\to\infty$. \\
-5 & \distref{exponential_power}{\shortstack[c]{Exponential power\\[-1pt]$\mathrm{EP}(\lambda,\kappa)$}} & \edgeref{StandarduniformExponentialpower}{Transformation} & For $\lambda,\kappa>0$, $Y=\{\log[1-\log(1-U)]/\lambda\}^{1/\kappa}$. \\
-6 & \distref{gompertz}{\shortstack[c]{Gompertz\\[-1pt]$\mathrm{Gompertz}(\delta,\kappa)$}} & \edgeref{StandarduniformGompertz}{Transformation} & For $\kappa>1,\delta>0$, $h=\log\kappa$ and $Y=h^{-1}\log[1-(h/\delta)\log U]$. \\
-7 & \distref{logistic_exponential}{\shortstack[c]{Logistic--exponential\\[-1pt]$\mathrm{LE}(\lambda,\kappa)$}} & \edgeref{StandarduniformLogisticexponential}{Transformation} & For $\lambda,\kappa>0$, $Y=\lambda^{-1}\log[1+(U/(1-U))^{1/\kappa}]$. \\
-8 & \distref{log_logistic}{\shortstack[c]{Log-logistic\\[-1pt]$\mathrm{LL}(\lambda,\kappa)$}} & \edgeref{StandarduniformLoglogistic}{Transformation} & For $\lambda,\kappa>0$, $Y=\lambda^{-1}[(1-U)/U]^{1/\kappa}$. \\
-9 & \distref{pareto}{\shortstack[c]{Pareto\\[-1pt]$\mathrm{Pareto}(\lambda,\kappa)$}} & \edgeref{StandarduniformPareto}{Transformation} & For $\lambda,\kappa>0$, $Y=\lambda U^{-1/\kappa}$ has lower bound $\lambda$. \\
-10 & \distref{standard_power}{\shortstack[c]{Standard power\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{StandarduniformStandardpowerB}{Transformation} & For $p>0$, $U^{1/p}$ is a standard power variable with shape $p$. \\
-11 & \distref{standard_power}{\shortstack[c]{Standard power\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{StandarduniformStandardpowerT}{Transformation} & The maximum of $n\ge1$ independent standard uniform variates has integer shape $n$. \\
-12 & \distref{standard_triangular}{\shortstack[c]{Standard triangular\\[-1pt]$\mathrm{Tri}(-1,0,1)$}} & \edgeref{StandarduniformStandardtriangular}{Transformation} & If $U,V$ are independent standard uniform variates, then $U-V$ has density $(1-|x|)_+$. \\
-13 & \distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}} & \edgeref{StandarduniformUniform}{Transformation} & For $a<b$, $a+(b-a)U\sim U(a,b)$. \\
+1 & \distref{benford}{\shortstack[c]{Benford\\[-1pt]$\mathrm{Benford}_{10}$}} & \edgeref{StandarduniformBenford}{3.1-1} & Transformation & If $U\sim U(0,1)$, then $\lfloor10^U\rfloor$ is a base-ten Benford leading digit. \\
+2 & \distref{beta}{\shortstack[c]{Beta\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{StandarduniformBeta}{3.1-2} & Transformation & The $k$th smallest of $n$ independent standard uniform variates has distribution $\mathrm{Beta}(k,n+1-k)$, where $1\le k\le n$. \\
+3 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{StandarduniformExponentialB}{3.1-3} & Transformation & For $\alpha>0$, $-\alpha\log U$ is exponential with scale $\alpha$. \\
+4 & \distref{exponential}{\shortstack[c]{Exponential\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{StandarduniformExponentialT}{3.1-4} & Limiting & The maximum $M_n$ of $n$ independent standard uniform variates satisfies $n(1-M_n)\Rightarrow\mathrm{Exp}(1)$ as $n\to\infty$. \\
+5 & \distref{exponential_power}{\shortstack[c]{Exponential power\\[-1pt]$\mathrm{EP}(\lambda,\kappa)$}} & \edgeref{StandarduniformExponentialpower}{3.1-5} & Transformation & For $\lambda,\kappa>0$, $Y=\{\log[1-\log(1-U)]/\lambda\}^{1/\kappa}$. \\
+6 & \distref{gompertz}{\shortstack[c]{Gompertz\\[-1pt]$\mathrm{Gompertz}(\delta,\kappa)$}} & \edgeref{StandarduniformGompertz}{3.1-6} & Transformation & For $\kappa>1,\delta>0$, $h=\log\kappa$ and $Y=h^{-1}\log[1-(h/\delta)\log U]$. \\
+7 & \distref{log_logistic}{\shortstack[c]{Log-logistic\\[-1pt]$\mathrm{LL}(\lambda,\kappa)$}} & \edgeref{StandarduniformLoglogistic}{3.1-7} & Transformation & For $\lambda,\kappa>0$, $Y=\lambda^{-1}[(1-U)/U]^{1/\kappa}$. \\
+8 & \distref{pareto}{\shortstack[c]{Pareto\\[-1pt]$\mathrm{Pareto}(\lambda,\kappa)$}} & \edgeref{StandarduniformPareto}{3.1-8} & Transformation & For $\lambda,\kappa>0$, $Y=\lambda U^{-1/\kappa}$ has lower bound $\lambda$. \\
+9 & \distref{standard_power}{\shortstack[c]{Standard power\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{StandarduniformStandardpowerB}{3.1-9} & Transformation & For $p>0$, $U^{1/p}$ is a standard power variable with shape $p$. \\
+10 & \distref{standard_power}{\shortstack[c]{Standard power\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{StandarduniformStandardpowerT}{3.1-10} & Transformation & The maximum of $n\ge1$ independent standard uniform variates has integer shape $n$. \\
+11 & \distref{standard_triangular}{\shortstack[c]{Standard triangular\\[-1pt]$\mathrm{Tri}(-1,0,1)$}} & \edgeref{StandarduniformStandardtriangular}{3.1-11} & Transformation & If $U,V$ are independent standard uniform variates, then $U-V$ has density $(1-|x|)_+$. \\
+12 & \distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}} & \edgeref{StandarduniformUniform}{3.1-12} & Transformation & For $a<b$, $a+(b-a)U\sim U(a,b)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
-\Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 1: From lengths to leading digits]
+\begin{edgeprop*}[3.1-1 Standard Uniform $U(0,1)\to$ Benford $\mathrm{Benford}_{10}$]
 \refstepcounter{udredge}\label{edge:StandarduniformBenford}
-$D=\lfloor10^U\rfloor$ has the base-ten Benford distribution.
-\end{proposition*}
+Let $U\sim U(0,1)$; then $D=\lfloor10^U\rfloor$ follows the base-ten Benford distribution.
+\end{edgeprop*}
 \begin{proof}
 Since $10^U$ lies in $(1,10)$, we compute the length of the preimage for each digit $d=1,\ldots,9$:
 \begin{align*}
@@ -344,10 +306,10 @@ This gives the logarithmic probabilities of the base-ten leading digits\cite{ch0
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 2: The $k$th smallest uniform observation]
+\begin{edgeprop*}[3.1-2 Standard Uniform $U(0,1)\to$ Beta $\mathrm{Beta}(a,b)$]
 \refstepcounter{udredge}\label{edge:StandarduniformBeta}
 If $U_1,\ldots,U_n$ are independent standard uniform variates and $1\le k\le n$, then $U_{(k)}\sim\mathrm{Beta}(k,n+1-k)$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 For $0<x<1$, the probability that at least $k$ observations do not exceed $x$ is obtained from a binomial count. On differentiation, use $j\binom nj=n\binom{n-1}{j-1}$ to cancel terms in pairs:
 \begin{align*}
@@ -358,10 +320,10 @@ For $0<x<1$, the probability that at least $k$ observations do not exceed $x$ is
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 3: Logarithmic transformation]
+\begin{edgeprop*}[3.1-3 Standard Uniform $U(0,1)\to$ Exponential $\mathrm{Exp}(\alpha)$]
 \refstepcounter{udredge}\label{edge:StandarduniformExponentialB}
 For $\alpha>0$, $Y=-\alpha\log U$ has an exponential distribution with mean $\alpha$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 For $y>0$, the logarithmic transformation is decreasing, so:
 \begin{align*}
@@ -372,10 +334,10 @@ The UDR scale $\alpha$ corresponds to the rate $1/\alpha$.
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 4: Distance from the maximum to the endpoint]
+\begin{edgeprop*}[3.1-4 Standard Uniform $U(0,1)\to$ Exponential $\mathrm{Exp}(\alpha)$]
 \refstepcounter{udredge}\label{edge:StandarduniformExponentialT}
 Let $M_n$ be the maximum of $n$ independent standard uniform variates. Then $n(1-M_n)$ converges in distribution to the unit-rate exponential distribution.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Write $Y_n=n(1-M_n)$, which takes values in $(0,n)$. For fixed $y\ge0$, provided $n>y$, independence gives:
 \begin{align*}
@@ -387,13 +349,13 @@ For $y<0$, the survival probability is always one, so convergence holds at every
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 5: Inverting the composite cumulative hazard]
+\begin{edgeprop*}[3.1-5 Standard Uniform $U(0,1)\to$ Exponential Power $\mathrm{EP}(\lambda,\kappa)$]
 \refstepcounter{udredge}\label{edge:StandarduniformExponentialpower}
 Let $\lambda,\kappa>0$. The following formula generates a UDR exponential power lifetime variable $Y$ on the positive half-line:
 \begin{align*}
  Y&=\{\log[1-\log(1-U)]/\lambda\}^{1/\kappa}.
 \end{align*}
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 For $y>0$, solve the inequality by successively inverting the increasing functions, then take the negative derivative of the survival function:
 \begin{align*}
@@ -405,14 +367,13 @@ For $y>0$, solve the inequality by successively inverting the increasing functio
 The term $\lambda y^\kappa$ in the exponent can also be written as $(y/s)^\kappa$, where $s=\lambda^{-1/\kappa}$.
 \end{proof}
 
-\Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 6: Inverting the exponential hazard]
+\begin{edgeprop*}[3.1-6 Standard Uniform $U(0,1)\to$ Gompertz $\mathrm{Gompertz}(\delta,\kappa)$]
 \refstepcounter{udredge}\label{edge:StandarduniformGompertz}
 Let $\kappa>1,\ \delta>0,\ h=\log\kappa$. A Gompertz variable with initial hazard $\delta$ and growth rate $h$ can be written as:
 \begin{align*}
  Y=h^{-1}\log[1-(h/\delta)\log U].
 \end{align*}
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Since $h>0$, the transformation is decreasing. For $y>0$:
 \begin{align*}
@@ -421,34 +382,13 @@ Since $h>0$, the transformation is decreasing. For $y>0$:
  H_Y(y)&=-\log P(Y>y)=\delta(e^{hy}-1)/h,\\
  H'_Y(y)&=\delta e^{hy}.
 \end{align*}
-The initial hazard is $\delta$, and the UDR base $\kappa$ corresponds to the growth rate $h=\log\kappa$.
-
-\textbf{Note.}\quad The UDR relationship page reverses the parameter order, writing $\mathrm{Gompertz}(\kappa,\delta)$. This chapter follows the distribution page in writing $\mathrm{Gompertz}(\delta,\kappa)$, with hazard function $h_Y(y)=\delta\kappa^y$.
+The initial hazard is $\delta$, and the base $\kappa$ corresponds to the growth rate $h=\log\kappa$. (Note: This book uses the parameter order $\mathrm{Gompertz}(\delta,\kappa)$, with hazard function $h_Y(y)=\delta\kappa^y$.)
 \end{proof}
 
-\Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 7: Transforming the odds and then taking the logarithm]
-\refstepcounter{udredge}\label{edge:StandarduniformLogisticexponential}
-For $\lambda,\kappa>0$, a logistic--exponential variable can be written as:
-\begin{align*}
- Y&=\lambda^{-1}\log\!\left[1+\{U/(1-U)\}^{1/\kappa}\right].
-\end{align*}
-\end{proposition*}
-\begin{proof}
-For $y>0$, let $w=(e^{\lambda y}-1)^\kappa$. The correspondence between odds and probabilities is one-to-one:
-\begin{align*}
- Y\le y&\iff U/(1-U)\le w,\\
- F_Y(y)&=P\{U\le w/(1+w)\}=w/(1+w),\\
- f_Y(y)&=\frac{w'}{(1+w)^2}=\frac{\lambda\kappa e^{\lambda y}(e^{\lambda y}-1)^{\kappa-1}}{(1+w)^2}.
-\end{align*}
-\textbf{Note.}\quad The parameter labels for this edge in the diagram are incorrect\cite{ch08about}. Comparing with the target density shows that $(\alpha,\beta)=(\lambda,\kappa)$ on the UDR distribution page. The time scale $1/\lambda$ and the shape $\kappa$ can each take any positive value. For example, $\kappa=1$ gives exactly the exponential distribution with rate $\lambda$.
-\end{proof}
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 8: The log-logistic scale]
+\begin{edgeprop*}[3.1-7 Standard Uniform $U(0,1)\to$ Log-Logistic $\mathrm{LL}(\lambda,\kappa)$]
 \refstepcounter{udredge}\label{edge:StandarduniformLoglogistic}
 Let $\lambda,\kappa>0$. Then $Y=\lambda^{-1}[(1-U)/U]^{1/\kappa}$ has a log-logistic distribution with shape $\kappa$ and scale $1/\lambda$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 For every $y>0$, the decreasing transformation gives:
 \begin{align*}
@@ -459,11 +399,10 @@ For every $y>0$, the decreasing transformation gives:
 At $y=1/\lambda$, this probability is one-half, so the median equals the scale.
 \end{proof}
 
-\Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 9: The lower endpoint of a power-tailed distribution]
+\begin{edgeprop*}[3.1-8 Standard Uniform $U(0,1)\to$ Pareto $\mathrm{Pareto}(\lambda,\kappa)$]
 \refstepcounter{udredge}\label{edge:StandarduniformPareto}
 For $\lambda,\kappa>0$, $Y=\lambda U^{-1/\kappa}$ has a Pareto distribution with lower bound $\lambda$ and tail index $\kappa$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 The function $u\mapsto\lambda u^{-1/\kappa}$ is decreasing and maps $(0,1)$ onto $(\lambda,\infty)$. Thus for $y\ge\lambda$:
 \begin{align*}
@@ -471,18 +410,18 @@ The function $u\mapsto\lambda u^{-1/\kappa}$ is decreasing and maps $(0,1)$ onto
  &=(\lambda/y)^\kappa,\\
  f_Y(y)&=\kappa\lambda^\kappa y^{-1-\kappa},\qquad y>\lambda.
 \end{align*}
-\textbf{Note.}\quad The last formula on the relationship page states $y>0$, but the range of the transformation requires $y>\lambda$, and the density below the lower bound is zero. The original proof also omits the minus sign in the derivative of the inverse function. For $y>\lambda$, the inverse function is decreasing, and the density transformation uses the absolute value of its derivative:
+The density can also be verified directly by monotone change of variables: on $y>\lambda$ the inverse map is strictly decreasing, so taking the absolute value of its derivative gives
 \begin{align*}
  u&=(\lambda/y)^\kappa,\qquad \frac{du}{dy}=-\kappa\lambda^\kappa y^{-\kappa-1},\\
- f_Y(y)&=f_U(u)\left|\frac{du}{dy}\right|=\kappa\lambda^\kappa y^{-\kappa-1},\qquad y>\lambda.
+ f_Y(y)&=f_U(u)\left|\frac{du}{dy}\right|=\kappa\lambda^\kappa y^{-\kappa-1},\qquad y>\lambda,
 \end{align*}
+while the density vanishes for $y\le\lambda$.
 \end{proof}
 
-\Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 10: Generating any positive shape with one draw]
+\begin{edgeprop*}[3.1-9 Standard Uniform $U(0,1)\to$ Standard Power $\mathrm{Pow}(1,p)$]
 \refstepcounter{udredge}\label{edge:StandarduniformStandardpowerB}
 $Y=U^{1/p}$ has the standard power distribution with shape $p>0$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 The power is positive, so for $0<y<1$:
 \begin{align*}
@@ -490,14 +429,14 @@ The power is positive, so for $0<y<1$:
  &=y^p,\\
  f_Y(y)&=py^{p-1}.
 \end{align*}
-\textbf{Note.}\quad The condition $p>1$ stated on the relationship page can be relaxed to $p>0$, and the inversion must be restricted to the unit interval.
+(Note: The inversion above holds for every $p>0$ and must be restricted to the unit interval $0<y<1$.)
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 11: Generating an integer shape with the largest order statistic]
+\begin{edgeprop*}[3.1-10 Standard Uniform $U(0,1)\to$ Standard Power $\mathrm{Pow}(1,p)$]
 \refstepcounter{udredge}\label{edge:StandarduniformStandardpowerT}
 For a positive integer $n$, the maximum of $n$ independent standard uniform variates has the standard power distribution with shape $n$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 For $0<y<1$, independence makes the probability of the intersection a product:
 \begin{align*}
@@ -509,10 +448,10 @@ This construction uses $n$ draws, whereas the preceding edge uses a single power
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 12: Difference of independent uniform variates]
+\begin{edgeprop*}[3.1-11 Standard Uniform $U(0,1)\to$ Standard Triangular $\mathrm{Tri}(-1,0,1)$]
 \refstepcounter{udredge}\label{edge:StandarduniformStandardtriangular}
 If $U,V$ are independent standard uniform variates, then $U-V$ has the standard triangular distribution with support $[-1,1]$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 By independence, the joint density is identically one inside the unit square. Using $(y,v)=(u-v,v)$ as the new coordinates gives:
 \begin{align*}
@@ -524,10 +463,10 @@ The length of the integration interval gives two line segments that meet at $y=0
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 13: Changing the origin and unit]
+\begin{edgeprop*}[3.1-12 Standard Uniform $U(0,1)\to$ Uniform $U(a,b)$]
 \refstepcounter{udredge}\label{edge:StandarduniformUniform}
 For real numbers $a<b$, $Y=a+(b-a)U$ has distribution $U(a,b)$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 The transformation is increasing and maps onto $(a,b)$. For $a<y<b$:
 \begin{align*}
@@ -537,22 +476,12 @@ The transformation is increasing and maps onto $(a,b)$. For $a<y<b$:
 \end{align*}
 \end{proof}
 
-\begin{example*}[The median of five uniform observations]
-A single uniform observation falls in $(1/4,3/4)$ with probability $1/2$. The median $V=U_{(3)}$ of five independent observations is still symmetric about $1/2$. To compare how concentrated the two distributions are in this interval, use the \edgeref{StandarduniformBeta}{order statistic density} to obtain the density $30x^2(1-x)^2$ for $V$. Integration gives:
-\begin{align*}
- F_V(x)&=10x^3-15x^4+6x^5,\qquad 0<x<1,\\
- P(1/4<V<3/4)&=1-2F_V(1/4)=203/256.
-\end{align*}
-For the median to fall toward either end, at least three observations must fall toward that same end. This explains the increase in probability within the interval.
-\end{example*}
-
 \clearpage
-
 \subsection{Uniform Distribution}
 \label{dist:uniform}
-The \newterm{ch05-uniform}{uniform distribution}{Uniform} is determined by two endpoints. Let the left and right endpoints $a,b$ be finite real numbers with $a<b$. UDR uses the endpoints as parameters; in location-scale form, the location is $a$ and the scale is $L=b-a$. From $X=a+LU$, we obtain:
+The \newterm{ch05-uniform}{uniform distribution}{Uniform} is determined by two finite endpoints $a<b$, written $X\sim U(a,b)$ (with interval length $L=b-a$). Its probability density function is constant on the support:
 \begin{align*}
- f_X(x)&=\frac{1}{L}\mathbf1_{\{a<x<b\}}.
+ f(x)&=\frac{1}{b-a}\,\mathbf{1}_{\{a<x<b\}}.
 \end{align*}
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=2.26667cm,y=4.7cm,font=\footnotesize]
@@ -569,61 +498,33 @@ The \newterm{ch05-uniform}{uniform distribution}{Uniform} is determined by two e
 \caption{Uniform density with endpoints $a=1,b=3$ and interval length two.}
 \end{figure}
 
-In Bayes's ball-tossing model, the probability that the ball lands in a given strip on the table equals the ratio of the strip's width to the table's width\cite{ch05bayes1763}. Retaining the left and right edges of the table as endpoints in general coordinates gives the interval form of this 1763 geometric construction. ``Uniform'' means that subintervals of equal length have equal probability.
+In Bayes's ball-tossing model, the probability that a ball lands in a given strip on the table equals the ratio of the strip's width to the table's width~\cite{ch05bayes1763}; retaining general left and right endpoint coordinates yields the uniform distribution on an arbitrary finite interval. ``Uniform'' means that subintervals of equal length have equal probability. In applied modeling, it describes a location or time equally likely anywhere in a bounded interval, such as the puncture position along a tire's circumference or, in a homogeneous Poisson process conditional on the total number of events in an interval, the occurrence time of a single event chosen uniformly at random from those arrivals (whereas the full time-ordered arrival times follow the distribution of the order statistics of an independent uniform sample).
 
-The inverse Jacobian of the transformation $X=a+LU$ is $1/L$. Integrating to the right endpoint verifies normalization, while reflection about the midpoint makes the odd-order central moments vanish. Writing $\mu=(a+b)/2$, we have:
-\begin{align*}
- F(x)&=\int_a^x\frac{dy}{L}=\frac{x-a}{L},\qquad F(b)=1,\\
- E[(X-\mu)^{2j}]&=\frac{2}{L}\int_0^{L/2}y^{2j}\,dy=\frac{(L/2)^{2j}}{2j+1},\\
- (v,c_4)&=(L^2/12,L^4/80),\\
- \mathcal C(m)&=(\mu,L^2/12,0,9/5),\\
- G_X(z)&=e^{az}G_U(Lz)=\frac{e^{bz}-e^{az}}{Lz},\qquad z\ne0.
-\end{align*}
-If $0\in[a,b]$, the constant density near zero requires $r>-1$ for $E|X|^r$ to be finite. If the interval is at a positive distance from zero, absolute moments of every real order are finite.
+\begin{proptable}
+Support \& parameters & Support $a<x<b$; left endpoint $a$ and right endpoint $b$ ($-\infty<a<b<\infty$; interval length $L=b-a$). \proprowsep
+CDF $F(x)$ & $F(x)=\Pr(X\le x)=\dfrac{x-a}{b-a}$, $a<x<b$ ($0$ for $x\le a$, $1$ for $x\ge b$). \proprowsep
+Survival $S(x)$ & $S(x)=\Pr(X\ge x)=\dfrac{b-x}{b-a}$, $a<x<b$. \proprowsep
+Hazard $h(x)$ & $h(x)=\dfrac{f(x)}{S(x)}=\dfrac{1}{b-x}$, $a<x<b$. \proprowsep
+Cum.\ hazard $H(x)$ & $H(x)=-\log S(x)=\log(b-a)-\log(b-x)$, $a<x<b$. \proprowsep
+Quantile \& location & $F^{-1}(u)=a+(b-a)u$ ($0<u<1$); median $\dfrac{a+b}{2}$; density is constant ($\dfrac{1}{b-a}$) on the support, with no unique mode (every point in the support attains the maximum). \proprowsep
+MGF \& CF & Exist for all $t\in\mathbb{R}$:\newline $M(t)=\begin{cases}1,&t=0,\\ \dfrac{e^{bt}-e^{at}}{(b-a)t},&t\ne 0,\end{cases}$\quad $\varphi(t)=\begin{cases}1,&t=0,\\ \dfrac{e^{ibt}-e^{iat}}{i(b-a)t},&t\ne 0.\end{cases}$ \proprowsep
+Moments \& shape & Mean $\mu=\dfrac{a+b}{2}$, variance $\sigma^2=\dfrac{(b-a)^2}{12}$;\newline skewness $\mathbb{E}\!\left[\left(\tfrac{X-\mu}{\sigma}\right)^3\right]=0$, kurtosis $\mathbb{E}\!\left[\left(\tfrac{X-\mu}{\sigma}\right)^4\right]=\dfrac{9}{5}$ (excess kurtosis $-\dfrac{6}{5}$). \\
+\end{proptable}
 
-Match the sample mean and variance to the population moments. When $v_N>0$, solving the linear location equation and the length equation gives:
-\begin{align*}
- a_*+b_*&=2s_1,\qquad (b_*-a_*)^2=12v_N,\\
- (a_*,b_*)&=(s_1-\sqrt{3v_N},s_1+\sqrt{3v_N}).
-\end{align*}
-The interval given by the method of moments need not contain the entire sample. For likelihood inference, first choose a version of the density. With the closed-endpoint version:
-\begin{align*}
- \mathcal L(a,b)&=(b-a)^{-N}\mathbf1_{\{a\le x_{(1)},\,x_{(N)}\le b\}},\\
- b-a&\ge x_{(N)}-x_{(1)},\\
- (\widehat a,\widehat b)&=(x_{(1)},x_{(N)})\qquad (x_{(1)}<x_{(N)}).
-\end{align*}
-Factorization shows that the two extreme order statistics are sufficient, and the shortest interval containing the sample maximizes the likelihood. The strictly open-endpoint version has only the corresponding supremum. If all observations coincide, the interval length can tend to zero, the likelihood is unbounded, and the method-of-moments solution does not satisfy $a<b$ either. The support depends on the parameters, so the full family is not a regular exponential family with common support.
+\par\vspace{0.35\baselineskip}\Needspace{6\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.3\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:UniformR}%
+\badgetag{R}\enspace\textbf{Residual life (left truncation):} If $X\sim U(a,b)$ and $a<c<b$, then $X\mid X>c\sim U(c,b)$ and the excess $X-c\mid X>c\sim U(0,b-c)$ (proof in \hyperref[badgeproof:UniformR]{Appendix~\ref*{app:appC_badges_errata}}).\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:UniformV}%
+\badgetag{V}\enspace\textbf{Random variate generation:} If $U\sim U(0,1)$, then $F^{-1}(U)=a+(b-a)U\sim U(a,b)$ (proof in \hyperref[badgeproof:UniformV]{Appendix~\ref*{app:appC_badges_errata}}).\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:UniformS}%
+\badgetag{S}\enspace\textbf{Positive scaling (Potential):} If $X\sim U(a,b)$ and $c>0$, then $cX\sim U(ca,cb)$ (Potential; AI-generated derivation for reference only, see \hyperref[badgeproof:UniformS]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.4\baselineskip}
 
-Truncation changes the left endpoint, whereas inversion recovers the original coordinates. These operations correspond to \badgeref{UniformR}{\badgetag{R}} and \badgeref{UniformV}{\badgetag{V}}, respectively.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property R: Remaining Interval after Left Truncation]
-\refstepcounter{udrbadge}\label{badge:UniformR}
-If $a<c<b$, then $X\mid X>c\sim U(c,b)$ and $X-c\mid X>c\sim U(0,b-c)$.
-\end{proposition*}
-\begin{proof}
-If $c<x<b$, the conditioning event corresponds to the right-hand portion of the original interval. Taking the ratio of the two lengths gives:
-\begin{align*}
- P(X>x\mid X>c)&=\frac{P(X>x)}{P(X>c)}=\frac{b-x}{b-c},\\
- f_{X\mid X>c}(x)&=-\frac{d}{dx}\frac{b-x}{b-c}=\frac1{b-c},\\
- P(X-c\le y\mid X>c)&=\frac{y}{b-c},\qquad 0<y<b-c.
-\end{align*}
-\end{proof}
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property V: Quantiles on the Interval]
-\refstepcounter{udrbadge}\label{badge:UniformV}
-$Q(u)=a+Lu$, $0<u<1$.
-\end{proposition*}
-\begin{proof}
-Since $L>0$, the equation has a unique solution within the support:
-\begin{align*}
- F(x)=u&\iff (x-a)/L=u,\\
- Q(u)&=a+Lu,\qquad 0<u<1.
-\end{align*}
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=3.35cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
   \node[udrcenter,box] (hub) at (0,0) {\distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}}};
@@ -644,33 +545,33 @@ Since $L>0$, the equation has a unique solution within the support:
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source distribution & Type and proof & Conditions and conclusion \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{kolmogorov_smirnov}{\shortstack[c]{Two-sided K--S\\[-1pt]$D_n$}} & \edgeref{KolmogorovsmirnovUniform}{Special case} & Under a known continuous null distribution, with $n=1$, $D_1=\max(U,1-U)\sim U(1/2,1)$. \\
-2 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformUniform}{Transformation} & For $a<b$, $a+(b-a)U\sim U(a,b)$. \\
-3 & \distref{tsp}{\shortstack[c]{Two-sided power\\[-1pt]$\mathrm{TSP}(a,b,m,p)$}} & \edgeref{TSPUniform}{Special case} & With $a<m<b$ and shape $p=1$, the result is $U(a,b)$. \\
-4 & \distref{von_mises}{\shortstack[c]{von Mises\\[-1pt]$\mathrm{vM}(\mu,\kappa)$}} & \edgeref{VonmisesUniform}{Special case} & For any direction parameter $\mu$, concentration $\kappa=0$ gives the uniform law on $(0,2\pi)$. \\
+1 & \distref{kolmogorov_smirnov}{\shortstack[c]{Two-sided K--S\\[-1pt]$D_n$}} & \edgeref{KolmogorovsmirnovUniform}{3.12-1} & Special case & Under a known continuous null distribution, with $n=1$, $D_1=\max(U,1-U)\sim U(1/2,1)$. \\
+2 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformUniform}{3.1-12} & Transformation & For $a<b$, $a+(b-a)U\sim U(a,b)$. \\
+3 & \distref{tsp}{\shortstack[c]{Two-sided power\\[-1pt]$\mathrm{TSP}(a,b,m,p)$}} & \edgeref{TSPUniform}{3.10-2} & Special case & With $a<m<b$ and shape $p=1$, the result is $U(a,b)$. \\
+4 & \distref{von_mises}{\shortstack[c]{von Mises\\[-1pt]$\mathrm{vM}(\mu,\kappa)$}} & \edgeref{VonmisesUniform}{9.5-1} & Special case & For any direction parameter $\mu$, concentration $\kappa=0$ gives the uniform law on $(0,2\pi)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target distribution & Type and proof & Conditions and conclusion \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{kolmogorov_smirnov}{\shortstack[c]{Two-sided K--S\\[-1pt]$D_n$}} & \edgeref{UniformKolmogorovsmirnov}{Special case} & Fixing $(a,b)=(1/2,1)$ gives the distribution of the two-sided $D_1$ statistic under a known continuous null distribution. \\
-2 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{UniformStandarduniform}{Special case} & Fixing $(a,b)=(0,1)$ gives the constant density on the unit interval. \\
+1 & \distref{kolmogorov_smirnov}{\shortstack[c]{Two-sided K--S\\[-1pt]$D_n$}} & \edgeref{UniformKolmogorovsmirnov}{3.2-1} & Special case & Fixing $(a,b)=(1/2,1)$ gives the distribution of the two-sided $D_1$ statistic under a known continuous null distribution. \\
+2 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{UniformStandarduniform}{3.2-2} & Special case & Fixing $(a,b)=(0,1)$ gives the constant density on the unit interval. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing Edge 1: Test Statistic Distribution for a Sample of Size One]
+\begin{edgeprop*}[3.2-1 Uniform $U(a,b)\to$ Kolmogorov--Smirnov $D_n$]
 \refstepcounter{udredge}\label{edge:UniformKolmogorovsmirnov}
 $U(1/2,1)$ is the distribution of the two-sided statistic $D_1$ under a known continuous null distribution.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Under the null, the probability integral transform of the observation is standard uniform $U$. The deviations of the empirical distribution immediately before and after its jump are $U$ and $1-U$, respectively. For $1/2\le d\le1$:
 \begin{align*}
@@ -681,10 +582,10 @@ Under the null, the probability integral transform of the observation is standar
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing Edge 2: Fixing the Unit Interval]
+\begin{edgeprop*}[3.2-2 Uniform $U(a,b)\to$ Standard Uniform $U(0,1)$]
 \refstepcounter{udredge}\label{edge:UniformStandarduniform}
 Setting the endpoints of $U(a,b)$ to $a=0,b=1$ gives the standard uniform distribution.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 For $0<x<1$, the fixed endpoints give:
 \begin{align*}
@@ -694,13 +595,12 @@ For $0<x<1$, the fixed endpoints give:
 For general endpoints, $(X-a)/(b-a)$ standardizes to the same distribution.
 \end{proof}
 
-
 \clearpage
 \subsection{Standard Triangular Distribution}
 \label{dist:standard_triangular}
-The \newterm{ch05-standard-triangular}{standard triangular distribution}{Standard triangular} describes the difference of two independent uniform variates on the unit interval. Following UDR, this section fixes $(a,m,b)=(-1,0,1)$. The variable $(X+1)/2$, mapped to the unit interval, has mode $1/2$. In the original coordinates:
+The \newterm{ch05-standard-triangular}{standard triangular distribution}{Standard triangular} describes the difference of two independent standard uniform random variables, written $X\sim\mathrm{Tri}(-1,0,1)$, with left endpoint $-1$, right endpoint $1$, and mode $0$. Its probability density function is
 \begin{align*}
- f(x)&=(1-|x|)\mathbf1_{\{-1<x<1\}}.
+ f(x)&=(1-|x|)\,\mathbf{1}_{\{-1<x<1\}}.
 \end{align*}
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=3.4cm,y=2.35cm,font=\footnotesize]
@@ -715,42 +615,29 @@ The \newterm{ch05-standard-triangular}{standard triangular distribution}{Standar
 \caption{Density of the difference of two independent standard uniform variates.}
 \end{figure}
 
-In his 1757 treatise, Simpson discussed the effect of averaging under symmetric triangular errors in the context of repeated astronomical observations\cite{ch05simpson1757}. Setting the error half-width to one gives the ``standard triangular'' distribution used here. UDR also records another usage, in which the endpoints are fixed at zero and one but the mode remains adjustable. Before quoting formulas, one must determine which convention is being used\cite{leemis-mcqueston-udr}.
+In his 1757 treatise, Simpson discussed the effect of averaging under symmetric triangular errors in repeated astronomical observations~\cite{ch05simpson1757}; fixing the error half-width at one yields the standard triangular distribution of this section. Another convention in the literature fixes the endpoints at $0$ and $1$ while leaving the mode $m$ adjustable~\cite{leemis-mcqueston-udr}, so the convention should be stated explicitly before quoting formulas.
 
-By symmetry about zero, the two halves have equal area. Integrating the left tail and reflecting gives the right tail, and hence:
-\begin{align*}
- \int_{-1}^1 f(x)\,dx&=2\int_0^1(1-x)\,dx=1,\\
- F(x)&=\begin{cases}(1+x)^2/2,&-1<x<0,\\1-(1-x)^2/2,&0\le x<1,\end{cases}\\
- E|X|^r&=2\int_0^1x^r(1-x)\,dx=\frac{2}{(r+1)(r+2)},\qquad r>-1.
-\end{align*}
-The integral diverges when $r\le-1$. All odd-order raw moments vanish. The even-order moments and the representation as a difference of independent uniform variates give:
-\begin{align*}
- m_2&=1/6,\qquad m_4=1/15,\\
- \mathcal C(m)&=(0,1/6,0,12/5),\\
- G(z)&=G_U(z)G_U(-z)=\frac{e^z+e^{-z}-2}{z^2},\qquad z\ne0.
-\end{align*}
-For this fixed law, a constant statistic is sufficient and the exponential family has dimension zero. There are no unknown parameters to estimate by moments or likelihood.
+\begin{proptable}
+Support \& parameters & Closed support $[-1,1]$ (density strictly positive on $-1<x<1$); no free parameters (left endpoint $-1$, mode $0$, right endpoint $1$ fixed; another common convention uses support $(0,1)$ with adjustable mode $m$). \proprowsep
+CDF $F(x)$ & $F(x)=\begin{cases}\dfrac{(1+x)^2}{2},&-1<x<0,\\ 1-\dfrac{(1-x)^2}{2},&0\le x<1.\end{cases}$ \proprowsep
+Survival $S(x)$ & $S(x)=\begin{cases}1-\dfrac{(1+x)^2}{2},&-1<x<0,\\ \dfrac{(1-x)^2}{2},&0\le x<1.\end{cases}$ \proprowsep
+Hazard $h(x)$ & $h(x)=\dfrac{f(x)}{S(x)}=\begin{cases}\dfrac{2(1+x)}{1-2x-x^2},&-1<x<0,\\ \dfrac{2}{1-x},&0\le x<1.\end{cases}$ \proprowsep
+Cum.\ hazard $H(x)$ & $H(x)=-\log S(x)=\begin{cases}-\log\!\left(1-\dfrac{(1+x)^2}{2}\right),&-1<x<0,\\ \log 2-2\log(1-x),&0\le x<1.\end{cases}$ \proprowsep
+Quantile \& location & $F^{-1}(u)=\begin{cases}-1+\sqrt{2u},&0<u<\tfrac{1}{2},\\ 1-\sqrt{2(1-u)},&\tfrac{1}{2}\le u<1;\end{cases}$\newline density is symmetric about $0$ and strictly decreasing in $|x|$ (unimodal), so the median and unique mode are both $0$. \proprowsep
+MGF \& CF & Exist for all $t\in\mathbb{R}$:\newline $M(t)=\begin{cases}1,&t=0,\\ \dfrac{e^t+e^{-t}-2}{t^2},&t\ne 0,\end{cases}$\quad $\varphi(t)=\begin{cases}1,&t=0,\\ \dfrac{2-e^{it}-e^{-it}}{t^2}=\dfrac{4\sin^2(t/2)}{t^2},&t\ne 0.\end{cases}$ \proprowsep
+Moments \& shape & Mean $\mu=0$, variance $\sigma^2=\dfrac{1}{6}$;\newline skewness $\mathbb{E}\!\left[\left(\tfrac{X-\mu}{\sigma}\right)^3\right]=0$, kurtosis $\mathbb{E}\!\left[\left(\tfrac{X-\mu}{\sigma}\right)^4\right]=\dfrac{12}{5}$ (excess kurtosis $-\dfrac{3}{5}$). \\
+\end{proptable}
 
-By symmetry, the branch point in Property \badgeref{StandardtriangularV}{\badgetag{V}} is exactly one-half.
+\par\vspace{0.35\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.3\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:StandardtriangularV}%
+\badgetag{V}\enspace\textbf{Random variate generation:} Splitting at the cumulative probability $u=\tfrac{1}{2}$ corresponding to the median $0$ gives $F^{-1}(u)=-1+\sqrt{2u}$ ($0<u<\tfrac{1}{2}$) and $F^{-1}(u)=1-\sqrt{2(1-u)}$ ($\tfrac{1}{2}\le u<1$) (proof in \hyperref[badgeproof:StandardtriangularV]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.4\baselineskip}
 
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property V: Inversion for the Symmetric Triangular Density]
-\refstepcounter{udrbadge}\label{badge:StandardtriangularV}
-The two branches of the quantile function meet at the median:
-\begin{align*}
- Q(u)&=\begin{cases}-1+\sqrt{2u},&0<u<1/2,\\1-\sqrt{2(1-u)},&1/2\le u<1.\end{cases}
-\end{align*}
-\end{proposition*}
-\begin{proof}
-The median separates the branches, and the support determines the sign of the square root:
-\begin{align*}
- 0<u<1/2:\quad (1+x)^2&=2u,\qquad x=-1+\sqrt{2u},\\
- 1/2\le u<1:\quad (1-x)^2&=2(1-u),\qquad x=1-\sqrt{2(1-u)},\\
- Q(1/2)&=0.
-\end{align*}
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=3.35cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
   \node[udrcenter,box] (hub) at (0,0) {\distref{standard_triangular}{\shortstack[c]{Standard triangular\\[-1pt]$\mathrm{Tri}(-1,0,1)$}}};
@@ -763,23 +650,23 @@ The median separates the branches, and the support determines the sign of the sq
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source distribution & Type and proof & Conditions and conclusion \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformStandardtriangular}{Transformation} & If $U,V$ are independent standard uniform variates, the density of $U-V$ is $(1-|x|)_+$. \\
-2 & \distref{triangular}{\shortstack[c]{Triangular\\[-1pt]$\mathrm{Tri}(a,m,b)$}} & \edgeref{TriangularStandardtriangular}{Special case} & With $(a,m,b)=(-1,0,1)$, the density is $(1-|x|)_+$. \\
+1 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformStandardtriangular}{3.1-11} & Transformation & If $U,V$ are independent standard uniform variates, the density of $U-V$ is $(1-|x|)_+$. \\
+2 & \distref{triangular}{\shortstack[c]{Triangular\\[-1pt]$\mathrm{Tri}(a,m,b)$}} & \edgeref{TriangularStandardtriangular}{3.4-1} & Special case & With $(a,m,b)=(-1,0,1)$, the density is $(1-|x|)_+$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
-
+\tablenote{Note: This distribution has no direct outgoing edges in the master chart.}
 
 \clearpage
 \subsection{Triangular Distribution}
 \label{dist:triangular}
-The \newterm{ch05-triangular}{triangular distribution}{Triangular} uses the support endpoints and the mode to determine the slopes on the two sides. UDR lists the left endpoint $a$, the mode $m$, and the right endpoint $b$ in that order, with $a<m<b$. Let $L=b-a$ and $t=(x-a)/L$. The mode on the unit interval is then $\theta=(m-a)/L$. In the original units of length:
+The \newterm{ch05-triangular}{triangular distribution}{Triangular} is determined by its left endpoint $a$, mode $m$, and right endpoint $b$ ($-\infty<a<m<b<\infty$), written $X\sim\mathrm{Tri}(a,m,b)$. Setting the interval length $L=b-a$ and standardized mode $\theta=(m-a)/L$, its probability density function is
 \begin{align*}
- f(x)&=\frac{2}{L}\begin{cases}t/\theta,&a<x<m,\\
- (1-t)/(1-\theta),&m\le x<b,\\0,&\text{otherwise}.\end{cases}
+ f(x)&=\begin{cases}\dfrac{2(x-a)}{(b-a)(m-a)},&a<x<m,\\[6pt]
+ \dfrac{2(b-x)}{(b-a)(b-m)},&m\le x<b,\\[4pt] 0,&\text{otherwise}.\end{cases}
 \end{align*}
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=2.26667cm,y=3.525cm,font=\footnotesize]
@@ -794,79 +681,29 @@ The \newterm{ch05-triangular}{triangular distribution}{Triangular} uses the supp
 \caption{Triangular density with $(a,m,b)=(0,1,3)$.}
 \end{figure}
 
-In risk analysis, experts often find it easier to specify a lower bound, a most likely value, and an upper bound. In 1997, Johnson compared the triangular density determined by these values with a beta model\cite{ch05johnson1997}. The name comes from the triangle formed by the two line segments. Allowing the most likely value to differ from the midpoint distinguishes the risks on the two sides.
+In risk and project-duration analysis with scarce data, domain experts can often specify a minimum $a$, a most likely value $m$, and a maximum $b$ with reasonable confidence; Johnson systematically compared the resulting triangular distribution with beta models in 1997~\cite{ch05johnson1997}. The name comes from the triangle bounded by the two line segments and the horizontal axis, and allowing the most likely value to depart from the midpoint captures asymmetric risk.
 
-Let $h$ be the peak height. The area condition $Lh/2=1$ gives $h=2/L$. The slopes on the two sides are $2/[L(m-a)]$ and $-2/[L(b-m)]$, respectively. Integrating the density on the left and the tail on the right gives:
-\begin{align*}
- F(x)&=\begin{cases}t^2/\theta,&0<t<\theta,\\1-(1-t)^2/(1-\theta),&\theta\le t<1.\end{cases}\\
- F(m)&=\theta,\qquad F(b)=1.
-\end{align*}
-For $z\ne0$, integrate by parts separately on the two sides of the mode. Since $f(a)=f(b)=0$ and $f$ is continuous at $m$, the boundary terms from the first integration by parts cancel. Substituting the constant slopes on the two sides and evaluating the exponential integrals separately gives:
-\begin{align*}
- G(z)&=\int_a^b e^{zx}f(x)\,dx=-\frac1z\int_a^b e^{zx}f'(x)\,dx\\
- &=\frac{2}{Lz}\left(\frac1{b-m}\int_m^b e^{zx}\,dx-\frac1{m-a}\int_a^m e^{zx}\,dx\right)\\
- &=\frac{2}{Lz^2}\left(\frac{e^{bz}-e^{mz}}{b-m}-\frac{e^{mz}-e^{az}}{m-a}\right).
-\end{align*}
-Expanding the exponentials shows that the constant and linear terms in parentheses both vanish. For $j\ge0$, the coefficient of $z^j/j!$ in $G(z)=\mathcal E(m_\bullet;z)$ is:
-\begin{align*}
- m_j&=\frac{2j!}{L(j+2)!}
- \left(\frac{b^{j+2}-m^{j+2}}{b-m}-\frac{m^{j+2}-a^{j+2}}{m-a}\right)\\
- &=\frac{2}{(j+1)(j+2)}\sum_{i=0}^j m^i\frac{b^{j+1-i}-a^{j+1-i}}{b-a}\\
- &=\frac{2}{(j+1)(j+2)}\sum_{h+i+k=j}a^hm^ib^k.
-\end{align*}
-Here the difference-of-powers identity is applied twice, and all summation indices are nonnegative integers. Write $H=a^2+m^2+b^2-am-ab-mb$. Taking the first four moments and centering them gives:
-\begin{align*}
- \mu&=(a+m+b)/3,\qquad v=H/18,\\
- \gamma_1&=\frac{\sqrt2(2a-m-b)(2m-a-b)(2b-a-m)}{5H^{3/2}},\\
- \beta_2&=12/5.
-\end{align*}
-If zero lies outside the support, absolute moments of every real order are finite. If zero lies in the interior, the density is positive and finite near zero, so $r>-1$ is required. If zero is an endpoint, the density vanishes linearly, so $r>-2$ is required. \textbf{Note.}\quad The transform is not restricted to positive real arguments, and the singularity at zero is removable. The conditions for real-order absolute moments follow from whether the density near zero is of constant or linear order.
+\begin{proptable}[compact]
+Support \& parameters & Support $a<x<b$; left endpoint $a$, mode $m$, and right endpoint $b$ ($-\infty<a<m<b<\infty$; let $L=b-a$, $\theta=(m-a)/L$). \proprowsep
+CDF $F(x)$ & $F(x)=\begin{cases}\dfrac{(x-a)^2}{(b-a)(m-a)},&a<x<m,\\[5pt] 1-\dfrac{(b-x)^2}{(b-a)(b-m)},&m\le x<b.\end{cases}$ \proprowsep
+Survival $S(x)$ & $S(x)=\begin{cases}1-\dfrac{(x-a)^2}{(b-a)(m-a)},&a<x<m,\\[5pt] \dfrac{(b-x)^2}{(b-a)(b-m)},&m\le x<b.\end{cases}$ \proprowsep
+Hazard $h(x)$ & $h(x)=\dfrac{f(x)}{S(x)}=\begin{cases}\dfrac{2(x-a)}{(b-a)(m-a)-(x-a)^2},&a<x<m,\\[5pt] \dfrac{2}{b-x},&m\le x<b.\end{cases}$ \proprowsep
+Cum.\ hazard $H(x)$ & $H(x)=-\log S(x)=\begin{cases}-\log\!\left(1-\dfrac{(x-a)^2}{(b-a)(m-a)}\right),&a<x<m,\\[5pt] \log\bigl((b-a)(b-m)\bigr)-2\log(b-x),&m\le x<b.\end{cases}$ \proprowsep
+Quantile \& location & $F^{-1}(u)=\begin{cases}a+\sqrt{(b-a)(m-a)\,u},&0<u<\theta,\\ b-\sqrt{(b-a)(b-m)(1-u)},&\theta\le u<1;\end{cases}$\newline unique mode $m$; median $a+\sqrt{\tfrac{1}{2}(b-a)(m-a)}$ (for $m\ge\tfrac{a+b}{2}$) or $b-\sqrt{\tfrac{1}{2}(b-a)(b-m)}$ (for $m<\tfrac{a+b}{2}$). \proprowsep
+MGF \& CF & Exist for all $t\in\mathbb{R}$, with $M(0)=\varphi(0)=1$; for $t\ne 0$,\newline $M(t)=\dfrac{2}{(b-a)t^2}\!\left(\dfrac{e^{bt}-e^{mt}}{b-m}-\dfrac{e^{mt}-e^{at}}{m-a}\right)$,\newline $\varphi(t)=-\dfrac{2}{(b-a)t^2}\!\left(\dfrac{e^{ibt}-e^{imt}}{b-m}-\dfrac{e^{imt}-e^{iat}}{m-a}\right)$. \proprowsep
+Moments \& shape & Mean $\mu=\dfrac{a+m+b}{3}$, variance $\sigma^2=\dfrac{a^2+m^2+b^2-ab-am-bm}{18}$;\newline skewness $\dfrac{\sqrt{2}\,(2a-m-b)(2m-a-b)(2b-a-m)}{5(a^2+m^2+b^2-ab-am-bm)^{3/2}}$, kurtosis $\dfrac{12}{5}$ (excess kurtosis $-\dfrac{3}{5}$). \\
+\end{proptable}
 
-The method-of-moments equations admit an algebraic solution. Let $h_j=(j+1)(j+2)s_j/2$ for $j=1,2,3$. The corresponding population quantities are the complete homogeneous polynomials in the three parameters. Their formal generating function, multiplied by $(1-at)(1-mt)(1-bt)$, equals one. Comparing coefficients through degree three gives estimates of the elementary symmetric functions:
-\begin{align*}
- e_1&=h_1,\\
- e_2&=e_1h_1-h_2,\\
- e_3&=h_3-e_1h_2+e_2h_1,\\
- (u-a_*)(u-m_*)(u-b_*)&=u^3-e_1u^2+e_2u-e_3.
-\end{align*}
-If the cubic has three distinct real roots, their increasing order determines $(a_*,m_*,b_*)$. Otherwise, there is no method-of-moments solution in the strict parameter domain.
+\par\vspace{0.3\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.25\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:TriangularV}%
+\badgetag{V}\enspace\textbf{Random variate generation:} Splitting at the cumulative probability $\theta=(m-a)/L$ at the mode gives $F^{-1}(u)=a+L\sqrt{\theta u}$ ($0<u<\theta$) and $F^{-1}(u)=b-L\sqrt{(1-\theta)(1-u)}$ ($\theta\le u<1$) (proof in \hyperref[badgeproof:TriangularV]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.4\baselineskip}
 
-After sorting the sample, let $J=\{i:x_i\le m\}$ and $k=|J|$. Up to an additive constant, the log-likelihood is:
-\begin{align*}
- \ell={}&-N\log L+\sum_{i\in J}\log(x_i-a)+\sum_{i\notin J}\log(b-x_i)\\
- &-k\log(m-a)-(N-k)\log(b-m).
-\end{align*}
-The full set of sample order statistics is sufficient. The support depends on the endpoints, so the full family is not a regular exponential family. Fix $a<x_{(1)}$ and $b>x_{(N)}$. Between adjacent observations, the second derivative with respect to $m$ is $k/(m-a)^2+(N-k)/(b-m)^2>0$. Below the smallest observation, the likelihood increases with $m$; above the largest observation, it decreases with $m$. Thus, with the endpoints fixed, the maximum must occur at an observation. For each observed value as a candidate for $m$, maximize the profile likelihood over the endpoint domain. The interior equations from the expression above are:
-\begin{align*}
- 0&=N/L-\sum_{i\in J}1/(x_i-a)+k/(m-a),\\
- 0&=-N/L+\sum_{i\notin J}1/(b-x_i)-(N-k)/(b-m).
-\end{align*}
-A nonconstant sample also gives a bounded global search region. Choose any feasible parameter triple and denote its likelihood by $L_0>0$. Since each density value is at most $2/L$, a likelihood of at least $L_0$ requires:
-\begin{align*}
- x_{(N)}-x_{(1)}\le b-a\le 2L_0^{-1/N},\qquad a\le x_{(1)},\quad b\ge x_{(N)}.
-\end{align*}
-For each observed value as a candidate for $m$, compare the solutions of the interior equations with the boundary values on this compact region. When computing boundary values, set the density for each $x_i=m$ directly to $2/L$ and use the continuous limit from the appropriate side for all other terms. The likelihood for each candidate thus has a continuous extension. Taking the largest of the candidate maxima gives the global supremum. If it is attained only at $a=m$ or $m=b$, there is no maximum likelihood estimate in the original strict parameter domain. For a constant sample, shrinking the triangle to the common observation makes the likelihood unbounded.
-
-Splitting at the probability to the left of the mode gives the quantile function directly; see \badgeref{TriangularV}{\badgetag{V}}.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property V: Inversion with Branches Split at the Mode]
-\refstepcounter{udrbadge}\label{badge:TriangularV}
-Let $0<u<1$. The quantile function is:
-\begin{align*}
- Q(u)&=\begin{cases}a+L\sqrt{\theta u},&u<\theta,\\ b-L\sqrt{(1-\theta)(1-u)},&u\ge\theta.\end{cases}
-\end{align*}
-\end{proposition*}
-\begin{proof}
-At the point where the branches meet, the distribution function equals $\theta$. On each side, take the nonnegative square root that gives a solution in the support:
-\begin{align*}
- u<\theta:\quad t^2&=\theta u,\qquad x=a+L\sqrt{\theta u},\\
- u\ge\theta:\quad (1-t)^2&=(1-\theta)(1-u),\qquad x=b-L\sqrt{(1-\theta)(1-u)},\\
- Q(\theta)&=a+L\theta=m=b-L(1-\theta).
-\end{align*}
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=3.35cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
   \node[udrcenter,box] (hub) at (0,0) {\distref{triangular}{\shortstack[c]{Triangular\\[-1pt]$\mathrm{Tri}(a,m,b)$}}};
@@ -879,29 +716,29 @@ At the point where the branches meet, the distribution function equals $\theta$.
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source distribution & Type and proof & Conditions and conclusion \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{tsp}{\shortstack[c]{Two-sided power\\[-1pt]$\mathrm{TSP}(a,b,m,p)$}} & \edgeref{TSPTriangular}{Special case} & With $a<m<b$ and shape $p=2$, the result is $\mathrm{Tri}(a,m,b)$. \\
+1 & \distref{tsp}{\shortstack[c]{Two-sided power\\[-1pt]$\mathrm{TSP}(a,b,m,p)$}} & \edgeref{TSPTriangular}{3.10-1} & Special case & With $a<m<b$ and shape $p=2$, the result is $\mathrm{Tri}(a,m,b)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target distribution & Type and proof & Conditions and conclusion \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{standard_triangular}{\shortstack[c]{Standard triangular\\[-1pt]$\mathrm{Tri}(-1,0,1)$}} & \edgeref{TriangularStandardtriangular}{Special case} & With $(a,m,b)=(-1,0,1)$, the density is $(1-|x|)_+$. \\
+1 & \distref{standard_triangular}{\shortstack[c]{Standard triangular\\[-1pt]$\mathrm{Tri}(-1,0,1)$}} & \edgeref{TriangularStandardtriangular}{3.4-1} & Special case & With $(a,m,b)=(-1,0,1)$, the density is $(1-|x|)_+$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing Edge 1: Symmetric Special Case with Unit Half-Width]
+\begin{edgeprop*}[3.4-1 Triangular $\mathrm{Tri}(a,m,b)\to$ Standard Triangular $\mathrm{Tri}(-1,0,1)$]
 \refstepcounter{udredge}\label{edge:TriangularStandardtriangular}
 Setting $(a,m,b)=(-1,0,1)$ gives the standard triangular law.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 With $L=2$ and $m-a=b-m=1$, the slopes of the two segments become one and minus one, and the peak height is one:
 \begin{align*}
@@ -910,12 +747,11 @@ With $L=2$ and $m-a=b-m=1$, the slopes of the two segments become one and minus 
 \end{align*}
 \end{proof}
 
-
 \clearpage
 
 \subsection{Beta Distribution}
 \label{dist:beta}
-The \newterm{ch05-beta}{beta distribution}{Beta} uses two shape parameters, one to control the mass near each endpoint. UDR's $(\beta,\gamma)$ correspond to $a,b>0$, respectively. Write $s=a+b$ and $(a)_j=\Gamma(a+j)/\Gamma(a)$. The density diverges at the left endpoint when $a<1$ and at the right endpoint when $b<1$, but it is integrable in both cases:
+The \newterm{ch05-beta}{beta distribution}{Beta} uses two positive shape parameters $a,b>0$ to control probability mass near the two endpoints of the unit interval, written $X\sim\mathrm{Beta}(a,b)$ (corresponding to the UDR notation $\mathrm{beta}(\beta,\gamma)$). Writing the beta function $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$, its probability density function is
 \begin{align*}
  f(x)&=\frac{x^{a-1}(1-x)^{b-1}}{B(a,b)},\qquad 0<x<1.
 \end{align*}
@@ -931,41 +767,21 @@ The \newterm{ch05-beta}{beta distribution}{Beta} uses two shape parameters, one 
 \caption{Beta density, $a=2,b=3$.}
 \end{figure}
 
-In Bayes's 1763 ball-tossing problem, conditional on the numbers of successes and failures, the density of the unknown success probability is proportional to a product of power functions whose exponents are determined by these two counts~\cite{ch05bayes1763}. Allowing the exponents to be any real numbers greater than $-1$ gives the family in this section. The name ``beta'' comes from the beta integral used for normalization; using modern notation to describe the early problem need not imply that the name was already in use.
+In Bayes's 1763 ball-tossing problem, conditional on the observed numbers of successes and failures, the posterior density of the unknown success probability is proportional to a product of power functions whose exponents are determined by those counts~\cite{ch05bayes1763}; extending the exponents to arbitrary real numbers greater than $-1$ gives the beta family. The name comes from the beta integral used for normalization. The beta distribution is widely used to model proportions, probabilities, or rates in $(0,1)$, and in Bayesian inference it serves as the conjugate prior for the binomial and negative binomial families (forming, for example, the \distref{beta_binomial}{beta-binomial distribution}).
 
-Multiply two gamma integrals and set $u=xt,v=(1-x)t$. The Jacobian is $t$, and the domain of integration is $0<x<1,t>0$. The integrals in the two new variables separate, giving:
-\begin{align*}
- \Gamma(a)\Gamma(b)&=\int_0^1 x^{a-1}(1-x)^{b-1}\,dx\int_0^\infty t^{s-1}e^{-t}\,dt=B(a,b)\Gamma(s),\\
- F(x)&=I_x(a,b)=\frac{1}{B(a,b)}\int_0^x y^{a-1}(1-y)^{b-1}\,dy,\qquad F(1)=1,\\
- E(X^r)&=\frac{B(a+r,b)}{B(a,b)},\qquad r>-a,\\
- m_j&=(a)_j/(s)_j,\qquad G(z)=\mathcal E(m;z)={}_1F_1(a;s;z).
-\end{align*}
-The threshold for negative moments is determined by the left endpoint: the integral diverges when $a+r\le0$. In the last equation, multiplying the integer-order moments term by term by $z^j/j!$ gives the confluent hypergeometric series. Substituting the first four moments into $\mathcal C$ in order gives:
-\begin{align*}
- \mu&=a/s,\qquad v=ab/[s^2(s+1)],\\
- \gamma_1&=\frac{2(b-a)\sqrt{s+1}}{(s+2)\sqrt{ab}},\\
- \beta_2&=3+\frac{6[(a-b)^2(s+1)-ab(s+2)]}{ab(s+2)(s+3)}.
-\end{align*}
+\begin{proptable}[compact]
+Support \& parameters & Support $0<x<1$; shape parameters $a>0$, $b>0$ ($B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$; density diverges at the left endpoint when $a<1$ and at the right endpoint when $b<1$). \proprowsep
+CDF $F(x)$ & $F(x)=I_x(a,b)=\dfrac{1}{B(a,b)}\displaystyle\int_0^x y^{a-1}(1-y)^{b-1}\,dy$, $0<x<1$ (regularized incomplete beta function; for $a,b\in\mathbb{Z}_{>0}$, $I_x(a,b)=\sum_{j=a}^{a+b-1}\binom{a+b-1}{j}x^j(1-x)^{a+b-1-j}$). \proprowsep
+Survival $S(x)$ & $S(x)=1-I_x(a,b)=I_{1-x}(b,a)$, $0<x<1$. \proprowsep
+Hazard $h(x)$ & $h(x)=\dfrac{f(x)}{S(x)}=\dfrac{x^{a-1}(1-x)^{b-1}}{B(a,b)\bigl[1-I_x(a,b)\bigr]}$, $0<x<1$. \proprowsep
+Cum.\ hazard $H(x)$ & $H(x)=-\log\bigl[1-I_x(a,b)\bigr]$, $0<x<1$ (no elementary closed form in general; elementary in special cases such as $a=1$ or $b=1$). \proprowsep
+Quantile \& location & Quantile $F^{-1}(u)$ has no elementary closed form in general (elementary when, e.g., $a=b=1$, $a=1$, $b=1$, or $a=b=\tfrac{1}{2}$); median is uniquely determined by $I_{m_0}(a,b)=\tfrac{1}{2}$ ($\tfrac{1}{2}$ when $a=b$);\newline mode: unique mode $\dfrac{a-1}{a+b-2}$ for $a>1,b>1$; no unique mode for $a=b=1$; U-shaped and diverging at $0$ and $1$ for $a<1,b<1$ (midpoint is not a mode); strictly decreasing with no interior mode for $a\le 1,\ b\ge 1$ with $(a,b)\ne(1,1)$ (density supremum corresponds to $0$, diverging at $0$ if $a<1$); strictly increasing with no interior mode for $a\ge 1,\ b\le 1$ with $(a,b)\ne(1,1)$ (density supremum corresponds to $1$, diverging at $1$ if $b<1$). \proprowsep
+MGF \& CF & Exist for all $t\in\mathbb{R}$: $M(t)={}_1F_1(a;a+b;t)=\displaystyle\sum_{j=0}^\infty\dfrac{(a)_j}{(a+b)_j}\dfrac{t^j}{j!}$, $\varphi(t)={}_1F_1(a;a+b;it)$ ($(c)_j=\Gamma(c+j)/\Gamma(c)$; no elementary closed form in general, elementary in special cases such as $a=b=1$). \proprowsep
+Moments \& shape & Mean $\mu=\dfrac{a}{a+b}$, variance $\sigma^2=\dfrac{ab}{(a+b)^2(a+b+1)}$;\newline skewness $\dfrac{2(b-a)\sqrt{a+b+1}}{(a+b+2)\sqrt{ab}}$, kurtosis $3+\dfrac{6\bigl[(a-b)^2(a+b+1)-ab(a+b+2)\bigr]}{ab(a+b+2)(a+b+3)}$. \\
+\end{proptable}
 
-For $0<x_i<1$, write $T_1=\sum_i\log x_i$ and $T_2=\sum_i\log(1-x_i)$. The sample log-likelihood is:
-\begin{align*}
- \ell(a,b)&=(a-1)T_1+(b-1)T_2-N\log B(a,b).
-\end{align*}
-Thus $(T_1,T_2)$ is sufficient, and the natural parameter space $(-1,\infty)^2$ is open, so this is a full-rank exponential family. A nonconstant sample in the interior satisfies $0<v_N<s_1(1-s_1)$. Eliminating the total shape using the mean and variance equations and then matching the two shapes separately gives:
-\begin{align*}
- v_N&=s_1(1-s_1)/(s_*+1),\\
- s_*&=s_1(1-s_1)/v_N-1,\\
- a_*&=s_1s_*,\qquad b_*=(1-s_1)s_*.
-\end{align*}
-Let $\psi=(\log\Gamma)'$. Setting the two partial derivatives of the log-likelihood to zero is equivalent to:
-\begin{align*}
- \psi(a)-\psi(s)&=T_1/N,\\
- \psi(b)-\psi(s)&=T_2/N.
-\end{align*}
-
-Differentiating the normalization integral twice shows that $\nabla^2\log B$ is the covariance matrix of $(\log X,\log(1-X))$. No nonzero linear combination can be constant, so this matrix is strictly positive definite. For a nonconstant sample in the interior, the average of at least two distinct points on the strictly concave curve $(\log x,\log(1-x))$ lies in the interior of its convex support (whose upper boundary is the graph of $\log(1-e^t)$). The mean-parameter criterion for regular full exponential families guarantees a unique root~\cite{casella-berger-2002}. This root can be found numerically. If all $x_i=x_0$, let $a=sx_0,b=s(1-x_0),s\to\infty$. Stirling's formula shows that $f(x_0)$ is of order $\sqrt s$, so there is no finite maximum.
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=3.35cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
   \node[udrcenter,box] (hub) at (0,0) {\distref{beta}{\shortstack[c]{Beta\\[-1pt]$\mathrm{Beta}(a,b)$}}};
@@ -988,34 +804,34 @@ Differentiating the normalization integral twice shows that $\nabla^2\log B$ is 
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source distribution & Type and proof & Conditions and conclusion \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{gamma}{\shortstack[c]{Gamma\\[-1pt]$\Gamma(a,\theta)$}} & \edgeref{GammaBeta}{Transformation} & If independent gamma variables $A,B$ have a common scale and shapes $a,b>0$, respectively, then $A/(A+B)\sim\mathrm{Beta}(a,b)$. \\
-2 & \distref{noncentral_beta}{\shortstack[c]{Noncentral beta\\[-1pt]$\mathrm{NCB}(a,b,\delta)$}} & \edgeref{NoncentralbetaBeta}{Limiting} & For fixed $a,b>0$, as $\delta\downarrow0$, the distribution converges in total variation to $\mathrm{Beta}(a,b)$. \\
-3 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformBeta}{Transformation} & The $k$th smallest of $n$ independent standard uniform variables has the $\mathrm{Beta}(k,n+1-k)$ distribution, $1\le k\le n$. \\
+1 & \distref{gamma}{\shortstack[c]{Gamma\\[-1pt]$\Gamma(a,\theta)$}} & \edgeref{GammaBeta}{5.1-1} & Transformation & If independent gamma variables $A,B$ have a common scale and shapes $a,b>0$, respectively, then $A/(A+B)\sim\mathrm{Beta}(a,b)$. \\
+2 & \distref{noncentral_beta}{\shortstack[c]{Noncentral beta\\[-1pt]$\mathrm{NCB}(a,b,\delta)$}} & \edgeref{NoncentralbetaBeta}{3.11-1} & Limiting & For fixed $a,b>0$, as $\delta\downarrow0$, the distribution converges in total variation to $\mathrm{Beta}(a,b)$. \\
+3 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformBeta}{3.1-2} & Transformation & The $k$th smallest of $n$ independent standard uniform variables has the $\mathrm{Beta}(k,n+1-k)$ distribution, $1\le k\le n$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target distribution & Type and proof & Conditions and conclusion \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{arcsin}{\shortstack[c]{Arcsin\\[-1pt]$\mathrm{Beta}(\tfrac12,\tfrac12)$}} & \edgeref{BetaArcsin}{Special case} & Setting $a=b=1/2$ gives the arcsin law on the unit interval. \\
-2 & \distref{inverted_beta}{\shortstack[c]{Beta prime\\[-1pt]$\mathrm{BetaPrime}(a,b)$}} & \edgeref{BetaInvertedbeta}{Transformation} & For $a,b>0$, $X/(1-X)$ has a beta prime law with shapes $(a,b)$ and unit scale. \\
-3 & \distref{normal}{\shortstack[c]{Normal\\[-1pt]$N(\mu,\sigma^2)$}} & \edgeref{BetaNormal}{Limiting} & If $X_b\sim\mathrm{Beta}(b,b)$, then $2\sqrt{2b+1}(X_b-1/2)\Rightarrow N(0,1)$ as $b\to\infty$. \\
-4 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{BetaStandarduniform}{Special case} & Setting $a=b=1$ gives $U(0,1)$. \\
+1 & \distref{arcsin}{\shortstack[c]{Arcsin\\[-1pt]$\mathrm{Beta}(\tfrac12,\tfrac12)$}} & \edgeref{BetaArcsin}{3.5-1} & Special case & Setting $a=b=1/2$ gives the arcsin law on the unit interval. \\
+2 & \distref{inverted_beta}{\shortstack[c]{Beta prime\\[-1pt]$\mathrm{BetaPrime}(a,b)$}} & \edgeref{BetaInvertedbeta}{3.5-2} & Transformation & For $a,b>0$, $X/(1-X)$ has a beta prime law with shapes $(a,b)$ and unit scale. \\
+3 & \distref{normal}{\shortstack[c]{Normal\\[-1pt]$N(\mu,\sigma^2)$}} & \edgeref{BetaNormal}{3.5-3} & Limiting & If $X_b\sim\mathrm{Beta}(b,b)$, then $2\sqrt{2b+1}(X_b-1/2)\Rightarrow N(0,1)$ as $b\to\infty$. \\
+4 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{BetaStandarduniform}{3.5-4} & Special case & Setting $a=b=1$ gives $U(0,1)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 1: Symmetric special case with shapes one-half]
+\begin{edgeprop*}[3.5-1 Beta $\mathrm{Beta}(a,b)\to$ Arcsin $\mathrm{Beta}(1/2,1/2)$]
 \refstepcounter{udredge}\label{edge:BetaArcsin}
 For $a=b=1/2$, the beta law is the arcsin law.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Using the half-integer values of the gamma function, we obtain, for $0<x<1$:
 \begin{align*}
@@ -1024,11 +840,10 @@ Using the half-integer values of the gamma function, we obtain, for $0<x<1$:
 \end{align*}
 \end{proof}
 
-\Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 2: Odds transformation]
+\begin{edgeprop*}[3.5-2 Beta $\mathrm{Beta}(a,b)\to$ Beta Prime $\mathrm{BetaPrime}(a,b)$]
 \refstepcounter{udredge}\label{edge:BetaInvertedbeta}
 If $X\sim\mathrm{Beta}(a,b)$, then $Y=X/(1-X)$ has the beta prime distribution with unit scale and shapes $(a,b)$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 The odds transformation maps $(0,1)$ bijectively onto $(0,\infty)$. For $y>0$, the inverse transformation and the density are:
 \begin{align*}
@@ -1036,19 +851,18 @@ The odds transformation maps $(0,1)$ bijectively onto $(0,\infty)$. For $y>0$, t
  f_Y(y)&=\frac{1}{B(a,b)}\left(\frac{y}{1+y}\right)^{a-1}\left(\frac1{1+y}\right)^{b-1}\frac1{(1+y)^2}\\
  &=\frac{y^{a-1}}{B(a,b)(1+y)^{a+b}}.
 \end{align*}
-\textbf{Note.}\quad The target distribution page requires both shapes to be at least one. The bijection and the beta integral show that it suffices for both to be strictly positive.
+(Note: By this bijection and the convergence of the beta integral, both shape parameters need only satisfy $a,b>0$, rather than being restricted to at least $1$.)
 \end{proof}
 
-\Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 3: Local limit for the symmetric beta law]
+\begin{edgeprop*}[3.5-3 Beta $\mathrm{Beta}(a,b)\to$ Normal $N(\mu,\sigma^2)$]
 \refstepcounter{udredge}\label{edge:BetaNormal}
 If $X_b\sim\mathrm{Beta}(b,b)$, the standardized limit is:
 \begin{align*}
  Z_b=2\sqrt{2b+1}(X_b-1/2)\ \xrightarrow{\ d\ }\ N(0,1),\qquad b\to\infty.
 \end{align*}
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
-The UDR relationship notes credit this density proof to Robin Ryder. Let $h=\sqrt{2b+1}$ and make the substitution $x=(1+z/h)/2$, whose Jacobian is $1/(2h)$. For $\lvert z\rvert<h$, the gamma duplication formula gives:
+The density proof below is due to Robin Ryder. Let $h=\sqrt{2b+1}$ and make the substitution $x=(1+z/h)/2$, whose Jacobian is $1/(2h)$. For $\lvert z\rvert<h$, the gamma duplication formula gives:
 \begin{align*}
  f_{Z_b}(z)&=\frac{1}{2hB(b,b)}\left(\frac{1-z^2/h^2}{4}\right)^{b-1}\\
  &=\frac{\Gamma(b+1/2)}{h\sqrt\pi\,\Gamma(b)}(1-z^2/h^2)^{b-1}.
@@ -1059,15 +873,14 @@ Each fixed $z$ eventually lies in the support. By Stirling's formula and the exp
  (b-1)\log(1-z^2/h^2)&\longrightarrow -z^2/2,\\
  f_{Z_b}(z)&\longrightarrow (2\pi)^{-1/2}e^{-z^2/2}.
 \end{align*}
-The limiting density integrates to one, so Scheff\'e's theorem gives convergence in distribution~\cite{scheffe-1947}.
-\textbf{Note.}\quad The limiting arrow in the original diagram must include the centering and scaling above. The original variable has variance $1/(4h^2)$ and itself converges in probability to $1/2$.
+The limiting density integrates to one, so Scheff\'e's theorem gives convergence in distribution~\cite{scheffe-1947}. (Note: As $b\to\infty$, since $\operatorname{Var}(X_b)=1/(4h^2)\to 0$, $X_b$ itself degenerates in probability to $1/2$; it is the standardized variable $Z_b$ that converges to the standard normal distribution.)
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 4: Unit shapes]
+\begin{edgeprop*}[3.5-4 Beta $\mathrm{Beta}(a,b)\to$ Standard Uniform $U(0,1)$]
 \refstepcounter{udredge}\label{edge:BetaStandarduniform}
 Setting $a=b=1$ gives the standard uniform distribution.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 On the unit interval, both exponents in the density are zero:
 \begin{align*}
@@ -1076,11 +889,10 @@ On the unit interval, both exponents in the density are zero:
 \end{align*}
 \end{proof}
 
-
 \clearpage
 \subsection{Arcsin Distribution}
 \label{dist:arcsin}
-The \newterm{ch05-arcsin}{arcsin distribution}{Arcsin} maps a uniform angle to a proportion on the unit interval. UDR uses the fixed unit-interval form, namely the beta law with both shapes equal to $1/2$ and no unspecified location or scale. The integrable singularities at both endpoints give intervals near zero and one greater probability than intervals of the same length near the midpoint:
+The \newterm{ch05-arcsin}{arcsin distribution}{Arcsin} is the fixed beta distribution with both shape parameters equal to $1/2$, written $X\sim\mathrm{Beta}(\tfrac{1}{2},\tfrac{1}{2})$. Its U-shaped density has integrable singularities at both endpoints of the support, with probability density function
 \begin{align*}
  f(x)&=\frac{1}{\pi\sqrt{x(1-x)}},\qquad 0<x<1.
 \end{align*}
@@ -1098,39 +910,29 @@ The \newterm{ch05-arcsin}{arcsin distribution}{Arcsin} maps a uniform angle to a
 \caption{Arcsin density. The curve is plotted from $x=0.012$ to $0.988$; its limit at either endpoint is positive infinity.}
 \end{figure}
 
-In the 1940 volume of the proceedings, L\'evy derived the distribution of the proportion of time that Brownian motion starting at zero spends on the positive half-axis. He gave both the density and the distribution function involving the arcsine~\cite{ch05levy1940}. The name comes from the arcsine in the distribution function. Symmetry gives a mean proportion of one-half, but the density tends to infinity at both endpoints, indicating that a substantial fraction of paths spend most of the observation period on one side.
+In the 1940 volume of the proceedings, L\'evy derived the distribution of the proportion of time that one-dimensional Brownian motion starting at zero spends on the positive half-axis, giving both the density and the distribution function involving the arcsine~\cite{ch05levy1940}. The name comes from the arcsine in the distribution function. Although the mean proportion is $1/2$, the density diverges to $+\infty$ at $0$ and $1$ and attains its minimum at the midpoint, showing that a substantial fraction of sample paths remain predominantly on one side over the observation period.
 
-Set $x=\sin^2\theta$, $0<\theta<\pi/2$. Then $f(x)\,dx=2\,d\theta/\pi$. Taking $\pi/2$ as the upper limit gives total area one, and taking $\arcsin\sqrt{x}$ gives the distribution function:
-\begin{align*}
- F(x)&=\frac{2}{\pi}\int_0^{\arcsin\sqrt x}d\theta=\frac{2}{\pi}\arcsin\sqrt x,\\
- m_j&=\frac{(1/2)_j}{(1)_j}=\binom{2j}{j}4^{-j},\\
- \mathcal C(m)&=(1/2,1/8,0,3/2).
-\end{align*}
-The second equation follows from the beta moment formula. Near the left endpoint the density is of order $x^{-1/2}$, so absolute moments of real order are finite exactly when $r>-1/2$. Take $V=2\theta$ uniform on $(0,\pi)$; then $X=(1-\cos V)/2$. Expressing the angular average of the exponential by the modified Bessel function $I_0$ of order zero gives:
-\begin{align*}
- G(z)&=e^{z/2}\frac1\pi\int_0^\pi e^{-(z/2)\cos v}\,dv\\
- &=e^{z/2}I_0(z/2).
-\end{align*}
-The last step uses $v\mapsto\pi-v$ to show that the integral is even in its parameter.
+\begin{proptable}
+Support \& parameters & Support $0<x<1$; no free parameters (equivalent to $\mathrm{Beta}(\tfrac{1}{2},\tfrac{1}{2})$). \proprowsep
+CDF $F(x)$ & $F(x)=\dfrac{2}{\pi}\arcsin\sqrt{x}=\dfrac{1}{2}+\dfrac{1}{\pi}\arcsin(2x-1)$, $0<x<1$. \proprowsep
+Survival $S(x)$ & $S(x)=1-\dfrac{2}{\pi}\arcsin\sqrt{x}=\dfrac{1}{2}-\dfrac{1}{\pi}\arcsin(2x-1)$, $0<x<1$. \proprowsep
+Hazard $h(x)$ & $h(x)=\dfrac{f(x)}{S(x)}=\dfrac{2}{\sqrt{x(1-x)}\bigl[\pi-2\arcsin(2x-1)\bigr]}$, $0<x<1$. \proprowsep
+Cum.\ hazard $H(x)$ & $H(x)=-\log S(x)=-\log\!\left(1-\dfrac{2}{\pi}\arcsin\sqrt{x}\right)$, $0<x<1$. \proprowsep
+Quantile \& location & $F^{-1}(u)=\sin^2\!\left(\dfrac{\pi u}{2}\right)=\dfrac{1-\cos(\pi u)}{2}$ ($0<u<1$);\newline median $\dfrac{1}{2}$; density is U-shaped and tends to $+\infty$ at $0$ and $1$ ($x=\tfrac{1}{2}$ is the density minimum, with no interior mode). \proprowsep
+MGF \& CF & Exist for all $t\in\mathbb{R}$: $M(t)=e^{t/2}I_0(t/2)$, $\varphi(t)=e^{it/2}J_0(t/2)$ ($I_0$ and $J_0$ denote the zeroth-order modified Bessel and Bessel functions of the first kind; no elementary closed form). \proprowsep
+Moments \& shape & Mean $\mu=\dfrac{1}{2}$, variance $\sigma^2=\dfrac{1}{8}$;\newline skewness $\mathbb{E}\!\left[\left(\tfrac{X-\mu}{\sigma}\right)^3\right]=0$, kurtosis $\mathbb{E}\!\left[\left(\tfrac{X-\mu}{\sigma}\right)^4\right]=\dfrac{3}{2}$ (excess kurtosis $-\dfrac{3}{2}$). \\
+\end{proptable}
 
-\textbf{Note.}\quad This also gives $\varphi(t)=e^{it/2}J_0(t/2)$, where $J_0(s)=I_0(is)$. The original page does not list these transforms. Both shape parameters are fixed at one-half, so a constant statistic is sufficient for this zero-dimensional family, and neither the method of moments nor the likelihood method has an unknown parameter to estimate.
+\par\vspace{0.35\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.3\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:ArcsinV}%
+\badgetag{V}\enspace\textbf{Random variate generation:} If $U\sim U(0,1)$, then $F^{-1}(U)=\sin^2(\pi U/2)=\tfrac{1}{2}(1-\cos\pi U)$ follows the arcsin distribution (proof in \hyperref[badgeproof:ArcsinV]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.4\baselineskip}
 
-The arcsine function is monotone on the support, and property \badgeref{ArcsinV}{\badgetag{V}} gives the corresponding generation formula.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property V: Quantile of the arcsin law]
-\refstepcounter{udrbadge}\label{badge:ArcsinV}
-$Q(u)=\sin^2(\pi u/2)=(1-\cos\pi u)/2$, $0<u<1$.
-\end{proposition*}
-\begin{proof}
-Sine is strictly increasing on $(0,\pi/2)$. Hence:
-\begin{align*}
- F(x)=u&\iff \arcsin\sqrt x=\pi u/2,\\
- Q(u)&=\sin^2(\pi u/2)=(1-\cos\pi u)/2.
-\end{align*}
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
   \node[udrcenter,box] (hub) at (0,0) {\distref{arcsin}{\shortstack[c]{Arcsin\\[-1pt]$\mathrm{Beta}(\tfrac12,\tfrac12)$}}};
@@ -1141,19 +943,19 @@ Sine is strictly increasing on $(0,\pi/2)$. Hence:
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source distribution & Type and proof & Conditions and conclusion \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{beta}{\shortstack[c]{Beta\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{BetaArcsin}{Special case} & Setting $a=b=1/2$ gives the arcsin law on the unit interval. \\
+1 & \distref{beta}{\shortstack[c]{Beta\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{BetaArcsin}{3.5-1} & Special case & Setting $a=b=1/2$ gives the arcsin law on the unit interval. \\
 \bottomrule
 \end{tabularx}\par\endgroup
-
+\tablenote{Note: This distribution has no direct outgoing edges in the master chart.}
 
 \clearpage
 \subsection{Standard Power Distribution}
 \label{dist:standard_power}
-The \newterm{ch05-standard-power}{standard power distribution}{Standard power} uses the power exponent as a shape parameter. UDR writes it as $\mathrm{power}(1,\beta)$, with the first parameter fixing the upper endpoint and the second parameter $p=\beta>0$ determining the behavior of the density near zero. This is also the density of $\mathrm{Beta}(p,1)$:
+The \newterm{ch05-standard-power}{standard power distribution}{Standard power} fixes the upper endpoint at $1$ with power exponent $p>0$ as its shape parameter, written $X\sim\mathrm{Pow}(1,p)$ (equivalent to $\mathrm{Beta}(p,1)$). Its probability density function is
 \begin{align*}
  f(x)&=p x^{p-1},\qquad 0<x<1.
 \end{align*}
@@ -1169,60 +971,31 @@ The \newterm{ch05-standard-power}{standard power distribution}{Standard power} u
 \caption{Standard power density with shape $p=3$.}
 \end{figure}
 
-In 1976, Dallas studied characterizations of the Pareto and power function laws side by side~\cite{ch05dallas1976}. If $X$ has the standard power distribution with shape $p$, then $-\log X$ has the exponential distribution with rate $p$. In the UDR name, ``standard'' means that the upper endpoint is fixed at one.
+In 1976, Dallas studied characterizations of the Pareto and power-function laws side by side~\cite{ch05dallas1976}. If $X\sim\mathrm{Pow}(1,p)$, then $-\log X$ follows the \distref{exponential}{exponential distribution} with rate $p$. The word ``standard'' indicates that the upper endpoint of the support is fixed at $1$.
 
-Integrating within the support gives the distribution function and the moments of real order:
-\begin{align*}
- F(x)&=\int_0^x pu^{p-1}\,du=x^p,\qquad F(1)=1,\\
- E(X^r)&=p\int_0^1x^{p+r-1}\,dx=\frac{p}{p+r},\qquad r>-p,\\
- \mu&=\frac{p}{p+1},\qquad v=\frac{p}{(p+2)(p+1)^2}.
-\end{align*}
-If $r\le-p$, the integral diverges at zero. Substituting the first four moments into the central moment formulas and simplifying gives the skewness $g(p)$ and ordinary kurtosis $k(p)$:
-\begin{align*}
- g(p)&=\frac{2(1-p)\sqrt{p+2}}{(p+3)\sqrt p},\\
- k(p)&=\frac{3(p+2)(3p^2-p+2)}{p(p+3)(p+4)},\\
- G(z)&=\sum_{j=0}^\infty\frac{p}{p+j}\frac{z^j}{j!}.
-\end{align*}
-The last equation follows by integrating the exponential term by term. For observations in the unit interval, the method of moments requires only solving the mean equation. The likelihood depends on the sum of the log observations $T=\sum_i\log x_i<0$:
-\begin{align*}
- s_1&=p/(p+1)\quad\Longrightarrow\quad \widehat p_{\rm MM}=s_1/(1-s_1),\\
- \ell(p)&=N\log p+(p-1)T,\\
- \ell'(p)&=N/p+T,\qquad \ell''(p)=-N/p^2<0,\\
- \widehat p_{\rm ML}&=-N/T.
-\end{align*}
-The natural parameter $p-1$ ranges over $(-1,\infty)$, so this is a one-dimensional full-rank exponential family with sufficient statistic $T$. Strict concavity guarantees a unique maximum of the likelihood.
+\begin{proptable}
+Support \& parameters & Support $0<x<1$; shape parameter $p>0$ (upper endpoint fixed at $1$; equivalent to $\mathrm{Beta}(p,1)$). \proprowsep
+CDF $F(x)$ & $F(x)=x^p$, $0<x<1$. \proprowsep
+Survival $S(x)$ & $S(x)=1-x^p$, $0<x<1$. \proprowsep
+Hazard $h(x)$ & $h(x)=\dfrac{px^{p-1}}{1-x^p}$, $0<x<1$. \proprowsep
+Cum.\ hazard $H(x)$ & $H(x)=-\log(1-x^p)$, $0<x<1$. \proprowsep
+Quantile \& location & $F^{-1}(u)=u^{1/p}$ ($0<u<1$); median $2^{-1/p}$;\newline mode: for $p>1$, density is strictly increasing with no interior mode (approaching supremum $p$ as $x\uparrow 1$); for $p=1$, no unique mode; for $0<p<1$, density is strictly decreasing and diverges as $x\downarrow 0$. \proprowsep
+MGF \& CF & Exist for all $t\in\mathbb{R}$: $M(t)={}_1F_1(p;p+1;t)=\displaystyle\sum_{j=0}^\infty\dfrac{p}{p+j}\dfrac{t^j}{j!}$, $\varphi(t)={}_1F_1(p;p+1;it)$ (no elementary closed form for general $p>0$; elementary when $p\in\mathbb{Z}_{>0}$). \proprowsep
+Moments \& shape & Mean $\mu=\dfrac{p}{p+1}$, variance $\sigma^2=\dfrac{p}{(p+2)(p+1)^2}$;\newline skewness $\dfrac{2(1-p)\sqrt{p+2}}{(p+3)\sqrt{p}}$, kurtosis $\dfrac{3(p+2)(3p^2-p+2)}{p(p+3)(p+4)}$. \\
+\end{proptable}
 
-The same power function can be inverted or multiplied, giving \badgeref{StandardpowerV}{\badgetag{V}} and \badgeref{StandardpowerX}{\badgetag{X}}, respectively.
+\par\vspace{0.35\baselineskip}\Needspace{5\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.3\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:StandardpowerV}%
+\badgetag{V}\enspace\textbf{Random variate generation:} If $U\sim U(0,1)$, then $F^{-1}(U)=U^{1/p}\sim\mathrm{Pow}(1,p)$ (proof in \hyperref[badgeproof:StandardpowerV]{Appendix~\ref*{app:appC_badges_errata}}).\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:StandardpowerX}%
+\badgetag{X}\enspace\textbf{Closure under maxima:} The maximum of $n$ independent and identically distributed $\mathrm{Pow}(1,p)$ variables follows $\mathrm{Pow}(1,np)$ (proof in \hyperref[badgeproof:StandardpowerX]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.4\baselineskip}
 
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property V: Quantile for positive shape]
-\refstepcounter{udrbadge}\label{badge:StandardpowerV}
-For $0<u<1$, $Q(u)=u^{1/p}$.
-\end{proposition*}
-\begin{proof}
-A positive power is strictly increasing on the unit interval:
-\begin{align*}
- F(x)=u&\iff x^p=u,\\
- Q(u)&=\exp[(\log u)/p]=u^{1/p}.
-\end{align*}
-\textbf{Note.}\quad The original property page gives the support as the positive half-axis. Beyond one, $x^p$ exceeds one, so the distribution function must be set to $F(x)=1$.
-\end{proof}
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property X: Sample maximum]
-\refstepcounter{udrbadge}\label{badge:StandardpowerX}
-Taking the maximum of $n$ independent and identically distributed standard power variables changes the shape from $p$ to $np$.
-\end{proposition*}
-\begin{proof}
-By independence, the probability that all observations are at most $x$ factors. For $0<x<1$:
-\begin{align*}
- P(X_{(n)}\le x)&=\prod_{i=1}^nP(X_i\le x)\\
- &=(x^p)^n=x^{np},\\
- f_{X_{(n)}}(x)&=np x^{np-1}.
-\end{align*}
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[
   box/.style={text width=3.0cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt},
@@ -1235,10 +1008,10 @@ By independence, the probability that all observations are at most $x$ factors. 
   \draw[udrin,udrspecial] (in1.east) -- ([yshift=.16cm]hub.west); % PowerStandardpower
   \node[udrnode,box] (in2) at (-6.0,-1.2) {\distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}}};
   \draw[udrin,udrtrans] ([yshift=.23cm]in2.east) -- (-2.66,-.97)
-        node[code,midway] {\edgeref{StandarduniformStandardpowerB}{3.1-10}}
+        node[code,midway] {\edgeref{StandarduniformStandardpowerB}{3.1-9}}
         .. controls +(.50,0) and +(-.50,0) .. ([yshift=-.16cm]hub.west);
   \draw[udrin,udrtrans] ([yshift=-.23cm]in2.east) -- (-2.66,-1.43)
-        node[code,midway] {\edgeref{StandarduniformStandardpowerT}{3.1-11}}
+        node[code,midway] {\edgeref{StandarduniformStandardpowerT}{3.1-10}}
         .. controls +(.50,0) and +(-.50,0) .. ([yshift=-.48cm]hub.west);
   \node[udrnode,box] (out0) at (4.8,0) {\distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}}};
   \draw[udrout,udrspecial] (hub.east) -- (out0.west); % StandardpowerStandarduniform
@@ -1247,48 +1020,46 @@ By independence, the probability that all observations are at most $x$ factors. 
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source distribution & Type and proof & Conditions and conclusion \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{minimax}{\shortstack[c]{Minimax\\[-1pt]$\mathrm{Minimax}(p,q)$}} & \edgeref{MinimaxStandardpower}{Special case} & Setting $q=1$ with $p>0$ gives the standard power distribution with shape $p$. \\
-2 & \distref{power}{\shortstack[c]{Power\\[-1pt]$\mathrm{Pow}(A,p)$}} & \edgeref{PowerStandardpower}{Special case} & Setting $A=1$ with $p>0$ gives the standard power distribution. \\
-3 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformStandardpowerB}{Transformation} & For $p>0$, $U^{1/p}$ is a standard power variable with shape $p$. \\
-4 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformStandardpowerT}{Transformation} & The maximum of $n\ge1$ independent standard uniform variables has integer shape $n$. \\
+1 & \distref{minimax}{\shortstack[c]{Minimax\\[-1pt]$\mathrm{Minimax}(p,q)$}} & \edgeref{MinimaxStandardpower}{3.9-1} & Special case & Setting $q=1$ with $p>0$ gives the standard power distribution with shape $p$. \\
+2 & \distref{power}{\shortstack[c]{Power\\[-1pt]$\mathrm{Pow}(A,p)$}} & \edgeref{PowerStandardpower}{3.8-1} & Special case & Setting $A=1$ with $p>0$ gives the standard power distribution. \\
+3 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformStandardpowerB}{3.1-9} & Transformation & For $p>0$, $U^{1/p}$ is a standard power variable with shape $p$. \\
+4 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformStandardpowerT}{3.1-10} & Transformation & The maximum of $n\ge1$ independent standard uniform variables has integer shape $n$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target distribution & Type and proof & Conditions and conclusion \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandardpowerStandarduniform}{Special case} & For $p=1$, $F(x)=x$, $0<x<1$. \\
+1 & \distref{standard_uniform}{\shortstack[c]{Standard uniform\\[-1pt]$U(0,1)$}} & \edgeref{StandardpowerStandarduniform}{3.7-1} & Special case & For $p=1$, $F(x)=x$, $0<x<1$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
-\Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 1: Standard power law with unit shape]
+\begin{edgeprop*}[3.7-1 Standard Power $\mathrm{Pow}(1,p)\to$ Standard Uniform $U(0,1)$]
 \refstepcounter{udredge}\label{edge:StandardpowerStandarduniform}
 Setting $p=1$ gives the standard uniform law.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Substituting the shape value on the unit interval gives:
 \begin{align*}
  F_{p=1}(x)&=x^1=x,\\
  f_{p=1}(x)&=\frac{d}{dx}x=1.
 \end{align*}
-\textbf{Note.}\quad In giving the general shape, the original relationship page mistakes the upper endpoint for the shape parameter. The upper endpoint used for normalization is always one.
+The normalized upper endpoint is always fixed at $1$, so setting $p=1$ reduces the law to the constant density on the unit interval.
 \end{proof}
-
 
 \clearpage
 \subsection{Power Distribution}
 \label{dist:power}
-The \newterm{ch05-power}{power distribution}{Power} truncates a power function at a variable upper endpoint. Let $A=\alpha>0$ be the UDR scale and $p=\beta>0$ the shape. Scaling the standard power variable $Z$ by a factor of $A$ makes the upper endpoint of $X=AZ$ equal to $A$, and the density is:
+The \newterm{ch05-power}{power distribution}{Power} truncates a power function at a variable positive upper endpoint $A>0$ with shape parameter $p>0$, written $X\sim\mathrm{Pow}(A,p)$ (corresponding to the UDR notation $\mathrm{power}(\alpha,\beta)$). Its probability density function is
 \begin{align*}
- f(x)&=\frac{p}{A}\left(\frac{x}{A}\right)^{p-1},\qquad 0<x<A.
+ f(x)&=\frac{p}{A}\left(\frac{x}{A}\right)^{p-1}=\frac{p x^{p-1}}{A^p},\qquad 0<x<A.
 \end{align*}
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=3.4cm,y=1.56667cm,font=\footnotesize]
@@ -1302,78 +1073,33 @@ The \newterm{ch05-power}{power distribution}{Power} truncates a power function a
 \caption{Power density with scale $A=2$ and shape $p=3$.}
 \end{figure}
 
-``Power function'' refers to the fact that $F(x)$ grows as a power of $x$. In 1996, Meniconi and Barry used this family to study the reliability of electronic components, comparing the fit of different lifetime models to failure data~\cite{ch05meniconi1996}. The endpoint $A$ restores the physical units of the variable, whereas quantities such as the log ratio $\log(A/X)$ are independent of the units.
+``Power function'' refers to the fact that the distribution function $F(x)$ grows as a power of $x$. In 1996, Meniconi and Barry used this family to study the reliability of electronic components, comparing the fit of alternative lifetime models to failure data~\cite{ch05meniconi1996}. The upper endpoint parameter $A$ restores the physical units of the variable, whereas dimensionless characteristics such as skewness and kurtosis depend only on the shape parameter $p$.
 
-After the substitution $u=x/A$, the integral of the density is the distribution function of the standard power law. For $0<x<A$:
-\begin{align*}
- F_X(x)&=\int_0^{x/A}pu^{p-1}\,du=(x/A)^p,\qquad F_X(A)=1,\\
- E(X^r)&=A^rE(Z^r)=A^r p/(p+r),\qquad r>-p,\\
- \mathcal C(m)&=\left(\frac{Ap}{p+1},\frac{A^2p}{(p+1)^2(p+2)},g(p),k(p)\right),\\
- G_X(z)&=G_Z(Az)=\sum_{j=0}^\infty\frac{p(Az)^j}{(p+j)j!}.
-\end{align*}
-The absolute moment diverges when $r\le-p$. The positive scale factor cancels when the central moments are standardized, so skewness and kurtosis are unchanged. \textbf{Note.}\quad The distribution page gives skewness with the opposite sign from the standard power page; it should be $g(p)$. For example, when $p=2$, the density increases to the right, and the long left tail gives negative skewness. The characteristic function can be computed directly from the entire series above.
+\begin{proptable}
+Support \& parameters & Support $0<x<A$; scale (upper endpoint) $A>0$, shape parameter $p>0$. \proprowsep
+CDF $F(x)$ & $F(x)=(x/A)^p$, $0<x<A$. \proprowsep
+Survival $S(x)$ & $S(x)=1-(x/A)^p$, $0<x<A$. \proprowsep
+Hazard $h(x)$ & $h(x)=\dfrac{f(x)}{S(x)}=\dfrac{px^{p-1}}{A^p-x^p}$, $0<x<A$. \proprowsep
+Cum.\ hazard $H(x)$ & $H(x)=-\log\!\left[1-(x/A)^p\right]$, $0<x<A$. \proprowsep
+Quantile \& location & $F^{-1}(u)=Au^{1/p}$ ($0<u<1$); median $A\,2^{-1/p}$;\newline mode: for $p>1$, density is strictly increasing with no interior mode (approaching supremum $p/A$ as $x\uparrow A$); for $p=1$, no unique mode; for $0<p<1$, density is strictly decreasing and diverges as $x\downarrow 0$. \proprowsep
+MGF \& CF & Exist for all $t\in\mathbb{R}$: $M(t)={}_1F_1(p;p+1;At)=\displaystyle\sum_{j=0}^\infty\dfrac{p}{p+j}\dfrac{(At)^j}{j!}$, $\varphi(t)={}_1F_1(p;p+1;iAt)$ (no elementary closed form for general $p>0$; elementary when $p\in\mathbb{Z}_{>0}$; for $t<0$, $M(t)=p(-At)^{-p}\gamma(p,-At)$). \proprowsep
+Moments \& shape & Mean $\mu=\dfrac{Ap}{p+1}$, variance $\sigma^2=\dfrac{A^2p}{(p+2)(p+1)^2}$;\newline skewness $\dfrac{2(1-p)\sqrt{p+2}}{(p+3)\sqrt{p}}$, kurtosis $\dfrac{3(p+2)(3p^2-p+2)}{p(p+3)(p+4)}$. \\
+\end{proptable}
 
-The two unknown parameters can be estimated from two moments. To eliminate units, use the squared sample coefficient of variation $c=v_N/s_1^2$. Matching the population mean and variance gives, for $c>0$:
-\begin{align*}
- c&=\frac{1}{p_*(p_*+2)},\\
- p_*&=\sqrt{1+1/c}-1,\qquad A_*=s_1(p_*+1)/p_*.
-\end{align*}
-For a sample of positive values, use the version of the density that includes the upper endpoint. On $A\ge x_{(N)}$, the log-likelihood is:
-\begin{align*}
- \ell(A,p)&=N\log p+(p-1)\sum_i\log x_i-Np\log A,\\
- \partial_A\ell&=-Np/A<0,\qquad \widehat A=x_{(N)},\\
- \partial_p\ell(\widehat A,p)&=N/p-\sum_i\log(\widehat A/x_i),\\
- \widehat p&=N\Big/\sum_i\log(\widehat A/x_i).
-\end{align*}
-Thus $(x_{(N)},\sum_i\log x_i)$ is sufficient. For a nonconstant sample, the last denominator is positive and the second derivative $-N/p^2$ is negative. If all observations are equal, the likelihood is unbounded as $p\to\infty$, and the zero variance gives no finite method-of-moments solution either. If the upper endpoint is excluded, the endpoint solution yields only a supremum. The unknown endpoint makes the full family nonregular. With $A$ fixed, $X/A$ has the \distref{standard_power}{standard power distribution}, and the corresponding model is a one-dimensional regular exponential family.
+\par\vspace{0.35\baselineskip}\Needspace{6\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.3\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:PowerS}%
+\badgetag{S}\enspace\textbf{Closure under positive scaling:} If $X\sim\mathrm{Pow}(A,p)$ and $c>0$, then $cX\sim\mathrm{Pow}(cA,p)$ (proof in \hyperref[badgeproof:PowerS]{Appendix~\ref*{app:appC_badges_errata}}).\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:PowerV}%
+\badgetag{V}\enspace\textbf{Random variate generation:} If $U\sim U(0,1)$, then $F^{-1}(U)=AU^{1/p}\sim\mathrm{Pow}(A,p)$ (proof in \hyperref[badgeproof:PowerV]{Appendix~\ref*{app:appC_badges_errata}}).\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:PowerX}%
+\badgetag{X}\enspace\textbf{Closure under maxima:} If $X_1,\ldots,X_n$ are independent with $X_i\sim\mathrm{Pow}(A,p_i)$ (common upper endpoint $A$), then $\max_{1\le i\le n}X_i\sim\mathrm{Pow}\!\left(A,\sum_{i=1}^n p_i\right)$ (proof in \hyperref[badgeproof:PowerX]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.4\baselineskip}
 
-The effects of scaling, taking quantiles, and taking maxima on the parameters are given by \badgeref{PowerS}{\badgetag{S}}, \badgeref{PowerV}{\badgetag{V}}, and \badgeref{PowerX}{\badgetag{X}}, respectively.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property S: Closure under positive scaling]
-\refstepcounter{udrbadge}\label{badge:PowerS}
-If $c>0$, then $cX$ has parameters $(cA,p)$.
-\end{proposition*}
-\begin{proof}
-Absorbing the positive scale factor into the endpoint gives:
-\begin{align*}
- P(cX\le y)&=P(X\le y/c),\qquad 0<y<cA,\\
- &=\left(\frac{y}{cA}\right)^p,\\
- f_{cX}(y)&=\frac{py^{p-1}}{(cA)^p}.
-\end{align*}
-\end{proof}
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property V: Quantile with an upper endpoint]
-\refstepcounter{udrbadge}\label{badge:PowerV}
-$Q(u)=Au^{1/p}$, $0<u<1$.
-\end{proposition*}
-\begin{proof}
-The distribution function is strictly increasing in $x$. Undoing the scale and shape transformations in turn gives:
-\begin{align*}
- F(x)=u&\iff (x/A)^p=u,\\
- x/A&=u^{1/p},\\
- Q(u)&=Au^{1/p}.
-\end{align*}
-\textbf{Note.}\quad The power expression on the original property page applies only for $0<x<A$ and cannot be extended to the entire positive half-axis.
-\end{proof}
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property X: Maximum with a common upper endpoint]
-\refstepcounter{udrbadge}\label{badge:PowerX}
-If the independent $X_i$ have a common upper endpoint $A$ and respective shapes $p_i>0$, then their maximum has shape $\sum_i p_i$ and the same upper endpoint $A$.
-\end{proposition*}
-\begin{proof}
-Independence and the common upper endpoint give:
-\begin{align*}
- P(\max_i X_i\le x)&=\prod_i P(X_i\le x),\qquad 0<x<A,\\
- &=\prod_i(x/A)^{p_i}\\
- &=(x/A)^{\sum_i p_i}.
-\end{align*}
-For $n$ variables with the same shape, the resulting shape is $np$.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
   \node[udrcenter,box] (hub) at (0,0) {\distref{power}{\shortstack[c]{Power\\[-1pt]$\mathrm{Pow}(A,p)$}}};
@@ -1381,22 +1107,23 @@ For $n$ variables with the same shape, the resulting shape is $np$.
   \draw[udrout,udrspecial] (hub.east) -- (out0.west); % PowerStandardpower
 \end{scope}
 \end{udrgraph}
+\tablenote{Note: This distribution has no direct incoming edges in the master chart.}
 
-\par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target distribution & Type and proof & Conditions and conclusion \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{standard_power}{\shortstack[c]{Standard power\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{PowerStandardpower}{Special case} & Setting $A=1$ with $p>0$ gives the standard power distribution. \\
+1 & \distref{standard_power}{\shortstack[c]{Standard power\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{PowerStandardpower}{3.8-1} & Special case & Setting $A=1$ with $p>0$ gives the standard power distribution. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing edge 1: Unit scale]
+\begin{edgeprop*}[3.8-1 Power $\mathrm{Pow}(A,p)\to$ Standard Power $\mathrm{Pow}(1,p)$]
 \refstepcounter{udredge}\label{edge:PowerStandardpower}
 Setting $A=1$ gives the standard power law with shape $p$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Setting $A=1$ on the common unit interval gives:
 \begin{align*}
@@ -1406,14 +1133,13 @@ Setting $A=1$ on the common unit interval gives:
 For general $A>0$, $X/A$ also has the same standard power law.
 \end{proof}
 
-
 \clearpage
 
 \subsection{Minimax Distribution}
 \label{dist:minimax}
-The \newterm{ch05-minimax}{minimax distribution}{Minimax} can be constructed using two operations: a power transformation and taking a minimum. On the unit interval, taking $1-x^p$ as the survival probability and then raising it to the $q$th power allows the shape of the density at the left and right endpoints to be adjusted separately. The UDR parameters $(\beta,\gamma)=(p,q)$ are the two positive shape parameters of the Kumaraswamy distribution:
+The \newterm{ch05-minimax}{minimax distribution}{Minimax} (also known in the literature as the Kumaraswamy distribution) is determined by two positive shape parameters $p,q>0$, written $X\sim\mathrm{Minimax}(p,q)$ (corresponding to the UDR notation $\mathrm{minimax}(\beta,\gamma)$). Its probability density function is
 \begin{align*}
- f(x)&=pqx^{p-1}(1-x^p)^{q-1},\qquad 0<x<1,\quad p,q>0.
+ f(x)&=pqx^{p-1}(1-x^p)^{q-1},\qquad 0<x<1.
 \end{align*}
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=6.8cm,y=1.175cm,font=\footnotesize]
@@ -1427,89 +1153,31 @@ The \newterm{ch05-minimax}{minimax distribution}{Minimax} can be constructed usi
 \caption{Minimax density with both shape parameters equal to two.}
 \end{figure}
 
-In 1980, Kumaraswamy studied hydrological random variables subject to both lower and upper bounds and proposed using two shape parameters to fit different density curves\cite{ch05kumar1980}. UDR calls this distribution minimax. If $p,q$ are positive integers, taking the maximum of $p$ independent uniform variates in each group and then taking the minimum over $q$ independent groups gives exactly these two shape parameters.
+In 1980, Kumaraswamy studied hydrological random variables bounded both below and above and proposed this two-shape family to fit diverse bounded density shapes~\cite{ch05kumar1980}. The name ``minimax'' stems from its sampling interpretation: when $p,q$ are positive integers, taking the maximum of $p$ independent standard uniform draws in each group and then taking the minimum across $q$ independent groups yields precisely $\mathrm{Minimax}(p,q)$. Compared with the \distref{beta}{beta distribution}, both its CDF and its quantile function admit simple elementary closed forms, making simulation straightforward.
 
-Let $y=x^p$. Then $f(x)\,dx=q(1-y)^{q-1}dy$. For $0<x<1$, the same substitution gives the distribution function and the raw moments:
-\begin{align*}
- F(x)&=\int_0^{x^p}q(1-y)^{q-1}\,dy=1-(1-x^p)^q,\qquad F(1)=1,\\
- E(X^r)&=q\int_0^1 y^{r/p}(1-y)^{q-1}\,dy=qB(1+r/p,q),\qquad r>-p,\\
- m_j&=qB(1+j/p,q),\qquad G(z)=\mathcal E(m;z).
-\end{align*}
-The power at the zero endpoint gives the necessary condition $r>-p$. Substituting $m_1,\ldots,m_4$ into $\mathcal C(m)$ gives the mean, variance, skewness, and ordinary kurtosis, with no need for a finite expansion of noninteger powers. \textbf{Note.}\quad The survival function also gives the cumulative hazard explicitly as $-q\log(1-x^p)$.
+\begin{proptable}
+Support \& parameters & Support $0<x<1$; shape parameters $p>0$, $q>0$. \proprowsep
+CDF $F(x)$ & $F(x)=1-(1-x^p)^q$, $0<x<1$. \proprowsep
+Survival $S(x)$ & $S(x)=(1-x^p)^q$, $0<x<1$. \proprowsep
+Hazard $h(x)$ & $h(x)=\dfrac{f(x)}{S(x)}=\dfrac{pqx^{p-1}}{1-x^p}$, $0<x<1$. \proprowsep
+Cum.\ hazard $H(x)$ & $H(x)=-\log S(x)=-q\log(1-x^p)$, $0<x<1$. \proprowsep
+Quantile \& location & $F^{-1}(u)=\bigl[1-(1-u)^{1/q}\bigr]^{1/p}$ ($0<u<1$); median $\bigl(1-2^{-1/q}\bigr)^{1/p}$;\newline mode: unique mode $\left(\dfrac{p-1}{pq-1}\right)^{1/p}$ for $p>1,q>1$; no unique mode for $p=q=1$; U-shaped and diverging at $0$ and $1$ for $p<1,q<1$; strictly decreasing with no interior mode for $p\le 1,\ q\ge 1$ with $(p,q)\ne(1,1)$ (density supremum corresponds to $0$, diverging at $0$ if $p<1$); strictly increasing with no interior mode for $p\ge 1,\ q\le 1$ with $(p,q)\ne(1,1)$ (density supremum corresponds to $1$, diverging at $1$ if $q<1$). \proprowsep
+MGF \& CF & Exist for all $t\in\mathbb{R}$: $M(t)=\displaystyle\sum_{j=0}^\infty m_j\dfrac{t^j}{j!}$, $\varphi(t)=\displaystyle\sum_{j=0}^\infty m_j\dfrac{(it)^j}{j!}$ ($m_j=qB(1+j/p,q)$; no elementary closed form in general; when $p,q\in\mathbb{Z}_{>0}$, the density is a polynomial and both the MGF and CF admit elementary closed forms). \proprowsep
+Moments \& shape & $r$th raw moment $m_r=qB(1+r/p,q)=\dfrac{\Gamma(q+1)\Gamma(1+r/p)}{\Gamma(q+1+r/p)}$ ($r>-p$);\newline mean $\mu=m_1=\dfrac{\Gamma(q+1)\Gamma(1+1/p)}{\Gamma(q+1+1/p)}$, variance $\sigma^2=m_2-m_1^2$; skewness and kurtosis follow by centering $m_1,\ldots,m_4$. \\
+\end{proptable}
 
-The method of moments sets $qB(1+j/p,q)=s_j$ for $j=1,2$ and solves the two equations in the positive quadrant. Write the survival function as $S_{p,q}(x)=(1-x^p)^q$. For fixed $p>0$, the mean $\int_0^1 S_{p,q}(x)\,dx$ decreases strictly from one to zero as $q$ increases from zero to infinity, so the mean equation uniquely determines $q(p)>0$. The mean is continuous in $(p,q)$ by the dominated convergence theorem. At any $p_0>0$, choose $0<q_-<q(p_0)<q_+$. Then for $p$ sufficiently close to $p_0$, the means corresponding to $q_-$ and $q_+$ still lie on opposite sides of $s_1$. Letting both bounds approach $q(p_0)$ proves that $q(p)$ is continuous. Thus the variance $V(p)=2\int_0^1 x S_{p,q(p)}(x)\,dx-s_1^2$ is also continuous along this curve.
+\par\vspace{0.35\baselineskip}\Needspace{5\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.3\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:MinimaxM}%
+\badgetag{M}\enspace\textbf{Closure under minima:} If $X_1,\ldots,X_n$ are independent with $X_i\sim\mathrm{Minimax}(p,q_i)$ (common first shape $p>0$), then $\min_{1\le i\le n}X_i\sim\mathrm{Minimax}\!\left(p,\sum_{i=1}^n q_i\right)$ (proof in \hyperref[badgeproof:MinimaxM]{Appendix~\ref*{app:appC_badges_errata}}).\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:MinimaxV}%
+\badgetag{V}\enspace\textbf{Random variate generation:} If $U\sim U(0,1)$, then $F^{-1}(U)=\bigl[1-(1-U)^{1/q}\bigr]^{1/p}\sim\mathrm{Minimax}(p,q)$ (proof in \hyperref[badgeproof:MinimaxV]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.4\baselineskip}
 
-To find the two endpoint limits of $V(p)$, fix $0<c<1$ and first choose comparison parameters for which the mean tends to $c$. For $0<x<1$, the two limits are:
-\begin{align*}
- p\downarrow0:\quad q_c(p)&=\frac{\log c}{\log p},&
- S_{p,q_c(p)}(x)&\longrightarrow c,\\
- p\to\infty:\quad q_c(p)&=c^{-p},&
- S_{p,q_c(p)}(x)&\longrightarrow\mathbf1_{\{x<c\}},\qquad x\ne c.
-\end{align*}
-The first line uses $1-x^p\sim-p\log x$, so $\log(1-x^p)/\log p\to1$. The second line uses $c^{-p}\log(1-x^p)\sim-(x/c)^p$. By dominated convergence, the means in both lines tend to $c$, whereas the second moments $2\int_0^1 xS_{p,q_c(p)}(x)\,dx$ tend to $c$ and $c^2$, respectively.
-
-Choose any $0<c_-<s_1<c_+<1$. When $p$ is sufficiently close to either limiting endpoint, the means on the two comparison curves lie on opposite sides of $s_1$. Since the survival function decreases pointwise with $q$, the second moment after matching the mean also lies between the second moments on these two curves. Letting $c_-,c_+$ tend to $s_1$ gives:
-\begin{align*}
- \lim_{p\downarrow0}V(p)&=s_1(1-s_1),&
- \lim_{p\to\infty}V(p)&=0.
-\end{align*}
-For a nonconstant sample in $(0,1)$, $v_N>0$, and $x_i^2<x_i$ gives $v_N=s_2-s_1^2<s_1(1-s_1)$. By the intermediate value theorem, there is at least one $p>0$ for which $V(p)=v_N$; together with the corresponding $q(p)$, it solves the two moment equations. The zero variance of a constant sample admits no solution with positive parameters.
-
-Write $A=\sum_i\log x_i$ and $B_p=\sum_i\log(1-x_i^p)<0$. The log-likelihood and its unique maximizer for fixed $p$ are:
-\begin{align*}
- \ell(p,q)&=N\log(pq)+(p-1)A+(q-1)B_p,\\
- \widehat q(p)&=-N/B_p.
-\end{align*}
-Since $\partial_q^2\ell=-N/q^2$, the maximizing $q$ is unique for fixed $p$. Write $\ell_*(p)=\ell(p,\widehat q(p))$. Substitution and differentiation give:
-\begin{align*}
- \ell_*(p)&=N\log p+N\log(-N/B_p)+(p-1)A-N-B_p,\\
- B'_p&=-\sum_i\frac{x_i^p\log x_i}{1-x_i^p},\\
- \ell_*'(p)&=N/p+A+(\widehat q(p)-1)B'_p.
-\end{align*}
-Setting the last expression to zero gives the interior candidates. To see why a maximum can be attained in the interior, both endpoints must also be examined. As $p\downarrow0$, $1-x_i^p\sim-p\log x_i$, so:
-\begin{align*}
- B_p&=N\log p+O(1),\\
- \ell_*(p)&=-N\log|\log p|+O(1)\longrightarrow-\infty.
-\end{align*}
-As $p\to\infty$, $-B_p$ is of the same order as $x_{(N)}^p$, so:
-\begin{align*}
- \ell_*(p)&=p(A-N\log x_{(N)})+N\log p+O(1).
-\end{align*}
-For a nonconstant sample, the coefficient of the linear term is strictly negative, so the profile log-likelihood tends to negative infinity at both ends. Continuity guarantees an interior maximum. For a constant sample, the linear term vanishes, and $N\log p$ makes the likelihood unbounded.
-
-When $p$ is known, $B_p$ is a sufficient statistic for a one-dimensional exponential family. When both shape parameters are unknown, the full ordered sample is sufficient. To see that the full family is not contained in a fixed finite-dimensional exponential family, fix $q=2$ and compare the log-densities for different values of $p$. Removing the constant and $\log x$ terms leaves $\log(1-x^p)$. In any finite set of distinct values of $p$, the smallest exponent gives the unique leading term $-x^p$ as $x\downarrow0$. Successive elimination proves linear independence.
-
-Multiplying and inverting the survival functions give Properties \badgeref{MinimaxM}{\badgetag{M}} and \badgeref{MinimaxV}{\badgetag{V}}, respectively.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property M: Minimum of Independent Variables]
-\refstepcounter{udrbadge}\label{badge:MinimaxM}
-Let $X_i$ ($1\le i\le n$) be independent, each with a minimax distribution having the same first shape parameter $p>0$ and second shape parameter $q_i>0$. Then the minimum has shape parameters $(p,\sum_iq_i)$.
-\end{proposition*}
-\begin{proof}
-The minimum exceeds $y$ exactly when every variable exceeds $y$. For $0<y<1$, independence gives:
-\begin{align*}
- P(\min_i X_i>y)&=\prod_iP(X_i>y)\\
- &=\prod_i(1-y^p)^{q_i}=(1-y^p)^{\sum_i q_i}.
-\end{align*}
-If the variables are identically distributed, the second shape parameter is $nq$.
-\end{proof}
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property V: Successive Inversion of Two Power Functions]
-\refstepcounter{udrbadge}\label{badge:MinimaxV}
-$Q(u)=[1-(1-u)^{1/q}]^{1/p}$, $0<u<1$.
-\end{proposition*}
-\begin{proof}
-Since $p,q$ are both positive, each step has a unique solution within the support:
-\begin{align*}
- F(x)=u&\iff 1-u=(1-x^p)^q,\\
- x^p&=1-(1-u)^{1/q},\\
- Q(u)&=[1-(1-u)^{1/q}]^{1/p}.
-\end{align*}
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
   \node[udrcenter,box] (hub) at (0,0) {\distref{minimax}{\shortstack[c]{Minimax\\[-1pt]$\mathrm{Minimax}(p,q)$}}};
@@ -1517,22 +1185,23 @@ Since $p,q$ are both positive, each step has a unique solution within the suppor
   \draw[udrout,udrspecial] (hub.east) -- (out0.west); % MinimaxStandardpower
 \end{scope}
 \end{udrgraph}
+\tablenote{Note: This distribution has no direct incoming edges in the master chart.}
 
-\par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target distribution & Type and proof & Conditions and conclusion \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{standard_power}{\shortstack[c]{Standard power\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{MinimaxStandardpower}{Special case} & With $q=1$ and $p>0$, the result is the standard power distribution with shape $p$. \\
+1 & \distref{standard_power}{\shortstack[c]{Standard power\\[-1pt]$\mathrm{Pow}(1,p)$}} & \edgeref{MinimaxStandardpower}{3.9-1} & Special case & With $q=1$ and $p>0$, the result is the standard power distribution with shape $p$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing Edge 1: Removing the Minimum Operation]
+\begin{edgeprop*}[3.9-1 Minimax $\mathrm{Minimax}(p,q)\to$ Standard Power $\mathrm{Pow}(1,p)$]
 \refstepcounter{udredge}\label{edge:MinimaxStandardpower}
 Setting $q=1$ gives the standard power distribution with shape $p$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 On $0<x<1$, the survival probability simplifies directly:
 \begin{align*}
@@ -1542,13 +1211,12 @@ On $0<x<1$, the survival probability simplifies directly:
 The distribution function extends to zero and one at the left and right endpoints, respectively.
 \end{proof}
 
-
 \clearpage
 \subsection{Two-Sided Power Distribution}
 \label{dist:tsp}
-The \newterm{ch05-tsp}{two-sided power distribution}{two-sided power distribution} uses the same exponent to control the density on both sides of a join point. The UDR parameter order is $(a,b,m,n)$, where $a<m<b$ and the shape $p=n>0$ need not be an integer. Let $A=m-a$, $D=b-m$, and $L=A+D$, and write the standardized join point as $\theta=A/L$. Measuring distances from each endpoint toward the join point gives:
+The \newterm{ch05-tsp}{two-sided power distribution}{two-sided power distribution} uses a single shape exponent $p>0$ to govern the power curvature on both sides of the join point $m$, with parameters $(a,b,m,p)$ ($-\infty<a<m<b<\infty$, $p>0$), written $X\sim\mathrm{TSP}(a,b,m,p)$. Setting $A=m-a$, $D=b-m$, $L=b-a$, and $\theta=A/L$, its probability density function is
 \begin{align*}
- f(x)&=\frac{p}{L}\begin{cases}[(x-a)/A]^{p-1},&a<x<m,\\ \left[(b-x)/D\right]^{p-1},&m\le x<b,\\0,&\text{otherwise}.\end{cases}
+ f(x)&=\frac{p}{L}\begin{cases}\left(\dfrac{x-a}{A}\right)^{p-1},&a<x<m,\\[6pt] \left(\dfrac{b-x}{D}\right)^{p-1},&m\le x<b,\\[4pt] 0,&\text{otherwise}.\end{cases}
 \end{align*}
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=2.26667cm,y=2.35cm,font=\footnotesize]
@@ -1564,77 +1232,29 @@ The \newterm{ch05-tsp}{two-sided power distribution}{two-sided power distributio
 \caption{Two-sided power density, $(a,b,m,p)=(0,3,1,3)$.}
 \end{figure}
 
-In 2002, van Dorp and Kotz added a parameter to the triangular model in three-point risk estimation to control the curvature on both sides. They called the resulting distribution the two-sided power distribution, or TSP\cite{ch05dorp2002}. The two pieces meet at $m$. When $p>1$, this point is the mode; when $p=1$, the density is constant over the interval; when $0<p<1$, it is instead the point of minimum density.
+In 2002, van Dorp and Kotz added a shape parameter to the triangular distribution in three-point risk estimation to control the curvature on both sides, naming the resulting family the two-sided power distribution, or TSP~\cite{ch05dorp2002}. The two power branches meet continuously at the join point $m$: for $p>1$, $m$ is the unique mode; for $p=1$, the distribution reduces to the uniform law on $(a,b)$; for $0<p<1$, $m$ is instead the interior minimum of the density.
 
-On the left branch, let $x=a+Aw$; on the right branch, let $x=b-Dw$. As $w$ runs from zero to one, each branch runs from its endpoint to the join point. The probability elements on the two branches are $\theta pw^{p-1}dw$ and $(1-\theta)pw^{p-1}dw$, respectively. Their masses, $\theta$ and $1-\theta$, sum to one. Integrating the left tail on the left branch and the right tail on the right branch gives:
-\begin{align*}
- F(x)&=\begin{cases}\theta w^p,&a<x<m,\\1-(1-\theta)w^p,&m\le x<b.\end{cases}
-\end{align*}
-Conditional on either branch, the rescaled coordinate $W$ has the standard power distribution with shape $p$, while $X-m$ equals $-A(1-W)$ and $D(1-W)$ on the respective branches. Thus:
-\begin{align*}
- E(1-W)^j&=\int_0^1(1-w)^jp w^{p-1}\,dw=pB(j+1,p),\\
- d_j=E(X-m)^j&=[\theta(-A)^j+(1-\theta)D^j]pB(j+1,p),\\
- E(X)&=m+\frac{(1-\theta)D-\theta A}{1+p},\\
- G(z)&=e^{mz}\mathcal E(d;z),\qquad d_0=1.
-\end{align*}
-If $\mathcal C(d)=(c,v,g,k)$, the four summary measures for the original variable are $(m+c,v,g,k)$. Absolute moments of all real orders exist when zero lies outside the interval. When zero is in the interior, $r>-1$ is required; when zero is an endpoint, $r>-p$ is required. These conditions follow from the local power of the density near zero.
+\begin{proptable}[compact]
+Support \& parameters & Support $a<x<b$; left endpoint $a$, right endpoint $b$, join point $m$ ($a<m<b$), shape $p>0$; let $A=m-a$, $D=b-m$, $L=b-a$, $\theta=A/L$. \proprowsep
+CDF $F(x)$ & $F(x)=\begin{cases}\theta\!\left(\dfrac{x-a}{A}\right)^p,&a<x<m,\\[5pt] 1-(1-\theta)\!\left(\dfrac{b-x}{D}\right)^p,&m\le x<b.\end{cases}$ \proprowsep
+Survival $S(x)$ & $S(x)=\begin{cases}1-\theta\!\left(\dfrac{x-a}{A}\right)^p,&a<x<m,\\[5pt] (1-\theta)\!\left(\dfrac{b-x}{D}\right)^p,&m\le x<b.\end{cases}$ \proprowsep
+Hazard $h(x)$ & $h(x)=\dfrac{f(x)}{S(x)}=\begin{cases}\dfrac{p[(x-a)/A]^{p-1}}{L-A[(x-a)/A]^p},&a<x<m,\\[5pt] \dfrac{p}{b-x},&m\le x<b.\end{cases}$ \proprowsep
+Cum.\ hazard $H(x)$ & $H(x)=-\log S(x)=\begin{cases}-\log\!\left[1-\theta\!\left(\dfrac{x-a}{A}\right)^p\right],&a<x<m,\\[5pt] -\log(1-\theta)-p\log\!\left(\dfrac{b-x}{D}\right),&m\le x<b.\end{cases}$ \proprowsep
+Quantile \& location & $F^{-1}(u)=\begin{cases}a+A(u/\theta)^{1/p},&0<u<\theta,\\ b-D\bigl[(1-u)/(1-\theta)\bigr]^{1/p},&\theta\le u<1;\end{cases}$\newline median $a+A(2\theta)^{-1/p}$ (for $\theta\ge\tfrac{1}{2}$) or $b-D[2(1-\theta)]^{-1/p}$ (for $\theta<\tfrac{1}{2}$); mode: unique mode $m$ for $p>1$, no unique mode for $p=1$, diverging at $a$ and $b$ (with $m$ a minimum) for $0<p<1$. \proprowsep
+MGF \& CF & Exist for all $t\in\mathbb{R}$: $M(t)=\theta e^{at}\,{}_1F_1(p;p+1;At)+(1-\theta)e^{bt}\,{}_1F_1(p;p+1;-Dt)$, $\varphi(t)=M(it)$ (no elementary closed form for general $p>0$; elementary when $p\in\mathbb{Z}_{>0}$). \proprowsep
+Moments \& shape & Mean $\mu=\dfrac{a+b+(p-1)m}{p+1}$, variance $\sigma^2=\dfrac{p(A^2+D^2)+2AD}{(p+1)^2(p+2)}$;\newline skewness and kurtosis follow by centering the moments about $m$, $d_j=\mathbb{E}[(X-m)^j]=\dfrac{j!}{(p+1)_j}\bigl[\theta(-A)^j+(1-\theta)D^j\bigr]$ ($j=1,\ldots,4$). \\
+\end{proptable}
 
-The four-parameter method of moments reduces to two shape equations. Let $Z=(X-a)/L$, and set $a=0,b=1,m=\theta$ in the moment formulas to obtain $\mu_Z,v_Z,g_Z,k_Z$. For $v_N>0$, denote the sample skewness and ordinary kurtosis by $\hat g,\hat k$. For each admissible shape solution, recover the scale and then the location:
-\begin{align*}
- (g_Z(\theta,p),k_Z(\theta,p))&=(\hat g,\hat k),\qquad 0<\theta<1,\ p>0,\\
- L_*&=\sqrt{v_N/v_Z},\\
- a_*&=s_1-L_*\mu_Z,\qquad b_*=a_*+L_*,\qquad m_*=a_*+\theta L_*.
-\end{align*}
-This elimination is equivalent to solving the first four moment equations. If there is no admissible root, the method of moments has no solution. When $p=1$, the join point is not identifiable.
+\par\vspace{0.3\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.25\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:TSPV}%
+\badgetag{V}\enspace\textbf{Random variate generation:} If $U\sim U(0,1)$, splitting at the left-branch probability $\theta=(m-a)/(b-a)$ yields $F^{-1}(U)=a+A(U/\theta)^{1/p}$ ($U<\theta$) and $F^{-1}(U)=b-D\bigl[(1-U)/(1-\theta)\bigr]^{1/p}$ ($U\ge\theta$) (proof in \hyperref[badgeproof:TSPV]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.4\baselineskip}
 
-For an interval containing the sample strictly in its interior, let $w_i$ be the rescaled coordinate on the branch containing the observation. Given $a,b,m$, the likelihood depends on the sample only through $T=\sum_i\log w_i$:
-\begin{align*}
- \ell(p)&=N\log(p/L)+(p-1)T,\\
- \ell'(p)&=N/p+T,\qquad \ell''(p)=-N/p^2,\\
- \widehat p&=-N/T,\qquad T<0.
-\end{align*}
-As long as at least one $w_i<1$, this one-parameter exponential family has a unique shape estimate, and $T$ is a sufficient statistic.
-
-When the geometric parameters are unknown, the full ordered sample is sufficient, and the varying support rules out a regular exponential family. Over the full parameter space, there is no finite global maximum likelihood estimate, even when the observations are distinct. To see this, fix $0<p<1$, $b>x_{(N)}$, and $x_{(1)}<m<b$. As $a\uparrow x_{(1)}$, since $p-1<0$, we have:
-\begin{align*}
- f(x_{(1)})&=\frac{p}{b-a}\left[\frac{x_{(1)}-a}{m-a}\right]^{p-1}\longrightarrow\infty.
-\end{align*}
-If the minimum occurs $r$ times, the product of its contributions to the likelihood is $f(x_{(1)})^r$. For each $x_i>x_{(1)}$, the limiting rescaled coordinate and the corresponding density limit are:
-\begin{align*}
- w_i^*&=\begin{cases}
- (x_i-x_{(1)})/(m-x_{(1)}),&x_{(1)}<x_i<m,\\
- (b-x_i)/(b-m),&m\le x_i<b,
- \end{cases}\\
- f(x_i)&\longrightarrow\frac{p}{b-x_{(1)}}(w_i^*)^{p-1}\in(0,\infty),
-\end{align*}
-since $0<w_i^*\le1$. Thus the full likelihood $f(x_{(1)})^r\prod_{i:x_i>x_{(1)}}f(x_i)$ tends to infinity. If the geometric parameters are fixed and all $w_i=1$, the likelihood increases as $p\to\infty$, so there is no finite shape estimate in this case either. The estimate with fixed geometric parameters therefore cannot serve as a four-parameter estimate.
-
-Property \badgeref{TSPV}{\badgetag{V}} shows that a single uniform draw suffices both to select the branch and to determine the position.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property V: Two-Sided Power Quantile]
-\refstepcounter{udrbadge}\label{badge:TSPV}
-Let $0<u<1$. Splitting at the mass of the left branch gives:
-\begin{align*}
- Q(u)&=\begin{cases}a+A(u/\theta)^{1/p},&u<\theta,\\ b-D[(1-u)/(1-\theta)]^{1/p},&u\ge\theta.\end{cases}
-\end{align*}
-\end{proposition*}
-\begin{proof}
-First solve for $w$ from the branch probability, then recover the original coordinate:
-\begin{align*}
- u<\theta:\quad w&=(u/\theta)^{1/p},\qquad x=a+Aw,\\
- u\ge\theta:\quad w&=[(1-u)/(1-\theta)]^{1/p},\qquad x=b-Dw,\\
- Q(\theta)&=a+A=b-D=m.
-\end{align*}
-
-\textbf{Note.}\quad The generation algorithm on the UDR Property V page incorrectly gives the denominator in the \texttt{else} branch as $(b-a)^{1-p}$. By the formula above, the quantile on the right branch is:
-\[
- Q(u)=b-\left[\frac{(1-u)(b-a)}{(b-m)^{1-p}}\right]^{1/p},
-\]
-so the denominator should be $(b-m)^{1-p}$. For example, take $(a,b,m,p)=(0,3,1,2)$. At $u=1/3=\theta$, the original algorithm gives $3-\sqrt{6}$, whereas the corrected version gives $Q(1/3)=1=m$.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=3.35cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
   \node[udrcenter,box] (hub) at (0,0) {\distref{tsp}{\shortstack[c]{Two-sided power\\[-1pt]$\mathrm{TSP}(a,b,m,p)$}}};
@@ -1644,23 +1264,24 @@ so the denominator should be $(b-m)^{1-p}$. For example, take $(a,b,m,p)=(0,3,1,
   \draw[udrout,udrspecial] ([yshift=-0.1cm]hub.east) -- (out1.west); % TSPUniform
 \end{scope}
 \end{udrgraph}
+\tablenote{Note: This distribution has no direct incoming edges in the master chart.}
 
-\par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target distribution & Type and proof & Conditions and conclusion \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{triangular}{\shortstack[c]{Triangular\\[-1pt]$\mathrm{Tri}(a,m,b)$}} & \edgeref{TSPTriangular}{Special case} & With $a<m<b$ and shape $p=2$, the result is $\mathrm{Tri}(a,m,b)$. \\
-2 & \distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}} & \edgeref{TSPUniform}{Special case} & With $a<m<b$ and shape $p=1$, the result is $U(a,b)$. \\
+1 & \distref{triangular}{\shortstack[c]{Triangular\\[-1pt]$\mathrm{Tri}(a,m,b)$}} & \edgeref{TSPTriangular}{3.10-1} & Special case & With $a<m<b$ and shape $p=2$, the result is $\mathrm{Tri}(a,m,b)$. \\
+2 & \distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}} & \edgeref{TSPUniform}{3.10-2} & Special case & With $a<m<b$ and shape $p=1$, the result is $U(a,b)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing Edge 1: Shape Two]
+\begin{edgeprop*}[3.10-1 Two-Sided Power $\mathrm{TSP}(a,b,m,p)\to$ Triangular $\mathrm{Tri}(a,m,b)$]
 \refstepcounter{udredge}\label{edge:TSPTriangular}
 Setting $p=2$ gives the triangular distribution with parameters $(a,m,b)$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Substituting $p=2$ gives the left and right branches, respectively:
 \begin{align*}
@@ -1671,27 +1292,25 @@ Both branches tend to $2/L$ at $m$, giving the triangular density with the same 
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing Edge 2: Shape One]
+\begin{edgeprop*}[3.10-2 Two-Sided Power $\mathrm{TSP}(a,b,m,p)\to$ Uniform $U(a,b)$]
 \refstepcounter{udredge}\label{edge:TSPUniform}
 Setting $p=1$ gives $U(a,b)$, regardless of the join point $m$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
-On both sides, the rescaled coordinate satisfies $w>0$. On either branch:
+When $p=1$, the power exponents in both branches of the density vanish, so the two branches yield the same constant density:
 \begin{align*}
- f(x)&=w^0/L=1/L,\qquad a<x<b,\\
+ f(x)&=1/L,\qquad a<x<b,\\
  F(x)&=\int_a^x\frac{dy}{L}=\frac{x-a}{b-a}.
 \end{align*}
 The distribution function is independent of the join point, and $F(b)=1$.
 \end{proof}
 
-
 \clearpage
 \subsection{Noncentral Beta Distribution}
 \label{dist:noncentral_beta}
-The \newterm{ch05-noncentral-beta}{noncentral beta distribution}{Noncentral beta} can be constructed from the central beta distribution by randomizing the first shape parameter. For the singly noncentral form, the UDR distribution page lists the parameters in the order $(\beta,\gamma,\delta)=(a,b,\delta)$, with $a,b,\delta>0$ and central boundary $\delta=0$. Set $h=\delta/2$ and increase the first shape parameter by a Poisson count with mean $h$ to obtain the density:
+The \newterm{ch05-noncentral-beta}{noncentral beta distribution}{Noncentral beta} in its singly noncentral form is determined by two positive shape parameters $a,b>0$ and a noncentrality parameter $\delta>0$, written $X\sim\mathrm{NCB}(a,b,\delta)$ (corresponding to the UDR notation $(\beta,\gamma,\delta)$, reducing to the central beta distribution at the boundary $\delta=0$). Letting $w_j=e^{-\delta/2}(\delta/2)^j/j!$ ($j=0,1,\ldots$) denote the Poisson mixture weights, its probability density function is
 \begin{align*}
- w_j&=e^{-h}h^j/j!,\qquad j=0,1,\ldots,\\
- f(x)&=\sum_{j=0}^{\infty}w_j\frac{x^{a+j-1}(1-x)^{b-1}}{B(a+j,b)},\qquad 0<x<1.
+ f(x)&=\sum_{j=0}^{\infty}w_j\,\frac{x^{a+j-1}(1-x)^{b-1}}{B(a+j,b)},\qquad 0<x<1.
 \end{align*}
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=6.8cm,y=1.175cm,font=\footnotesize]
@@ -1705,56 +1324,20 @@ The \newterm{ch05-noncentral-beta}{noncentral beta distribution}{Noncentral beta
 \caption{Noncentral beta density, $a=b=1,\delta=2$.}
 \end{figure}
 
-The noncentrality parameter describes the sampling distribution of a ratio under departures from the central hypothesis. In a 1987 paper\cite{ch05lenth1987}, Lenth gave an algorithm for evaluating the distribution function needed to compute these beta tail probabilities and related it to computation for the noncentral $F$ distribution. In $A/(A+B)$, if $A$ is a chi-square variable with noncentrality parameter $\delta$ and $B$ is an independent central chi-square variable, then $A+B$ is also chi-square with noncentrality parameter $\delta$. If $B$ itself has a noncentral chi-square distribution, a second noncentrality parameter is needed for $B$. In the corresponding $F$ ratio $(A/(2a))/(B/(2b))$, $B$ is the chi-square variable in the denominator.
+The noncentral beta distribution characterizes ratio sampling distributions and test power under departures from a central null hypothesis. If $A$ follows a \distref{noncentral_chi_square}{noncentral chi-square distribution} with $2a$ degrees of freedom and noncentrality parameter $\delta$, and $B$ is an independent central \distref{chi_square}{chi-square} variable with $2b$ degrees of freedom, then the proportion $A/(A+B)$ follows $\mathrm{NCB}(a,b,\delta)$, which is in one-to-one monotone correspondence with the \distref{noncentral_f}{noncentral $F$ distribution}; Lenth gave an efficient algorithm for computing its tail probabilities in 1987~\cite{ch05lenth1987}.
 
-Let $J\sim\mathrm{Pois}(h)$. Conditional on $J=j$, take independent variables $A\sim\Gamma(a+j,2)$ and $B\sim\Gamma(b,2)$, where the second parameter is the scale. The gamma ratio transformation gives $A/(A+B)\mid J=j\sim\mathrm{Beta}(a+j,b)$. The marginal moment generating function of $A$ is:
-\begin{align*}
- E(e^{tA})&=\sum_{j\ge0}w_j(1-2t)^{-a-j}\\
- &=(1-2t)^{-a}\exp\{h[(1-2t)^{-1}-1]\}\\
- &=(1-2t)^{-a}\exp\{\delta t/(1-2t)\},\qquad t<1/2.
-\end{align*}
-Thus $A$ is chi-square with $2a$ degrees of freedom and noncentrality parameter $\delta$, and $B$ is an independent central chi-square variable with $2b$ degrees of freedom. The ratio itself is univariate. Let $f_j$ denote the density of $\mathrm{Beta}(a+j,b)$. Interchanging summation and integration for the nonnegative terms, and then taking conditional expectations for the integer-order moments, gives:
-\begin{align*}
- \int_0^1 f(x)\,dx&=\sum_{j\ge0}w_j\int_0^1 f_j(x)\,dx=\sum_{j\ge0}w_j=1,\\
- F(x)&=\sum_{j\ge0}w_j I_x(a+j,b),\\
- m_k&=\sum_{j\ge0}w_j\frac{(a+j)_k}{(a+b+j)_k},\\
- G(z)&=\mathcal E(m;z)=\sum_{j\ge0}w_j\,{}_1F_1(a+j;a+b+j;z).
-\end{align*}
-Taking $k=1,\ldots,4$ and substituting into $\mathcal C(m)$ gives the mean, variance, skewness, and ordinary kurtosis. For complex $z$, the absolute value of each conditional expectation is bounded by $e^{|z|}$, so the mixture representation of the transform also converges absolutely. If $-a<r<0$, the conditional absolute moments are bounded by the moment for $j=0$, because adding an independent gamma increment of shape $j$ with the same scale can only increase the numerator's share of the total. If $r\le-a$, the $j=0$ term alone diverges. \textbf{Note.}\quad The relationships page moves $\delta$ to the first position in the parameter list. The exponential factor in the mixture weights should be $e^{-\delta/2}$. The series also give convergent representations for the moments and transform not expanded on the original page.
+\begin{proptable}[compact]
+Support \& parameters & Support $0<x<1$; shape parameters $a>0$, $b>0$, noncentrality parameter $\delta>0$ ($\delta=0$ reduces to $\mathrm{Beta}(a,b)$; Poisson weights $w_j=e^{-\delta/2}(\delta/2)^j/j!$). \proprowsep
+CDF $F(x)$ & $F(x)=\displaystyle\sum_{j=0}^{\infty}w_j\,I_x(a+j,b)$, $0<x<1$ (no elementary closed form in general; elementary in special cases such as $a=b=1$, where $F(x)=xe^{\delta(x-1)/2}$). \proprowsep
+Survival $S(x)$ & $S(x)=1-F(x)=\displaystyle\sum_{j=0}^{\infty}w_j\bigl[1-I_x(a+j,b)\bigr]$, $0<x<1$. \proprowsep
+Hazard \& cum.\ hazard & $h(x)=\dfrac{f(x)}{S(x)}$, $H(x)=-\log S(x)$, $0<x<1$ (no elementary closed form in general; elementary in special cases such as $a=b=1$). \proprowsep
+Quantile \& location & Quantile $F^{-1}(u)$, median, and interior mode have no elementary closed form in general; density diverges as $x\downarrow 0$ when $a<1$ and as $x\uparrow 1$ when $b<1$, and is continuous on $(0,1)$ vanishing at both endpoints when $a>1,b>1$. \proprowsep
+MGF \& CF & Exist for all $t\in\mathbb{R}$: $M(t)=\displaystyle\sum_{j=0}^{\infty}w_j\,{}_1F_1(a+j;a+b+j;t)$, $\varphi(t)=M(it)$ (no elementary closed form in general; elementary in special cases such as $a=b=1$). \proprowsep
+Moments \& shape & $k$th raw moment $m_k=\displaystyle\sum_{j=0}^{\infty}w_j\,\dfrac{(a+j)_k}{(a+b+j)_k}$; mean $\mu=m_1$, variance $\sigma^2=m_2-m_1^2$, and skewness and kurtosis follow by centering $m_1,\ldots,m_4$ (no elementary closed form in general). \\
+\end{proptable}
 
-Matching the first three sample moments to the weighted sums of conditional moments gives the three method-of-moments equations:
-\begin{align*}
- s_k&=\sum_{j=0}^\infty e^{-h}\frac{h^j}{j!}\frac{(a+j)_k}{(a+b+j)_k},\qquad k=1,2,3.
-\end{align*}
-Seek roots only in $a,b>0,h\ge0$, then convert back to $\delta=2h$. Truncating at $j=J_0$ incurs an error of at most $P(J>J_0)$ in each positive integer-order moment, so the numerical error can be controlled. If the equations have no admissible root, there is no such moment estimate; a sample with all observations equal is one example. For the likelihood, let $\tau_{ij}=w_j f_j(x_i)/\sum_k w_k f_k(x_i)$ denote the component probability given the observation. Differentiating $\ell=\sum_i\log\sum_jw_j f_j(x_i)$ term by term gives the interior score equations:
-\begin{align*}
- Nh&=\sum_{i,j}j\tau_{ij},\\
- 0&=\sum_{i,j}\tau_{ij}\{\log x_i-\psi(a+j)+\psi(a+b+j)\},\\
- 0&=\sum_{i,j}\tau_{ij}\{\log(1-x_i)-\psi(b)+\psi(a+b+j)\}.
-\end{align*}
-Factorial decay justifies termwise differentiation on compact subsets of the interior of the parameter space. For a numerical solution, first compute all posterior weights under the current parameters. Then hold the weights fixed, update $h$ using the first equation, and update $a,b$ using the last two equations, with the weighted beta log-likelihood as the objective for these two parameters. Repeat with newly computed weights at each iteration, and compare the original likelihood at the candidates and at the parameter boundaries. A stationary point of the mixture likelihood may be only a local optimum. At the central boundary, first fit an ordinary beta distribution, then evaluate the right derivative with respect to $h$, $\sum_i[f_1(x_i)/f_0(x_i)-1]$. From $w_0=1-h+O(h^2)$ and $w_1=h+O(h^2)$, we obtain:
-\begin{align*}
- f_1(x)/f_0(x)&=(a+b)x/a,\\
- \partial_h^+\ell(a,b,0)&=\sum_i\{f_1(x_i)/f_0(x_i)-1\}\\
- &=N\{(a+b)s_1/a-1\}.
-\end{align*}
-A boundary maximum requires this value to be nonpositive. If $\delta>0$ is strictly required, a supremum attained only at zero has no corresponding estimate.
-
-The boundary $a\downarrow0$, which is excluded from the parameter space, must also be examined. Fix $b,h>0$ and $0<x<1$. Since $1/B(a,b)\sim a$, the density contribution from the zero-count component tends to zero. The limit of the remaining components can be taken term by term: the ratio of successive mixture terms is $hx(a+b+j)/[(j+1)(a+j)]$, which tends to zero uniformly over $0<a\le1$ as $j\to\infty$. This gives the limit at interior points:
-\begin{align*}
- f_{0+}(x;b,h)&=\sum_{j=1}^{\infty}w_j\frac{x^{j-1}(1-x)^{b-1}}{B(j,b)}.
-\end{align*}
-For example, take $b=h=1$. Using $1/B(a+j,1)=a+j$, we can sum directly:
-\begin{align*}
- f_a(x)&=e^{-1}x^{a-1}\sum_{j=0}^{\infty}(a+j)\frac{x^j}{j!}
- =e^{x-1}x^{a-1}(a+x)\longrightarrow e^{x-1},\\
- \prod_{i=1}^N f_a(x_i)&\longrightarrow\exp\!\left(\sum_{i=1}^N(x_i-1)\right)>0.
-\end{align*}
-Thus, even when the observations in the interval are distinct, the supremum of $\prod_i f_{0+}(x_i;b,h)$ over $b,h>0$ must be compared with the likelihood values at interior candidates, at the central boundary, and in the other parameter limits. If the global supremum can be approached only as $a\downarrow0$, there is no maximum likelihood estimate in the model with $a>0$. For a sample with all observations equal, the concentration limit in the central subfamily makes the likelihood unbounded; this limit can also be approached as $\delta\downarrow0$.
-
-When all three parameters are unknown, the full ordered sample is sufficient. A one-parameter subfamily suffices to show that the full mixture family is not contained in a fixed finite-dimensional exponential family. In the subfamily with $a=b=1$, the density is $e^{h(x-1)}(1+hx)$. After removing the linear part of the log-density, the remaining functions $\log(1+hx)$ span an infinite-dimensional space as $h>0$ varies. Indeed, their derivatives are rational functions with distinct simple poles $-1/h$, so any finite set of them is linearly independent.
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
   \node[udrcenter,box] (hub) at (0,0) {\distref{noncentral_beta}{\shortstack[c]{Noncentral beta\\[-1pt]$\mathrm{NCB}(a,b,\delta)$}}};
@@ -1762,43 +1345,44 @@ When all three parameters are unknown, the full ordered sample is sufficient. A 
   \draw[udrout,udrlimit] (hub.east) -- (out0.west); % NoncentralbetaBeta
 \end{scope}
 \end{udrgraph}
+\tablenote{Note: This distribution has no direct incoming edges in the master chart.}
 
-\par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
+\par\smallskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target distribution & Type and proof & Conditions and conclusion \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{beta}{\shortstack[c]{Beta\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{NoncentralbetaBeta}{Limiting} & For fixed $a,b>0$, as $\delta\downarrow0$, the distribution converges in total variation to $\mathrm{Beta}(a,b)$. \\
+1 & \distref{beta}{\shortstack[c]{Beta\\[-1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{NoncentralbetaBeta}{3.11-1} & Limiting & For fixed $a,b>0$, as $\delta\downarrow0$, the distribution converges in total variation to $\mathrm{Beta}(a,b)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing Edge 1: Vanishing Noncentrality Parameter]
+\begin{edgeprop*}[3.11-1 Noncentral Beta $\mathrm{NCB}(a,b,\delta)\to$ Beta $\mathrm{Beta}(a,b)$]
 \refstepcounter{udredge}\label{edge:NoncentralbetaBeta}
 For fixed $a,b>0$, the singly noncentral beta distribution converges in total variation to $\mathrm{Beta}(a,b)$ as $\delta\downarrow0$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
-Let $P_j$ denote the beta distribution with the first shape parameter increased by $j$. For any measurable set $C$, separate out the $J=0$ term:
+Let $Q_j=\mathrm{Beta}(a+j,b)$, $P_\delta=\mathrm{NCB}(a,b,\delta)$, and $P_0=Q_0$. For any measurable set $C$, separating out the $j=0$ term gives:
 \begin{align*}
- P_\delta(C)-P_0(C)&=\sum_{j\ge1}w_j[P_j(C)-P_0(C)],\\
+ P_\delta(C)-P_0(C)&=\sum_{j\ge1}w_j[Q_j(C)-Q_0(C)],\\
  \sup_C\left\lvert P_\delta(C)-P_0(C)\right\rvert &\le\sum_{j\ge1}w_j\\
  &=1-e^{-\delta/2}\longrightarrow0.
 \end{align*}
 When extended to $\delta=0$, the two distributions coincide exactly.
 \end{proof}
 
-
 \clearpage
 \subsection{Kolmogorov-Smirnov Distribution}
 \label{dist:kolmogorov_smirnov}
-The \newterm{ch05-kolmogorov-smirnov}{Kolmogorov-Smirnov distribution}{Kolmogorov-Smirnov} gives the sampling probabilities for the maximum distance between the empirical step function and a known continuous distribution function. Let $n\ge1$ be a prespecified integer, let the observations be independent and identically distributed, and assume that all parameters of the continuous null distribution are known. UDR uses the one-sample, two-sided, unscaled statistic $D_n$; another common convention uses $\sqrt n\,D_n$. Intersect the ordered simplex $0<u_1<\cdots<u_n<1$ with the pairs of bounds below, and denote the resulting region by $\mathcal P_d$. The density is given almost everywhere by the derivative of its volume:
+The \newterm{ch05-kolmogorov-smirnov}{Kolmogorov-Smirnov distribution}{Kolmogorov-Smirnov} gives the sampling distribution of the maximum absolute deviation $D_n=\sup_x|\widehat F_n(x)-F_0(x)|$ between the empirical distribution function $\widehat F_n$ of a sample of size $n\ge 1$ and a completely specified continuous null distribution $F_0$ (another common convention uses the scaled statistic $\sqrt{n}\,D_n$). Letting $\mathcal P_d$ denote the truncated region in the ordered simplex, its distribution function and probability density function are
 \begin{align*}
  L_i&=\max(0,i/n-d),\qquad H_i=\min(1,(i-1)/n+d),\\
  \mathcal P_d&=\{0<u_1<\cdots<u_n<1:\ L_i\le u_i\le H_i,\ 1\le i\le n\},\\
- F_n(d)&=n!\operatorname{Vol}(\mathcal P_d),\\
- f_n(d)&=n!\left.\frac{\mathrm d}{\mathrm dz}\operatorname{Vol}(\mathcal P_z)\right|_{z=d},\qquad \frac{1}{2n}<d<1.
+ F_n(d)&=n!\operatorname{Vol}(\mathcal P_d),\qquad \frac{1}{2n}<d<1,\\
+ f_n(d)&=n!\left.\frac{\mathrm d}{\mathrm dz}\operatorname{Vol}(\mathcal P_z)\right|_{z=d},\qquad \frac{1}{2n}<d<1\ \text{(on smooth subintervals)}.
 \end{align*}
+At the finitely many piecewise breakpoints (such as $d=\tfrac{1}{2}$ when $n=2$), the ordinary derivative of $F_n$ may fail to exist; the density is taken uniformly as the right-hand limit $f_n(d^+)$, and the hazard function follows the same convention.
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=6.8cm,y=0.5875cm,font=\footnotesize]
   \draw[->] (-0.05,0) -- (1.1,0) node[right] {$d$};
@@ -1816,51 +1400,28 @@ The \newterm{ch05-kolmogorov-smirnov}{Kolmogorov-Smirnov distribution}{Kolmogoro
 \caption{Density of the two-sided $D_2$. At $d=1/2$, the left- and right-hand limits of the density are four and two, respectively.}
 \end{figure}
 
-In 1933, Kolmogorov studied goodness of fit using the maximum deviation of the empirical distribution from a known continuous distribution. In 1948, Smirnov published goodness-of-fit tables\cite{ch05kolm1933,ch05smir1948}. Their names are now used for a group of related statistics. In 1952, Birnbaum specifically computed the finite-sample distribution of the two-sided statistic, which is the distribution represented by this node\cite{ch05birnbaum1952}.
+In 1933, Kolmogorov studied goodness of fit via the maximum deviation of the empirical distribution from a known continuous distribution, and in 1948 Smirnov published the corresponding critical-value tables~\cite{ch05kolm1933,ch05smir1948}; in 1952, Birnbaum specifically derived the exact volume-integral representation and numerical tables for the finite-sample two-sided statistic $D_n$~\cite{ch05birnbaum1952}. When all parameters of the continuous null distribution $F_0$ are known in advance, the distribution of $D_n$ is independent of $F_0$ (distribution-free); if parameters are estimated from the same sample, the null distribution must be derived separately.
 
-Let $X_1,\ldots,X_n$ be independent and identically distributed, with all parameters of the continuous null distribution $F_0$ specified in advance, and let $\widehat F_n$ be the empirical distribution function. If the parameters are estimated from the same sample, the transformed values all depend on the fitted distribution, and the null distribution of the statistic must be derived separately. Under the null hypothesis, $U_i=F_0(X_i)$ are independent standard uniform variables. Examining the left- and right-hand limits at each jump of the empirical step function gives:
-\begin{align*}
- D_n&=\sup_x|\widehat F_n(x)-F_0(x)|\\
- &=\max_{1\le i\le n}\{i/n-U_{(i)},\,U_{(i)}-(i-1)/n\}.
-\end{align*}
-The two deviations in each pair sum to $1/n$, so the larger is at least $1/(2n)$. The equally spaced midpoint configuration attains this lower bound, and $D_n$ tends to one as all observations approach zero. The ordered simplex is connected and $D_n$ is continuous on it, so any open interval between the two bounds has positive probability. The joint density of the order statistics is $n!$, since the $n!$ strict orderings in the unit cube are equally probable. The condition $D_n\le d$ is exactly the set of paired bounds defining $\mathcal P_d$. At $d=1$, the simplex has volume $1/n!$, which gives the normalization.
+\begin{proptable}[compact]
+Support \& parameters & Support $\dfrac{1}{2n}<d<1$; sample size $n\in\{1,2,\ldots\}$ (one-sample two-sided statistic $D_n$ under a completely known continuous null $F_0$). \proprowsep
+CDF $F_n(d)$ & No single elementary closed form for general $n$; for any fixed $n$, $F_n(d)$ is continuous on $(\tfrac{1}{2n},1)$ and piecewise polynomial of degree at most $n$ ($F_n(d)=n!\operatorname{Vol}(\mathcal P_d)$);\newline special cases: $F_1(d)=2d-1$ ($\tfrac{1}{2}<d<1$); $F_2(d)=8(d-\tfrac{1}{4})^2$ ($\tfrac{1}{4}<d\le\tfrac{1}{2}$) and $1-2(1-d)^2$ ($\tfrac{1}{2}<d<1$). \proprowsep
+Survival $S_n(d)$ & $S_n(d)=1-F_n(d)$ ($\tfrac{1}{2n}<d<1$; no single elementary closed form for general $n$; piecewise polynomial for fixed $n$, e.g., $S_1(d)=2(1-d)$). \proprowsep
+Hazard \& cum.\ hazard & $h_n(d)=\dfrac{f_n(d)}{S_n(d)}$, $H_n(d)=-\log S_n(d)$ (no single elementary closed form for general $n$; for $n=1$, $h_1(d)=\dfrac{1}{1-d}$ and $H_1(d)=-\log[2(1-d)]$). \proprowsep
+Quantile \& location & No single elementary closed form for $F_n^{-1}(u)$ in general; for $1\le n\le 4$, each piece has degree at most $4$ and can be inverted piecewise in radicals (e.g., $F_1^{-1}(u)=\tfrac{1+u}{2}$, and for $n=2$ the median is $\tfrac{1}{2}$);\newline the density can jump at breakpoints (e.g., for $n=2$ at $d=\tfrac{1}{2}$, left limit $4$ and right limit $2$); $n=1$ has no unique mode, and for general $n$ the median and mode have no single elementary closed form. \proprowsep
+MGF \& CF & Exist for all $t\in\mathbb{R}$ by bounded support; $M_n(t)=\mathbb{E}[e^{tD_n}]$ and $\varphi_n(t)=\mathbb{E}[e^{itD_n}]$ have no single elementary closed form for general $n$ (elementary for any fixed $n$ via piecewise polynomial integration). \proprowsep
+Moments \& shape & Mean, variance, skewness, and kurtosis have no single elementary closed form for general $n$, but can be evaluated exactly from the piecewise polynomial for any fixed $n$:\newline exact means for $n=1,\ldots,6$: $\mathbb{E}[D_1]=\tfrac{3}{4}$, $\mathbb{E}[D_2]=\tfrac{13}{24}$, $\mathbb{E}[D_3]=\tfrac{293}{648}$, $\mathbb{E}[D_4]=\tfrac{813}{2048}$, $\mathbb{E}[D_5]=\tfrac{134377}{375000}$, $\mathbb{E}[D_6]=\tfrac{1290643}{3919104}$; for $n=1$, $\operatorname{Var}(D_1)=\tfrac{1}{48}$, skewness $0$, kurtosis $\tfrac{9}{5}$. \\
+\end{proptable}
 
-To compute the density, sort $0,1$ and all $L_i,H_i$, remove duplicates, and denote the resulting points by $t_0<\cdots<t_m$. Write $\Delta_j=t_j-t_{j-1}$. Allocate $k_j$ observations to the $j$th subinterval, with $C(t_j)=\sum_{h\le j}k_h$ and $C(0)=0$. Let $\mathcal A$ be the set of integer tuples satisfying $\sum k_j=n$, $k_j\ge0$, and $C(L_i)\le i-1,\ C(H_i)\ge i$ for every $i$. The events of equality at an endpoint have probability zero. By multinomial counting:
-\begin{align*}
- F_n(d)&=\sum_{\boldsymbol k\in\mathcal A}
-              \frac{n!}{\prod_j k_j!}\prod_j\Delta_j^{k_j},\\
- f_n(d)&=\sum_{\boldsymbol k\in\mathcal A}
-              \frac{n!}{\prod_j k_j!}\prod_j\Delta_j^{k_j}
-                   \sum_{j:k_j>0} k_j\,\frac{\Delta'_j}{\Delta_j}.
-\end{align*}
-As long as the order of the breakpoints does not change, the interval lengths are affine functions of $d$, and the admissible count tuples do not change either. The first expression is therefore a polynomial of degree at most $n$ on each piece, and the second follows by termwise differentiation. The distribution function is continuous at the joins because the event $\{D_n=d\}$ is contained in a finite union of probability-zero events, each requiring a uniform order statistic to equal a specified value. Thus the density integrates to one, and piecewise integration gives exact moments and transforms for any given $n$. Integrating by parts with $d^k$ and $e^{zd}$, respectively, gives:
-\begin{align*}
- m_k&=\int_0^1 d^k\,dF_n(d)=k\int_0^1 d^{k-1}[1-F_n(d)]\,dd,\qquad k\ge1,\\
- G(z)&=\int_0^1 e^{zd}\,dF_n(d)=e^z-z\int_0^1e^{zd}F_n(d)\,dd.
-\end{align*}
-Substituting $m_1,\ldots,m_4$ into $\mathcal C(m)$ gives the four summary measures for a given $n$. Since the left endpoint of the support is $1/(2n)>0$, all negative-order moments are also finite. For example, when $n=1$, the mean is $3/4$, the variance is $1/48$, the skewness is zero, and the ordinary kurtosis is $9/5$.
+\par\vspace{0.3\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.25\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:KolmogorovsmirnovV}%
+\badgetag{V}\enspace\textbf{Random variate generation:} Under a completely known continuous null distribution with $1\le n\le 4$, $F_n(d)$ is a monotone polynomial of degree at most $4$ on each piece, so $F_n^{-1}(u)$ can be solved piecewise in radicals (proof in \hyperref[badgeproof:KolmogorovsmirnovV]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.4\baselineskip}
 
-When $n$ is fixed by the experimental design, the null distribution is fixed, a constant statistic is sufficient, and there is no question of method-of-moments or maximum likelihood estimation. If the distributions for different sample sizes are treated as a family, the left endpoint of the support varies with the discrete index, so they do not form a regular exponential family with common support. The purpose of the distribution in testing is to compute tail probabilities.
-
-The scope of Property \badgeref{KolmogorovsmirnovV}{\badgetag{V}} is determined by the degree of the polynomial on each piece.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[Property V: Piecewise Inversion for Finite Samples]
-\refstepcounter{udrbadge}\label{badge:KolmogorovsmirnovV}
-When the null distribution is known and $1\le n\le4$, the quantiles of the two-sided $D_n$ can be expressed piecewise in radicals.
-\end{proposition*}
-\begin{proof}
-Use the cumulative probabilities at the piece endpoints $d_j$ to locate $u\in(0,1)$. On the piece containing the desired quantile, the volume formula above gives a set of real coefficients $c_k$:
-\begin{align*}
- F_n(d_j)\le u&\le F_n(d_{j+1}),\\
- F_n(d)-u&=\sum_{k=0}^{n}c_kd^k-u=0,\qquad d_j\le d\le d_{j+1},\\
- Q_n(u)&=d.
-\end{align*}
-Every open interval within the support has positive probability, so there is only one admissible root on this piece, with the values at the endpoints determined by continuity. When $n\le4$, the equation has degree at most four, so this root can be found in radicals.
-\textbf{Note.}\quad The lack of a general formula in radicals for quintic equations does not prove that every piece for every $n>4$ cannot be inverted in radicals. For any $n$, sorting $n$ uniform variates also gives an exact way to generate $D_n$. This method and the existence of a formula in radicals for an individual quantile are separate claims.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=2.55cm,minimum height=.92cm,font=\footnotesize,inner sep=2pt}]
   \node[udrcenter,box] (hub) at (0,0) {\distref{kolmogorov_smirnov}{\shortstack[c]{Two-sided K--S\\[-1pt]$D_n$}}};
@@ -1873,29 +1434,29 @@ Every open interval within the support has positive probability, so there is onl
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source distribution & Type and proof & Conditions and conclusion \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}} & \edgeref{UniformKolmogorovsmirnov}{Special case} & Fixing $(a,b)=(1/2,1)$ gives the distribution of the two-sided $D_1$ for a known continuous null distribution. \\
+1 & \distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}} & \edgeref{UniformKolmogorovsmirnov}{3.2-1} & Special case & Fixing $(a,b)=(1/2,1)$ gives the distribution of the two-sided $D_1$ for a known continuous null distribution. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \par\medskip\Needspace{7\baselineskip}\noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target distribution & Type and proof & Conditions and conclusion \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}} & \edgeref{KolmogorovsmirnovUniform}{Special case} & For a known continuous null distribution and $n=1$, $D_1=\max(U,1-U)\sim U(1/2,1)$. \\
+1 & \distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(a,b)$}} & \edgeref{KolmogorovsmirnovUniform}{3.12-1} & Special case & For a known continuous null distribution and $n=1$, $D_1=\max(U,1-U)\sim U(1/2,1)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
 \Needspace{3\baselineskip}
-\begin{proposition*}[Outgoing Edge 1: Uniform Distribution of the Single-Observation Deviation]
+\begin{edgeprop*}[3.12-1 Kolmogorov--Smirnov $D_n\to$ Uniform $U(a,b)$]
 \refstepcounter{udredge}\label{edge:KolmogorovsmirnovUniform}
 For fixed $n=1$, $D_1$ is uniform with endpoints $1/2$ and $1$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 The volume formula here involves only one integration variable. For $1/2\le d\le1$:
 \begin{align*}
@@ -1906,70 +1467,16 @@ The volume formula here involves only one integration variable. For $1/2\le d\le
 The reverse edge in the graph corresponds to fixing these two endpoints in the uniform family.
 \end{proof}
 
-
 \clearpage
-
 \subsection{Synthesis Across Families---Endpoints, Shape, and Sampling Mechanisms}
 
-When specifying a distribution on a finite interval, first ask what determines its endpoints and what determines its shape in the interior. The uniform distribution requires only the endpoints; the power distribution uses a shape parameter to change the probability near the endpoints; and the triangular and two-sided power distributions also require a point at which their two pieces meet. Standardization to $Z=(X-a)/(b-a)$ leaves both skewness and ordinary kurtosis unchanged. If the endpoints are unknown, however, the feasible region for the likelihood must be updated with the observations. This explains why distributions with similar plots can pose entirely different estimation problems.
+The twelve distributions on finite intervals fall along three main lines by degrees of freedom and geometric shape: the endpoint-bounded \distref{standard_uniform}{standard uniform} and \distref{uniform}{uniform} distributions; the \distref{standard_triangular}{standard triangular}, \distref{triangular}{triangular}, and \distref{tsp}{two-sided power} families together with the \distref{standard_power}{standard power}, \distref{power}{power}, and \distref{minimax}{minimax} families, which shape unimodal or U-shaped densities through join points and power exponents; and the sampling family centered on the beta integral, extending to the \distref{arcsin}{arcsin}, \distref{noncentral_beta}{noncentral beta}, and goodness-of-fit \distref{kolmogorov_smirnov}{two-sided K--S} distributions. After standardizing to $Z=(X-a)/(b-a)$, neither translation nor positive scaling alters skewness or kurtosis, so the standard nodes serve as canonical prototypes for their families.
 
-How many independent observations are needed to construct a random variable? Applying a quantile transformation to a single standard uniform draw yields a random variable with the specified distribution. Taking the $k$th order statistic of an independent standard uniform sample instead yields a beta distribution with integer shape parameters. For independent variables, multiply the distribution functions to obtain the distribution function of the maximum and multiply the survival functions to obtain the survival function of the minimum. Thus, when taking the \badgeref{PowerX}{maximum} of power variables with a common upper endpoint, the shape parameters add. When taking the \badgeref{MinimaxM}{minimum} of minimax variables with a common first shape parameter, the second shape parameters add.
+From the perspective of generation and sampling mechanisms, a single standard uniform draw yields any univariate law directly through quantile inversion $X=Q(U)$, while the $k$th order statistic of an independent standard uniform sample produces an integer-shape \distref{beta}{beta distribution} $U_{(k)}\sim\mathrm{Beta}(k,n+1-k)$, satisfying $X_{(k)}=Q(U_{(k)})$ and $\Pr(X_{(k)}\le x)=I_{F(x)}(k,n+1-k)$. Setting $k=n$ multiplies distribution functions, giving \badgeref{PowerX}{closure under maxima} for the \distref{power}{power distribution}; setting $k=1$ multiplies survival functions, giving \badgeref{MinimaxM}{closure under minima} for the \distref{minimax}{minimax distribution} (for $p,q\in\mathbb{Z}_{>0}$, taking the maximum of $p$ independent standard uniform draws per group and then the minimum across $q$ independent groups yields $\mathrm{Minimax}(p,q)$).
 
-These two constructions can be combined in a single formula. Given any distribution function $F$, let $Q(u)=\inf\{x:F(x)\ge u\}$, $0<u<1$. Right continuity ensures that $Q(u)\le x$ if and only if $u\le F(x)$. Thus a single uniform draw gives $P(Q(U)\le x)=F(x)$, even if $F$ has jumps. If we instead use the $k$th order statistic of an independent standard uniform sample, the fact that $Q$ is nondecreasing means that sorting before transforming gives the same result as transforming before sorting. Writing $X_i=Q(U_i)$, we have:
-\begin{align*}
- X_{(k)}&=Q(U_{(k)}),\\
- P(X_{(k)}\le x)&=P(U_{(k)}\le F(x))\\
- &=I_{F(x)}(k,n+1-k).
-\end{align*}
-For $k=n$, the right-hand side is $F(x)^n$, the starting point for closure under maxima. For $k=1$, the right-hand side is $1-[1-F(x)]^n$, so it is the survival probabilities that are multiplied.
+For asymptotic and special-case links, the expected spacing between consecutive uniform order statistics is $\mathbb{E}[U_{(k+1)}-U_{(k)}]=1/(n+1)$, and the rightmost spacing $n(1-U_{(n)})$ attains the \edgeref{StandarduniformExponentialT}{unit exponential limit} as $n\to\infty$, bridging bounded-support laws to positive-half-line lifetime families. The special-case chains within the chapter are likewise tightly structured: the \distref{tsp}{two-sided power distribution} reduces to the uniform law at $p=1$ and the triangular law at $p=2$; the \distref{noncentral_beta}{noncentral beta distribution} converges in total variation to the central beta distribution as $\delta\downarrow 0$, which in turn links to the standard uniform ($a=b=1$) and arcsin ($a=b=1/2$) laws; and for sample size $n=1$, the two-sided K--S statistic $D_1=\max(U,1-U)$ coincides exactly with $U(1/2,1)$.
 
-Returning to the unit interval, the difference between the expectations of two adjacent order statistics can be read directly from their respective beta shape parameters. For $1\le k<n$:
-\begin{align*}
- E(U_{(k)})&=\frac{k}{n+1},\\
- E(U_{(k+1)}-U_{(k)})&=\frac{k+1}{n+1}-\frac{k}{n+1}=\frac1{n+1}.
-\end{align*}
-The final spacing $1-U_{(n)}$ has the same mean and, when multiplied by $n$, has a \edgeref{StandarduniformExponentialT}{unit exponential limit}. The following calculations show how endpoints, join points, and sample size enter the same map of relationships.
-
-\begin{enumerate}
-\item For the power-distribution sample $(1,1,1,1,3)$, the method of moments fits the mean location and relative dispersion, whereas the endpoint likelihood requires the support to cover the sample maximum. Substitution in the respective formulas gives:
-\begin{align*}
- s_1&=7/5,\qquad v_N=16/25,\qquad c=16/49,\\
- p_*&=\sqrt{65}/4-1,\qquad A_*=\tfrac75(1+1/p_*)\approx2.78,\\
- \widehat A&=3,\qquad \widehat p=5/(4\log3).
-\end{align*}
-The method-of-moments estimate of the upper endpoint is smaller than the largest observed value.
-\item Let $p,q$ be positive integers. Take the maximum of $p$ independent uniform draws in each group, then take the minimum $Y$ of the maxima from $q$ independent groups. The product rule gives:
-\begin{align*}
- P(Y>x)&=(1-x^p)^q,\qquad 0<x<1,\\
- E(Y)&=\int_0^1(1-x^p)^q\,dx=qB(1+1/p,q).
-\end{align*}
-Using $[1-(1-U)^{1/q}]^{1/p}$ in place of the grouped observations preserves this distribution and allows arbitrary positive real shape parameters.
-\item With both endpoints fixed, the two-sided power distribution reduces to the triangular distribution at $p=2$. Let $k$ be the number of observations at or to the left of the join point. Between adjacent observations, the log-likelihood as a function of $m$ satisfies:
-\begin{align*}
- \ell(m)&=\mathrm{const}-k\log(m-a)-(N-k)\log(b-m),\\
- \ell''(m)&=k/(m-a)^2+(N-k)/(b-m)^2>0.
-\end{align*}
-Thus only the observed values and the endpoint limits need to be compared: the log-likelihood increases to the left of the smallest observation and decreases to the right of the largest observation. If $p=1$, the likelihood is identically $(b-a)^{-N}$, and every join point gives the same distribution.
-\item Fix $a,b$ for the singly noncentral beta distribution, write $s=a+b$ and $\mu_j=(a+j)/(s+j)$, and let $h=\delta/2$. The first two terms of the Poisson mixture give:
-\begin{align*}
- E_\delta X&=e^{-h}(\mu_0+h\mu_1)+R(h),\\
- 0\le R(h)&\le 1-e^{-h}(1+h)\le h^2/2,\\
- \left.\frac{d}{d\delta}E_\delta X\right|_{0+}
- &=\tfrac12(\mu_1-\mu_0)=\frac{b}{2s(s+1)}.
-\end{align*}
-The upper bound on the remainder uses $0\le\mu_j\le1$ and $\int_0^h t e^{-t}\,dt\le h^2/2$.
-\item For two independent standard uniform draws, when $1/4\le d\le1/2$, the condition $D_2\le d$ requires the two ordered observations to lie in $[1/2-d,d]$ and $[1-d,1/2+d]$, respectively. The admissible region is then a rectangle with each side of length $2d-1/2$. For $1/2\le d\le1$, it suffices to remove two corner triangles with legs of length $1-d$ from the triangle of ordered observations. Multiplying by the joint density of two and then inverting yields:
-\begin{align*}
- F_2(d)&=\begin{cases}8(d-1/4)^2,&1/4\le d\le1/2,\\
-                       1-2(1-d)^2,&1/2<d\le1,\end{cases}\\
- Q_2(u)&=\begin{cases}1/4+\sqrt{u/8},&0<u<1/2,\\
-                       1-\sqrt{(1-u)/2},&1/2\le u<1,\end{cases}\\
- E(D_2)&=\tfrac14+\int_{1/4}^{1/2}[1-8(d-1/4)^2]\,dd
-                    +\int_{1/2}^{1}2(1-d)^2\,dd=\tfrac{13}{24}.
-\end{align*}
-\end{enumerate}
-
-\par\medskip\Needspace{\dimexpr8.6cm+4\baselineskip\relax}\refstepcounter{figure}\label{fig:ch05-paths}
+\par\medskip\Needspace{10\baselineskip}\refstepcounter{figure}\label{fig:ch05-paths}
 \noindent\textbf{Figure~\thefigure\quad Construction Paths Through Twelve Distributions}\par\nobreak
 The diagram below shows selected relationships within the chapter from Figure~\ref{fig:ch05-map}. For example, following the solid line and taking the $k$th smallest value in an independent standard uniform sample yields a beta variable. Following the dotted line in the reverse direction and setting both beta shape parameters to one returns the standard uniform distribution. The dashed line represents the limit as the noncentrality parameter tends to zero.
 \begin{udrgraph}

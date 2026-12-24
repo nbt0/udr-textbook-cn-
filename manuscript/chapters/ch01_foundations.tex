@@ -4,7 +4,7 @@
 只取一次观测，$-\log X_1$ 就服从单位指数分布.
 若改取样本最大值 $X_{(n)}=\max_i X_i$，则 $n(1-X_{(n)})$ 在 $n\to\infty$ 时才依分布收敛到同一指数律.
 读图时先看箭头旁的运算，再核对它所需的条件，分清精确关系与极限关系.
-本书据此考察 Leemis 与 McQueston 关系图中的 76 个节点（19 个离散，57 个连续）和 124 条有向关系\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}.
+纳入 Leemis 与 McQueston 公开勘误并删去 1 条错误参数边后，本书的 Leemis--McQueston 关系图共有 76 个节点和 123 条有向关系\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}. 其中 75 个节点表示一元分布（19 个离散，56 个连续），另一个节点（第 6.8 节目录标作“伽马–正态分布*”）表示伽马–正态二元联合先验，作为扩展内容保留.
 
 \begin{figure}[htbp]
   \centering
@@ -22,7 +22,7 @@
       % 以图幅左下角为原点，框外的说明与图内的引线端点共用归一化坐标.
       \begin{scope}[x={(map.south east)},y={(map.north west)}]
         \node[note,anchor=south] (nodeNote) at (.25,1)
-          {\mapheading{1}{分布节点框}\\圆角框表示连续族，直角框表示离散族.\\括号内沿用原图的参数记法.};
+          {\mapheading{1}{分布节点框}\\圆角框表示连续族，直角框表示离散族.\\括号内按本书约定列出参数.};
         \node[note,anchor=north] (badgeNote) at (.75,0)
           {\mapheading{2}{性质徽章}\\$F$ 表无记忆，$M$ 表极小封闭，\\$S$ 表正缩放封闭，$V$ 表随机变量生成.};
         \node[note,anchor=north] (exactNote) at (.25,0)
@@ -67,13 +67,13 @@
 \renewcommand{\arraystretch}{1.15}
 \noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xc@{}}
 \toprule
-篇章 & 主线问题 & 收录分布数 \\
+篇章 & 主线问题 & 节点数 \\
 \midrule
-第一篇（第 2--6 章） & 二项与伽马分布的正态近似从何而来？ & 38 种 \\
-第二篇（第 7--9 章） & 取极值或方差无穷时，能否用 CLT？ & 19 种 \\
-第三篇（第 10--13 章） & 如何由抽样、混合或首达条件求分布？ & 19 种 \\
+第一篇（第 2--6 章） & 二项与伽马分布的正态近似从何而来？ & 38 个 \\
+第二篇（第 7--9 章） & 取极值或方差无穷时，能否用 CLT？ & 19 个 \\
+第三篇（第 10--13 章） & 如何由抽样、混合或首达条件求分布？ & 19 个 \\
 \midrule
-全书合计 & 覆盖 124 条有向关系与 77 项性质徽章 & 76 种 \\
+全书合计 & 123 条有向关系与 76 项经核实的性质徽章 & 76 个 \\
 \bottomrule
 \end{tabularx}\par
 \endgroup
@@ -83,8 +83,8 @@
 固定成功概率 $0<p<1$ 和指数尺度，随样本量增大，两种和经标准化后都有标准正态极限（推论~\ref{cor:ch01-clt}）.
 改取样本极值，或对没有有限方差的柯西变量求和，就超出了该推论的适用范围.
 
-初读可先由本章掌握图谱导览、变量变换、特征函数、参数估计、贝叶斯混合与次序统计量等通法，再按第 2--13 章依次贯通全部 76 种分布；作为工具手册使用时，亦可直接由目录、全书总图或附录 A--C 按需检索.
-参数估计、贝叶斯混合、样本极值分别见第~\ref{sec:ch01-estimation}、\ref{sec:ch01-bayes}、\ref{sec:ch01-order-extreme} 节，徽章与边号的查法见第~\ref{sec:ch01-udr-guide} 节.
+初读可先由本章掌握图谱导览、变量变换、特征函数、参数估计、贝叶斯混合与次序统计量等通法，再按第 2--13 章依次学习全部 76 个节点；作为工具手册使用时，亦可直接由目录、全书总图或附录 A--C 按需检索. 第六版对各分布节作了精简重构，去掉冗长的单分布自推导，将正文重心聚焦于分布间 123 条有向关系的完整证明.
+参数估计、贝叶斯混合、样本极值分别见第~\ref{sec:ch01-estimation}、\ref{sec:ch01-bayes}、\ref{sec:ch01-order-extreme} 节，单节编排、徽章与边号的查法见第~\ref{sec:ch01-udr-guide} 节.
 
 \paragraph{按色区找章节}
 图~\ref{fig:udr-master-zoned} 底部的 12 个色块按章序排列，同色各章可按分布名区分.
@@ -106,8 +106,8 @@
 \begin{figure}[p]
   \centering
   \renewcommand{\thefigure}{\thesection.\arabic{figure}}
-  \includegraphics[width=\linewidth,height=.90\textheight,keepaspectratio]{graphics/vectors/fig_01_02_master_zoned.pdf}
-  \caption{全书一元分布关系总图（纯矢量）. 据 Leemis--McQueston 原图重绘，按第 2--13 章的 12 个分区着色，含 76 个分布节点和 124 条有向关系.}
+  \includegraphics[width=\linewidth,height=.86\textheight,keepaspectratio]{graphics/vectors/fig_01_02_master_zoned.pdf}
+  \caption{全书分布关系总图（矢量重绘）. 本图据 Leemis--McQueston 原图重绘，已纳入公开勘误表（\texttt{about.html}）的全部修订，并统一参数记法与线型. 12 个色区对应第 2--13 章，共 76 个节点、123 条有向关系.}
   \label{fig:udr-master-zoned}
 \end{figure}
 \clearpage
@@ -216,7 +216,7 @@ $\mathbb P(X+Y=k)=\sum_{j\in\mathbb Z}p(j)q(k-j)$.
 
 \begin{example}[两个伽马变量的总量与份额]
 取独立正随机变量 $X,Y$，形状分别为 $a,b>0$，共同速率为 $r>0$.
-例如 $f_X(x)=r^a x^{a-1}e^{-rx}/\Gamma(a)$，速率是 UDR 卡上尺度参数的倒数.
+例如 $f_X(x)=r^a x^{a-1}e^{-rx}/\Gamma(a)$，速率是尺度参数的倒数.
 令 $S=X+Y$，$U=X/S$. 逆变换 $(u,s)\mapsto(us,(1-u)s)$ 的行列式为 $s$.
 在 $0<u<1,\ s>0$ 上，联合密度分离为
 \begin{align*}
@@ -272,7 +272,7 @@ $e^{(\Re z)X}\sum_{j\ge0}|wX|^j/j!$ 在 $X\ge0$ 与 $X<0$ 上分别由 $e^{(\Re 
 逐阶乘以阶乘即得四个累积量. 偏度是三阶标准化中心矩，峰度是四阶标准化中心矩，除以相应标准差的幂即得所列等式.
 \end{proof}
 
-UDR 分布讲义的 kurtosis 采用 $\beta_2$，例如正态分布讲义第 2 页列 $3$. 本书沿用这一列义，比较软件给出的超额峰度时须加 $3$.
+本书峰度沿用 Leemis--McQueston 体系的四阶标准化中心矩定义 $\beta_2$（例如正态分布的峰度为 $3$），与输出超额峰度 $\gamma_2=\beta_2-3$ 的统计软件对比时须加 $3$.
 确实，正态变量的 $K_X(t)=\mu t+\sigma^2t^2/2$ 给出 $\gamma_2=0$. 对只有有限四阶矩的分布，中心矩定义仍可直接使用.
 
 \begin{theorem}[特征函数与反演]\label{thm:ch01-cf}
@@ -787,7 +787,7 @@ Fisher 与 Tippett 从样本分组研究最大值与最小值的可能极限，G
 \end{definition}
 
 \paragraph{十个字母的含义}
-下表按原图记录徽章出现的次数，每行末列可直接跳往该分布及其性质条目.
+下表按类别统计重绘图中经核实的 76 项性质徽章，末列链接到代表性分布和相应的性质条目.
 表中 $X_i$ 相互独立，$X$ 与各 $X_i$ 均取自所论的族，$n$ 为正整数，$Q$ 为分位数函数.
 凡要求同分布、共同参数或指定时间格点之处，按下列定义及各分布节的参数条件理解.
 
@@ -804,7 +804,7 @@ Fisher 与 Tippett 从样本分组研究最大值与最小值的可能极限，G
 \badgetag{M} & 8 & 极小封闭 & 同分布时 $\mathcal L(\min_{i\le n} X_i)\in\mathcal F$. & \distref{weibull}{威布尔} \badgeref{WeibullM}{极小} \\
 \badgetag{P} & 2 & 乘积封闭 & 在规定的参数范围内 $\mathcal L(\prod_i X_i)\in\mathcal F$. & \distref{bernoulli}{伯努利} \badgeref{BernoulliP}{乘积} \\
 \badgetag{R} & 2 & 左截断封闭 & 若阈值 $s$ 在支撑内且 $\mathbb P(X>s)>0$，则 $\mathcal L(X\mid X>s)\in\mathcal F$. & \distref{uniform}{均匀} \badgeref{UniformR}{左截断} \\
-\badgetag{S} & 15 & 正缩放封闭 & 对每个 $c>0$，$\mathcal L(cX)\in\mathcal F$. & \distref{gamma}{伽马} \badgeref{GammaS}{缩放} \\
+\badgetag{S} & 14 & 正缩放封闭 & 对每个 $c>0$，$\mathcal L(cX)\in\mathcal F$. & \distref{gamma}{伽马} \badgeref{GammaS}{缩放} \\
 \badgetag{V} & 31 & 随机变量生成 & 连续情形有闭式 $Q$，离散情形有下述常数步数算法. & \distref{arcsin}{反正弦} \badgeref{ArcsinV}{分位数} \\
 \badgetag{X} & 3 & 极大封闭 & 同分布时 $\mathcal L(\max_{i\le n} X_i)\in\mathcal F$. & \distref{power}{幂分布} \badgeref{PowerX}{极大} \\
 \bottomrule
@@ -827,13 +827,12 @@ $U\mid U>s\sim\mathrm{Unif}(s,b)$，而 $U-s\mid U>s$ 的右端点为 $b-s$，�
 例如在 $\{a,\ldots,b\}$ 上均匀取样可取 $a+\lfloor(b-a+1)U\rfloor$.
 对科尔莫戈罗夫–斯米尔诺夫分布，原图的\badgeref{KolmogorovsmirnovV}{闭式分位数条目}附有 $n\le4$ 的限制.
 
-\paragraph{原图勘误如何影响计数}
-十类共 $77$ 项是图上的标记数. 原站将以下三个 \badgetag{S} 徽章列为错标，即
-\badgeref{StandardcauchyS}{标准柯西}、\badgeref{StandardwaldS}{标准沃尔德}、\badgeref{VonmisesS}{冯·米塞斯}.
-取 $c>0$ 且 $c\ne1$. 乘以 $c$ 后，标准柯西的尺度和标准沃尔德的均值都由 $1$ 变为 $c$. 例如取 $c=2$，即得这两个缩放徽章各自的反例.
-冯·米塞斯变量取固定的整圆作为角度域，其实数坐标的一般正缩放会改变该域. 这三个缩放徽章均保留原图入口，按错项登记.
+\paragraph{原图勘误如何影响计数与标注约定}
+UDR 原图共标出 77 项性质徽章. 据公开勘误（\texttt{about.html}），本书已从正文、锚点与全部图表中彻底删去以下三个误标（Incorrect）的 \badgetag{S} 徽章：标准柯西、标准沃尔德与冯·米塞斯.
+取 $c>0$ 且 $c\ne1$，乘以 $c$ 后，标准柯西的尺度和标准沃尔德的均值都由 $1$ 变为 $c$，而一般的正缩放会改变冯·米塞斯变量的角度代表区间.
+同时，勘误表列为 Potential（潜在遗漏性质）的\badgeref{UniformS}{均匀分布}与\badgeref{InversegaussianS}{逆高斯分布}的正缩放封闭性已收入正文并清晰标注为 Potential（声明推导由 AI 生成、仅供参考，完整证明见附录~\ref{app:appC_badges_errata}）. 删去三项误标并补入这两项 \badgetag{S} 徽章后，全书有效性质徽章共 $77-3+2=76$ 项.
 
-另有四项被原站列为未给出证明，须分别判断\cite{leemis-mcqueston-udr}.
+另有四项性质在勘误表中列为 Unproven（未证性质），正文与附录均清晰标注 Unproven 并注明“以下推导由 AI 生成、仅供参考”\cite{leemis-mcqueston-udr}：
 \begin{enumerate}
 \item \badgeref{CauchyC}{柯西的 \badgetag{C}} 可由特征函数补证. 对 $t\ge0$，沿上半圆对 $e^{\mathrm i tz}/(1+z^2)$ 作留数积分，
 半径 $R>1$ 的圆弧积分绝对值至多 $\pi R/(R^2-1)\to0$，极点 $\mathrm i$ 给出实轴积分 $\pi e^{-t}$.
@@ -842,19 +841,20 @@ $U\mid U>s\sim\mathrm{Unif}(s,b)$，而 $U-s\mid U>s$ 的右端点为 $b-s$，�
 \item \badgeref{CauchyI}{柯西的 \badgetag{I}} 可用定理~\ref{thm:ch01-piecewise} 补证.
 若 $f(x)=s/[\pi((x-m)^2+s^2)]$，则 $f(1/y)/y^2=s/[\pi((1-my)^2+s^2y^2)]$.
 配方得新位置 $m/(m^2+s^2)$、新尺度 $s/(m^2+s^2)$.
-\item \badgeref{InversegaussianL}{逆高斯的 \badgetag{L}} 所附原命题允许任意非零实系数.
-即使只取两个系数 $-1,-1$，正值变量的线性组合也几乎必然为负，故这一表述有反例. 正系数下的封闭性还需核对形状与尺度之间的条件.
+\item \badgeref{InversegaussianL}{逆高斯的 \badgetag{L}} 有条件成立. 若允许任意非零实系数，则 $-X_1$ 几乎必然为负.
+若 $X_i\sim\mathrm{IG}(\mu_i,\lambda_i)$ 相互独立且 $a_i>0$，则 $\sum_i a_iX_i$ 仍服从逆高斯分布，当且仅当 $a_i\mu_i^2/\lambda_i$ 对所有 $i$ 相同.
 \item \badgeref{LognormalP}{对数正态的 \badgetag{P}} 可直接由取对数补证. 独立对数正态变量的对数为独立正态变量，
 乘积的对数为其和，仍为正态变量，均值与方差分别相加.
 \end{enumerate}
-本节汇总十类徽章，并说明如何依据证明、参数限制或反例核对原站标记. 各项勘误与补证见附录~\ref{app:appC_badges_errata}.
+
+有向关系同样按公开勘误逐条校订：原图 124 条关系中，从标准均匀分布指向逻辑斯蒂–指数分布的一条因参数标注有误已从正文、表格、图谱与附录中彻底删去，全书保留 $123$ 条有效有向关系；贝塔–二项分布指向负超几何分布的一条按 Jean Peyhardi 的订正参数重新推导；其余 8 条列为 Unproven 的有向关系在正文入/出边表与证明标题中均清晰标注 Unproven，并附“以下推导由 AI 生成，仅供参考”说明. 此外，第 6.8 节的伽马–正态分布实为二元联合分布（bivariate distribution），目录标以星号“伽马–正态分布*”作为扩展内容保留. 各项勘误与全部 76 项性质徽章的完整证明汇总见附录~\ref{app:appC_badges_errata}.
 
 \paragraph{四种箭头与章节地图}
 特例（Special Case）把参数固定在指定值，得到精确的目标律，如\edgeref{BinomialBernoulli}{二项取一次试验}.
 变换（Transformation）对一个变量或一组按条件联合抽取的变量作运算，如\edgeref{GammaBeta}{两个伽马变量取份额}.
 极限（Limiting）须指定参数序列和归一化，如\edgeref{BinomialNormal}{二项标准化后的正态极限}.
 贝叶斯复合（Bayesian）给条件模型配上先验，须辨明边的终点是联合律还是边缘律，如\edgeref{BinomialBetabinomial}{贝塔先验混合二项律}.
-第三版总图与各章的局部关系图用以下四种线型区分操作，箭头一律由源指向目标.
+第六版总图与各章的局部关系图用以下四种线型区分操作，箭头一律由源指向目标.
 
 \begin{udrgraph}
  \draw[udrout,udrspecial] (0,0) -- (1.2,0) node[right]{特例};
@@ -903,10 +903,13 @@ $U\mid U>s\sim\mathrm{Unif}(s,b)$，而 $U-s\mid U>s$ 的右端点为 $b-s$，�
 要接上这一步，可将\edgeref{BetaStandarduniform}{贝塔分布的两个形状参数都取为 $1$}.
 图中通往指数节点的另两条边是\edgeref{WeibullExponential}{威布尔的指数特例}与\edgeref{ParetoExponential}{帕累托的对数变换}.
 
-恢复原图的所有节点后，忽略方向可在全部 $76$ 个节点间通行，称为弱连通. 保留方向时只能沿箭头前进. 例如总图的\distref{benford}{本福德分布}节点只有入边.
+恢复原图的所有节点后，忽略方向可在全部 $76$ 个节点间两两通行（共 $5{,}776$ 对有序节点对），称为弱连通. 保留方向时只能沿 123 条有向边前进，共形成 $1{,}196$ 对有向可达节点对（含自身零步路径）. 例如总图的\distref{benford}{本福德分布}节点只有入边.
+
+\paragraph{第六版各分布节的统一编排}
+为将正文重心集中于分布之间的联系，第六版中每个分布节均独立起页，按统一的精简顺序组织：先给出定义、概率密度或质量函数与标准矢量图像，再以简短背景故事交代历史渊源与建模场景，随后用免推导的「基本性质速查」表集中列出支撑与参数、分布函数、生存函数、风险函数与累积风险、分位数与中位数/众数、矩母函数与特征函数以及均值、方差、偏度与峰度；若该分布带有性质徽章，正文仅以 1--2 行写明结论与参数条件，全书 76 项性质徽章的完整证明统一收归附录~\ref{app:appC_badges_errata}. 其后另起专页合排局部关系枢纽图与标准化五列直接入边表、直接出边表，并逐条给出该分布全部出边的完整数学推导，完整覆盖全书 123 条有向关系.
 
 \paragraph{从一个问题查到一条证明}
 例如，想查正态样本怎样给出卡方变量，可先打开第~\ref{ch:ch08_normal_sampling} 章的\distref{chi_square}{卡方分布}节，核对支撑与自由度.
-在该节的局部关系图中，找到从\distref{normal}{正态分布}指向卡方分布的箭头，再点击直接入边表中这一行的 \edgeref{NormalChisquare}{\texttt{NormalChisquare}}.
+在该节的局部关系图中，找到从\distref{normal}{正态分布}指向卡方分布的箭头，再点击直接入边表中这一行的证明编号 \edgeref{NormalChisquare}{6.2-1}.
 链接直达正态分布节的证明. 对独立同服从 $N(\mu,\sigma^2)$ 的 $n$ 个观测，按已知的 $\mu$ 和 $\sigma>0$ 逐个标准化，所得变量的平方和服从自由度为 $n$ 的卡方分布.
-从卡方节点沿入边回查，可以找到这项推导的来历. 若要沿反方向推出概率律，还须有相应的逆定理. 附录~\ref{app:appA_summary_table}--\ref{app:appC_badges_errata} 依次提供分布公式与矩的速查表、最短路径索引，以及性质徽章汇总、勘误与补证. 单步证明可由正文的边号直接查阅.
+从卡方节点沿入边回查，可以找到这项推导的来历. 若要沿反方向推出概率律，还须有相应的逆定理. 附录~\ref{app:appA_summary_table}--\ref{app:appC_badges_errata} 依次提供分布公式与矩的速查表、最短路径索引，以及全书 76 项性质徽章的完整证明与勘误汇总. 单步证明可由正文的边号直接查阅.

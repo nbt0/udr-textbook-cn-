@@ -4,7 +4,7 @@ Why are there two arrows from the standard uniform distribution to the exponenti
 With a single observation, $-\log X_1$ already follows the unit exponential distribution.
 If we instead take the sample maximum $X_{(n)}=\max_i X_i$, then $n(1-X_{(n)})$ converges in distribution to the same exponential law only as $n\to\infty$.
 When reading the chart, inspect the operation beside an arrow first, verify the conditions it requires, and distinguish exact relationships from limiting ones.
-Following this framework, the present book examines the 76 nodes (19 discrete and 57 continuous) and 124 directed relationships in the Leemis--McQueston chart~\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}.
+Incorporating the published errata of Leemis and McQueston and removing one erroneously parameterized edge, the Leemis--McQueston chart in this book has 76 nodes and 123 directed relationships~\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}. Of these nodes, 75 represent univariate distributions (19 discrete and 56 continuous), and one node (marked with an asterisk, \texttt{Gamma--Normal*}, in Section~6.8 and in the table of contents) represents the bivariate gamma--normal joint prior, retained as extended content.
 
 \begin{figure}[htbp]
   \centering
@@ -22,7 +22,7 @@ Following this framework, the present book examines the 76 nodes (19 discrete an
       % With origin at the lower-left corner, outer callouts and leader endpoints share normalized coordinates.
       \begin{scope}[x={(map.south east)},y={(map.north west)}]
         \node[note,anchor=south] (nodeNote) at (.25,1)
-          {\mapheading{1}{Distribution node boxes}\\Rounded boxes mark continuous families; rectangular boxes mark discrete families. Parentheses retain the chart's parameter notation.};
+          {\mapheading{1}{Distribution node boxes}\\Rounded boxes mark continuous families and square corners mark discrete ones. Parameters follow this book's notation.};
         \node[note,anchor=north] (badgeNote) at (.75,0)
           {\mapheading{2}{Property badges}\\$F$: memoryless; $M$: closed under minima; $S$: closed under positive scaling; $V$: random variate generation.};
         \node[note,anchor=north] (exactNote) at (.25,0)
@@ -67,13 +67,13 @@ Section~\ref{sec:ch01-order-extreme} explains how, for each fixed $y\ge0$, the t
 \renewcommand{\arraystretch}{1.15}
 \noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xc@{}}
 \toprule
-Part & Guiding question & Distributions \\
+Part & Guiding question & Nodes \\
 \midrule
 Part~I (Chapters~2--6) & Where do the normal approximations to binomial and gamma distributions come from? & 38 \\
 Part~II (Chapters~7--9) & Can the CLT apply to extremes or when the variance is infinite? & 19 \\
 Part~III (Chapters~10--13) & How do sampling, mixing, or first-passage conditions determine a distribution? & 19 \\
 \midrule
-Book total & Covering 124 directed relationships and 77 property badges & 76 \\
+Book total & 123 directed relationships and 76 verified property badges & 76 \\
 \bottomrule
 \end{tabularx}\par
 \endgroup
@@ -83,8 +83,8 @@ Sums of Bernoulli samples and sums of exponential samples follow binomial and ga
 With a fixed success probability $0<p<1$ or a fixed exponential scale, both sums converge after standardization to the standard normal distribution as the sample size increases (Corollary~\ref{cor:ch01-clt}).
 Taking sample extremes instead, or summing Cauchy variables that lack a finite variance, steps outside the scope of that corollary.
 
-On a first reading, use this chapter to gain an overview of the chart and review general methods---transformations of variables, characteristic functions, parameter estimation, Bayesian mixtures, and order statistics---before working sequentially through all 76 distributions in Chapters~2--13. When consulting the book as a reference handbook, jump directly from the table of contents, the master chart, or Appendices~A--C as needed.
-Parameter estimation, Bayesian mixtures, and sample extremes are covered in Sections~\ref{sec:ch01-estimation}, \ref{sec:ch01-bayes}, and~\ref{sec:ch01-order-extreme}, respectively; Section~\ref{sec:ch01-udr-guide} explains how to look up property badges and edge identifiers.
+On a first reading, use this chapter to gain an overview of the chart and review general methods---transformations of variables, characteristic functions, parameter estimation, Bayesian mixtures, and order statistics---before working sequentially through all 76 nodes in Chapters~2--13. When consulting the book as a reference handbook, jump directly from the table of contents, the master chart, or Appendices~A--C as needed. The sixth edition streamlines each distribution section, removing lengthy single-distribution derivations so that the main text focuses on complete proofs of all 123 directed relationships between distributions.
+Parameter estimation, Bayesian mixtures, and sample extremes are covered in Sections~\ref{sec:ch01-estimation}, \ref{sec:ch01-bayes}, and~\ref{sec:ch01-order-extreme}, respectively; Section~\ref{sec:ch01-udr-guide} explains the section layout and how to look up property badges and edge identifiers.
 
 \paragraph{Locating chapters by color zone.}
 The 12 color swatches at the bottom of Figure~\ref{fig:udr-master-zoned} are listed in chapter order; chapters sharing a hue are distinguished by distribution name.
@@ -106,8 +106,8 @@ Each arrowhead points to the target distribution. Use the incoming-edge table to
 \begin{figure}[p]
   \centering
   \renewcommand{\thefigure}{\thesection.\arabic{figure}}
-  \includegraphics[width=\linewidth,height=.90\textheight,keepaspectratio]{graphics/vectors/fig_01_02_master_zoned.pdf}
-  \caption{Master univariate distribution relationship chart (pure vector). Redrawn from the Leemis--McQueston chart and shaded into 12 zones corresponding to Chapters~2--13, displaying 76 distribution nodes and 124 directed relationships.}
+  \includegraphics[width=\linewidth,height=.86\textheight,keepaspectratio]{graphics/vectors/fig_01_02_master_zoned.pdf}
+  \caption{Master chart redrawn from Leemis--McQueston with corrections from \texttt{about.html} and consistent parameter and line conventions. Its 12 zones cover Chapters~2--13, with 76 nodes and 123 directed relationships.}
   \label{fig:udr-master-zoned}
 \end{figure}
 \clearpage
@@ -216,7 +216,7 @@ Partitioning the second event according to $X=j$, each term equals $\mathbb P(X=
 
 \begin{example}[Total and share of two gamma variables]
 Take independent positive random variables $X$ and $Y$ with shapes $a,b>0$ and a common rate $r>0$;
-for example, $f_X(x)=r^a x^{a-1}e^{-rx}/\Gamma(a)$, where the rate is the reciprocal of the scale parameter on the UDR card.
+for example, $f_X(x)=r^a x^{a-1}e^{-rx}/\Gamma(a)$, where the rate is the reciprocal of the scale parameter.
 Set $S=X+Y$ and $U=X/S$. The inverse transformation $(u,s)\mapsto(us,(1-u)s)$ has Jacobian determinant $s$.
 On $0<u<1$, $s>0$, the joint density factorizes as
 \begin{align*}
@@ -272,7 +272,7 @@ Substituting this into $\log(1+u)=u-u^2/2+O(u^3)$ gives the fourth-order coeffic
 Multiplying each term's coefficient by the corresponding factorial yields the four cumulants. Skewness is the third standardized central moment and kurtosis is the fourth standardized central moment; dividing by the matching powers of $\sigma$ yields the stated identities.
 \end{proof}
 
-In the UDR distribution notes, kurtosis refers to $\beta_2$; for example, page~2 of the normal distribution note lists $3$. This book follows the same convention, so one must add $3$ when comparing against the excess kurtosis reported by software.
+Following the Leemis--McQueston convention, kurtosis in this book denotes the fourth standardized central moment $\beta_2$ (for example, the normal distribution has kurtosis $3$); when comparing against statistical software that reports excess kurtosis $\gamma_2=\beta_2-3$, one must add $3$.
 Indeed, a normal variable has $K_X(t)=\mu t+\sigma^2t^2/2$, giving $\gamma_2=0$. For distributions possessing only a finite fourth moment, the central-moment definitions remain directly applicable.
 
 \begin{theorem}[Characteristic functions and inversion]\label{thm:ch01-cf}
@@ -619,7 +619,7 @@ Eliminating $\lambda$ via the gamma integral gives the \distref{gamma_poisson}{g
 \end{align*}
 The law of total variance yields $\operatorname{Var}X=\mathbb E\Lambda+\operatorname{Var}\Lambda=a/r+a/r^2$; the excess over the mean is precisely the variance of the intensity.
 \item For the \distref{normal}{normal distribution}, take $\Lambda\sim\mathrm{Ga}(a,r)$ and $M\mid\Lambda=\lambda\sim N(m,1/(c\lambda))$ with $c>0$.
-The \distref{gamma_normal}{normal-gamma distribution} (labeled gamma-normal on the UDR chart) reached by the \edgeref{NormalGammanormal}{normal hierarchical edge} is the bivariate joint law of $(M,\Lambda)$.
+The \distref{gamma_normal}{normal-gamma distribution} (labeled \texttt{Gamma-normal*} on the redrawn UDR chart and in the table of contents as extended bivariate content) reached by the \edgeref{NormalGammanormal}{normal hierarchical edge} is the bivariate joint law of $(M,\Lambda)$.
 In terms of precision, its joint density and the marginal density of $M$ are
 \begin{align*}
  p(u,\lambda)
@@ -787,7 +787,7 @@ A badge placed beside a node states a property of that family. For a closure pro
 \end{definition}
 
 \paragraph{Meaning of the ten letters.}
-The table below records badge counts as marked on the original chart; the rightmost column links directly to a representative distribution and its property entry.
+The table groups the 76 verified badges on the redrawn chart by type. The last column links to a representative distribution and its property entry.
 Throughout the table, the $X_i$ are mutually independent, $X$ and each $X_i$ belong to the family $\mathcal F$, $n$ is a positive integer, and $Q$ is the quantile function.
 Whenever identical distribution, shared parameters, or a specific time lattice is required, consult the definitions below and the parameter conditions in the corresponding distribution section.
 
@@ -806,7 +806,7 @@ Badge & Count & Property & Mathematical statement & Distribution \& entry \\
 \badgetag{M} & 8 & Minimum closure & $\mathcal L(\min_{i\le n} X_i)\in\mathcal F$ when identically distributed. & \distref{weibull}{Weibull} \badgeref{WeibullM}{minimum} \\
 \badgetag{P} & 2 & Product closure & $\mathcal L(\prod_i X_i)\in\mathcal F$ within stated parameter ranges. & \distref{bernoulli}{Bernoulli} \badgeref{BernoulliP}{product} \\
 \badgetag{R} & 2 & Left-truncation closure & If $s$ lies in the support and $\mathbb P(X>s)>0$, then $\mathcal L(X\mid X>s)\in\mathcal F$. & \distref{uniform}{Uniform} \badgeref{UniformR}{left truncation} \\
-\badgetag{S} & 15 & Positive-scaling closure & $\mathcal L(cX)\in\mathcal F$ for every $c>0$. & \distref{gamma}{Gamma} \badgeref{GammaS}{scaling} \\
+\badgetag{S} & 14 & Positive-scaling closure & $\mathcal L(cX)\in\mathcal F$ for every $c>0$. & \distref{gamma}{Gamma} \badgeref{GammaS}{scaling} \\
 \badgetag{V} & 31 & Variate generation & Closed-form $Q$ if continuous; $O(1)$-step algorithm below if discrete. & \distref{arcsin}{Arcsin} \badgeref{ArcsinV}{quantile} \\
 \badgetag{X} & 3 & Maximum closure & $\mathcal L(\max_{i\le n} X_i)\in\mathcal F$ when identically distributed. & \distref{power}{Power} \badgeref{PowerX}{maximum} \\
 \bottomrule
@@ -829,13 +829,11 @@ For discrete laws, starting from a basic uniform random number, a sample must be
 For example, sampling uniformly from $\{a,\ldots,b\}$ uses $a+\lfloor(b-a+1)U\rfloor$.
 For the Kolmogorov--Smirnov distribution, the chart's \badgeref{KolmogorovsmirnovV}{closed-form quantile entry} carries the restriction $n\le4$.
 
-\paragraph{How chart errata affect the counts.}
-The total of $77$ entries across the ten classes reflects the badges printed on the chart. The original website lists three \badgetag{S} badges as erroneous, namely
-\badgeref{StandardcauchyS}{standard Cauchy}, \badgeref{StandardwaldS}{standard Wald}, and \badgeref{VonmisesS}{von Mises}.
-Take any $c>0$ with $c\ne1$. Multiplying by $c$ changes the scale of the standard Cauchy and the mean of the standard Wald from $1$ to $c$; setting $c=2$, for example, yields a counterexample to each of those two scaling badges.
-A von Mises variable takes values on a fixed full circle as its angular domain, and a general positive rescaling of its real coordinate alters that domain. All three scaling badges keep their original chart entries and are logged as erroneous.
+\paragraph{How chart errata affect the counts and conventions.}
+The original UDR chart displayed 77 property badges. Following the published errata (\texttt{about.html}), this book completely removes the three erroneous (\emph{Incorrect}) \badgetag{S} badges for standard Cauchy, standard Wald, and von Mises from the main text, property anchors, and all charts: for $c>0$ with $c\ne1$, multiplication by $c$ changes the standard Cauchy scale and the standard Wald mean from $1$ to $c$, and scaling a von Mises angle by $c$ changes its interval of representatives.
+At the same time, the two \emph{Potential} missing \badgetag{S} badges for the \badgeref{UniformS}{uniform} and \badgeref{InversegaussianS}{inverse Gaussian} families are included in the main text and explicitly labeled \emph{Potential} (with a note that the derivations are AI-generated for reference only; complete proofs appear in Appendix~\ref{app:appC_badges_errata}). Removing the three erroneous badges and adding these two \badgetag{S} badges gives $77-3+2=76$ valid property badges.
 
-Four further entries are listed on the original website without proofs and must be evaluated individually~\cite{leemis-mcqueston-udr}.
+Four further properties are listed in the errata as \emph{Unproven}, and both the main text and the appendix explicitly label them \emph{Unproven} with the note that the derivations are AI-generated for reference only~\cite{leemis-mcqueston-udr}:
 \begin{enumerate}
 \item \badgeref{CauchyC}{Cauchy \badgetag{C}} can be supplied via characteristic functions. For $t\ge0$, integrating $e^{\mathrm i tz}/(1+z^2)$ around a semicircle in the upper half-plane,
 the integral over the arc of radius $R>1$ has modulus at most $\pi R/(R^2-1)\to0$, and the residue at the pole $\mathrm i$ yields the real-axis integral $\pi e^{-t}$.
@@ -844,19 +842,19 @@ Summing independent variables adds their locations and adds their scales.
 \item \badgeref{CauchyI}{Cauchy \badgetag{I}} follows from Theorem~\ref{thm:ch01-piecewise}.
 If $f(x)=s/[\pi((x-m)^2+s^2)]$, then $f(1/y)/y^2=s/[\pi((1-my)^2+s^2y^2)]$.
 Completing the square yields the new location $m/(m^2+s^2)$ and new scale $s/(m^2+s^2)$.
-\item \badgeref{InversegaussianL}{Inverse Gaussian \badgetag{L}} as originally stated permits arbitrary nonzero real coefficients.
-Even choosing two coefficients $-1$ and $-1$ produces a linear combination of positive variables that is almost surely negative, giving a counterexample. Closure under positive coefficients further requires checking a constraint between the shape and scale parameters.
+\item \badgeref{InversegaussianL}{Inverse Gaussian \badgetag{L}} holds conditionally. If arbitrary nonzero real coefficients are allowed, then $-X_1$ is almost surely negative.
+For independent $X_i\sim\mathrm{IG}(\mu_i,\lambda_i)$ and positive weights $a_i$, the sum $\sum_i a_iX_i$ is inverse Gaussian if and only if $a_i\mu_i^2/\lambda_i$ is constant across $i$.
 \item \badgeref{LognormalP}{Lognormal \badgetag{P}} is proved immediately by taking logarithms. The logarithms of independent lognormal variables are independent normal variables;
 the logarithm of their product is their sum, which remains normal with means and variances adding separately.
 \end{enumerate}
-This section summarizes the ten badge classes and shows how to verify the original site's annotations against proofs, parameter restrictions, or counterexamples. Complete errata and supplementary proofs appear in Appendix~\ref{app:appC_badges_errata}.
+Directed relationships are likewise verified item by item against the published errata: out of the 124 relationships on the original chart, the erroneously parameterized edge from the standard uniform distribution to the logistic--exponential distribution is completely removed from the main text, tables, charts, and appendices, leaving $123$ active directed relationships; the edge from the beta-binomial distribution to the negative hypergeometric distribution is re-derived under Jean Peyhardi's corrected parameterization; and the 8 directed relationships listed as \emph{Unproven} are explicitly labeled \emph{Unproven} in both the incoming/outgoing edge tables and the proof headings, with the note that the derivations are AI-generated for reference only. In addition, the gamma--normal distribution in Section~6.8 is a bivariate joint distribution and is retained as extended content marked with an asterisk (\texttt{Gamma--Normal*}) in the table of contents. Complete errata and full proofs of all 76 property badges are collected in Appendix~\ref{app:appC_badges_errata}.
 
 \paragraph{Four arrow types and the chapter map.}
 A \emph{Special Case} fixes a parameter at a specified value to obtain an exact target law, such as \edgeref{BinomialBernoulli}{taking a single binomial trial}.
 A \emph{Transformation} applies an operation to one variable or to a collection drawn jointly under stated conditions, such as \edgeref{GammaBeta}{taking the share of two gamma variables}.
 A \emph{Limiting} relation requires specifying both a parameter sequence and a normalization, such as \edgeref{BinomialNormal}{the normal limit of a standardized binomial}.
 A \emph{Bayesian} compounding assigns a prior to a conditional model, and one must check whether the arrow ends at a joint law or a marginal law, such as \edgeref{BinomialBetabinomial}{mixing a binomial law with a beta prior}.
-Both the fourth-edition master chart and the local relationship diagrams in each chapter distinguish these operations by the four line styles below, with every arrow pointing from source to target.
+Both the sixth-edition master chart and the local relationship diagrams in each chapter distinguish these operations by the four line styles below, with every arrow pointing from source to target.
 
 \begin{udrgraph}
  \draw[udrout,udrspecial] (0,0) -- (1.1,0) node[right]{Special Case};
@@ -905,10 +903,13 @@ Two consecutive arrows on the chapter map may still omit an intermediate step in
 To bridge the two, \edgeref{BetaStandarduniform}{set both shape parameters of the beta distribution to $1$}.
 The other two arrows entering the exponential node in the diagram are the \edgeref{WeibullExponential}{exponential special case of the Weibull} and the \edgeref{ParetoExponential}{logarithmic transformation of the Pareto}.
 
-Restoring all nodes of the original chart, one can travel between any of the $76$ nodes when ignoring direction; that is, the graph is weakly connected. When respecting direction, one may follow arrows only forward; for example, the \distref{benford}{Benford distribution} node in the master chart has only incoming edges.
+Restoring all nodes of the chart, all $76\times76=5{,}776$ ordered pairs are reachable when ignoring direction (the graph is weakly connected). When respecting direction along the $123$ active directed relationships, $1{,}196$ ordered pairs are reachable; for example, the \distref{benford}{Benford distribution} node in the master chart has only incoming edges.
+
+\paragraph{Unified layout of distribution sections in the sixth edition.}
+To keep the main text focused on relationships between distributions, each distribution section in the sixth edition starts on a fresh page and follows a uniform streamlined order: first the definition, probability density or mass function, and a standard vector plot; next a brief historical background and modeling context; then a derivation-free ``Summary of Properties'' table collecting support and parameters, distribution function, survival function, hazard and cumulative hazard functions, quantiles, median and mode, moment generating and characteristic functions, and mean, variance, skewness, and kurtosis. If the distribution carries property badges, the main text states only a 1--2 line conclusion with parameter conditions, while complete proofs of all 76 property badges are consolidated in Appendix~\ref{app:appC_badges_errata}. A new page then presents the local relationship hub diagram together with standardized five-column direct incoming- and outgoing-edge tables, followed by complete mathematical derivations of every outgoing edge, covering all 123 directed relationships in the book.
 
 \paragraph{From a question to a proof.}
 Suppose, for example, we wish to see how a normal sample yields a chi-square variable. Open the \distref{chi_square}{chi-square distribution} section in Chapter~\ref{ch:ch08_normal_sampling} and check its support and degrees of freedom.
-In that section's local relationship diagram, locate the arrow pointing from the \distref{normal}{normal distribution} to the chi-square distribution, then click \edgeref{NormalChisquare}{\texttt{NormalChisquare}} in the corresponding row of the direct incoming-edge table.
+In that section's local relationship diagram, locate the arrow pointing from the \distref{normal}{normal distribution} to the chi-square distribution, then click \edgeref{NormalChisquare}{6.2-1} in the corresponding row of the direct incoming-edge table.
 The link jumps straight to the proof in the normal distribution section: given $n$ independent observations from $N(\mu,\sigma^2)$, standardizing each by the known $\mu$ and $\sigma>0$ and summing their squares gives a chi-square distribution with $n$ degrees of freedom.
-Tracing incoming edges back from the chi-square node reveals the origin of this derivation; inferring a law in the reverse direction requires a suitable converse theorem. Appendices~\ref{app:appA_summary_table}--\ref{app:appC_badges_errata} provide, in turn, a quick-reference summary of formulas and moments, a shortest-path index, and a summary of property badges with errata and supplementary proofs, while individual proofs are accessible directly via edge identifiers in the main text.
+Tracing incoming edges back from the chi-square node reveals the origin of this derivation; inferring a law in the reverse direction requires a suitable converse theorem. Appendices~\ref{app:appA_summary_table}--\ref{app:appC_badges_errata} provide, in turn, a quick-reference summary of formulas and moments, a shortest-path index, and the complete proofs of all 76 property badges together with the errata summary, while single-step proofs are accessible directly via edge identifiers in the main text.

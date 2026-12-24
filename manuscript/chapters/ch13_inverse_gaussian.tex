@@ -16,11 +16,11 @@
         inner sep=1.8pt, font=\scriptsize\bfseries, text=blue!76!black}]
       \hypersetup{hidelinks}
       \node[core,box] (ig) at (2,5.5)
-        {\distref{inverse_gaussian}{\atlasbox{\shortstack[c]{\textbf{逆高斯分布}\\[-1pt]$\mathrm{IG}(\mu,\lambda)$~{\scriptsize[L]}}}}};
+        {\distref{inverse_gaussian}{\atlasbox{\shortstack[c]{\textbf{逆高斯分布}\\[-1pt]$\mathrm{IG}(\mu,\lambda)$~{\scriptsize[L,S]}}}}};
       \node[ext,box] (chi) at (11.2,5.5)
         {\distref{chi_square}{\atlasbox{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_1$}}}};
       \node[core,box] (wald) at (2,1.6)
-        {\distref{standard_wald}{\atlasbox{\shortstack[c]{\textbf{标准沃尔德分布}\\[-1pt]$\mathrm{SW}(\lambda)$~{\scriptsize[S]}}}}};
+        {\distref{standard_wald}{\atlasbox{\shortstack[c]{\textbf{标准沃尔德分布}\\[-1pt]$\mathrm{SW}(\lambda)$}}}};
       \node[ext,box] (normal) at (11.2,1.6)
         {\distref{standard_normal}{\atlasbox{\shortstack[c]{标准正态分布\\[-1pt]$N(0,1)$}}}};
 
@@ -51,14 +51,14 @@
       \end{scope}
     \end{tikzpicture}
   \end{adjustbox}
-  \caption{第~13~章逆高斯分布的三条出边依次给出卡方枢轴量、标准化后的正态极限和单位均值的标准沃尔德分布.}
+  \caption{第~13~章逆高斯分布的三条出边依次给出卡方枢轴量、标准化后的正态极限和单位均值的标准沃尔德分布. 逆高斯分布的 L 表示有条件的线性组合封闭性.}
   \label{fig:ch13-map}
 \end{figure}
 
 \clearpage
 \subsection{逆高斯分布}\label{dist:inverse_gaussian}
 
-每隔一秒记录一次粒子的位置，与守在一道刻线上记录粒子首次到达的时刻，是两种不同的观测. 对具有正漂移的布朗运动，前一种观测在给定时刻服从正态分布，后一种观测服从\newterm{ch13ig}{逆高斯分布}{inverse Gaussian distribution}. 记时间为 $X$，均值为 $\mu>0$，形状参数为 $\lambda>0$. UDR 的记号 $\mathrm{inverseGaussian}(\lambda,\mu)$ 在本章写成 $\mathrm{IG}(\mu,\lambda)$，若以离散度 $\varphi$ 为参数，则 $\varphi=1/\lambda$. 密度为
+每隔一秒记录一次粒子的位置，与守在一道刻线上记录粒子首次到达的时刻，是两种不同的观测. 对具有正漂移的布朗运动，前一种观测在给定时刻服从正态分布，后一种观测——即漂移布朗运动到达给定距离的\newterm{ch13hitting}{首达时}{first-passage time}——服从\newterm{ch13ig}{逆高斯分布}{inverse Gaussian distribution}. 记首达时间为 $X$，均值为 $\mu>0$，形状参数为 $\lambda>0$，本章记作 $X\sim\mathrm{IG}(\mu,\lambda)$（对应 UDR 中的 $\mathrm{inverseGaussian}(\lambda,\mu)$）. 概率密度函数为
 \begin{align*}
  f_{\mu,\lambda}(x)
  &=\begin{cases}
@@ -82,171 +82,32 @@
 \label{fig:ch13-ig-pdf}
 \end{figure}
 
-1915 年，Schrödinger 研究粒子在布朗扰动下升降一段给定距离所需的时间，Smoluchowski 也从反复测得的下落时间研究定向运动和分子运动的影响\cite{ch13schrodinger1915,ch13smoluchowski1915}. 1945 年，Tweedie 把固定时间测位移与固定距离测到达时间联系起来，指出两种对数变换之间的反函数关系，这给出了名称中「逆」的含义\cite{ch13tweedie1945}. 他在 1957 年以逆高斯分布为题研究了参数估计量的抽样性质\cite{ch13tweedie1957}.
+1915 年，Schrödinger 研究粒子在布朗扰动下升降一段给定距离所需的时间，Smoluchowski 也从反复测得的下落时间研究定向运动和分子运动的影响\cite{ch13schrodinger1915,ch13smoluchowski1915}. 1945 年，Tweedie 把固定时间测位移与固定距离测首达时间联系起来，指出单位时间内位移与到达单位距离所需时间的对数拉普拉斯变换在零点附近互为反函数，这给出了名称中「逆」的含义\cite{ch13tweedie1945}. 他在 1957 年以逆高斯分布为题系统研究了参数估计与抽样性质\cite{ch13tweedie1957}.
 
-在 UDR 总图的左半部，逆高斯节点位于标准沃尔德节点的右上方. 图~\ref{fig:ch13-map} 中，向下的点线表示取 $\mu=1$ 得到\distref{standard_wald}{标准沃尔德分布}. 实线和虚线分别通向第~\ref{ch:ch08_normal_sampling}~章的\distref{chi_square}{卡方分布}和\distref{standard_normal}{标准正态分布}. 总图的关系分类见原文\cite{leemis-mcqueston-2008}，各节点及有向边见在线图谱\cite{leemis-mcqueston-udr}.
+对具有正漂移速度 $v>0$ 与扩散强度 $\sigma>0$ 的布朗运动 $D_s=vs+\sigma B_s$，首次到达距离 $d>0$ 的时刻 $T_d=\inf\{s\ge0:D_s=d\}$ 恰服从 $\mathrm{IG}(d/v,d^2/\sigma^2)$. 该分布广泛用于刻画器件寿命、退化首达时间以及花粉粒在水中的扩散运动. 在关系网络中（图~\ref{fig:ch13-map}），取 $\mu=1$ 得到\distref{standard_wald}{标准沃尔德分布}，另两条出边分别通向第~\ref{ch:ch08_normal_sampling}~章的\distref{chi_square}{卡方分布}与\distref{standard_normal}{标准正态分布}\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}.
 
-\subsubsection*{在给定时间内到达的概率}
-记 $\phi,\Phi$ 为标准正态密度与分布函数. 要积分到时刻 $x>0$，先观察密度的指数恰好是一个平方的负二分之一. 把平方中的减号改成加号，得到另一个正态自变量. 两个自变量的平方只差一个常数，
-\begin{align*}
- a_\mu(x)&=\sqrt{\lambda/x}\,(x/\mu-1),\\
- b_\mu(x)&=\sqrt{\lambda/x}\,(x/\mu+1),\\
- b_\mu(x)^2-a_\mu(x)^2&=4\lambda/\mu,\\
- e^{2\lambda/\mu}\phi(b_\mu(x))&=\phi(a_\mu(x)).
-\end{align*}
-于是把两个正态分布函数相加时，可以用第二项抵消第一项导数中多出的部分. 记 $G(x)=\Phi(a_\mu(x))+e^{2\lambda/\mu}\Phi(-b_\mu(x))$，逐项求导得
-\begin{align*}
- G'(x)&=\phi(a_\mu(x))a_\mu'(x)-e^{2\lambda/\mu}\phi(b_\mu(x))b_\mu'(x)\\
- &=\phi(a_\mu(x))\,\frac{d}{dx}\bigl(-2\sqrt{\lambda/x}\bigr)\\
- &=\sqrt{\lambda}\,x^{-3/2}\phi(a_\mu(x))\\
- &=f_{\mu,\lambda}(x).
-\end{align*}
-当 $x\downarrow0$ 时，$a_\mu(x)$ 与 $-b_\mu(x)$ 都趋于 $-\infty$. 当 $x\to\infty$ 时，两者分别趋于 $+\infty$ 与 $-\infty$. 这同时给出了分布函数和总概率，
-\begin{align*}
- F_X(x)&=\begin{cases}
- 0,&x\le0,\\
- \Phi(a_\mu(x))+e^{2\lambda/\mu}\Phi(-b_\mu(x)),&x>0 ,
- \end{cases}\\
- \int_0^\infty f_{\mu,\lambda}(x)\,dx&=G(\infty)-G(0+)=1.
-\end{align*}
+\begin{proptable}
+支撑与参数 & 支撑 $x>0$；均值 $\mu>0$，形状参数 $\lambda>0$（在漂移布朗运动首达模型中，$\mu=d/v$，$\lambda=d^2/\sigma^2$）. \proprowsep
+分布函数 $F(x)$ & $F(x)=\Phi\bigl(a_\mu(x)\bigr)+e^{2\lambda/\mu}\Phi\bigl(-b_\mu(x)\bigr)$（$x>0$；$x\le 0$ 时 $F(x)=0$），其中 $a_\mu(x)=\sqrt{\dfrac{\lambda}{x}}\!\left(\dfrac{x}{\mu}-1\right)$，$b_\mu(x)=\sqrt{\dfrac{\lambda}{x}}\!\left(\dfrac{x}{\mu}+1\right)$，$\Phi$ 为\distref{standard_normal}{标准正态}分布函数（一般参数下无初等闭式）. \proprowsep
+生存函数 $S(x)$ & $S(x)=1-F(x)=\Phi\bigl(-a_\mu(x)\bigr)-e^{2\lambda/\mu}\Phi\bigl(-b_\mu(x)\bigr)$，$x>0$（$x\le 0$ 时 $S(x)=1$）. \proprowsep
+风险函数 $h(x)$ & $h(x)=\dfrac{f_{\mu,\lambda}(x)}{S(x)}=\dfrac{f_{\mu,\lambda}(x)}{\Phi(-a_\mu(x))-e^{2\lambda/\mu}\Phi(-b_\mu(x))}$，$x>0$（一般参数下无初等闭式）. \proprowsep
+累积风险 $H(x)$ & $H(x)=-\log S(x)=-\log\bigl[\Phi(-a_\mu(x))-e^{2\lambda/\mu}\Phi(-b_\mu(x))\bigr]$，$x>0$（一般参数下无初等闭式）. \proprowsep
+分位数与位置 & 分位数 $F^{-1}(u)$（$0<u<1$）与中位数在一般参数下无初等闭式（由 $F(\mu)=\tfrac{1}{2}+e^{2\lambda/\mu}\Phi(-2\sqrt{\lambda/\mu})>\tfrac{1}{2}$ 知中位数严格小于 $\mu$）；\newline 众数为 $\mu\!\left(\sqrt{1+\dfrac{9\mu^2}{4\lambda^2}}-\dfrac{3\mu}{2\lambda}\right)$. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=\exp\!\left\{\dfrac{\lambda}{\mu}\!\left(1-\sqrt{1-\dfrac{2\mu^2 t}{\lambda}}\right)\right\}$（$t\le\dfrac{\lambda}{2\mu^2}$；在开区间 $t<\dfrac{\lambda}{2\mu^2}$ 上解析，右端点取 $M\!\left(\dfrac{\lambda}{2\mu^2}\right)=e^{\lambda/\mu}$，$t>\dfrac{\lambda}{2\mu^2}$ 时发散）；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=\exp\!\left\{\dfrac{\lambda}{\mu}\!\left(1-\sqrt{1-\dfrac{2i\mu^2 t}{\lambda}}\right)\right\}$（$t\in\mathbb{R}$，平方根取主支）. \proprowsep
+数字特征 & 均值 $\mathbb{E}[X]=\mu$，方差 $\operatorname{Var}(X)=\dfrac{\mu^3}{\lambda}$；\newline 偏度 $3\sqrt{\dfrac{\mu}{\lambda}}$，峰度 $3+\dfrac{15\mu}{\lambda}$（超额峰度 $\dfrac{15\mu}{\lambda}$）；对任意 $p\in\mathbb{R}$ 均有 $\mathbb{E}[X^p]<\infty$. \\
+\end{proptable}
 
-\subsubsection*{指数倾斜与首达时}
-将密度乘以 $e^{tx}$，观察指数中 $x$ 与 $1/x$ 的系数. 记 $t_*=\lambda/(2\mu^2)$. 当 $t<t_*$ 时，可以通过调整均值，使倾斜后的密度重新归一化，
-\begin{align*}
- e^{tx}f_{\mu,\lambda}(x)
- &=\sqrt{\frac{\lambda}{2\pi}}\,x^{-3/2}
-   \exp\!\left\{\frac{\lambda}{\mu}-(t_*-t)x-\frac{\lambda}{2x}\right\},\\
- \mu_t&=(\mu^{-2}-2t/\lambda)^{-1/2},\\
- e^{tx}f_{\mu,\lambda}(x)
- &=e^{\lambda/\mu-\lambda/\mu_t}f_{\mu_t,\lambda}(x),\\
- M_X(t)&=\int_0^\infty e^{tx}f_{\mu,\lambda}(x)\,dx\\
- &=\exp\!\left\{\frac{\lambda}{\mu}
-       \left(1-\sqrt{1-2\mu^2t/\lambda}\right)\right\}.
-\end{align*}
-令 $t\uparrow t_*$，由单调收敛得 $M_X(t_*)=e^{\lambda/\mu}$. 对 $t>t_*$，被积函数在无穷远处指数增长. 因此矩母函数的实有限域是 $(-\infty,t_*]$. 取 $t=0$ 看密度的两端，近零的 $e^{-\lambda/(2x)}$ 与远端的 $e^{-t_*x}$ 分别压住任意幂次，故对每个 $p\in\mathbb R$ 都有 $\mathbb E X^p<\infty$.
+\par\vspace{0.35\baselineskip}\Needspace{5\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.45}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:InversegaussianL}%
+\badgetag{L}\enspace\textbf{正权线性组合（Unproven）}：设 $X_i\sim\mathrm{IG}(\mu_i,\lambda_i)$ 相互独立且 $a_i>0$（$1\le i\le n$），令 $m_i=a_i\mu_i$、$q_i=a_i\mu_i^2/\lambda_i$、$m=\sum_{i=1}^n m_i$，则 $\sum_{i=1}^n a_iX_i$ 服从逆高斯分布当且仅当所有 $q_i$ 相等（记为 $q$），此时和服从 $\mathrm{IG}(m,m^2/q)$（Unproven，以下推导由 AI 生成、仅供参考，见\hyperref[badgeproof:InversegaussianL]{附录~\ref*{app:appC_badges_errata}}）.\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:InversegaussianS}%
+\badgetag{S}\enspace\textbf{正缩放（Potential）}：若 $X\sim\mathrm{IG}(\mu,\lambda)$ 且 $c>0$，则 $cX\sim\mathrm{IG}(c\mu,c\lambda)$（Potential，以下推导由 AI 生成、仅供参考，见\hyperref[badgeproof:InversegaussianS]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-令 $H(z)=(\lambda/\mu)(1-\sqrt{1-2\mu^2z/\lambda})$，平方根取主值. 在 $\operatorname{Re}z<t_*$ 的每个紧子集上，积分及其各阶导数都有可积的控制函数. 由解析函数的唯一性，实轴上所得等式延拓到这个半平面，故
-\begin{align*}
- \varphi_X(u)&=\mathbb E e^{iuX}\\
- &=e^{H(iu)},\qquad u\in\mathbb R.
-\end{align*}
-
-\noindent\textbf{译注}\enspace 原站分布页把分布函数列为难以处理的量，并给变换标出 $t<\lambda/2$. 上述求导给出只含 $\Phi$ 的两项公式. 矩母函数的有限端点取决于 $\mu$，且端点本身可取. 特征函数的自变量遍及实轴.
-
-现在从粒子的运动说明上述分布的来由. 设 $B_s$ 是从零出发的标准布朗运动，$D_s=vs+\sigma B_s$，其中 $v,\sigma>0$. 对距离 $d>0$ 定义\newterm{ch13hitting}{首达时}{first-passage time} $T_d=\inf\{s\ge0:D_s=d\}$. 对 $h>0$，为求 $\mathbb E e^{-hT_d}$，先选取 $q>0$ 使单位时间位移的对数矩母函数等于 $h$，
-\begin{align*}
- \log\mathbb E e^{qD_1}&=vq+\sigma^2q^2/2=h,\\
- q&=\frac{\sqrt{v^2+2\sigma^2 h}-v}{\sigma^2}.
-\end{align*}
-由于布朗运动有独立正态增量，$\exp(qD_s-hs)$ 是初值为一的鞅. 在有界停时 $T_d\wedge s$ 取期望仍为一. 路径连续且停止前 $D_s<d$，故停止后的指数鞅以 $e^{qd}$ 为界. 又因 $D_s/s\to v$ 几乎处处成立，$T_d$ 几乎处处有限. 有界收敛给出
-\begin{align*}
- 1&=\lim_{s\to\infty}\mathbb E\exp\{qD_{T_d\wedge s}-h(T_d\wedge s)\}\\
- &=e^{qd}\mathbb E e^{-hT_d},\\
- \mathbb E e^{-hT_d}&=e^{-qd}\\
- &=\exp\!\left\{\frac{dv}{\sigma^2}
-       \left(1-\sqrt{1+2\sigma^2 h/v^2}\right)\right\}.
-\end{align*}
-代入 $\mu=d/v,\ \lambda=d^2/\sigma^2$，最后一式就是 $M_X(-h)$. 由非负随机变量的拉普拉斯变换唯一性，$T_d\sim\mathrm{IG}(d/v,d^2/\sigma^2)$. 单位时间位移的对数矩母函数把 $q$ 映到 $h$，而 $-\log\mathbb E e^{-hT_d}/d$ 把 $h$ 映回 $q$，这正是前面提到的反函数关系.
-
-\subsubsection*{波动的大小与形状}
-置 $q=\mu^2/\lambda$. 均值附近的波动可以从 $H$ 在零点的导数读出. 每求一次导数，幂次下降一，系数中便多出一个 $q$，
-\begin{align*}
- H'(t)&=\mu(1-2qt)^{-1/2},\\
- H''(t)&=\mu q(1-2qt)^{-3/2},\\
- H'''(t)&=3\mu q^2(1-2qt)^{-5/2},\\
- H^{(4)}(t)&=15\mu q^3(1-2qt)^{-7/2}.
-\end{align*}
-因此 $\kappa_1=\mu$，$\kappa_2=\mu q$，$\kappa_3=3\mu q^2$，$\kappa_4=15\mu q^3$. 三阶中心矩等于第三累积量，四阶中心矩则还要加上三倍方差的平方. 换成无量纲的偏度 $\gamma_1$、峰度 $\beta_2$ 与超额峰度 $\gamma_2$，有
-\begin{align*}
- \mathbb EX&=\mu,\qquad \operatorname{Var}(X)=\mu^3/\lambda,\\
- \gamma_1&=\kappa_3/\kappa_2^{3/2}=3\sqrt{\mu/\lambda},\\
- \beta_2&=(\kappa_4+3\kappa_2^2)/\kappa_2^2=3+15\mu/\lambda,\\
- \gamma_2&=\beta_2-3=15\mu/\lambda.
-\end{align*}
-可见，决定曲线偏斜程度的是比值 $\mu/\lambda$. 单独说形状参数很大，还须指明均值所用的尺度.
-
-\subsubsection*{从样本估计平均到达时间与形状}
-设 $x_1,\ldots,x_n>0$ 是独立同分布样本，$n\ge1$. 要看清极小的观测如何影响似然，可以展开密度的指数. 这时似然同时记录了各观测之和与各观测倒数之和. 写 $S_1=\sum_i x_i,\ S_{-1}=\sum_i 1/x_i$，合并与参数无关的项为 $C(\boldsymbol x)$，得到
-\begin{align*}
- \ell(\mu,\lambda)
- &=C(\boldsymbol x)+\frac n2\log\lambda
-     -\frac{\lambda}{2}\sum_i\left(\frac{x_i}{\mu^2}-\frac2\mu+\frac1{x_i}\right)\\
- &=C(\boldsymbol x)+\frac n2\log\lambda+\frac{n\lambda}{\mu}
-     -\frac{\lambda}{2\mu^2}S_1-\frac{\lambda}{2}S_{-1}.
-\end{align*}
-自然参数 $(\eta_1,\eta_2)=(-\lambda/(2\mu^2),-\lambda/2)$ 遍历开负象限，因为 $\lambda=-2\eta_2,\ \mu=\sqrt{\eta_2/\eta_1}$. 这是正则的二参数满秩指数族. 因子分解给出 $(S_1,S_{-1})$ 的充分性. 取两组样本 $\boldsymbol x,\boldsymbol y\in(0,\infty)^n$，记 $\Delta S_r=S_r(\boldsymbol x)-S_r(\boldsymbol y)$（$r=1,-1$），$C=C(\boldsymbol x)-C(\boldsymbol y)$. 两组样本的 $n$ 相同，对数似然中只含参数的项相消，故
-\begin{align*}
- \log\frac{L(\mu,\lambda\mid\boldsymbol x)}{L(\mu,\lambda\mid\boldsymbol y)}
- &=C-\frac{\lambda}{2\mu^2}\sum_i(x_i-y_i)
-     -\frac{\lambda}{2}\sum_i\left(\frac1{x_i}-\frac1{y_i}\right)\\
- &=C+\eta_1\Delta S_1+\eta_2\Delta S_{-1}.
-\end{align*}
-开负象限内的两个自然参数可独立变化. 因此上式恒定的充要条件是 $\Delta S_1=\Delta S_{-1}=0$. 由似然比判别法，这对统计量最小充分.
-
-记 $\bar x=S_1/n$，$m_2=n^{-1}\sum_i(x_i-\bar x)^2$. 用样本均值和以 $n$ 为分母的样本方差匹配理论值，等价于匹配前两个原点矩. 当 $m_2>0$ 时，
-\begin{align*}
- \widehat\mu_{\rm MM}&=\bar x,\\
- \widehat\mu_{\rm MM}^3/\widehat\lambda_{\rm MM}&=m_2,\\
- \widehat\lambda_{\rm MM}&=\bar x^3/m_2 .
-\end{align*}
-对极大似然法，先固定任一 $\lambda>0$ 求均值. 得分在 $\bar x$ 两侧由正变负，于是对每个 $\lambda$，唯一最优的 $\mu$ 都是 $\bar x$. 此时剩下的偏差量为 $D$，
-\begin{align*}
- \partial_\mu\ell&=\lambda(S_1-n\mu)/\mu^3,\\
- D&=\sum_i\frac{(x_i-\bar x)^2}{\bar x^2 x_i}\\
- &=S_1/\bar x^2-2n/\bar x+S_{-1}\\
- &=S_{-1}-n/\bar x .
-\end{align*}
-对相同均值的两组数据，观测越靠近零，倒数之和就可能越大. 将 $D$ 代入剖面对数似然，
-\begin{align*}
- \ell(\bar x,\lambda)&=C(\boldsymbol x)+\tfrac n2\log\lambda-\tfrac\lambda2D,\\
- \frac{d}{d\lambda}\ell(\bar x,\lambda)&=\frac n{2\lambda}-\frac D2,\\
- \frac{d^2}{d\lambda^2}\ell(\bar x,\lambda)&=-\frac n{2\lambda^2}<0 .
-\end{align*}
-故 $D>0$ 时唯一的极大似然估计为 $(\bar x,n/D)$. 若全部观测相等（包括 $n=1$），则 $D=m_2=0$，方差矩方程无有限解，剖面似然沿 $\lambda\to\infty$ 无界增长. 此时拟合分布的方差趋于零，极限是在 $\bar x$ 处的点质量.
-
-若形状已知，只有 $S_1$ 的系数随 $\mu$ 变化，故 $S_1$ 充分，均值的矩估计与极大似然估计同为 $\bar x$. 若均值 $\mu_0>0$ 已知，应当直接计算关于 $\mu_0$ 的偏差. 此时 $D_{\mu_0}$ 充分，矩法用已知均值下的二阶中心矩，似然法用带倒数权重的偏差，
-\begin{align*}
- D_{\mu_0}&=\sum_i\frac{(x_i-\mu_0)^2}{\mu_0^2x_i},\\
- \widehat\lambda_{\rm MM}&=\frac{n\mu_0^3}{\sum_i(x_i-\mu_0)^2},\\
- \widehat\lambda_{\rm ML}&=\frac{n}{D_{\mu_0}} .
-\end{align*}
-两个分母都只在所有 $x_i=\mu_0$ 时为零，这时同样只有 $\lambda\to\infty$ 的边界拟合. 两参数均固定时，模型只给出一条密度，常量统计量已充分.
-
-\subsubsection*{独立的首达时间何时可以相加}
-考虑每段路程各自独立的等待时间，分别改变它们的时间单位，再把读数相加. 图上的 \badgeref{InversegaussianL}{\badgetag{L} 线性组合性质}需要一个参数条件. 从累积量就能看出这个条件为何必要.
-
-\begin{proposition*}[正权线性组合的充要条件]
-\refstepcounter{udrbadge}\label{badge:InversegaussianL}
-设 $X_i\sim\mathrm{IG}(\mu_i,\lambda_i)$ 相互独立，$\mu_i,\lambda_i,a_i>0$，$1\le i\le n$. 令 $m_i=a_i\mu_i,\ q_i=a_i\mu_i^2/\lambda_i,\ m=\sum_i m_i$. 和 $S=\sum_i a_iX_i$ 服从逆高斯分布，当且仅当所有 $q_i$ 等于同一个 $q$. 此时参数为 $(m,m^2/q)$.
-\end{proposition*}
-\begin{proof}
-记 $H_V(t)=\log\mathbb E e^{tV}$. 在零的一个公共邻域内，独立性把矩母函数的乘积化为对数的和，
-\begin{align*}
- H_{a_iX_i}(t)&=H_{X_i}(a_i t)\\
- &=\frac{m_i}{q_i}\left(1-\sqrt{1-2q_it}\right),\\
- H_S(t)&=\sum_i\frac{m_i}{q_i}\left(1-\sqrt{1-2q_it}\right).
-\end{align*}
-若各 $q_i=q$，最后一式化为 $(m/q)(1-\sqrt{1-2qt})$，正是 $\mathrm{IG}(m,m^2/q)$ 的对数矩母函数. 反之，任何逆高斯变量的前三阶累积量均满足 $\kappa_1\kappa_3=3\kappa_2^2$. 利用独立和的累积量可加性，有
-\begin{align*}
- \kappa_1(S)&=\sum_i m_i,\qquad \kappa_2(S)=\sum_i m_iq_i,\\
- \kappa_3(S)&=3\sum_i m_iq_i^2,\\
- \frac{\kappa_1(S)\kappa_3(S)}3-\kappa_2(S)^2
- &=\left(\sum_i m_i\right)\left(\sum_i m_iq_i^2\right)-\left(\sum_i m_iq_i\right)^2\\
- &=\sum_{i<j}m_im_j(q_i-q_j)^2 .
-\end{align*}
-若 $S$ 属于逆高斯族，左端必为零. 每个 $m_i$ 都严格为正，故各 $q_i$ 必须相等.
-\end{proof}
-\noindent\textbf{译注}\enspace 图中 \badgetag{L} 若理解为任意非零实权重，就连支撑也可能改变，例如 $-X_1<0$. 更一般地，只要有一个负权项，由独立性，可使其观测任意大而其余观测都落在 $(1,2)$，这样的事件有正概率，和便可能为负. 即使取 $a_1=a_2=1$，独立的 $\mathrm{IG}(1,1)$ 与 $\mathrm{IG}(1,2)$ 的 $q_i$ 也分别为 $1$ 和 $1/2$，其和仍不满足上述恒等式. 同分布独立样本则确有 $\sum_i X_i\sim\mathrm{IG}(n\mu,n^2\lambda)$.
-
-原图在加权后仍沿用 $t<\lambda_i/2$ 的界限. 例如 $X\sim\mathrm{IG}(1,1)$ 时，$t=1/3$ 满足该界限，但 $M_{2X}(1/3)=M_X(2/3)=\infty$. 对正权重 $a_i$，由单项矩母函数的有限域及独立性可得
-\begin{align*}
- M_{a_iX_i}(t)=M_{X_i}(a_it)<\infty
- &\iff t\le\frac{\lambda_i}{2a_i\mu_i^2},\\
- M_S(t)=\prod_{i=1}^n M_{X_i}(a_it)<\infty
- &\iff t\le\min_{1\le i\le n}\frac{\lambda_i}{2a_i\mu_i^2}.
-\end{align*}
-在最小端点处每个因子都有限，故和的矩母函数也取到该端点.
-
+\clearpage
 \tikzset{first passage graph/.style={
   udrnode/.append style={text width=, minimum width=3.2cm, minimum height=1.2cm},
   op/.style={font=\footnotesize, inner sep=2pt}}}
@@ -265,9 +126,9 @@
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接入边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c l >{\raggedright\arraybackslash}X@{}}
-\toprule 序号 & 来源 & 证明 & 类型 & 条件与结论 \\ \midrule
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\ \midrule
 \multicolumn{5}{@{}l}{原图未列直接入边.}\\
 \bottomrule
 \end{tabularx}
@@ -276,28 +137,29 @@
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接出边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c l >{\raggedright\arraybackslash}X@{}}
-\toprule 序号 & 目标 & 证明 & 类型 & 条件与结论 \\ \midrule
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\ \midrule
 1 & \distref{chi_square}{\shortstack[c]{卡方分布\\[-1pt]$\chi^2_1$}} & \edgeref{InversegaussianChisquare}{13.1-1} & 变换 &
-  $X\sim\mathrm{IG}(\mu,\lambda)$ 时，$\lambda(X-\mu)^2/(\mu^2X)\sim\chi^2_1$.\\
-\addlinespace[3pt]
+  $X\sim\mathrm{IG}(\mu,\lambda)$ 时，$\lambda(X-\mu)^2/(\mu^2X)\sim\chi^2_1$（Unproven）.\\
+\addlinespace[2.5pt]
 2 & \distref{standard_normal}{\shortstack[c]{标准正态分布\\[-1pt]$N(0,1)$}} & \edgeref{InversegaussianStandardnormal}{13.1-2} & 极限 &
-  $\lambda/\mu\to\infty$ 时，$(X-\mu)/\sqrt{\mu^3/\lambda}\Rightarrow N(0,1)$.\\
-\addlinespace[3pt]
+  $\lambda/\mu\to\infty$ 时，$(X-\mu)/\sqrt{\mu^3/\lambda}\Rightarrow N(0,1)$（Unproven）.\\
+\addlinespace[2.5pt]
 3 & \distref{standard_wald}{\shortstack[c]{标准沃尔德分布\\[-1pt]$\mathrm{SW}(\lambda)$}} & \edgeref{InversegaussianStandardwald}{13.1-3} & 特例 &
   $\mu=1$、$\lambda>0$ 时，$\mathrm{IG}(1,\lambda)=\mathrm{SW}(\lambda)$.\\
 \bottomrule
 \end{tabularx}
 \endgroup
-\end{minipage}\par
+\end{minipage}
+\tablenote{注：表内第 1、2 行标为 Unproven，对应证明见下文，由 AI 生成、仅供参考.}
 
-\begin{proposition*}[出边 1：单次观测的卡方枢轴量]
+\begin{edgeprop*}[13.1-1 逆高斯分布 $\mathrm{IG}(\mu,\lambda)\to$ 卡方分布 $\chi^2_1$（Unproven）]
 \refstepcounter{udredge}\label{edge:InversegaussianChisquare}
 设 $X\sim\mathrm{IG}(\mu,\lambda)$，$\mu,\lambda>0$. 则 $Y=\lambda(X-\mu)^2/(\mu^2X)$ 服从自由度为一的卡方分布.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
-先保留偏差的符号. 函数 $r=a_\mu(x)$ 把 $(0,\infty)$ 严格递增地映到 $\mathbb R$. 记 $x(r)$ 为反函数，$R=a_\mu(X)$. 在 $x=x(r)$ 处作密度换元，
+（注：本关系标为 Unproven，以下推导由 AI 生成，仅供参考.）先保留偏差的符号. 函数 $r=a_\mu(x)$ 把 $(0,\infty)$ 严格递增地映到 $\mathbb R$. 记 $x(r)$ 为反函数，$R=a_\mu(X)$. 在 $x=x(r)$ 处作密度换元，
 \begin{align*}
  \frac{dr}{dx}&=\frac{\sqrt\lambda(x+\mu)}{2\mu x^{3/2}},\\
  f_R(r)&=f_{\mu,\lambda}(x)\frac{dx}{dr}\\
@@ -319,12 +181,11 @@
 \end{align*}
 $Y=0$ 只可能来自 $X=\mu$，概率为零，$y<0$ 时密度为零. 所得正是一自由度卡方密度.
 \end{proof}
-\noindent\textbf{译注}\enspace 原关系页在平方变换后只保留了正根. 对应 $X<\mu$ 与 $X>\mu$ 的两项都必须计入，非对称的权重才会相消.
 
-这一证明也给出了从卡方变量还原首达时间的方法. 给定 $Y=y>0$，令 $h=\mu y/\lambda$. 方程 $a_\mu(x)^2=y$ 的两个根分居 $\mu$ 两侧，
+这一证明也给出了从卡方变量还原首达时间的方法. 给定 $Y=y>0$，令 $v=\mu y/\lambda$. 方程 $a_\mu(x)^2=y$ 的两个根分居 $\mu$ 两侧，
 \begin{align*}
- (x/\mu)^2-(2+h)(x/\mu)+1&=0,\\
- x_-&=\frac{2\mu}{2+h+\sqrt{h(h+4)}},\\
+ (x/\mu)^2-(2+v)(x/\mu)+1&=0,\\
+ x_-&=\frac{2\mu}{2+v+\sqrt{v(v+4)}},\\
  x_+&=\mu^2/x_- .
 \end{align*}
 从 $Y$ 回到 $R$ 的两个分支有相同的雅可比绝对值，负分支对应较小根，故其条件概率等于该分支在 $f_Y(y)$ 中所占的比例，
@@ -335,16 +196,16 @@ $Y=0$ 只可能来自 $X=\mu$，概率为零，$y<0$ 时密度为零. 所得正�
 \end{align*}
 这里的 $x_-$ 随 $y$ 而定. 先抽 $Y\sim\chi^2_1$，再独立抽取 $(0,1)$ 上的均匀数 $U$. 若 $U\le\mu/(\mu+x_-)$ 就取 $x_-$，否则取 $x_+$，所得观测具有原逆高斯分布.
 
-\begin{proposition*}[出边 2：标准化的正态极限]
+\begin{edgeprop*}[13.1-2 逆高斯分布 $\mathrm{IG}(\mu,\lambda)\to$ 标准正态分布 $N(0,1)$（Unproven）]
 \refstepcounter{udredge}\label{edge:InversegaussianStandardnormal}
 设 $X_j\sim\mathrm{IG}(\mu_j,\lambda_j)$，$\mu_j,\lambda_j>0$. 若 $\rho_j=\lambda_j/\mu_j\to\infty$，则
 \begin{align*}
  Z_j=\frac{X_j-\mu_j}{\sqrt{\mu_j^3/\lambda_j}}
  \ \xrightarrow{\ \mathcal D\ }\ N(0,1).
 \end{align*}
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
-这个结论只涉及各边际分布，无须假设 $X_j$ 相互独立. $Z_j$ 取值于 $(-\sqrt{\rho_j},\infty)$. 固定实数 $t$，充分大的 $j$ 满足 $2t<\sqrt{\rho_j}$. 记 $s_j=\sqrt{1-2t/\sqrt{\rho_j}}$，将根式之差两次有理化，
+（注：本关系标为 Unproven，以下推导由 AI 生成，仅供参考.）这个结论只涉及各边际分布，无须假设 $X_j$ 相互独立. $Z_j$ 取值于 $(-\sqrt{\rho_j},\infty)$. 固定实数 $t$，充分大的 $j$ 满足 $2t<\sqrt{\rho_j}$. 记 $s_j=\sqrt{1-2t/\sqrt{\rho_j}}$，将根式之差两次有理化，
 \begin{align*}
  \log M_{Z_j}(t)
  &=-t\sqrt{\rho_j}+\rho_j(1-s_j)\\
@@ -355,12 +216,12 @@ $Y=0$ 只可能来自 $X=\mu$，概率为零，$y<0$ 时密度为零. 所得正�
 \end{align*}
 因而矩母函数在零点的一个邻域内收敛到标准正态矩母函数，结论由矩母函数收敛定理得到\cite{curtiss-1942}.
 \end{proof}
-\noindent\textbf{译注}\enspace 固定 $\mu$ 并令 $\lambda\to\infty$ 时，原变量的方差趋于零，故 $X\to\mu$ 依概率成立. 原关系页只除以标准差，那样得到 $Z+\sqrt{\lambda/\mu}$，其分布整体向右移. 上述中心化是得到标准正态极限的必要步骤.
+\noindent\textbf{注}\enspace 固定 $\mu$ 并令 $\lambda\to\infty$ 时，原变量的方差趋于零，$X\to\mu$ 依概率成立；要得到标准正态极限，须同时进行中心化与尺度标准化；若仅除以标准差而不中心化，则所得变量的均值为 $\sqrt{\lambda/\mu}$，随 $\lambda\to\infty$ 趋于正无穷.
 
-\begin{proposition*}[出边 3：单位均值的特例]
+\begin{edgeprop*}[13.1-3 逆高斯分布 $\mathrm{IG}(\mu,\lambda)\to$ 标准沃尔德分布 $\mathrm{SW}(\lambda)$]
 \refstepcounter{udredge}\label{edge:InversegaussianStandardwald}
 对每个 $\lambda>0$，$\mathrm{IG}(1,\lambda)$ 就是 UDR 的标准沃尔德分布 $\mathrm{SW}(\lambda)$. 一般地，若 $X\sim\mathrm{IG}(\mu,\lambda)$，则 $X/\mu\sim\mathrm{SW}(\lambda/\mu)$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 先把密度中的均值固定为一. 对 $w>0$，
 \begin{align*}
@@ -383,7 +244,7 @@ $Y=0$ 只可能来自 $X=\mu$，概率为零，$y<0$ 时密度为零. 所得正�
 \clearpage
 \subsection{标准沃尔德分布}\label{dist:standard_wald}
 
-若两次实验的刻线距离不同，可以先把各次到达时间除以该实验的平均到达时间，再比较波动. 所得变量 $W$ 的均值为一，服从\newterm{ch13wald}{标准沃尔德分布}{standard Wald distribution}. UDR 的 $\mathrm{standardWald}(\lambda)$ 记作 $\mathrm{SW}(\lambda)=\mathrm{IG}(1,\lambda)$，$\lambda>0$. 若原时间的参数为 $(\mu_0,\lambda_0)$，这里的 $\lambda=\lambda_0/\mu_0$. 密度为
+若两次实验的刻线距离不同，可以先把各次到达时间除以该实验的平均到达时间，再比较波动. 所得变量 $W$ 的均值为一，服从\newterm{ch13wald}{标准沃尔德分布}{standard Wald distribution}. 本章将 UDR 中的 $\mathrm{standardWald}(\lambda)$ 记作 $\mathrm{SW}(\lambda)=\mathrm{IG}(1,\lambda)$（$\lambda>0$）；若原首达时间的参数为 $(\mu_0,\lambda_0)$，则相对时间 $W=X/\mu_0$ 的形状参数为 $\lambda=\lambda_0/\mu_0$. 概率密度函数为
 \begin{align*}
  f_W(w)&=\begin{cases}
   \displaystyle\sqrt{\frac{\lambda}{2\pi w^3}}\,
@@ -410,114 +271,20 @@ $Y=0$ 只可能来自 $X=\mu$，概率为零，$y<0$ 时密度为零. 所得正�
 \label{fig:ch13-wald-pdf}
 \end{figure}
 
-Wald 在 1947 年的《序贯分析》中研究了逐个收集观测时，似然比何时首次跨过停止边界，以及停止前需取多少个样本\cite{ch13wald1947}. 在某些序贯检验的样本量近似中也出现了逆高斯律，「沃尔德分布」这一别名与这条研究线索有关. 本章的「标准」沿用在线图谱的单位均值约定\cite{leemis-mcqueston-udr}，方差仍取决于形状参数.
+Wald 在 1947 年的《序贯分析》中研究了逐个收集观测时，似然比何时首次跨过停止边界，以及停止前需取多少个样本\cite{ch13wald1947}. 在某些序贯检验的样本量近似中也出现了逆高斯律，「沃尔德分布」这一别名与这条研究线索有关. 本章的「标准」沿用在线图谱的单位均值约定\cite{leemis-mcqueston-udr}，方差仍取决于形状参数 $\lambda$.
 
-\subsubsection*{单位时间尺度上的概率与矩}
-在第~\ref{dist:inverse_gaussian}~节的逆高斯分布函数中取 $\mu=1$，记 $a=(w-1)\sqrt{\lambda/w}$，$b=(w+1)\sqrt{\lambda/w}$. 对 $w>0$，两个正态项的导数相加给出密度，
-\begin{align*}
- F_W(w)&=\Phi(a)+e^{2\lambda}\Phi(-b),\\
- F_W'(w)&=\phi(a)(a'-b')\\
- &=\sqrt{\lambda}\,w^{-3/2}\phi(a)\\
- &=f_W(w).
-\end{align*}
-在 $w\le0$ 处 $F_W(w)=0$，由 $F_W(0+)=0$、$F_W(\infty)=1$ 可知密度归一化. 同样，在对数矩母函数中取 $\mu=1$，并记 $J(z)=\lambda(1-\sqrt{1-2z/\lambda})$，平方根仍取主值. 两个变换分别为
-\begin{align*}
- M_W(t)&=e^{J(t)},\qquad -\infty<t\le\lambda/2,\\
- M_W(\lambda/2)&=e^\lambda,\\
- \varphi_W(u)&=e^{J(iu)},\qquad u\in\mathbb R.
-\end{align*}
-展开指数可见，密度在零与无穷两端分别含有 $e^{-\lambda/(2w)}$、$e^{-\lambda w/2}$，故 $\mathbb EW^p<\infty$ 对每个实数 $p$ 成立. 若 $t>\lambda/2$，矩母积分的尾部却随 $w$ 指数增长.
+\begin{proptable}
+支撑与参数 & 支撑 $w>0$；形状参数 $\lambda>0$（均值固定为 $1$，即 $\mathrm{SW}(\lambda)=\mathrm{IG}(1,\lambda)$）. \proprowsep
+分布函数 $F(w)$ & $F(w)=\Phi\bigl(a_1(w)\bigr)+e^{2\lambda}\Phi\bigl(-b_1(w)\bigr)$（$w>0$；$w\le 0$ 时 $F(w)=0$），其中 $a_1(w)=\sqrt{\dfrac{\lambda}{w}}(w-1)$，$b_1(w)=\sqrt{\dfrac{\lambda}{w}}(w+1)$，$\Phi$ 为\distref{standard_normal}{标准正态}分布函数（一般参数下无初等闭式）. \proprowsep
+生存函数 $S(w)$ & $S(w)=1-F(w)=\Phi\bigl(-a_1(w)\bigr)-e^{2\lambda}\Phi\bigl(-b_1(w)\bigr)$，$w>0$（$w\le 0$ 时 $S(w)=1$）. \proprowsep
+风险函数 $h(w)$ & $h(w)=\dfrac{f_W(w)}{S(w)}=\dfrac{f_W(w)}{\Phi(-a_1(w))-e^{2\lambda}\Phi(-b_1(w))}$，$w>0$（一般参数下无初等闭式）. \proprowsep
+累积风险 $H(w)$ & $H(w)=-\log S(w)=-\log\bigl[\Phi(-a_1(w))-e^{2\lambda}\Phi(-b_1(w))\bigr]$，$w>0$（一般参数下无初等闭式）. \proprowsep
+分位数与位置 & 分位数 $F^{-1}(u)$（$0<u<1$）与中位数在一般参数下无初等闭式（由 $F(1)=\tfrac{1}{2}+e^{2\lambda}\Phi(-2\sqrt{\lambda})>\tfrac{1}{2}$ 知中位数严格小于 $1$）；\newline 众数为 $\sqrt{1+\dfrac{9}{4\lambda^2}}-\dfrac{3}{2\lambda}$. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tW}]=\exp\!\left\{\lambda\!\left(1-\sqrt{1-\dfrac{2t}{\lambda}}\right)\right\}$（$t\le\dfrac{\lambda}{2}$；在开区间 $t<\dfrac{\lambda}{2}$ 上解析，右端点取 $M(\lambda/2)=e^\lambda$，$t>\dfrac{\lambda}{2}$ 时发散）；\newline $\varphi(t)=\mathbb{E}[e^{itW}]=\exp\!\left\{\lambda\!\left(1-\sqrt{1-\dfrac{2it}{\lambda}}\right)\right\}$（$t\in\mathbb{R}$，平方根取主支）. \proprowsep
+数字特征 & 均值 $\mathbb{E}[W]=1$，方差 $\operatorname{Var}(W)=\dfrac{1}{\lambda}$（变异系数平方亦为 $1/\lambda$）；\newline 偏度 $\dfrac{3}{\sqrt{\lambda}}$，峰度 $3+\dfrac{15}{\lambda}$（超额峰度 $\dfrac{15}{\lambda}$）；对任意 $p\in\mathbb{R}$ 均有 $\mathbb{E}[W^p]<\infty$. \\
+\end{proptable}
 
-\noindent\textbf{译注}\enspace 标准沃尔德分布页也给特征函数附上了实矩母函数的界限. 此处 $\lambda/2$ 是矩母函数可取的右端点，特征函数对任意实频率都存在.
-
-由 $J'(t)=(1-2t/\lambda)^{-1/2}$ 在零点逐次求导，得到各阶累积量. 图~\ref{fig:ch13-wald-pdf} 中的右偏程度可由下面的偏度比较，
-\begin{align*}
- \kappa_1&=1,\qquad \kappa_2=1/\lambda,\\
- \kappa_3&=3/\lambda^2,\qquad \kappa_4=15/\lambda^3,\\
- \gamma_1&=\kappa_3/\kappa_2^{3/2}=3/\sqrt\lambda,\\
- \beta_2&=3+\kappa_4/\kappa_2^2=3+15/\lambda,\\
- \gamma_2&=\beta_2-3=15/\lambda .
-\end{align*}
-其中 $\beta_2$ 是标准化四阶中心矩，$\gamma_2$ 是超额峰度. 均值为一，故变异系数的平方恰等于方差 $1/\lambda$.
-
-\subsubsection*{只估计形状时保留哪些数据}
-设 $w_1,\ldots,w_n>0$ 是独立同分布样本，$n\ge1$. 写 $d(w)=(w-1)^2/w=w+1/w-2$，$D_1=\sum_i d(w_i)$. 相对于一提早或推迟同样的时间，较早的观测在 $D_1$ 中占更大的权重. 样本似然为
-\begin{align*}
- L(\lambda)&=\left(\prod_i(2\pi w_i^3)^{-1/2}\right)
-                 \lambda^{n/2}e^{-\lambda D_1/2},\\
- \ell(\lambda)-C(\boldsymbol w)&=\tfrac n2\log\lambda-\tfrac\lambda2D_1 .
-\end{align*}
-自然参数 $-\lambda/2$ 遍历 $(-\infty,0)$，这是正则的单参数指数族. 因子分解给出 $D_1$ 的充分性. 取两组样本 $\boldsymbol w,\boldsymbol v\in(0,\infty)^n$，记 $\Delta D_1=D_1(\boldsymbol w)-D_1(\boldsymbol v)$，$C=C(\boldsymbol w)-C(\boldsymbol v)$. 似然比中的 $\lambda^{n/2}$ 相消，取对数得
-\begin{align*}
- \log\frac{L(\lambda\mid\boldsymbol w)}{L(\lambda\mid\boldsymbol v)}
- &=-\frac32\sum_i\log\frac{w_i}{v_i}
-    -\frac{\lambda}{2}\sum_i\bigl(d(w_i)-d(v_i)\bigr)\\
- &=C-\frac{\lambda}{2}\Delta D_1.
-\end{align*}
-上式关于 $\lambda>0$ 恒定当且仅当其斜率 $-\Delta D_1/2$ 为零，故由似然比判别法，$D_1$ 最小充分.
-
-一阶矩恒为一，不能据此识别 $\lambda$. 利用已知均值匹配二阶中心矩，或另行匹配第二原点矩，得到两个不同的矩估计，
-\begin{align*}
- \mathbb E(W-1)^2&=1/\lambda,&
- \widehat\lambda_{\rm MM,c}&=\frac{n}{\sum_i(w_i-1)^2},\\
- \mathbb EW^2&=1+1/\lambda,&
- \widehat\lambda_{\rm MM,r}&=\frac1{\overline{w^2}-1},\qquad
- \overline{w^2}=\frac1n\sum_i w_i^2 .
-\end{align*}
-第二原点矩方程只有在 $\overline{w^2}>1$ 时才有正解，等于一时只对应 $\lambda\to\infty$，小于一时连边界值也无法匹配. 中心矩方程则仅在所有 $w_i=1$ 时无有限解. 对极大似然法，
-\begin{align*}
- \ell'(\lambda)&=n/(2\lambda)-D_1/2,\\
- \ell''(\lambda)&=-n/(2\lambda^2)<0,\\
- \widehat\lambda_{\rm ML}&=n/D_1,\qquad D_1>0 .
-\end{align*}
-当所有 $w_i=1$ 时，似然沿 $\lambda\to\infty$ 无界增长. 若 $n=1$ 且 $w_1\ne1$，仍可估计形状，因为均值已知.
-
-例如，两次独立观测为 $1/2$ 和 $2$. 关于一的平方偏差之和为 $5/4$，第二原点样本矩为 $17/8$，而 $d(1/2)=d(2)=1/2$. 三种形状估计分别为
-\begin{align*}
- \widehat\lambda_{\rm MM,c}&=2/(5/4)=8/5,\\
- \widehat\lambda_{\rm MM,r}&=1/(17/8-1)=8/9,\\
- \widehat\lambda_{\rm ML}&=2/(1/2+1/2)=2 .
-\end{align*}
-若实验并未规定均值，便须保留 $(S_1,S_{-1})=(5/2,5/2)$，用 $\bar w=5/4$ 重新拟合，
-\begin{align*}
- D&=5/2-2/(5/4)=9/10,\\
- (\widehat\mu_{\rm ML},\widehat\lambda_{\rm ML})&=(5/4,20/9).
-\end{align*}
-
-\begin{example*}[由单次首达到精确置信区间]
-已知均值为一，且各次首达相互独立. 由\edgeref{InversegaussianChisquare}{卡方变换}，$\lambda d(W_i)$ 是独立的一自由度卡方变量. 因此，以随机样本计算 $D_1$ 时，有
-\begin{align*}
- \lambda D_1&=\sum_{i=1}^n\lambda d(W_i)\sim\chi^2_n .
-\end{align*}
-记 $c_p$ 为 $\chi^2_n$ 的 $p$ 分位数，取 $0<\alpha<1$. 连续模型下 $D_1>0$ 几乎必然成立，因此可以直接对 $\lambda$ 解不等式，
-\begin{align*}
- 1-\alpha&=\Pr_\lambda\{c_{\alpha/2}\le\lambda D_1\le c_{1-\alpha/2}\}\\
- &=\Pr_\lambda\!\left\{\frac{c_{\alpha/2}}{D_1}\le\lambda
-                          \le\frac{c_{1-\alpha/2}}{D_1}\right\}.
-\end{align*}
-括号内的上下界给出置信度为 $1-\alpha$ 的精确区间. 若用样本均值替换未知的总体均值，各项便含有同一个随机量，以上利用独立性相加的证明不再适用.
-\end{example*}
-
-任意正比例缩放会同时改变两个逆高斯参数. 考察图上的 \badgeref{StandardwaldS}{\badgetag{S} 缩放性质}时，须检查缩放后的时间是否仍以一为均值.
-
-\begin{proposition*}[缩放对均值与形状的同步作用]
-\refstepcounter{udrbadge}\label{badge:StandardwaldS}
-若 $X\sim\mathrm{IG}(\mu,\lambda)$，$\mu,\lambda>0$ 且 $k>0$，则 $kX\sim\mathrm{IG}(k\mu,k\lambda)$. 对 $W\sim\mathrm{SW}(\lambda)$，$kW$ 仍属标准沃尔德子族当且仅当 $k=1$.
-\end{proposition*}
-\begin{proof}
-在正半轴上取逆变换 $x=y/k$，雅可比因子为 $1/k$. 对 $y>0$，
-\begin{align*}
- f_{kX}(y)&=\frac1k f_{\mu,\lambda}(y/k)\\
- &=\frac1k\sqrt{\frac{\lambda}{2\pi(y/k)^3}}\,
-      \exp\!\left\{-\frac{\lambda(y/k-\mu)^2}{2\mu^2(y/k)}\right\}\\
- &=\sqrt{\frac{k\lambda}{2\pi y^3}}\,
-      \exp\!\left\{-\frac{k\lambda(y-k\mu)^2}{2(k\mu)^2y}\right\}\\
- &=f_{k\mu,k\lambda}(y).
-\end{align*}
-两边在 $y\le0$ 处均为零. 特别地，$2W\sim\mathrm{IG}(2,2\lambda)$，均值为二，而所有 $\mathrm{SW}(\lambda')$ 的均值都为一. 一般的 $kW$ 均值为 $k$，故只有 $k=1$ 能留在子族内.
-\end{proof}
-\noindent\textbf{译注}\enspace 原图的 \badgetag{S} 把完整逆高斯族的缩放性质赋给了单位均值子族. 原关系页的换元密度中出现 $(y-k)^2$，正表明新均值已移到 $k$.
-
+\clearpage
 \par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \tikzset{first passage graph}
@@ -529,9 +296,9 @@ Wald 在 1947 年的《序贯分析》中研究了逐个收集观测时，似然
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接入边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c l >{\raggedright\arraybackslash}X@{}}
-\toprule 序号 & 来源 & 证明 & 类型 & 条件与结论 \\ \midrule
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\ \midrule
 1 & \distref{inverse_gaussian}{\shortstack[c]{逆高斯分布\\[-1pt]$\mathrm{IG}(\mu,\lambda)$}} & \edgeref{InversegaussianStandardwald}{13.1-3} & 特例 &
   固定 $\mu=1$，保留 $\lambda>0$，所得分布为 $\mathrm{SW}(\lambda)$.\\
 \bottomrule
@@ -541,9 +308,9 @@ Wald 在 1947 年的《序贯分析》中研究了逐个收集观测时，似然
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接出边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c l >{\raggedright\arraybackslash}X@{}}
-\toprule 序号 & 目标 & 证明 & 类型 & 条件与结论 \\ \midrule
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule 序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\ \midrule
 \multicolumn{5}{@{}l}{原图未列直接出边.}\\
 \bottomrule
 \end{tabularx}
@@ -575,20 +342,13 @@ Wald 在 1947 年的《序贯分析》中研究了逐个收集观测时，似然
 \end{align*}
 这比二分之一略大，与密度的右偏相符.
 
-\par\medskip\noindent\textbf{计算与讨论}\par
-\begin{enumerate}
- \item 设非退化的 $X_i\sim\mathrm{IG}(\mu_i,\lambda_i)$ 相互独立，正权重满足 $\sum_i a_i=1$. 利用共同的 $q_i$ 条件求出所有使 $\sum_i a_iX_i$ 仍属逆高斯族的权重. 对同分布样本写出 $\bar X$ 的两个参数，并由此核对其方差.
- \item 对独立同服从 $\mathrm{SW}(\lambda)$ 的样本，利用 $\lambda D_1\sim\chi^2_n$ 求 $\widehat\lambda_{\rm ML}$ 的期望、方差及各自的存在条件. 期望存在时，求一个只依赖 $n$ 的乘数使估计无偏.
- \item 取 $\mu_j=j$，分别考察 $\lambda_j=j$ 与 $\lambda_j=j^2$. 两列形状参数都趋于无穷. 利用 $X_j/\mu_j$ 的分布，分别判断中心化并除以标准差的观测是否有标准正态极限，再比较两列的偏度.
-\end{enumerate}
-
-\par\medskip\Needspace{16\baselineskip}
+\par\medskip
 图~\ref{fig:ch13-synthesis} 中，对每个 $d>0$，平方变换都给出精确的卡方枢轴量. 点线表示\edgeref{InversegaussianStandardwald}{均值为一的特例}. 一般地，$T_d/\mu$ 服从形状参数为 $\rho=\lambda/\mu$ 的标准沃尔德分布. 要用正态律近似波动，还须中心化、除以标准差，并使相对方差趋于零.
 
 \par\medskip
 \refstepcounter{figure}\label{fig:ch13-synthesis}
 \noindent\textbf{图~\thefigure\quad 首达实验中的距离与时间尺度}\par\nobreak
-\begin{udrgraph}
+\begin{udrgraph}[0.55\textheight]
   \tikzset{first passage graph}
   \node[udrnode] (pass) at (-4.45,0) {到达距离 $d$\\[-1pt]$D_s=vs+\sigma B_s$};
   \node[udrcenter] (ig) at (0,0)

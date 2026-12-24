@@ -41,7 +41,7 @@
         node[btag,midway] {\edgeref{RayleighExponential}{7.2-1}};
       \draw[outbound, densely dotted] (a.south) -- (g.north)
         node[btag,midway] {\edgeref{MakehamGompertz}{7.6-1}};
-      \draw[outbound, densely dotted] ([xshift=-0.85cm]i.south) -- ([xshift=1.08cm]e.north)
+      \draw[outbound, dashed] ([xshift=-0.85cm]i.south) -- ([xshift=1.08cm]e.north)
         node[btag,midway] {\edgeref{IDBExponential}{7.7-1}};
       \draw[outbound, densely dotted] (i.west) -- (r.east)
         node[btag,midway] {\edgeref{IDBRayleigh}{7.7-2}};
@@ -50,15 +50,13 @@
       \draw[outbound, densely dotted] (l.north) -- (e.south)
         node[btag,midway] {\edgeref{LogisticexponentialExponential}{7.9-1}};
       \draw[inbound, solid] ([yshift=0.25cm]e.west) -- ([yshift=0.25cm]w.east)
-        node[gtag,midway] {\edgeref{ExponentialWeibull}{I1}};
+        node[gtag,midway] {\edgeref{ExponentialWeibull}{4.1-9}};
       \draw[inbound, solid] ([xshift=-0.5cm]e.north) -- ([xshift=-0.5cm]r.south)
-        node[gtag,midway] {\edgeref{ExponentialRayleigh}{I2}};
+        node[gtag,midway] {\edgeref{ExponentialRayleigh}{4.1-8}};
       \draw[inbound, solid] (u.east) -- (p.west)
-        node[gtag,midway] {\edgeref{StandarduniformExponentialpower}{I3}};
+        node[gtag,midway] {\edgeref{StandarduniformExponentialpower}{3.1-5}};
       \draw[inbound, solid] (u.west) -- (g.east)
-        node[gtag,midway] {\edgeref{StandarduniformGompertz}{I4}};
-      \draw[inbound, solid] (u.north) -- (l.south)
-        node[gtag,midway] {\edgeref{StandarduniformLogisticexponential}{I5}};
+        node[gtag,midway] {\edgeref{StandarduniformGompertz}{3.1-6}};
       \begin{scope}[font=\footnotesize, every node/.style={inner sep=0pt}]
         \draw[rounded corners=3pt, draw=black!30, fill=black!2, line width=.55pt]
           (-1.58,-4.55) rectangle (12.38,-3.03);
@@ -73,7 +71,7 @@
           node[btag,pos=.44] {\texttt{7.x-k}};
         \node[anchor=west] at (7.04,-3.40) {本章出边};
         \draw[inbound] (8.82,-3.40) -- (10.32,-3.40)
-          node[gtag,pos=.44] {\texttt{I1}--\texttt{I5}};
+          node[gtag,pos=.44] {\texttt{m.x-k}};
         \node[anchor=west] at (10.51,-3.40) {外章入边};
         \foreach \leftx/\rightx/\labelx/\pattern/\words in {
           -1.30/-.38/-.19/solid/{实线\enspace 变换},
@@ -86,7 +84,7 @@
       \end{scope}
     \end{tikzpicture}
   \end{adjustbox}
-  \caption{第~\ref{ch:ch10_reliability_extreme} 章寿命分布关系图. 蓝色编号按小节和出边行号编排，7.6-1 和 7.7-1 为参数域闭包中的特例. $m$ 表示指数分布的均值.}
+  \caption{第~\ref{ch:ch10_reliability_extreme} 章寿命分布关系图. 蓝色编号按小节和出边行号编排，灰色编号对应外章来源分布的证明编号；7.6-1 为参数域闭包中的特例，7.7-1 为边界极限. $m$ 表示指数分布的均值.}
   \label{fig:ch10-map}
 \end{figure}
 
@@ -111,157 +109,32 @@
 \caption{威布尔密度，$\alpha=1$. 实线取 $\beta=1$，虚线取 $\beta=2$，后者在 $x=1/\sqrt2$ 达到峰值.}
 \end{figure}
 
-Waloddi Weibull 在 1939 年的材料强度研究中用最弱环节解释尺寸效应\cite{ch10weibull1939}. 他在 1951 年的论文中用同一形式拟合多种资料，后来这个族以他命名. 此处固定起始阈值为零\cite{ch10weibull1951}.
+Waloddi Weibull 在 1939 年的材料强度研究中用最弱环节模型解释尺寸效应\cite{ch10weibull1939}，并于 1951 年用同一分布族拟合多种工程与材料数据\cite{ch10weibull1951}. 本章固定起始阈值为零，用于刻画元件寿命、生物存活时间与服务时间；当基准分布取威布尔分布时，加速失效时间模型与 Cox 比例风险模型恰好重合. 在可靠性与生存分析中，对连续寿命 $X$ 记生存函数 $S(x)=P(X>x)$，称 $H(x)=-\log S(x)$ 为\newterm{ch10cumhaz}{累积风险}{cumulative hazard}，称 $h(x)=H'(x)=f(x)/S(x)$ 为\newterm{ch10hazard}{失效率}{hazard rate}. 本章正寿命的闭支撑均为 $[0,\infty)$，约定 $x\le 0$ 时 $F(x)=0$、$x<0$ 时 $f(x)=0$，密度与失效率公式均在 $x>0$ 上使用；判定闭支撑端点众数时，若 $f(0+)$ 有限，统一采用右连续延拓值 $f(0)=f(0+)$，若 $f(0+)=+\infty$，则记密度在零点右侧无界、无有限众数.
 
-对连续寿命 $X$，写 $S(x)=P(X>x)$，称 $H(x)=-\log S(x)$ 为\newterm{ch10cumhaz}{累积风险}{cumulative hazard}. 在支持的内点 $x$，若 $S(x)>0$ 且 $S$ 在 $x$ 处可微，称 $h(x)=H'(x)=f(x)/S(x)$ 为\newterm{ch10hazard}{失效率}{hazard rate}. 已活到 $x$ 的个体在随后长度为 $\Delta x$ 的小区间内失效，其条件概率为 $1-S(x+\Delta x)/S(x)=h(x)\Delta x+o(\Delta x)$，其中 $\Delta x\downarrow0$. 本章正寿命的闭支持为 $[0,\infty)$，约定 $x\le0$ 时 $F=f=0$（单点密度值任意）. 在零端，仅当 $S$ 有有限右导数时才取 $h(0)=-S'_+(0)/S(0)$ 作上述展开. 密度图在零端画出右极限. 对数寿命的支持则是全实轴. 各模型都是一元连续分布.
+\begin{proptable}
+支撑与参数 & 支撑 $x>0$（闭支撑 $[0,\infty)$）；参数 $\alpha>0$、形状 $\beta>0$，时间尺度 $\eta=\alpha^{1/\beta}$（即 $\alpha=\eta^\beta$）. \proprowsep
+分布函数 $F(x)$ & $F(x)=1-\exp(-x^\beta/\alpha)$（$x>0$；$x\le 0$ 时 $F(x)=0$）. \proprowsep
+生存函数 $S(x)$ & $S(x)=\exp(-x^\beta/\alpha)$（$x>0$）. \proprowsep
+风险与累积风险 & $h(x)=\dfrac{\beta}{\alpha}x^{\beta-1}$，$H(x)=\dfrac{x^\beta}{\alpha}$（$x>0$）；$0<\beta<1$ 时失效率递减，$\beta=1$ 为常数 $1/\alpha$，$\beta>1$ 递增. \proprowsep
+分位数与位置 & $F^{-1}(u)=\bigl[-\alpha\log(1-u)\bigr]^{1/\beta}$（$0<u<1$）；中位数 $(\alpha\log 2)^{1/\beta}$；\newline 众数：$\beta>1$ 时为唯一内点众数 $\bigl[\alpha(1-1/\beta)\bigr]^{1/\beta}$；$\beta=1$ 时密度在 $(0,\infty)$ 严格递减，闭支撑端点众数为 $0$（$f(0+)=1/\alpha$）；$0<\beta<1$ 时在 $x\downarrow 0$ 处无界发散（无有限众数）. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=\displaystyle\int_0^\infty e^{tx}\frac{\beta}{\alpha}x^{\beta-1}e^{-x^\beta/\alpha}\,dx$，有限域为：$\beta>1$ 时全实轴 $\mathbb{R}$，$\beta=1$ 时 $t<1/\alpha$，$0<\beta<1$ 时仅 $t\le 0$（对任意 $t>0$ 发散）；一般参数下无初等闭式（特例：$\beta=1$ 为 $(1-\alpha t)^{-1}$，$\beta=2$ 见\distref{rayleigh}{瑞利分布}）；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=\displaystyle\int_0^\infty e^{itx}\frac{\beta}{\alpha}x^{\beta-1}e^{-x^\beta/\alpha}\,dx$（对一切 $t\in\mathbb{R}$ 存在，一般参数下无初等闭式）. \proprowsep
+数字特征 & 实幂矩 $\mathbb{E}[X^r]=\alpha^{r/\beta}\Gamma(1+r/\beta)$ 有限当且仅当 $r>-\beta$（一切正整数阶矩均有限）；记 $G_j=\Gamma(1+j/\beta)$，则\newline 均值 $\mathbb{E}[X]=\alpha^{1/\beta}G_1$，方差 $\operatorname{Var}(X)=\alpha^{2/\beta}(G_2-G_1^2)$，\newline 偏度 $\dfrac{G_3-3G_1G_2+2G_1^3}{(G_2-G_1^2)^{3/2}}$，峰度 $\dfrac{G_4-4G_1G_3+6G_1^2G_2-3G_1^4}{(G_2-G_1^2)^2}$（超额峰度为该值减 $3$）. \\
+\end{proptable}
 
-只要 $H$ 从零连续而严格递增至无穷，且有这里所用的连续导数，就可以用累积风险本身计时. 以 $x_0$ 表示支持的左端点，令 $v=H(x)$，则
-\begin{align*}
- S(x)&=e^{-H(x)},\\
- f(x)&=H'(x)e^{-H(x)},\\
- \int_{x_0}^\infty f(x)\,dx&=\int_0^\infty e^{-v}\,dv=1,\\
- P(H(X)>v)&=S(H^{-1}(v))=e^{-v},\qquad v>0 .
-\end{align*}
-下文记 $E$ 为均值等于 $1$ 的指数变量，$U$ 为标准均匀变量，$L(u)=-\log(1-u)$（$0<u<1$），故 $L(U)\overset d=E$. 单变量的确定性变换无需附加独立性假设，由这种变换生成独立样本时须使用独立输入.
+\par\vspace{0.4\baselineskip}\Needspace{7\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:WeibullM}%
+\badgetag{M}\enspace\textbf{同形寿命的最小值}：若独立随机变量 $X_1,\ldots,X_n$ 服从 $\mathrm{W}(\alpha_i,\beta)$（共同形状 $\beta>0$），则 $\min_i X_i\sim\mathrm{W}(\alpha_*,\beta)$，其中 $\alpha_*=(\sum_{i=1}^n \alpha_i^{-1})^{-1}$（同分布时 $\alpha_*=\alpha/n$）（证明见\hyperref[badgeproof:WeibullM]{附录~\ref*{app:appC_badges_errata}}）.\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:WeibullS}%
+\badgetag{S}\enspace\textbf{尺度变换}：若 $X\sim\mathrm{W}(\alpha,\beta)$ 且 $c>0$，则 $cX\sim\mathrm{W}(c^\beta\alpha,\beta)$，时间尺度由 $\eta$ 变为 $c\eta$（证明见\hyperref[badgeproof:WeibullS]{附录~\ref*{app:appC_badges_errata}}）.\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:WeibullV}%
+\badgetag{V}\enspace\textbf{分位数生成}：若 $U\sim U(0,1)$，则 $F^{-1}(U)=\bigl[-\alpha\log(1-U)\bigr]^{1/\beta}\sim\mathrm{W}(\alpha,\beta)$（证明见\hyperref[badgeproof:WeibullV]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.6\baselineskip}
 
-为便于比较各寿命分布，记 $m_j=\mathbb E X^j$，$D=m_2-m_1^2$. 展开中心矩可得均值、方差、偏度与普通峰度的有序组 $\mathcal C(m)=(\mu,\sigma^2,g_1,g_2)$，其中
-\begin{align*}
- \mu&=m_1,\qquad \sigma^2=D,\\
- g_1&=(m_3-3m_1m_2+2m_1^3)/D^{3/2},\\
- g_2&=(m_4-4m_1m_3+6m_1^2m_2-3m_1^4)/D^2 .
-\end{align*}
-普通峰度是标准化四阶中心矩，超额峰度为 $g_2-3$. 对正寿命，还可直接对生存函数积分. 对下列绝对收敛的积分交换次序，得
-\begin{align*}
- \mathbb E X^j&=\mathbb E\int_0^X jx^{j-1}dx
-      =j\int_0^\infty x^{j-1}S(x)\,dx=:I_j(S),\qquad j>0,\\
- T(z):=\mathbb E e^{zX}&=1+\mathbb E\int_0^X ze^{zx}dx\\
-      &=1+z\int_0^\infty e^{zx}S(x)\,dx=:B_S(z).
-\end{align*}
-于是实轴上取 $M(t)=T(t)$ 得矩母函数，虚轴上取 $\varphi(s)=T(is)$ 得特征函数，$s\in\mathbb R$. 以下给出的是 $M$ 的全部实数有限域，有时零是端点.
-
-在威布尔模型中，选择累积风险作变量后，寿命的幂矩化成伽马积分：
-\begin{align*}
- H(x)&=x^\beta/\alpha,\qquad h(x)=(\beta/\alpha)x^{\beta-1},\\
- F(x)&=1-e^{-x^\beta/\alpha},\\
- X&\overset d=\eta E^{1/\beta},\\
- m_r&=\eta^r\int_0^\infty v^{r/\beta}e^{-v}\,dv\\
-    &=\eta^r\Gamma(1+r/\beta),\qquad r>-\beta .
-\end{align*}
-$H(0)=0$，$H(\infty)=\infty$ 保证归一化. 积分在零点恰须 $r>-\beta$ 才收敛. 写 $G_j=\Gamma(1+j/\beta)$，用中心矩展开式消去尺度，得
-\begin{align*}
- \mu&=\eta G_1,\qquad \sigma^2=\eta^2(G_2-G_1^2),\\
- g_1&=\frac{G_3-3G_1G_2+2G_1^3}{(G_2-G_1^2)^{3/2}},\\
- g_2&=\frac{G_4-4G_1G_3+6G_1^2G_2-3G_1^4}{(G_2-G_1^2)^2}.
-\end{align*}
-\textbf{译注}\quad \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/Weibull.pdf#page=2}{UDR 威布尔单页第 2 页}在均值和方差中分别用了乘子 $\alpha$ 和 $\alpha^2$. 由该分布的密度，时间尺度为 $\eta=\alpha^{1/\beta}$，故两个乘子应分别为 $\alpha^{1/\beta}$ 和 $\alpha^{2/\beta}$. 例如取 $\alpha=4,\ \beta=2$，原均值公式给出 $4\Gamma(3/2)=2\sqrt{\pi}$，对密度积分则得 $2\Gamma(3/2)=\sqrt{\pi}$.
-
-同一换元也说明矩的存在为何还不足以决定矩母函数的存在域：
-\begin{align*}
- T(z)&=\int_0^\infty\exp(z\eta v^{1/\beta}-v)\,dv,\qquad \varphi(s)=T(is),\\
- \{t:M(t)<\infty\}
- &=\begin{cases}
- \mathbb R,&\beta>1,\\
- (-\infty,1/\alpha),&\beta=1,\\
- (-\infty,0],&0<\beta<1.
- \end{cases}
-\end{align*}
-当 $t>0$ 时，比较 $t\eta v^{1/\beta}$ 与 $v$ 即可判别无穷端的收敛性. 在 $\beta=1$ 且 $t=1/\alpha$ 时被积函数恒为 $1$.
-\textbf{译注}\quad 原站矩母函数旁的 $t>0$ 不能作为存在域. 形状小于 $1$ 时虽有一切正整数阶矩，却没有包含零的开邻域上的矩母函数.
-
-\paragraph{样本与参数}
-除非另作说明，$x_1,\ldots,x_n$ 是互相独立、同分布、未经删失的精确观测，$\overline{g(x)}=n^{-1}\sum_i g(x_i)$，$s_n^2=\overline{x^2}-\bar x^2$. 矩法用可识别的总体矩匹配样本矩，只接受参数域中的解. 似然由 $f=h e^{-H}$ 相乘而得，内点满足
-\begin{align*}
- \ell(\theta)&=\sum_i\{\log h_\theta(x_i)-H_\theta(x_i)\},\\
- \partial_j\ell&=\sum_i\{\partial_j h_\theta(x_i)/h_\theta(x_i)-\partial_j H_\theta(x_i)\}.
-\end{align*}
-数值求解得分方程时，要比较所有候选点、允许的端点和趋向开边界的似然极限. 仅在开边界达到上确界时，原参数域内无极大似然估计. 下文所谓指数族均指具有固定有限个自然统计量的表示. 此时单次观测的所有对数密度必落在由基准对数密度、常数及这些统计量张成的有限维空间中. 利用这一必要条件可以反证分类. 对任何这里的独立同分布模型，有序样本始终充分，因为联合似然关于样本对称\cite{casella-berger-2002}.
-
-固定 $\beta$ 时，联合密度可分解为
-\begin{align*}
- L(\alpha)&=\left(\beta^n\prod_i x_i^{\beta-1}\right)
-             \alpha^{-n}\exp\!\left[-\alpha^{-1}\sum_i x_i^\beta\right].
-\end{align*}
-自然参数为 $-1/\alpha<0$，故 $\sum_i x_i^\beta$ 充分. 两参数都未知时，改变 $\alpha$ 的对数密度差含 $x^\beta$，不同正幂在正半轴线性独立（令 $x\to\infty$，依次除去最高幂），故全族不是有限维指数族.
-
-对两组容量为 $n$ 的正样本，记 $A_x(\beta)=\sum_i x_i^\beta$，$A_y(\beta)$ 同理. 若似然比与两个参数均无关，则固定任意 $\beta>0$，有
-\begin{align*}
- \log\frac{L(\alpha,\beta;x)}{L(\alpha,\beta;y)}
-   &=(\beta-1)\sum_i\log(x_i/y_i)-\frac{A_x(\beta)-A_y(\beta)}{\alpha},\\
- 0&=\frac{\partial}{\partial\alpha}\log\frac{L(\alpha,\beta;x)}{L(\alpha,\beta;y)}
-   =\frac{A_x(\beta)-A_y(\beta)}{\alpha^2},\\
- A_x(\beta)&=A_y(\beta)\qquad(\beta>0).
-\end{align*}
-设 $M=\max_i x_i$，其重数为 $k$. 这一幂和同时确定 $M$ 和 $k$，因为
-\begin{align*}
- M\le A_x(\beta)^{1/\beta}&\le n^{1/\beta}M,
- &M&=\lim_{\beta\to\infty}A_x(\beta)^{1/\beta},\\
- \frac{A_x(\beta)}{M^\beta}&=k+\sum_{i:x_i<M}(x_i/M)^\beta,
- &k&=\lim_{\beta\to\infty}\frac{A_x(\beta)}{M^\beta}.
-\end{align*}
-因此 $y$ 的最大值及其重数也为 $M,k$. 从两边的幂和各减去 $kM^\beta$，对余下的观测重复这两步，直至样本取尽，两组次序统计量便逐项相等. 反之，次序统计量相同使似然比恒为 $1$. 由似然比判别准则，有序样本最小充分.
-
-矩估计先消去 $\eta$. 写 $p=1/\beta$，由 $m_2/m_1^2$ 求解
-\begin{align*}
- \frac{\Gamma(1+2p)}{\Gamma(1+p)^2}
- &=\frac{\overline{x^2}}{\bar x^2},\\
- \widehat\eta&=\frac{\bar x}{\Gamma(1+p)}.
-\end{align*}
-左端对数导数为 $2[\psi(1+2p)-\psi(1+p)]>0$，其中 $\psi=(\log\Gamma)'$，递增性源于 $\log\Gamma$ 严格凸. 由斯特林公式，左端从 $1$ 增至无穷. 非常数样本有唯一正根，常数样本只给出 $p=0$ 的极限. 形状已知时只须匹配一阶矩，两种情形都以 $\widehat\alpha=\widehat\eta^{\,\beta}$ 换回 UDR 参数，其中未知的 $\beta$ 由 $1/\widehat p$ 代入.
-
-对似然先固定 $\beta$ 求 $\alpha$，再对 $\beta$ 求导，得到
-\begin{align*}
- \ell&=n\log(\beta/\alpha)+(\beta-1)\sum_i\log x_i-\alpha^{-1}\sum_i x_i^\beta,\\
- \widehat\alpha(\beta)&=\overline{x^\beta},\\
- \ell_p'(\beta)/n&=\beta^{-1}+\overline{\log x}
-       -\frac{\sum_i x_i^\beta\log x_i}{\sum_i x_i^\beta}.
-\end{align*}
-此剖面得分的导数为 $-1/\beta^2$ 减去 $\log x_i$ 在权重 $x_i^\beta/\sum_j x_j^\beta$ 下的方差. 其两端极限分别为正无穷及 $\overline{\log x}-\max_i\log x_i$，故非常数样本有唯一极大值. 全部相等时剖面似然随 $\beta$ 无界增加.
-
-首个部件的失效时间、时间单位的改变和随机生成，分别对应\badgeref{WeibullM}{\badgetag{M}}、\badgeref{WeibullS}{\badgetag{S}}、\badgeref{WeibullV}{\badgetag{V}}.
-
-\begin{proposition*}[M：同形寿命的最小值]
-\refstepcounter{udrbadge}\label{badge:WeibullM}
-独立的 $X_i$ 具有共同形状 $\beta$ 和各自参数 $\alpha_i$. 最小值仍有形状 $\beta$，其参数为 $\alpha_*=(\sum_i\alpha_i^{-1})^{-1}$.
-\end{proposition*}
-\begin{proof}
-设 $Y=\min_iX_i$. 对 $x>0$，所有部件都活到 $x$ 等价于 $Y>x$. 由独立性，
-\begin{align*}
- P(Y>x)&=\prod_iP(X_i>x)\\
-       &=\exp\!\left[-x^\beta\sum_i\alpha_i^{-1}\right]\\
-       &=\exp(-x^\beta/\alpha_*).
-\end{align*}
-同分布时 $\alpha_*=\alpha/n$，时间尺度为 $\eta n^{-1/\beta}$.
-\end{proof}
-
-\begin{proposition*}[S：改变计时单位]
-\refstepcounter{udrbadge}\label{badge:WeibullS}
-若 $c>0$，则 $cX$ 的参数为 $(c^\beta\alpha,\beta)$.
-\end{proposition*}
-\begin{proof}
-因 $c>0$，换单位保持正半轴和次序. 对 $y>0$ 有
-\begin{align*}
- H_{cX}(y)&=-\log P(X>y/c)\\
-          &=(y/c)^\beta/\alpha\\
-          &=y^\beta/(c^\beta\alpha).
-\end{align*}
-时间尺度成为 $c\eta$.
-\end{proof}
-
-\begin{proposition*}[V：分位数生成]
-\refstepcounter{udrbadge}\label{badge:WeibullV}
-$Q(u)=[\alpha L(u)]^{1/\beta}$ 是分位数函数.
-\end{proposition*}
-\begin{proof}
-在 $0<u<1$ 上逐次反解，
-\begin{align*}
- F(x)=u&\iff e^{-x^\beta/\alpha}=1-u\\
-       &\iff x^\beta=\alpha L(u)\\
-       &\iff x=[\alpha L(u)]^{1/\beta}.
-\end{align*}
-正根唯一. 对 $x>0$，$P(Q(U)\le x)=P(U\le F(x))=F(x)$.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
   \node[udrcenter] (c) at (0,0) {\distref{weibull}{\shortstack[c]{威布尔\\[-1pt]$\mathrm{W}(\alpha,\beta)$}}};
@@ -275,32 +148,34 @@ $Q(u)=[\alpha L(u)]^{1/\beta}$ 是分位数函数.
   \draw[udrout,udrspecial] ([yshift=-0.3cm]c.east) -- (r2.west);
 \end{udrgraph}
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\textbf{直接入边}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 来源分布 & 类型 & 条件与结果 & 证明 \\
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}} & 变换 & 源均值为 $\alpha>0$，对 $\beta>0$，$X^{1/\beta}$ 服从威布尔 $(\alpha,\beta)$. & \edgeref{ExponentialWeibull}{命题} \\
+1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ExponentialWeibull}{4.1-9} & 变换 & 源均值为 $\alpha>0$，对 $\beta>0$，$X^{1/\beta}$ 服从威布尔 $(\alpha,\beta)$. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\par\endgroup
 \end{minipage}\par
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\textbf{直接出边}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 目标分布 & 类型 & 条件与结果 & 证明 \\
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}} & 特例 & $\alpha>0$，置 $\beta=1$，指数均值为 $\alpha$，速率为 $1/\alpha$. & \edgeref{WeibullExponential}{命题} \\
-2 & \distref{extreme_value}{\shortstack[c]{最小值型极值\\[-1pt]$\mathrm{EV}(\alpha,\beta)$}} & 变换 & $\alpha,\beta>0$，$Y=\log X$ 的位置为 $(\log\alpha)/\beta$，尺度为 $1/\beta$. & \edgeref{WeibullExtremevalue}{命题} \\
-3 & \distref{rayleigh}{\shortstack[c]{瑞利\\[-1pt]$\mathrm{Ray}(\alpha)$}} & 特例 & 固定 $\beta=2$，保留 $\alpha>0$，瑞利尺度为 $\sqrt{\alpha/2}$. & \edgeref{WeibullRayleigh}{命题} \\
+1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{WeibullExponential}{7.1-1} & 特例 & $\alpha>0$，置 $\beta=1$，指数均值为 $\alpha$，速率为 $1/\alpha$. \\ \addlinespace[2.5pt]
+2 & \distref{extreme_value}{\shortstack[c]{最小值型极值\\[-1pt]$\mathrm{EV}(\alpha,\beta)$}} & \edgeref{WeibullExtremevalue}{7.1-2} & 变换 & $\alpha,\beta>0$，$Y=\log X$ 的位置为 $(\log\alpha)/\beta$，尺度为 $1/\beta$. \\ \addlinespace[2.5pt]
+3 & \distref{rayleigh}{\shortstack[c]{瑞利\\[-1pt]$\mathrm{Ray}(\alpha)$}} & \edgeref{WeibullRayleigh}{7.1-3} & 特例 & 固定 $\beta=2$，保留 $\alpha>0$，瑞利尺度为 $\sqrt{\alpha/2}$. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\par\endgroup
 \end{minipage}\par
 
-\begin{proposition*}[出边 1：形状一给出恒定失效率]
+\begin{edgeprop*}[7.1-1 威布尔分布 $\mathrm{W}(\alpha,\beta)\to$ 指数分布 $\mathrm{Exp}(\alpha)$]
 \refstepcounter{udredge}\label{edge:WeibullExponential}
 $\beta=1$ 的威布尔寿命服从均值为 $\alpha$ 的指数律.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 固定 $\alpha>0$，在正半轴代入形状参数，
 \begin{align*}
@@ -311,10 +186,10 @@ $\beta=1$ 的威布尔寿命服从均值为 $\alpha$ 的指数律.
 指数均值为 $\alpha$，速率为 $1/\alpha$.
 \end{proof}
 
-\begin{proposition*}[出边 2：对数寿命给出最小值型极值律]
+\begin{edgeprop*}[7.1-2 威布尔分布 $\mathrm{W}(\alpha,\beta)\to$ 极值分布 $\mathrm{EV}(\alpha,\beta)$]
 \refstepcounter{udredge}\label{edge:WeibullExtremevalue}
 $Y=\log X$ 在全实轴上服从 UDR 参数 $(\alpha,\beta)$ 的极值分布，位置 $a=\log(\alpha)/\beta$，尺度 $b=1/\beta$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 对数将正半轴双射到全实轴，逆变换 $x=e^y$ 的雅可比为 $e^y$. 因而
 \begin{align*}
@@ -323,13 +198,13 @@ $Y=\log X$ 在全实轴上服从 UDR 参数 $(\alpha,\beta)$ 的极值分布，�
  f_Y(y)&=f_X(e^y)e^y\\
        &=(\beta/\alpha)e^{\beta y}\exp[-e^{\beta y}/\alpha].
 \end{align*}
-比较 $e^{\beta y}/\alpha=e^{(y-a)/b}$ 即得位置与尺度. \textbf{译注}\quad 对数寿命的取值条件应为 $-\infty<y<\infty$.
+比较 $e^{\beta y}/\alpha=e^{(y-a)/b}$ 即得位置与尺度.
 \end{proof}
 
-\begin{proposition*}[出边 3：形状二给出线性失效率]
+\begin{edgeprop*}[7.1-3 威布尔分布 $\mathrm{W}(\alpha,\beta)\to$ 瑞利分布 $\mathrm{Ray}(\alpha)$]
 \refstepcounter{udredge}\label{edge:WeibullRayleigh}
 当 $\beta=2$ 时寿命服从 UDR 参数为 $\alpha$ 的瑞利律.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 在正半轴置 $\beta=2$，得
 \begin{align*}
@@ -361,94 +236,32 @@ $Y=\log X$ 在全实轴上服从 UDR 参数 $(\alpha,\beta)$ 的极值分布，�
 \caption{瑞利密度. 从实线的 $\alpha=1$ 到虚线的 $\alpha=2$，标准尺度扩大到原来的 $\sqrt2$ 倍.}
 \end{figure}
 
-瑞利勋爵于 1880 年研究同频而相位任意的大量振动叠加后的振幅. 现代的正态分量表示保留了原问题中的平面几何，振幅分布沿用其名\cite{ch10rayleigh1880}.
+瑞利勋爵于 1880 年研究同频而相位任意的大量振动叠加后的合成振幅\cite{ch10rayleigh1880}. 现代概率论中将其表为平面上两个独立同方差中心正态分量的欧氏长度 $\sqrt{Z_1^2+Z_2^2}$（分量标准差 $\sigma=\sqrt{\alpha/2}$），广泛用于无线信道衰落、风速与波高建模，以及失效率随时间线性上升的元件寿命与服务时间分析.
 
-设两个坐标独立且均服从 $N(0,\sigma^2)$. 极坐标变换的面积元为 $r\,dr\,d\theta$，将角度积去便得振幅的密度：
-\begin{align*}
- f_R(r)&=\int_0^{2\pi}\frac{r}{2\pi\sigma^2}e^{-r^2/(2\sigma^2)}d\theta\\
-       &=r\sigma^{-2}e^{-r^2/(2\sigma^2)},\qquad r>0 .
-\end{align*}
-令 $v=x^2/\alpha$，则 $f(x)dx=e^{-v}dv$. 用不同的积分上限分别求出总质量和分布函数：
-\begin{align*}
- \int_0^\infty f(x)dx&=\int_0^\infty e^{-v}dv=1,\\
- F(x)&=\int_0^{x^2/\alpha}e^{-v}dv=1-e^{-x^2/\alpha},\\
- m_r&=\alpha^{r/2}\int_0^\infty v^{r/2}e^{-v}dv
-     =\alpha^{r/2}\Gamma(1+r/2).
-\end{align*}
-幂矩有限恰须 $r>-2$. 将前四个矩代入 $\mathcal C(m)$，得到
-\begin{align*}
- \mu&=\sqrt{\pi\alpha}/2,\qquad \sigma_X^2=\alpha(4-\pi)/4,\\
- g_1&=2\sqrt\pi(\pi-3)/(4-\pi)^{3/2},\\
- g_2&=(32-3\pi^2)/(4-\pi)^2 .
-\end{align*}
-对实数 $z$ 配方，再用解析延拓，可得
-\begin{align*}
- T(z)&=1+z\int_0^\infty e^{zx-x^2/\alpha}\,dx\\
-     &=1+z e^{\alpha z^2/4}\int_0^\infty e^{-(x-\alpha z/2)^2/\alpha}\,dx\\
-     &=1+\tfrac12 z\sqrt{\pi\alpha}\,e^{\alpha z^2/4}
-       \operatorname{erfc}(-z\sqrt\alpha/2).
-\end{align*}
-实轴上 $\operatorname{erfc}(w)=(2/\sqrt\pi)\int_w^\infty e^{-v^2}dv$. 高斯尾在任一有界复参数集上给出可积控制，故 $M(t)$ 对一切实数存在，且 $\varphi(s)=T(is)$.
-\textbf{译注}\quad 站点所述变换难以计算，可用此整函数同时给出矩母函数与特征函数. 原页以四阶标准化矩标出的 $[6\pi(4-\pi)-16]/(4-\pi)^2$ 实为超额峰度，加 $3$ 才是上述普通峰度.
+\begin{proptable}
+支撑与参数 & 支撑 $x>0$（闭支撑 $[0,\infty)$）；参数 $\alpha>0$（与常见尺度参数 $\sigma>0$ 满足 $\alpha=2\sigma^2$，即 $\sigma=\sqrt{\alpha/2}$）. \proprowsep
+分布函数 $F(x)$ & $F(x)=1-\exp(-x^2/\alpha)$（$x>0$；$x\le 0$ 时 $F(x)=0$）. \proprowsep
+生存函数 $S(x)$ & $S(x)=\exp(-x^2/\alpha)$（$x>0$）. \proprowsep
+风险与累积风险 & $h(x)=\dfrac{2x}{\alpha}$，$H(x)=\dfrac{x^2}{\alpha}$（$x>0$；失效率线性递增）. \proprowsep
+分位数与位置 & $F^{-1}(u)=\sqrt{-\alpha\log(1-u)}$（$0<u<1$）；中位数 $\sqrt{\alpha\log 2}$；唯一内点众数 $\sqrt{\alpha/2}=\sigma$. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=1+\dfrac{1}{2}t\sqrt{\pi\alpha}\,e^{\alpha t^2/4}\operatorname{erfc}\!\left(-\dfrac{t\sqrt{\alpha}}{2}\right)$（对一切 $t\in\mathbb{R}$ 有限，其中 $\operatorname{erfc}(w)=\frac{2}{\sqrt{\pi}}\int_w^\infty e^{-v^2}\,dv$，$t\ne 0$ 时无初等闭式）；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=1+\dfrac{i}{2}t\sqrt{\pi\alpha}\,e^{-\alpha t^2/4}\operatorname{erfc}\!\left(-\dfrac{it\sqrt{\alpha}}{2}\right)$（对一切 $t\in\mathbb{R}$ 存在，取整函数解析延拓）. \proprowsep
+数字特征 & 实幂矩 $\mathbb{E}[X^r]=\alpha^{r/2}\Gamma(1+r/2)$ 有限当且仅当 $r>-2$（一切正整数阶矩均有限）；\newline 均值 $\mathbb{E}[X]=\dfrac{\sqrt{\pi\alpha}}{2}$，方差 $\operatorname{Var}(X)=\dfrac{\alpha(4-\pi)}{4}$，\newline 偏度 $\dfrac{2\sqrt{\pi}(\pi-3)}{(4-\pi)^{3/2}}$，峰度 $\dfrac{32-3\pi^2}{(4-\pi)^2}$（超额峰度为 $\dfrac{6\pi(4-\pi)-16}{(4-\pi)^2}$）. \\
+\end{proptable}
 
-在独立样本中把密度相乘，将参数与数据有关的部分集中起来，得
-\begin{align*}
- L(\alpha)&=\left(\prod_i2x_i\right)\alpha^{-n}\exp[-\alpha^{-1}\sum_i x_i^2],\\
- \ell'(\alpha)&=(\sum_i x_i^2-n\alpha)/\alpha^2,\\
- \widehat\alpha_{\rm ML}&=\overline{x^2}.
-\end{align*}
-得分在此处由正转负. 这是自然参数 $-1/\alpha<0$ 的满秩一参数指数族，两组样本的似然比为常数当且仅当平方和相等，故平方和最小充分. 若用矩法，一阶矩和二阶矩分别给出
-\begin{align*}
- \sqrt{\pi\alpha}/2=\bar x&\ \Longrightarrow\ \widehat\alpha_{\rm MM}=4\bar x^2/\pi,\\
- \mathbb E X^2=\alpha&\ \Longrightarrow\ \widetilde\alpha_{\rm MM}=\overline{x^2}.
-\end{align*}
-后一估计量与极大似然估计相同.
+\par\vspace{0.4\baselineskip}\Needspace{7\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:RayleighM}%
+\badgetag{M}\enspace\textbf{最先失效的部件}：若独立随机变量 $X_1,\ldots,X_n$ 服从 $\mathrm{Ray}(\alpha_i)$，则 $\min_i X_i\sim\mathrm{Ray}(\alpha_*)$，其中 $\alpha_*=(\sum_{i=1}^n \alpha_i^{-1})^{-1}$（同分布时 $\alpha_*=\alpha/n$）（证明见\hyperref[badgeproof:RayleighM]{附录~\ref*{app:appC_badges_errata}}）.\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:RayleighS}%
+\badgetag{S}\enspace\textbf{尺度变换}：若 $X\sim\mathrm{Ray}(\alpha)$ 且 $c>0$，则 $cX\sim\mathrm{Ray}(c^2\alpha)$，标准尺度由 $\sigma$ 变为 $c\sigma$（证明见\hyperref[badgeproof:RayleighS]{附录~\ref*{app:appC_badges_errata}}）.\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:RayleighV}%
+\badgetag{V}\enspace\textbf{分位数生成}：若 $U\sim U(0,1)$，则 $F^{-1}(U)=\sqrt{-\alpha\log(1-U)}\sim\mathrm{Ray}(\alpha)$（证明见\hyperref[badgeproof:RayleighV]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.6\baselineskip}
 
-取最小值、改变尺度与反演分位数的结果分别见\badgeref{RayleighM}{\badgetag{M}}、\badgeref{RayleighS}{\badgetag{S}}、\badgeref{RayleighV}{\badgetag{V}}.
-
-\begin{proposition*}[M：最先失效的部件]
-\refstepcounter{udrbadge}\label{badge:RayleighM}
-独立瑞利寿命的最小值仍为瑞利寿命，参数为 $(\sum_i1/\alpha_i)^{-1}$.
-\end{proposition*}
-\begin{proof}
-设 $Y=\min_i X_i$，由独立性，对每个 $x>0$ 有
-\begin{align*}
- P(Y>x)&=\prod_iP(X_i>x)\\
-       &=\exp\!\left[-x^2\sum_i1/\alpha_i\right]\\
-       &=\exp(-x^2/\alpha_*),\qquad \alpha_*=(\textstyle\sum_i1/\alpha_i)^{-1}.
-\end{align*}
-同分布时 $\alpha_*=\alpha/n$.
-\end{proof}
-
-\begin{proposition*}[S：尺度]
-\refstepcounter{udrbadge}\label{badge:RayleighS}
-$c>0$ 时，$cX$ 的 UDR 参数为 $c^2\alpha$.
-\end{proposition*}
-\begin{proof}
-对 $x>0$，把观测界值换回原单位，得
-\begin{align*}
- P(cX>x)&=P(X>x/c)\\
-        &=e^{-(x/c)^2/\alpha}\\
-        &=e^{-x^2/(c^2\alpha)} .
-\end{align*}
-故标准尺度由 $\sigma$ 变为 $c\sigma$.
-\end{proof}
-
-\begin{proposition*}[V：分位数]
-\refstepcounter{udrbadge}\label{badge:RayleighV}
-$Q(u)=\sqrt{\alpha L(u)}$.
-\end{proposition*}
-\begin{proof}
-由生存函数，在 $0<u<1$ 上有
-\begin{align*}
- F(x)=u&\iff e^{-x^2/\alpha}=1-u\\
-       &\iff x^2=\alpha L(u)\\
-       &\iff x=\sqrt{\alpha L(u)}.
-\end{align*}
-正平方根随 $u$ 严格递增，所以 $Q(U)$ 具有所求分布.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
   \node[udrcenter] (c) at (0,0) {\distref{rayleigh}{\shortstack[c]{瑞利\\[-1pt]$\mathrm{Ray}(\alpha)$}}};
@@ -462,32 +275,34 @@ $Q(u)=\sqrt{\alpha L(u)}$.
   \draw[udrout,udrtrans] (c.east) -- (r0.west);
 \end{udrgraph}
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\textbf{直接入边}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 来源分布 & 类型 & 条件与结果 & 证明 \\
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}} & 变换 & 源均值为 $\alpha>0$，$\sqrt X$ 服从参数为 $\alpha$ 的瑞利律. & \edgeref{ExponentialRayleigh}{命题} \\
-2 & \distref{idb}{\shortstack[c]{IDB\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}} & 特例 & $\gamma=0,\ \delta=2/\alpha>0$，任意 $\kappa>0$ 给出同一瑞利律. & \edgeref{IDBRayleigh}{命题} \\
-3 & \distref{weibull}{\shortstack[c]{威布尔\\[-1pt]$\mathrm{W}(\alpha,\beta)$}} & 特例 & 固定 $\beta=2$，保留 $\alpha>0$，瑞利尺度为 $\sqrt{\alpha/2}$. & \edgeref{WeibullRayleigh}{命题} \\
+1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{ExponentialRayleigh}{4.1-8} & 变换 & 源均值为 $\alpha>0$，$\sqrt X$ 服从参数为 $\alpha$ 的瑞利律. \\ \addlinespace[2.5pt]
+2 & \distref{idb}{\shortstack[c]{IDB\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}} & \edgeref{IDBRayleigh}{7.7-2} & 特例 & $\gamma=0,\ \delta=2/\alpha>0$，任意 $\kappa>0$ 给出同一瑞利律. \\ \addlinespace[2.5pt]
+3 & \distref{weibull}{\shortstack[c]{威布尔\\[-1pt]$\mathrm{W}(\alpha,\beta)$}} & \edgeref{WeibullRayleigh}{7.1-3} & 特例 & 固定 $\beta=2$，保留 $\alpha>0$，瑞利尺度为 $\sqrt{\alpha/2}$. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\par\endgroup
 \end{minipage}\par
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\textbf{直接出边}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 目标分布 & 类型 & 条件与结果 & 证明 \\
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}} & 变换 & $\alpha>0$，$Y=X^2$ 是均值为 $\alpha$ 的指数变量. & \edgeref{RayleighExponential}{命题} \\
+1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(\alpha)$}} & \edgeref{RayleighExponential}{7.2-1} & 变换 & $\alpha>0$，$Y=X^2$ 是均值为 $\alpha$ 的指数变量. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\par\endgroup
 \end{minipage}\par
 
-\begin{proposition*}[出边 1：振幅平方]
+\begin{edgeprop*}[7.2-1 瑞利分布 $\mathrm{Ray}(\alpha)\to$ 指数分布 $\mathrm{Exp}(\alpha)$]
 \refstepcounter{udredge}\label{edge:RayleighExponential}
 $X^2$ 为均值 $\alpha$、速率 $1/\alpha$ 的指数变量.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 平方在正半轴为双射. 对 $y>0$ 有
 \begin{align*}
@@ -519,96 +334,30 @@ UDR 的 $\alpha,\beta>0$ 对应位置 $a=(\log\alpha)/\beta\in\mathbb R$ 与尺�
 \caption{标准最小值型耿贝尔密度，$a=0,b=1$（$\alpha=\beta=1$）. 左尾比右尾长，众数在原点.}
 \end{figure}
 
-Fisher 与 Tippett 于 1928 年研究独立样本的最大值和最小值经标准化后的极限形式\cite{fisher-tippett-1928}. Gumbel 在 1958 年的专著中系统论述第一型极值律及洪水等应用\cite{ch10gumbel1958}. 以他命名的两种方向由反射互换. 记录最早失效和记录最高水位须先约定方向.
+Fisher 与 Tippett 于 1928 年刻画了独立样本最大值与最小值标准化后的三类极限分布\cite{fisher-tippett-1928}，Gumbel 于 1958 年在专著中系统整理了第一型极值律及其在洪水与极值工程中的应用\cite{ch10gumbel1958}. 最小型与最大型由关于原点的反射互换，本节取最小值型（亦即\distref{weibull}{威布尔寿命}取对数后的精确分布），常用于对数寿命分析、最早失效建模以及洪水水位与地震震级等极值研究.
 
-取 $w=e^{(y-a)/b}$，有 $f(y)dy=e^{-w}dw$. 两端分别对应 $w=0,\infty$，故总质量为 $1$，并且
-\begin{align*}
- F(y)&=\int_0^{e^{(y-a)/b}}e^{-w}dw=1-e^{-e^{(y-a)/b}},\\
- Y&\overset d=a+b\log E,\\
- T(z)&=e^{az}\int_0^\infty w^{bz}e^{-w}dw\\
-     &=e^{az}\Gamma(1+bz),\qquad \Re z>-1/b .
-\end{align*}
-零端的可积性给出实域 $t>-1/b$，特征函数为 $e^{ias}\Gamma(1+ibs)$. 左右两尾分别呈指数及双指数衰减，$f(0)>0$，故 $\mathbb E|Y|^r$ 有限恰须 $r>-1$，特别地，一切非负整数阶矩存在. 由伽马函数的欧拉乘积，在 $|bt|<1$ 时有
-\begin{align*}
- \log T(t)&=(a-b\gamma_{\rm E})t+
- \sum_{j=2}^\infty\frac{(-1)^j\zeta(j)}{j}(bt)^j .
-\end{align*}
-$\gamma_{\rm E}$ 为欧拉常数. 比较 $t^j/j!$ 的系数，用 $\zeta(2)=\pi^2/6$、$\zeta(4)=\pi^4/90$ 化简，得
-\begin{align*}
- \mathbb EY&=a-b\gamma_{\rm E},\\
- \kappa_2&=b^2\zeta(2)=b^2\pi^2/6=\operatorname{Var}Y,\\
- \kappa_3&=-2b^3\zeta(3),\qquad \kappa_4=6b^4\zeta(4),\\
- g_1&=\kappa_3/\kappa_2^{3/2}=-12\sqrt6\,\zeta(3)/\pi^3,\\
- g_2&=3+\kappa_4/\kappa_2^2=27/5 .
-\end{align*}
-\textbf{译注}\quad 原站称这些特征量无闭式. 上述结果也说明反射将偏度改号.
+\begin{proptable}
+支撑与参数 & 支撑 $-\infty<y<\infty$；参数 $\alpha>0,\ \beta>0$，等价位置–尺度参数为 $a=(\log\alpha)/\beta\in\mathbb{R}$、$b=1/\beta>0$（反换算 $\alpha=e^{a/b}$、$\beta=1/b$）. \proprowsep
+分布函数 $F(y)$ & $F(y)=1-\exp\bigl(-e^{\beta y}/\alpha\bigr)=1-\exp\bigl(-e^{(y-a)/b}\bigr)$（$y\in\mathbb{R}$）. \proprowsep
+生存函数 $S(y)$ & $S(y)=\exp\bigl(-e^{\beta y}/\alpha\bigr)=\exp\bigl(-e^{(y-a)/b}\bigr)$（$y\in\mathbb{R}$）. \proprowsep
+风险与累积风险 & $h(y)=\dfrac{\beta}{\alpha}e^{\beta y}=\dfrac{1}{b}e^{(y-a)/b}$，$H(y)=\dfrac{e^{\beta y}}{\alpha}=e^{(y-a)/b}$（$y\in\mathbb{R}$）. \proprowsep
+分位数与位置 & $F^{-1}(u)=\dfrac{\log\bigl(-\alpha\log(1-u)\bigr)}{\beta}=a+b\log\bigl(-\log(1-u)\bigr)$（$0<u<1$，值域为 $\mathbb{R}$）；\newline 中位数 $a+b\log(\log 2)=\dfrac{\log(\alpha\log 2)}{\beta}$；唯一众数 $a=\dfrac{\log\alpha}{\beta}$. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tY}]=e^{at}\Gamma(1+bt)=\alpha^{t/\beta}\Gamma(1+t/\beta)$（存在域为 $t>-1/b=-\beta$，$t\le -\beta$ 时在左尾发散）；\newline $\varphi(t)=\mathbb{E}[e^{itY}]=e^{iat}\Gamma(1+ibt)=\alpha^{it/\beta}\Gamma(1+it/\beta)$（对一切 $t\in\mathbb{R}$ 存在）. \proprowsep
+数字特征 & 实幂矩 $\mathbb{E}[|Y|^r]$ 有限当且仅当 $r>-1$（一切正整数阶矩均存在）；\newline 均值 $\mathbb{E}[Y]=a-b\gamma_{\mathrm{E}}=\dfrac{\log\alpha-\gamma_{\mathrm{E}}}{\beta}$（$\gamma_{\mathrm{E}}\approx 0.5772$ 为欧拉常数），方差 $\operatorname{Var}(Y)=\dfrac{\pi^2 b^2}{6}=\dfrac{\pi^2}{6\beta^2}$，\newline 偏度 $-\dfrac{12\sqrt{6}\,\zeta(3)}{\pi^3}\approx -1.1395$（左偏；最大值型取相反数），峰度 $\dfrac{27}{5}=5.4$（超额峰度为 $\dfrac{12}{5}=2.4$）. \\
+\end{proptable}
 
-\begin{example*}[从一列极值到一条极限曲线]
-设 $E_1,\ldots,E_n$ 独立且均为单位均值的指数变量，记录最长寿命 $M_n=\max_i E_i$. 在反向坐标 $Y_n=\log n-M_n$ 上，对每个固定的 $y$ 及充分大的 $n$，有
-\begin{align*}
- P(Y_n>y)&=P(M_n<\log n-y)
-          \\
-          &=(1-e^y/n)^n\longrightarrow \exp(-e^y).
-\end{align*}
-因此 $Y_n$ 的极限为 $a=0,b=1$ 的最小值型耿贝尔律. 比较\edgeref{WeibullExtremevalue}{对威布尔寿命取对数的关系}：前者描述随样本量变化的极限，这条对数变换边则对一个寿命已经给出精确分布.
-\end{example*}
+\par\vspace{0.4\baselineskip}\Needspace{6\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:ExtremevalueM}%
+\badgetag{M}\enspace\textbf{最小值方向与共同尺度}：若独立最小值型耿贝尔变量 $Y_1,\ldots,Y_n$ 具有共同尺度 $b=1/\beta>0$ 与各自位置 $a_i=(\log\alpha_i)/\beta$，则 $\min_i Y_i$ 仍为尺度 $b$ 的最小值型耿贝尔变量，位置 $a_*=-b\log\sum_{i=1}^n e^{-a_i/b}$（即 $\alpha_*=(\sum_{i=1}^n \alpha_i^{-1})^{-1}$；同分布时 $a_*=a-b\log n$）（证明见\hyperref[badgeproof:ExtremevalueM]{附录~\ref*{app:appC_badges_errata}}）.\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:ExtremevalueV}%
+\badgetag{V}\enspace\textbf{对数指数分位数}：若 $U\sim U(0,1)$，则 $F^{-1}(U)=a+b\log\bigl(-\log(1-U)\bigr)\sim\mathrm{EV}(\alpha,\beta)$（证明见\hyperref[badgeproof:ExtremevalueV]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.6\baselineskip}
 
-固定 $\beta$，自然参数 $-1/\alpha$ 对应统计量 $\sum_i e^{\beta y_i}$，构成一参数指数族. 当 $\beta$ 也未知时，不同的 $e^{\beta y}$ 线性独立，排除有限维指数表示. 因 $e^Y$ 是威布尔变量，样本变换的雅可比与参数无关，有序样本仍最小充分. 矩法由样本方差及均值得
-
-\begin{align*}
- \widehat b&=\sqrt{6s_n^2}/\pi,\\
- \widehat a&=\bar y+\gamma_{\rm E}\widehat b .
-\end{align*}
-这里 $s_n^2=\overline{y^2}-\bar y^2$. 零方差只能得到边界 $b=0$.
-对数似然与威布尔对数似然在 $x_i=e^{y_i}$ 处仅差 $\sum_i y_i$. 因此
-\begin{align*}
- \widehat\alpha(\beta)&=\overline{e^{\beta y}},\\
- 0&=\beta^{-1}+\bar y-\frac{\sum_i y_i e^{\beta y_i}}{\sum_i e^{\beta y_i}} .
-\end{align*}
-得分严格递减，非常数样本唯一正根给出极大值，常数样本无有限极大值.
-
-在最小值方向上，可分别证明同尺度闭合与分位数生成，即\badgeref{ExtremevalueM}{\badgetag{M}}、\badgeref{ExtremevalueV}{\badgetag{V}}.
-
-\begin{proposition*}[M：最小值方向与共同尺度]
-\refstepcounter{udrbadge}\label{badge:ExtremevalueM}
-独立最小值型耿贝尔变量 $Y_i$ 若尺度同为 $b$，其最小值尺度仍为 $b$，位置为
-\begin{align*}
- a_*=-b\log\sum_i e^{-a_i/b}.
-\end{align*}
-特别地，同分布时 $a_*=a-b\log n$.
-\end{proposition*}
-\begin{proof}
-对任意实数 $y$，由独立性与共同尺度得
-\begin{align*}
- -\log P(\min_iY_i>y)&=-\log\prod_iP(Y_i>y)\\
-                     &=\sum_i e^{(y-a_i)/b}\\
-                     &=e^{(y-a_*)/b}.
-\end{align*}
-若尺度各异，将所得累积风险记为 $H_*$. 在两端分别提取增长最快或衰减最慢的项，
-\begin{align*}
- \lim_{y\to+\infty}\frac{\log H_*(y)}{y}&=\max_i b_i^{-1},\\
- \lim_{y\to-\infty}\frac{\log H_*(y)}{y}&=\min_i b_i^{-1}.
-\end{align*}
-单一耿贝尔律在两端的斜率相同，故共同尺度的条件不可随意去掉. 对反射所得的最大值型，反射同时把取最小改为取最大.
-\end{proof}
-
-\begin{proposition*}[V：对数指数分位数]
-\refstepcounter{udrbadge}\label{badge:ExtremevalueV}
-$Q(u)=a+b\log L(u)$.
-\end{proposition*}
-\begin{proof}
-对 $0<u<1$，在全实轴反解，
-\begin{align*}
- F(y)=u&\iff \exp[-e^{(y-a)/b}]=1-u\\
-       &\iff e^{(y-a)/b}=L(u)\\
-       &\iff y=a+b\log L(u).
-\end{align*}
-因此 $Q(U)\overset d=a+b\log E$.
-
-\textbf{译注}\quad \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/Extremevalue.pdf#page=1}{UDR 极值单页第 1 页}在逆分布函数旁列出了对数寿命的取值条件 $-\infty<x<\infty$. 分位数函数 $Q$ 的定义域是概率区间 $0<u<1$，值域是 $\mathbb R$.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
   \node[udrcenter] (c) at (0,0) {\distref{extreme_value}{\shortstack[c]{最小值型极值\\[-1pt]$\mathrm{EV}(\alpha,\beta)$}}};
@@ -616,14 +365,15 @@ $Q(u)=a+b\log L(u)$.
   \draw[udrin,udrtrans] (l0.east) -- (c.west);
 \end{udrgraph}
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\textbf{直接入边}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 来源分布 & 类型 & 条件与结果 & 证明 \\
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{weibull}{\shortstack[c]{威布尔\\[-1pt]$\mathrm{W}(\alpha,\beta)$}} & 变换 & $\alpha,\beta>0$，$Y=\log X$ 的位置为 $(\log\alpha)/\beta$，尺度为 $1/\beta$. & \edgeref{WeibullExtremevalue}{命题} \\
+1 & \distref{weibull}{\shortstack[c]{威布尔\\[-1pt]$\mathrm{W}(\alpha,\beta)$}} & \edgeref{WeibullExtremevalue}{7.1-2} & 变换 & $\alpha,\beta>0$，$Y=\log X$ 的位置为 $(\log\alpha)/\beta$，尺度为 $1/\beta$. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\par\endgroup
 \end{minipage}\par
 
 \clearpage
@@ -647,72 +397,28 @@ $Q(u)=a+b\log L(u)$.
 \caption{指数幂密度（$\lambda=1$）. 实线（$\kappa=1$）和虚线（$\kappa=2$）的 $f(0+)$ 分别为 $1$ 和 $0$.}
 \end{figure}
 
-Smith 与 Bain 在 1975 年以 exponential power 为名研究寿命试验，目标之一是用两个参数容纳 U 形失效率\cite{ch10smith1975}. 同名的对称误差模型见 Subbotin 的误差律\cite{ch06subbotin1923}. 这里从非负寿命的累积风险定义模型.
+Smith 与 Bain 在 1975 年以 exponential power 为名研究寿命试验模型，主要动机是用仅含两个参数的寿命律容纳\newterm{ch10bathtub}{浴盆形失效率}{bathtub-shaped hazard rate}\cite{ch10smith1975}. 该模型由正半轴上的双重指数累积风险定义，与同名的 Subbotin 对称误差分布\cite{ch06subbotin1923}属于不同分布族.
 
-置 $v=H(x)=e^{\lambda x^\kappa}-1$. 两端对应 $v=0,\infty$，且 $f(x)dx=e^{-v}dv$，故
-\begin{align*}
- F(x)&=\int_0^{H(x)}e^{-v}dv=1-\exp(1-e^{\lambda x^\kappa}),\\
- X&\overset d=\eta[\log(1+E)]^{1/\kappa},\\
- m_r&=\eta^r A_{r/\kappa},\qquad
- A_p=\int_0^\infty[\log(1+v)]^p e^{-v}dv .
-\end{align*}
-零端 $\log(1+v)\sim v$，故幂矩有限恰须 $r>-\kappa$. 前四个积分给出 $\mathcal C(m)$，其中 $\mu=\eta A_{1/\kappa}$，方差为 $\eta^2(A_{2/\kappa}-A_{1/\kappa}^2)$. 无穷端 $H(x)/x\to\infty$，故 $T(z)=B_S(z)$ 在全复平面存在，$M$ 的实域为 $\mathbb R$，$\varphi(s)=B_S(is)$. 积分得到的分布总质量为 $1$. 形状参数对风险的作用，可由下式读出：
-\begin{align*}
- h(x)&=H'(x)=\lambda\kappa x^{\kappa-1}e^{\lambda x^\kappa},\\
- (\log h)'(x)&=(\kappa-1+\kappa\lambda x^\kappa)/x .
-\end{align*}
-$\kappa\ge1$ 时风险递增，$0<\kappa<1$ 时在 $x=[(1-\kappa)/(\kappa\lambda)]^{1/\kappa}$ 由降转升，形成\newterm{ch10bathtub}{浴盆形失效率}{bathtub-shaped hazard rate}.
+\begin{proptable}
+支撑与参数 & 支撑 $x>0$（闭支撑 $[0,\infty)$）；参数 $\lambda>0$、形状 $\kappa>0$，时间尺度 $\eta=\lambda^{-1/\kappa}$. \proprowsep
+分布函数 $F(x)$ & $F(x)=1-\exp\bigl(1-e^{\lambda x^\kappa}\bigr)$（$x>0$；$x\le 0$ 时 $F(x)=0$）. \proprowsep
+生存函数 $S(x)$ & $S(x)=\exp\bigl(1-e^{\lambda x^\kappa}\bigr)$（$x>0$）. \proprowsep
+风险与累积风险 & $h(x)=\lambda\kappa x^{\kappa-1}e^{\lambda x^\kappa}$，$H(x)=e^{\lambda x^\kappa}-1$（$x>0$）；\newline $\kappa\ge 1$ 时失效率单调递增，$0<\kappa<1$ 时呈浴盆形，于 $x=\bigl[(1-\kappa)/(\kappa\lambda)\bigr]^{1/\kappa}$ 处由降转升. \proprowsep
+分位数与位置 & $F^{-1}(u)=\Bigl[\dfrac{1}{\lambda}\log\bigl(1-\log(1-u)\bigr)\Bigr]^{1/\kappa}$（$0<u<1$）；中位数 $\Bigl[\dfrac{1}{\lambda}\log(1+\log 2)\Bigr]^{1/\kappa}$；\newline 众数：$\kappa>1$ 时为唯一内点众数 $x_*=(w_*/\lambda)^{1/\kappa}$，其中 $w_*>0$ 是 $w(e^w-1)=1-1/\kappa$ 的唯一正根（一般参数下无初等闭式）；$\kappa=1$ 时密度在 $(0,\infty)$ 严格递减，闭支撑端点众数为 $0$（$f(0+)=\lambda$）；$0<\kappa<1$ 时在 $x\downarrow 0$ 处无界发散（无有限众数）. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=\displaystyle\int_0^\infty e^{tx}\lambda\kappa x^{\kappa-1}\exp\bigl(\lambda x^\kappa+1-e^{\lambda x^\kappa}\bigr)\,dx$，因 $H(x)/x\to\infty$，对一切 $t\in\mathbb{R}$ 有限，一般参数下无初等闭式；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=\displaystyle\int_0^\infty e^{itx}\lambda\kappa x^{\kappa-1}\exp\bigl(\lambda x^\kappa+1-e^{\lambda x^\kappa}\bigr)\,dx$（对一切 $t\in\mathbb{R}$ 存在，一般参数下无初等闭式）. \proprowsep
+数字特征 & 实幂矩 $\mathbb{E}[X^r]=\lambda^{-r/\kappa}\displaystyle\int_0^\infty\bigl[\log(1+v)\bigr]^{r/\kappa}e^{-v}\,dv$ 有限当且仅当 $r>-\kappa$（一切正整数阶矩均有限）；均值、方差、偏度与峰度在一般参数下无初等闭式（可由前四阶原点矩数值积分求得）. \\
+\end{proptable}
 
-用寿命本身作矩估计，先由矩比消去 $\eta$. 令 $p=1/\kappa$，有
-\begin{align*}
- A_{2p}/A_p^2&=\overline{x^2}/\bar x^2,\\
- \widehat\eta&=\bar x/A_p .
-\end{align*}
-令 $W=\log(1+E)$，则 $A_p=\mathbb E W^p$. 由赫尔德不等式，$\log A_p$ 在 $p>-1$ 上有限且严格凸，故 $R(p)=A_{2p}/A_p^2$ 在 $p\ge0$ 连续，在 $p>0$ 严格递增. 由 $A_0=1$ 得 $R(0)=1$. 若 $R$ 有有限上界 $C$，则 $A_{2p}\le C A_p^2$. 对固定的 $p>0$ 逐次将阶数加倍，得到
-\begin{align*}
- A_{2^jp}^{1/(2^jp)}
-   &\le C^{(1-2^{-j})/p} A_p^{1/p}
-    \le C^{1/p} A_p^{1/p}.
-\end{align*}
-另一方面，$W$ 的支持无上界，对任意 $b>0$ 都有 $P(W>b)>0$. 由 $A_q^{1/q}\ge b\,P(W>b)^{1/q}$ 可知 $\liminf_{q\to\infty}A_q^{1/q}\ge b$. 取 $b>C^{1/p}A_p^{1/p}$ 即与上述子序列的上界矛盾. 因而 $R(p)\to\infty$，其在 $p>0$ 上的值域为 $(1,\infty)$. 非常数正样本满足 $\overline{x^2}/\bar x^2>1$，原点矩方程恰有一个正根. 常数正样本的矩比为 $1$，无正根.
+\par\vspace{0.4\baselineskip}\Needspace{5\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:ExponentialpowerV}%
+\badgetag{V}\enspace\textbf{两次消去指数}：若 $U\sim U(0,1)$，则 $F^{-1}(U)=\bigl[\lambda^{-1}\log\bigl(1-\log(1-U)\bigr)\bigr]^{1/\kappa}\sim\mathrm{EP}(\lambda,\kappa)$，中位数为 $\bigl[\lambda^{-1}\log(1+\log 2)\bigr]^{1/\kappa}$（证明见\hyperref[badgeproof:ExponentialpowerV]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.6\baselineskip}
 
-若改用对数寿命，则连一维矩方程也可省去. 设 $Z=\log\log(1+E)$，其均值 $d$、方差 $v$ 可对标准指数密度积分求得. 零端 $Z$ 的奇性仅为对数，无穷端指数密度可积，故二者有限且 $v>0$. 从位置尺度表示得到
-\begin{align*}
- \log X&\overset d=\log\eta+Z/\kappa,\\
- \widehat\kappa&=\sqrt{v/\operatorname{Var}_n(\log x)},\\
- \log\widehat\eta&=\overline{\log x}-d/\widehat\kappa .
-\end{align*}
-这里的样本方差以 $n$ 为分母. 非常数样本给出唯一解，常数样本只能在 $\kappa\to\infty$ 时匹配这两个矩.
-
-令 $a=\log\lambda$，$q_i=a+\kappa\log x_i$，$G(q)=q+e^q+1-\exp(e^q)$. 由密度可得
-\begin{align*}
- \ell&=n\log\kappa-\sum_i\log x_i+\sum_i G(q_i),\\
- 0&=\sum_i G'(q_i),\\
- 0&=n/\kappa+\sum_i G'(q_i)\log x_i .
-\end{align*}
-因 $G''(q)=e^q[1-(1+e^q)\exp(e^q)]<0$，$\ell$ 严格凹. $G$ 在两端均趋于负无穷，且至少线性下降. 若样本非常数，当 $\kappa\to\infty$ 时最大与最小 $q_i$ 相距正比于 $\kappa$，损失超过 $n\log\kappa$. $\kappa\downarrow0$ 或 $\kappa$ 有界而 $|a|\to\infty$ 时也有 $\ell\to-\infty$. 故联立方程唯一解给出极大值. 全相等时保持 $q_i$ 固定并增大 $\kappa$ 即可令似然无界. 固定 $\kappa$ 仍因 $\lambda$ 的变化产生一族 $e^{\lambda x^\kappa}$，按无穷端增长速度逐项比较可知线性独立，对数密度无法落在有限维空间. 有序样本充分.
-
-双重指数仍可逐层反解，见\badgeref{ExponentialpowerV}{\badgetag{V}}.
-
-\begin{proposition*}[V：两次消去指数]
-\refstepcounter{udrbadge}\label{badge:ExponentialpowerV}
-分位数及中位数为
-\begin{align*}
- Q(u)&=[\log(1+L(u))/\lambda]^{1/\kappa},&
- Q(1/2)&=[\log(1+\log 2)/\lambda]^{1/\kappa}.
-\end{align*}
-\end{proposition*}
-\begin{proof}
-令 $F(x)=u$，$0<u<1$. 累积风险严格递增，故每一步都有唯一解：
-\begin{align*}
- e^{\lambda x^\kappa}-1&=L(u),\\
- \lambda x^\kappa&=\log(1+L(u)),\\
- x&=[\lambda^{-1}\log(1+L(u))]^{1/\kappa}.
-\end{align*}
-代入均匀变量便生成所求寿命，取 $u=1/2$ 则给出中位数. \textbf{译注}\quad 原站中位数的指数或倒数须按此式取值，$\lambda$ 在括号的分母.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
   \node[udrcenter] (c) at (0,0) {\distref{exponential_power}{\shortstack[c]{指数幂\\[-1pt]$\mathrm{EP}(\lambda,\kappa)$}}};
@@ -720,15 +426,17 @@ $\kappa\ge1$ 时风险递增，$0<\kappa<1$ 时在 $x=[(1-\kappa)/(\kappa\lambda
   \draw[udrin,udrtrans] (l0.east) -- (c.west);
 \end{udrgraph}
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\textbf{直接入边}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 来源分布 & 类型 & 条件与结果 & 证明 \\
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & 变换 & $\lambda,\kappa>0$，取 $X=[\log(1+L(U))/\lambda]^{1/\kappa}$. & \edgeref{StandarduniformExponentialpower}{命题} \\
+1 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformExponentialpower}{3.1-5} & 变换 & $\lambda,\kappa>0$，取 $X=[\log(1+L(U))/\lambda]^{1/\kappa}$. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\par\endgroup
 \end{minipage}\par
+\tablenote{注：表中 $L(u)=-\log(1-u)$（$0<u<1$）.}%
 
 \clearpage
 \subsection{冈珀茨分布}
@@ -755,79 +463,28 @@ UDR 按 $(\delta,\kappa)$ 排列参数，其中 $\kappa=e^c>1$. 若用时间尺�
 \caption{冈珀茨密度，$\kappa=2$. 实线的初始死亡力为 $\delta=1$，虚线为 $\delta=1/2$.}
 \end{figure}
 
-Benjamin Gompertz 于 1825 年从生命表和寿险估值问题出发，研究死亡力随年龄呈几何级数增长的规律\cite{ch10gompertz1825}. 以他命名的寿命模型可以从指定成年年龄重新计时. 此时 $\delta$ 是该起点上的死亡力.
+Benjamin Gompertz 于 1825 年从生命表与寿险估值问题出发，提出成年人死亡力随年龄呈几何级数增长的规律\cite{ch10gompertz1825}. 该模型对起点年龄具有良好的封闭性：从任意已存活年龄 $t>0$ 重新计时，剩余寿命仍服从冈珀茨分布，仅将初始死亡力更新为 $\delta e^{ct}=\delta\kappa^t$，而增长率 $c=\log\kappa$ 保持不变.
 
-对死亡力积分并换用 $v=H(x)$ 计时，得
-\begin{align*}
- H(x)&=\int_0^x\delta e^{cu}du=a(e^{cx}-1),\\
- S(x)&=\exp[-a(e^{cx}-1)],\qquad F(x)=1-S(x),\\
- X&\overset d=c^{-1}\log(1+E/a),\\
- m_r&=c^{-r}\int_0^\infty[\log(1+v/a)]^r e^{-v}dv .
-\end{align*}
-$H(0)=0$、$H(\infty)=\infty$ 保证归一化. 密度在零点趋于 $\delta$，右尾快于任何指数衰减，因而实幂矩有限恰须 $r>-1$. 上式取 $r=1,2,3,4$，由 $\mathcal C(m)$ 可得均值、方差、偏度与普通峰度. 在变换中再令 $w=a+v$，
-\begin{align*}
- T(z)&=\int_0^\infty(1+v/a)^{z/c}e^{-v}dv\\
-     &=e^a a^{-z/c}\int_a^\infty w^{z/c}e^{-w}dw\\
-     &=e^a a^{-z/c}\Gamma(1+z/c,a).
-\end{align*}
-积分下限严格为正，末式的上不完全伽马函数对这里的一切复参数均有定义. 故 $M$ 的实域为 $\mathbb R$，$\varphi(s)=T(is)$.
-\textbf{译注}\quad 原站变换用上述特殊函数即可表示，风险的时间因子为 $\kappa^x$.
+\begin{proptable}
+支撑与参数 & 支撑 $x>0$（闭支撑 $[0,\infty)$）；初始死亡力 $\delta>0$、增长底数 $\kappa>1$（记 $c=\log\kappa>0$，$a=\delta/c>0$）. \proprowsep
+分布函数 $F(x)$ & $F(x)=1-\exp\bigl[-a(e^{cx}-1)\bigr]=1-\exp\!\left[-\dfrac{\delta(\kappa^x-1)}{\log\kappa}\right]$（$x>0$；$x\le 0$ 时 $F(x)=0$）. \proprowsep
+生存函数 $S(x)$ & $S(x)=\exp\bigl[-a(e^{cx}-1)\bigr]=\exp\!\left[-\dfrac{\delta(\kappa^x-1)}{\log\kappa}\right]$（$x>0$）. \proprowsep
+风险与累积风险 & $h(x)=\delta e^{cx}=\delta\kappa^x$，$H(x)=a(e^{cx}-1)=\dfrac{\delta(\kappa^x-1)}{\log\kappa}$（$x>0$；失效率严格递增）. \proprowsep
+分位数与位置 & $F^{-1}(u)=\dfrac{1}{c}\log\!\left(1-\dfrac{c}{\delta}\log(1-u)\right)=\dfrac{1}{\log\kappa}\log\!\left(1-\dfrac{\log\kappa}{\delta}\log(1-u)\right)$（$0<u<1$）；\newline 中位数 $\dfrac{1}{\log\kappa}\log\!\left(1+\dfrac{\log 2\cdot\log\kappa}{\delta}\right)$；\newline 众数：当 $\delta<\log\kappa$（即 $a<1$）时为唯一内点众数 $\dfrac{1}{c}\log\dfrac{c}{\delta}=\dfrac{\log(\log\kappa/\delta)}{\log\kappa}$；当 $\delta\ge\log\kappa$（即 $a\ge 1$）时密度在 $(0,\infty)$ 严格递减，闭支撑端点众数为 $0$（$f(0+)=\delta$）. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=e^a a^{-t/c}\Gamma(1+t/c,\,a)$（其中 $\Gamma(s,a)=\int_a^\infty w^{s-1}e^{-w}\,dw$ 为上不完全伽马函数），因 $a>0$，对一切 $t\in\mathbb{R}$ 有限；一般 $t$ 下无初等闭式（当 $t/c\in\mathbb{Z}_{\ge 0}$ 时可化为 $1/a$ 的有限多项式）；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=e^a a^{-it/c}\Gamma(1+it/c,\,a)$（对一切 $t\in\mathbb{R}$ 存在）. \proprowsep
+数字特征 & 实幂矩 $\mathbb{E}[X^r]=c^{-r}\displaystyle\int_0^\infty\bigl[\log(1+v/a)\bigr]^r e^{-v}\,dv$ 有限当且仅当 $r>-1$（一切正整数阶矩均有限）；\newline 均值 $\mathbb{E}[X]=\dfrac{e^a}{c}E_1(a)$（其中 $E_1(a)=\int_a^\infty w^{-1}e^{-w}\,dw$ 为指数积分），均值、方差、偏度与峰度在一般参数下无初等闭式（高阶矩可由上述积分数值求得）. \\
+\end{proptable}
 
-\begin{example*}[已经活到给定年龄]
-从起点起计时的初始死亡力为 $\delta$，若个体已活到年龄 $t$，则随后 $x$ 个时间单位的条件生存概率为
-\begin{align*}
- J_c(x)&=\int_0^x e^{cu}du,\\
- P(X>t+x\mid X>t)&=S(t+x)/S(t)\\
-     &=\exp[-\delta e^{ct}J_c(x)].
-\end{align*}
-条件剩余寿命仍在同一族内，初始死亡力重置为 $\delta e^{ct}$，增长率仍为 $c$. 例如死亡力每十年加倍时，以年为单位有 $c=\log(2)/10$，已经历二十年的个体，其后续生存函数是起点生存函数的四次方.
-\end{example*}
+\par\vspace{0.4\baselineskip}\Needspace{5\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:GompertzV}%
+\badgetag{V}\enspace\textbf{死亡力增长率的换算}：若 $U\sim U(0,1)$，则 $F^{-1}(U)=c^{-1}\log\bigl[1-(c/\delta)\log(1-U)\bigr]\sim\mathrm{Gom}(\delta,\kappa)$（$c=\log\kappa$；以 $-\log U$ 替换 $-\log(1-U)$ 亦同分布）（证明见\hyperref[badgeproof:GompertzV]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.6\baselineskip}
 
-令 $d_j(a)=\int_0^\infty [\log(1+v/a)]^j e^{-v}dv$. 从 $m_j=c^{-j}d_j(a)$ 消去时间单位，得到
-\begin{align*}
- d_2(a)/d_1(a)^2&=\overline{x^2}/\bar x^2,\\
- c&=d_1(a)/\bar x .
-\end{align*}
-矩方程何时可解，取决于第一式左端的值域. 令 $W=\log(1+E/a)$，则 $-a\partial_a W/W=(1-e^{-W})/W$ 随 $W$ 严格下降. 记 $g(w)=(1-e^{-w})/w$，$\mathbb E_j g=\mathbb E[W^jg(W)]/d_j$. 在任一正的 $a$ 附近可对积分求导（$0<g\le1$），故
-\begin{align*}
- a\,\partial_a\log d_j&=-j\mathbb E_j g,\\
- a\,\partial_a\log(d_2/d_1^2)&=2(\mathbb E_1 g-\mathbb E_2 g)>0 .
-\end{align*}
-最后一步用到随 $W$ 增大而递减的 $g(W)$ 在多乘一次 $W$ 的权重下均值严格变小. 当 $a\to\infty$，$aW\to E$ 且 $aW\le E$，比值趋于 $2$. 当 $a\downarrow0$，$W=-\log a+\log(E+a)$，后项的二阶矩有界，故比值趋于 $1$. 于是样本比在 $(1,2)$ 内时解唯一，端点只有极限，区间外无解.
-
-用 $\dot J_c(x)$ 表示 $J_c(x)$ 对 $c$ 的导数. 由 $\ell=n\log\delta+c\sum x_i-\delta\sum J_c(x_i)$ 得
-\begin{align*}
- \widehat\delta(c)&=n/\sum_i J_c(x_i),\\
- \ell_p'(c)/n&=\bar x-\sum_i\dot J_c(x_i)/\sum_i J_c(x_i).
-\end{align*}
-末项之比是将测度 $\sum_i\mathbf1_{[0,x_i]}(u)du$ 按 $e^{cu}$ 倾斜后的均值，其导数为该测度归一化后的方差，严格为正. 故得分严格递减，$c=0$ 处为 $\bar x-\overline{x^2}/(2\bar x)$，无穷端极限为 $\bar x-\max x_i$. 非常数样本且前者为正时有唯一内点极大值. 前者非正时上确界在 $c\downarrow0$ 的指数边界. 若 $x_i=x_0>0$ 对所有 $i$ 成立，则
-\begin{align*}
- \widehat\delta(c)&=\frac{1}{J_c(x_0)}=\frac{c}{e^{cx_0}-1},\\
- \ell_p(c)/n&=\log\widehat\delta(c)+cx_0-1\\
-   &=\log c-\log(1-e^{-cx_0})-1\longrightarrow\infty
-      \qquad(c\to\infty).
-\end{align*}
-故常数样本的似然无界，没有有限的极大似然估计.
-
-固定 $c$ 时 $\sum J_c(x_i)$ 充分，自然参数 $-\delta<0$. 两参数均未知时不同 $c$ 所产生的 $e^{cx}$ 线性独立，故非有限维指数族，有序样本充分.
-
-增长率与初始死亡力都出现在生成公式中，见\badgeref{GompertzV}{\badgetag{V}}.
-
-\begin{proposition*}[V：死亡力增长率的换算]
-\refstepcounter{udrbadge}\label{badge:GompertzV}
-$Q(u)=c^{-1}\log[1+(c/\delta)L(u)]$.
-\end{proposition*}
-\begin{proof}
-对 $0<u<1$，从累积风险反解年龄，
-\begin{align*}
- H(x)=L(u)&\iff \delta(e^{cx}-1)/c=L(u)\\
-          &\iff e^{cx}=1+(c/\delta)L(u)\\
-          &\iff x=c^{-1}\log[1+(c/\delta)L(u)].
-\end{align*}
-这是从 $(0,1)$ 到正半轴的递增双射. \textbf{译注}\quad 均匀入边有时按 $(\kappa,\delta)$ 排列符号，参数辨认应以 $h(0+)=\lim_{x\downarrow0}f(x)/S(x)=\delta$、$(\log h)'=\log\kappa$ 为准. 用 $-\log U$ 代替 $L(U)$ 同样生成此律，但对 $U$ 单调递减.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
   \node[udrcenter] (c) at (0,0) {\distref{gompertz}{\shortstack[c]{冈珀茨\\[-1pt]$\mathrm{Gom}(\delta,\kappa)$}}};
@@ -837,16 +494,18 @@ $Q(u)=c^{-1}\log[1+(c/\delta)L(u)]$.
   \draw[udrin,udrtrans] (l1.east) -- ([yshift=-0.15cm]c.west);
 \end{udrgraph}
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\textbf{直接入边}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\noindent\textbf{直接入边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 来源分布 & 类型 & 条件与结果 & 证明 \\
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{makeham}{\shortstack[c]{梅卡姆\\[-1pt]$\mathrm{Mak}(\delta,\kappa,\gamma)$}} & 特例 & 固定 $\delta>0,\ \kappa>1$，在闭包取 $\gamma=0$ 得冈珀茨 $(\delta,\kappa)$，原域内令 $\gamma\downarrow0$. & \edgeref{MakehamGompertz}{命题} \\
-2 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & 变换 & $\delta>0,\ c=\log\kappa>0$，取 $X=c^{-1}\log[1+cL(U)/\delta]$. & \edgeref{StandarduniformGompertz}{命题} \\
+1 & \distref{makeham}{\shortstack[c]{梅卡姆\\[-1pt]$\mathrm{Mak}(\delta,\kappa,\gamma)$}} & \edgeref{MakehamGompertz}{7.6-1} & 特例 & 固定 $\delta>0,\ \kappa>1$，在闭包取 $\gamma=0$ 得冈珀茨 $(\delta,\kappa)$，原域内令 $\gamma\downarrow0$. \\ \addlinespace[2.5pt]
+2 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & \edgeref{StandarduniformGompertz}{3.1-6} & 变换 & $\delta>0,\ c=\log\kappa>0$，取 $X=c^{-1}\log[1+cL(U)/\delta]$. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\par\endgroup
 \end{minipage}\par
+\tablenote{注：表中 $L(u)=-\log(1-u)$（$0<u<1$）.}%
 
 \clearpage
 \subsection{梅卡姆分布}
@@ -868,61 +527,20 @@ UDR 的参数按 $(\delta,\kappa,\gamma)$ 排列，其中 $\delta,\gamma>0$，$\
 \caption{梅卡姆密度，$\delta=\gamma=1/2,\ \kappa=2$. 在零点右侧，密度趋于两项初始死亡力之和 $1$.}
 \end{figure}
 
-William Matthew Makeham 于 1860 年研究死亡规律及年金表的编制\cite{ch10makeham1860}. 将与年龄无关的死亡力加入 Gompertz 项后，两种风险可以分别解释. 文献中也称此式为 Gompertz–Makeham 定律.
+William Matthew Makeham 于 1860 年在死亡规律与年金表编制研究中，在 Gompertz 指数增长死亡力之外加入一项与年龄无关的恒定死亡力 $\gamma$，后称 Gompertz–Makeham 定律\cite{ch10makeham1860}. 概率上，该分布恰好刻画一个速率为 $\gamma$ 的\distref{exponential}{指数寿命}与一个独立的\distref{gompertz}{冈珀茨寿命} $\mathrm{Gom}(\delta,\kappa)$ 取最小值所得的竞争风险寿命.
 
-设 $X_1$ 为速率 $\gamma$ 的指数寿命，$X_2$ 为初始死亡力 $\delta$、增长率 $c$ 的冈珀茨寿命. 两者独立时，最小值 $X$ 给出梅卡姆模型：
-\begin{align*}
- S(x)&=P(X_1>x)P(X_2>x)\\
-     &=e^{-\gamma x}\exp[-a(e^{cx}-1)],\\
- H(x)&=\gamma x+a(e^{cx}-1),\\
- f(x)&=-S'(x)=(\gamma+\delta e^{cx})S(x),\qquad F(x)=1-S(x).
-\end{align*}
-生存概率由 $1$ 降到 $0$，密度归一化. 密度在零点趋于 $\gamma+\delta$，在无穷端超指数衰减，故实幂矩有限恰须 $r>-1$. 对正阶矩取 $m_j=I_j(S)$，前四阶给出 $\mathcal C(m)$. 将 $w=ae^{cx}$ 代入生存积分，
-\begin{align*}
- B_S(z)&=1+ze^a\int_0^\infty e^{(z-\gamma)x}e^{-ae^{cx}}dx\\
-       &=1+\frac zc e^a a^{-(z-\gamma)/c}\int_a^\infty w^{(z-\gamma)/c-1}e^{-w}dw\\
-       &=1+\frac zc e^a a^{-(z-\gamma)/c}\Gamma((z-\gamma)/c,a).
-\end{align*}
-即使 $z=\gamma$，下限仍为 $a>0$. 因此 $M(t)=B_S(t)$ 在全实轴有限，$\varphi(s)=B_S(is)$.
-\textbf{译注}\quad 累积风险可逐项积分. 分位数也可用 Lambert 的 $W$ 函数表示：$v=e^{cQ}$ 满足 $av+b\log v=a+L(u)$，故
-\begin{align*}
- v&=\frac b a W_0\!\left(\frac a b e^{(a+L(u))/b}\right),&
- Q(u)&=c^{-1}\log v .
-\end{align*}
-$W_0$ 是 $w\mapsto we^w$ 的非负实轴反函数. 此处自变量为正.
+\begin{proptable}[compact]
+支撑与参数 & 支撑 $x>0$（闭支撑 $[0,\infty)$）；参数 $\delta>0,\ \kappa>1,\ \gamma>0$（记 $c=\log\kappa>0$，$a=\delta/c>0$，$b=\gamma/c>0$）. \proprowsep
+分布函数 $F(x)$ & $F(x)=1-\exp\bigl[-\gamma x-a(e^{cx}-1)\bigr]=1-\exp\!\left[-\gamma x-\dfrac{\delta(\kappa^x-1)}{\log\kappa}\right]$（$x>0$；$x\le 0$ 时 $F(x)=0$）. \proprowsep
+生存函数 $S(x)$ & $S(x)=\exp\bigl[-\gamma x-a(e^{cx}-1)\bigr]$（$x>0$）. \proprowsep
+风险与累积风险 & $h(x)=\gamma+\delta e^{cx}=\gamma+\delta\kappa^x$，$H(x)=\gamma x+a(e^{cx}-1)$（$x>0$；失效率严格递增，初始值 $h(0+)=\gamma+\delta$）. \proprowsep
+分位数与位置 & 分位数 $F^{-1}(u)$ 与中位数在一般参数下无初等闭式（闭包边界 $\gamma=0$ 退化为\distref{gompertz}{冈珀茨分布}有初等闭式），可用 Lambert $W_0$ 函数表为 $F^{-1}(u)=\dfrac{1}{c}\log\!\left[\dfrac{b}{a}W_0\!\left(\dfrac{a}{b}\exp\!\left(\dfrac{a-\log(1-u)}{b}\right)\right)\right]$（$0<u<1$）；\newline 众数：记 $h_0=\gamma+\delta$. 若 $c\le 4\gamma$，密度在 $(0,\infty)$ 严格递减，闭支撑端点众数为 $0$（$f(0+)=h_0$）；若 $c>4\gamma$，记 $h_\pm=\bigl(c\pm\sqrt{c(c-4\gamma)}\bigr)/2$ 与 $x_+=c^{-1}\log\bigl[(h_+-\gamma)/\delta\bigr]$：当 $h_0\ge h_+$ 时密度严格递减，端点众数为 $0$；当 $h_-\le h_0<h_+$ 时唯一众数为内点 $x_+$；当 $h_0<h_-$ 时比较 $f(0+)=h_0$ 与 $f(x_+)$，取密度较大者对应的位置为全局众数，相等时 $0$ 与 $x_+$ 为两个并列众数. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=1+\dfrac{t}{c}e^a a^{-(t-\gamma)/c}\Gamma\!\left(\dfrac{t-\gamma}{c},\,a\right)$（因 $a>0$，对一切 $t\in\mathbb{R}$ 有限；一般 $t$ 下无初等闭式，当 $(t-\gamma)/c\in\mathbb{Z}_{\ge 1}$ 时退化为有限和）；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=1+\dfrac{it}{c}e^a a^{-(it-\gamma)/c}\Gamma\!\left(\dfrac{it-\gamma}{c},\,a\right)$（对一切 $t\in\mathbb{R}$ 存在）. \proprowsep
+数字特征 & 实幂矩 $\mathbb{E}[X^r]$ 有限当且仅当 $r>-1$（一切正整数阶矩均有限）；\newline 均值 $\mathbb{E}[X]=\dfrac{e^a a^b}{c}\Gamma(-b,\,a)$；均值、方差、偏度与峰度在一般参数下无初等闭式（高阶正整数矩可由 $j\int_0^\infty x^{j-1}S(x)\,dx$ 数值求得）. \\
+\end{proptable}
 
-在尾积分中取 $v=cx$，记
-\begin{align*}
- d_j(a,b)&=j\int_0^\infty v^{j-1}\exp[-bv-a(e^v-1)]dv,\\
- m_j&=c^{-j}d_j(a,b).
-\end{align*}
-先求两形状参数，再定时间尺度：
-\begin{align*}
- d_j/d_1^j&=\overline{x^j}/\bar x^j,\qquad j=2,3,\\
- c&=d_1/\bar x .
-\end{align*}
-正根给出所有可行矩解，若样本矩落在矩像以外则无精确矩解，例如常数样本要求方差为零.
-
-固定 $c$ 与比值 $\gamma/\delta=\rho$ 时，风险是 $\delta(\rho+e^{cx})$，$\sum_i(\rho x_i+J_c(x_i))$ 是一个自然统计量. 对完整模型，即使固定 $c,\delta$ 而只改变 $\gamma$，参数导数中也出现 $1/(\gamma+\delta e^{cx})$. 对变量 $v=e^{cx}$，这些有理函数有各异的极点，任意有限组都线性独立（清除分母后在各极点代值）. 减去得分中共同的 $x$ 不会使函数空间变成有限维，故全族非有限维指数族，有序样本充分.
-
-这个三参数模型对于完整精确样本有一个易被数值优化掩盖的性质. 写出联合对数似然
-\begin{align*}
- \ell&=\sum_i\log(\gamma+\delta e^{cx_i})-\gamma\sum_i x_i-\delta\sum_i J_c(x_i).
-\end{align*}
-令 $x_*=\max_i x_i>0$，固定 $\gamma>0$，沿 $\delta=c e^{-cx_*}$、$c\to\infty$ 考察. 此时累积风险中指数增长部分有界，而最大观测的对数失效率没有上界：
-\begin{align*}
- \delta J_c(x_i)&=e^{-c(x_*-x_i)}-e^{-cx_*}\le1,\\
- \log(\gamma+\delta e^{cx_*})&=\log(\gamma+c)\longrightarrow\infty,\\
- \log(\gamma+\delta e^{cx_i})&\ge\log\gamma .
-\end{align*}
-故似然无界，完整模型对这种样本没有全局极大似然估计. 若预先给定增长率 $c$，则 $\ell$ 关于 $(\gamma,\delta)$ 凹，内点解满足
-\begin{align*}
- \sum_i h_i^{-1}&=\sum_i x_i,\\
- \sum_i e^{cx_i}/h_i&=\sum_i J_c(x_i),\qquad h_i=\gamma+\delta e^{cx_i}.
-\end{align*}
-这两个方程来自逐项微分，还须与 $\gamma=0$ 或 $\delta=0$ 的边界值比较.
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
   \node[udrcenter] (c) at (0,0) {\distref{makeham}{\shortstack[c]{梅卡姆\\[-1pt]$\mathrm{Mak}(\delta,\kappa,\gamma)$}}};
@@ -930,28 +548,29 @@ $W_0$ 是 $w\mapsto we^w$ 的非负实轴反函数. 此处自变量为正.
   \draw[udrout,udrspecial] (c.east) -- (r0.west);
 \end{udrgraph}
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\textbf{直接出边}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 目标分布 & 类型 & 条件与结果 & 证明 \\
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{gompertz}{\shortstack[c]{冈珀茨\\[-1pt]$\mathrm{Gom}(\delta,\kappa)$}} & 特例 & 固定 $\delta>0,\ \kappa>1$，在闭包取 $\gamma=0$ 得冈珀茨 $(\delta,\kappa)$，原域内令 $\gamma\downarrow0$. & \edgeref{MakehamGompertz}{命题} \\
+1 & \distref{gompertz}{\shortstack[c]{冈珀茨\\[-1pt]$\mathrm{Gom}(\delta,\kappa)$}} & \edgeref{MakehamGompertz}{7.6-1} & 特例 & 固定 $\delta>0,\ \kappa>1$，在闭包取 $\gamma=0$ 得冈珀茨 $(\delta,\kappa)$，原域内令 $\gamma\downarrow0$. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\par\endgroup
 \end{minipage}\par
 
-\begin{proposition*}[出边 1：移去恒定死亡力]
+\begin{edgeprop*}[7.6-1 梅卡姆分布 $\mathrm{Mak}(\delta,\kappa,\gamma)\to$ 冈珀茨分布 $\mathrm{Gom}(\delta,\kappa)$]
 \refstepcounter{udredge}\label{edge:MakehamGompertz}
 固定 $\delta>0,\ \kappa>1$，当 $\gamma\downarrow0$ 时寿命依分布收敛到 UDR 冈珀茨 $(\delta,\kappa)$. 允许 $\gamma=0$ 时两律相等.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
-对每个 $x>0$ 分开两个风险分量，
+记 $c=\log\kappa>0$、$J_c(x)=(e^{cx}-1)/c$，对每个 $x>0$ 分开两个风险分量，
 \begin{align*}
  S_\gamma(x)&=\exp[-\gamma x-\delta J_c(x)]\\
             &= e^{-\gamma x}\exp[-\delta J_c(x)]\\
             &\longrightarrow\exp[-\delta J_c(x)]\qquad(\gamma\downarrow0).
 \end{align*}
-在 $x\le0$ 分布函数均为零，极限处处连续. 延拓后直接代入 $\gamma=0$ 即得同一生存函数. \textbf{译注}\quad 原单页参数域为 $\gamma>0$，须在闭包中解释“特例”，并按初始死亡力、增长底数的次序填入目标参数.
+在 $x\le0$ 分布函数均为零，极限处处连续. 延拓至参数域闭包 $\gamma\ge 0$ 后直接代入 $\gamma=0$ 即得同一生存函数（因参数域规定 $\gamma>0$，本特例须在闭包中理解，目标参数依次为初始死亡力 $\delta$ 与增长底数 $\kappa$）.
 \end{proof}
 
 \clearpage
@@ -976,70 +595,45 @@ UDR 记为 $\mathrm{IDB}(\delta,\kappa,\gamma)$，其中 $\delta,\kappa>0$，$\g
 \caption{IDB 密度，$\delta=\kappa=1$. 实线取 $\gamma=2$，虚线取 $\gamma=0$，后者为瑞利密度.}
 \end{figure}
 
-Hjorth 在 1980 年研究机械部件的磨损与早期失效，希望同一模型能拟合递增、递减、常数和浴盆形风险. 他以 increasing、decreasing、bathtub 的首字母 IDB 命名，并明确用连续延拓包含零参数\cite{ch10hjorth1980}.
+Hjorth 在 1980 年研究机械部件的磨损与早期失效，提出以递增（increasing）、递减（decreasing）和浴盆形（bathtub）首字母命名的 IDB 分布族，将线性上升磨损风险 $\delta x$ 与双曲下降早期风险 $\gamma/(1+\kappa x)$ 叠加，并经由连续延拓涵盖边界退化情形\cite{ch10hjorth1980}.
 
-把两部分风险分别积分，记 $K_\kappa$ 为下降分量的积分因子，则
-\begin{align*}
- K_\kappa(x)&=\int_0^x(1+\kappa u)^{-1}du=\log(1+\kappa x)/\kappa,\\
- H(x)&=\delta x^2/2+\gamma K_\kappa(x),\\
- S(x)&=e^{-\delta x^2/2}(1+\kappa x)^{-\gamma/\kappa},\\
- F(x)&=1-S(x),\qquad f(x)=-S'(x).
-\end{align*}
-两端生存概率为 $1,0$，故密度归一化. 正矩由 $m_j=I_j(S)$ 给出，取前四阶即得 $\mathcal C(m)$. 当 $\delta>0$ 时 $T(z)=B_S(z)$ 在全复平面存在，$M$ 的实域为 $\mathbb R$，各实频率处 $\varphi(s_0)=B_S(is_0)$. 若 $\gamma>0$，实幂矩恰对 $r>-1$ 有限，若 $\gamma=0$，则恰对 $r>-2$ 有限.
-\textbf{译注}\quad \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/IDB.pdf}{UDR 的 IDB 单页}将生存函数和累积风险列为难以求出，直接积分即得上述表达式. 其密度公式把指数因子误印为 $e^{-1/(2\delta x^2)}$. 令 $\gamma=0$，印出的密度便是 $\delta x e^{-1/(2\delta x^2)}$，当 $x\to\infty$ 时等价于 $\delta x$，故其积分发散. 此时由 $h(x)=\delta x$ 积分得 $H(x)=\delta x^2/2$，密度中相应的因子应为 $e^{-\delta x^2/2}$，与同页 APPL 代码一致.
+\begin{proptable}
+支撑与参数 & 支撑 $x>0$（闭支撑 $[0,\infty)$）；参数 $\delta>0,\ \kappa>0,\ \gamma\ge 0$（$\delta=0,\ \gamma>0$ 位于参数域边界，对应单调递减失效率）. \proprowsep
+分布函数 $F(x)$ & $F(x)=1-e^{-\delta x^2/2}(1+\kappa x)^{-\gamma/\kappa}$（$x>0$；$x\le 0$ 时 $F(x)=0$）. \proprowsep
+生存函数 $S(x)$ & $S(x)=e^{-\delta x^2/2}(1+\kappa x)^{-\gamma/\kappa}$（$x>0$）. \proprowsep
+风险与累积风险 & $h(x)=\delta x+\dfrac{\gamma}{1+\kappa x}$，$H(x)=\dfrac{\delta x^2}{2}+\dfrac{\gamma}{\kappa}\log(1+\kappa x)$（$x>0$）；\newline $\delta\ge\gamma\kappa$ 时失效率递增，$0<\delta<\gamma\kappa$ 时呈浴盆形（于 $x=(\sqrt{\gamma\kappa/\delta}-1)/\kappa$ 处取最小失效率）. \proprowsep
+分位数与位置 & 分位数 $F^{-1}(u)$ 与中位数在一般参数下无初等闭式（特例：$\gamma=0$ 退化为\distref{rayleigh}{瑞利分布} $\mathrm{Ray}(2/\delta)$，有初等分位数 $\sqrt{-(2/\delta)\log(1-u)}$；边界 $\delta=0,\ \gamma>0$ 退化为\distref{lomax}{洛马克斯分布}，极限 $\delta,\kappa\downarrow 0$ 退化为\distref{exponential}{指数分布} $\mathrm{Exp}(1/\gamma)$，均有初等分位数）；\newline 众数：内点驻点为四次多项式方程 $[\delta x(1+\kappa x)+\gamma]^2-\delta(1+\kappa x)^2+\gamma\kappa=0$ 的正实根（该四次方程原则上可由根式求得闭式解，但表达式繁复，实际宜数值求根）；全局众数由各正实根处的密度与端点值 $f(0+)=\gamma$ 比较确定，保留所有达到最大值的位置（若方程无正实根，或所有正实根处密度均严格小于 $f(0+)$，则唯一众数为闭支撑端点 $0$；特别地，当 $\gamma=0$ 时唯一众数为 $1/\sqrt{\delta}$）. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=1+t\displaystyle\int_0^\infty e^{tx-\delta x^2/2}(1+\kappa x)^{-\gamma/\kappa}\,dx$，因 $\delta>0$ 提供高斯尾，对一切 $t\in\mathbb{R}$ 有限，一般参数下无初等闭式（特例 $\gamma=0$ 见\distref{rayleigh}{瑞利分布}；边界 $\delta=0,\ \gamma>0$ 仅在 $t\le 0$ 有限）；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=1+it\displaystyle\int_0^\infty e^{itx-\delta x^2/2}(1+\kappa x)^{-\gamma/\kappa}\,dx$（对一切 $t\in\mathbb{R}$ 存在，一般参数下无初等闭式）. \proprowsep
+数字特征 & 实幂矩 $\mathbb{E}[X^r]$ 在 $\gamma>0$ 时有限当且仅当 $r>-1$，在 $\gamma=0$ 时有限当且仅当 $r>-2$（对 $\delta>0$，一切正整数阶矩均有限）；均值、方差、偏度与峰度在一般参数下无初等闭式（特例 $\gamma=0$ 见\distref{rayleigh}{瑞利分布}，一般情形由 $\mathbb{E}[X^j]=j\int_0^\infty x^{j-1}S(x)\,dx$ 数值求得）. \\
+\end{proptable}
 
-密度近零时分别等价于 $\gamma$ 或 $\delta x$，高斯上界 $S\le e^{-\delta x^2/2}$ 保障无穷端的变换及幂矩收敛. 因
-\begin{align*}
- h'(x)&=\delta-\gamma\kappa/(1+\kappa x)^2,
-\end{align*}
-$\delta\ge\gamma\kappa$ 时风险递增，$0<\delta<\gamma\kappa$ 时先降后升. 单调递减的情形要到 $\delta=0,\gamma\kappa>0$ 的边界才出现. 该边界上 $S=(1+\kappa x)^{-\gamma/\kappa}$，实幂矩条件改为 $-1<r<\gamma/\kappa$，矩母函数只在 $t\le0$ 有限. $\delta=\gamma=0$ 不能定义有限寿命.
-
-取 $x=sv$，写 $D_j=D_j(k,d)$. 尾积分及其消去尺度后的形式为
-\begin{align*}
- D_j&=j\int_0^\infty v^{j-1}e^{-v^2/2}(1+kv)^{-d/k}dv,\\
- m_j&=s^j D_j,\\
- D_j/D_1^j&=\overline{x^j}/\bar x^j,\qquad j=2,3.
-\end{align*}
-先由 $j=2,3$ 的矩比求出 $k>0,d\ge0$，再取 $s=\bar x/D_1$. 相应 UDR 参数为 $\delta=s^{-2},\kappa=k/s,\gamma=d/s$. 若无可行根则不存在精确三矩估计. 在 $d=0$ 面上矩与 $k$ 无关，不能从任何样本估计该冗余参数.
-
-求极大似然估计可归结为一维剖面优化，并须比较无穷远边界的极限. 记 $A=\sum_i x_i^2/2$，$B_\kappa=\sum_i K_\kappa(x_i)$，将总累积风险记作 $\tau=\delta A+\gamma B_\kappa$，并令 $p=\gamma B_\kappa/\tau$. 在 UDR 参数域中 $\tau>0,\ 0\le p<1$. 于是
-\begin{align*}
- u_i&=x_i/A,& v_i(\kappa)&=1/[(1+\kappa x_i)B_\kappa],\\
- \ell&=n\log\tau-\tau+\sum_i\log[(1-p)u_i+p v_i(\kappa)] .
-\end{align*}
-对 $\tau$ 求导得 $\widehat\tau=n$. 固定 $\kappa$ 时，余项关于 $p$ 凹，得分为
-\begin{align*}
- \sum_i \frac{v_i(\kappa)-u_i}{(1-p)u_i+p v_i(\kappa)} .
-\end{align*}
-该式递减（若两组权值完全相同则恒为零），故可比较两端点或求一个内点零点. 对 $\kappa$ 最大化这一剖面时，把 $\kappa/(1+\kappa)$ 放在闭区间 $[0,1]$ 上：$\kappa\downarrow0$ 时 $v_i\to1/\sum_jx_j$，$\kappa\to\infty$ 时 $B_\kappa\sim n\log(\kappa)/\kappa$ 且各 $v_i\to0$. 这样延拓后的乘积 $\prod_i[(1-p)u_i+p v_i]$ 在紧矩形上连续，涵盖所有趋向边界的序列. 若最大值由合法的 $(p,\kappa)$ 取得，回算 $\widehat\delta=n(1-p)/A$、$\widehat\gamma=np/B_\kappa$. 其中 $p=0$ 是允许的瑞利面，$\kappa$ 可任取. 若只有被排除的 $p=1$ 或 $\kappa=0$ 等边界取得最大值，原族中无极大值.
-
-固定 $\kappa$ 与 $q=\gamma/\delta$ 时，$\ell$ 中含数据与 $\delta$ 的交互项为 $-\delta(A+qB_\kappa)$，故为一参数指数族，$A+qB_\kappa$ 充分. 完整模型非有限维指数族：固定 $\delta,\kappa$，对 $\gamma$ 求导产生 $1/[\delta x(1+\kappa x)+\gamma]-K_\kappa(x)$. 第一项作为 $x(1+\kappa x)$ 的有理函数具有随 $\gamma$ 移动的极点. 逐一清除分母可证其线性空间无限维. 有序样本充分.
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
   \node[udrcenter] (c) at (0,0) {\distref{idb}{\shortstack[c]{IDB\\[-1pt]$\mathrm{IDB}(\delta,\kappa,\gamma)$}}};
   \node[udrnode] (r0) at (5,0.74) {\distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(1/\gamma)$}}};
-  \draw[udrout,udrspecial] ([yshift=0.15cm]c.east) -- (r0.west);
+  \draw[udrout,udrlimit] ([yshift=0.15cm]c.east) -- (r0.west);
   \node[udrnode] (r1) at (5,-0.74) {\distref{rayleigh}{\shortstack[c]{瑞利\\[-1pt]$\mathrm{Ray}(\alpha)$}}};
   \draw[udrout,udrspecial] ([yshift=-0.15cm]c.east) -- (r1.west);
 \end{udrgraph}
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\textbf{直接出边}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 目标分布 & 类型 & 条件与结果 & 证明 \\
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(1/\gamma)$}} & 特例 & 固定 $\gamma>0$，连续延拓到 $\delta=\kappa=0$ 得均值 $1/\gamma$ 的指数律，亦为两参数同时趋零的极限. & \edgeref{IDBExponential}{命题} \\
-2 & \distref{rayleigh}{\shortstack[c]{瑞利\\[-1pt]$\mathrm{Ray}(\alpha)$}} & 特例 & $\gamma=0,\ \delta=2/\alpha>0$，任意 $\kappa>0$ 给出同一瑞利律. & \edgeref{IDBRayleigh}{命题} \\
+1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(1/\gamma)$}} & \edgeref{IDBExponential}{7.7-1} & 极限 & 固定 $\gamma>0$，令 $\delta,\kappa$ 同时趋于零，得均值为 $1/\gamma$ 的指数律. \\ \addlinespace[2.5pt]
+2 & \distref{rayleigh}{\shortstack[c]{瑞利\\[-1pt]$\mathrm{Ray}(\alpha)$}} & \edgeref{IDBRayleigh}{7.7-2} & 特例 & $\gamma=0,\ \delta=2/\alpha>0$，任意 $\kappa>0$ 给出同一瑞利律. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\par\endgroup
 \end{minipage}\par
 
-\begin{proposition*}[出边 1：同时消去两项年龄效应]
+\begin{edgeprop*}[7.7-1 IDB 分布 $\mathrm{IDB}(\delta,\kappa,\gamma)\to$ 指数分布 $\mathrm{Exp}(1/\gamma)$]
 \refstepcounter{udredge}\label{edge:IDBExponential}
 固定 $\gamma>0$，从 $\delta,\kappa>0$ 令 $(\delta,\kappa)\to(0,0)$，得到均值 $\alpha=1/\gamma$ 的指数律.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 在每个固定区间 $[0,x]$ 上，被积函数以 $1$ 为上界. 于是
 \begin{align*}
@@ -1047,15 +641,15 @@ $\delta\ge\gamma\kappa$ 时风险递增，$0<\delta<\gamma\kappa$ 时先降后�
  H(x)&=\delta x^2/2+\gamma K_\kappa(x)\ \longrightarrow\ \gamma x,\\
  F(x)&=1-e^{-H(x)}\ \longrightarrow\ 1-e^{-\gamma x}.
 \end{align*}
-此式适用于 $x\ge0$，负半轴的分布函数恒为零，故有弱收敛. \textbf{译注}\quad 原式有 $\gamma/\kappa$，不能在幂指数中直接代零. 以积分定义 $K_0=x$ 后，才是闭包内的恒等式.
+此式适用于 $x\ge0$，负半轴的分布函数恒为零，故有弱收敛（生存函数中的幂指数为 $-\gamma/\kappa$，不能直接代入 $\kappa=0$；此处利用积分表示 $K_\kappa(x)$ 取极限得 $K_0(x)=x$）.
 \end{proof}
 
-\begin{proposition*}[出边 2：消去递减风险分量]
+\begin{edgeprop*}[7.7-2 IDB 分布 $\mathrm{IDB}(\delta,\kappa,\gamma)\to$ 瑞利分布 $\mathrm{Ray}(\alpha)$]
 \refstepcounter{udredge}\label{edge:IDBRayleigh}
 取 $\gamma=0$、$\delta=2/\alpha>0$，任意 $\kappa>0$ 均给出参数为 $\alpha$ 的瑞利律.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
-对 $x>0$ 在风险表达式中代入，
+记 $K_\kappa(x)=\kappa^{-1}\log(1+\kappa x)$，对 $x>0$ 在风险表达式中代入，
 \begin{align*}
  H(x)&=\delta x^2/2+0\cdot K_\kappa(x)\\
      &=x^2/\alpha,\\
@@ -1086,47 +680,20 @@ $\delta\ge\gamma\kappa$ 时风险递增，$0<\delta<\gamma\kappa$ 时先降后�
 \caption{穆特密度. 实线取 $\kappa=1$，虚线取 $\kappa=1/2$，二者的平均寿命同为 $1$.}
 \end{figure}
 
-E. J. Muth 在 1977 年从平均剩余寿命函数构造有记忆的可靠性模型\cite{ch10muth1977}. Jodrá 等以 Muth distribution 为题研究其矩、分位数和估计\cite{ch10jodra2015}. 这里按该名称讨论固定均值的版本，不据名称推断更一般模型的首创权.
+E. J. Muth 在 1977 年从呈指数衰减的平均剩余寿命函数 $\mathbb{E}[X-x\mid X>x]=e^{-\kappa x}$ 出发构造了一类具有记忆效应的可靠性模型\cite{ch10muth1977}；Jodrá 等人在 2015 年系统研究了该分布的矩、基于 Lambert $W$ 函数的分位数与参数性质\cite{ch10jodra2015}. 本节讨论均值固定为 $1$ 的标准形式.
 
-置 $G(x)=\exp[-(e^{\kappa x}-1)/\kappa]$. 从候选生存函数出发，逐次微分可恢复密度并算出平均剩余寿命：
-\begin{align*}
- S(x)&=e^{\kappa x}G(x)=-G'(x),\qquad F(x)=1-S(x),\\
- H(x)&=(e^{\kappa x}-1)/\kappa-\kappa x,\\
- h(x)&=e^{\kappa x}-\kappa,\qquad f(x)=h(x)S(x),\\
- \int_x^\infty S(u)du&=G(x),\\
- \mathbb E[X-x\mid X>x]&=G(x)/S(x)=e^{-\kappa x}.
-\end{align*}
-正半轴上 $h>0$，且 $H(0)=0,\ H(\infty)=\infty$，故密度归一化. 在 $x=0$ 取条件均值即得 $m_1=1$. 对 $j=2,3,4$ 分部积分，则
-\begin{align*}
- m_j&=-j\int_0^\infty x^{j-1}G'(x)dx\\
-    &=j(j-1)\int_0^\infty x^{j-2}G(x)dx .
-\end{align*}
-由此 $\mathcal C(m)$ 的方差为 $m_2-1$，偏度和普通峰度可由相同三个积分求出. 当 $\kappa<1$ 时 $f(0+)=1-\kappa$，有 $m_r<\infty$ 恰须 $r>-1$. 当 $\kappa=1$ 时 $f(x)\sim x$（$x\downarrow0$），条件变为 $r>-2$. 两种情形都有双指数右尾. 令 $v=(e^{\kappa x}-1)/\kappa$，则
-\begin{align*}
- S(x)dx&=e^{-v}dv,\\
- T(z)&=1+z\int_0^\infty (1+\kappa v)^{z/\kappa}e^{-v}dv .
-\end{align*}
-这是整函数，故 $M$ 的实域为 $\mathbb R$，特征函数为 $\varphi(s)=T(is)$.
-\textbf{译注}\quad 用特殊函数也能反解分位数：$y=e^{\kappa Q}$ 满足 $y e^{-y/\kappa}=(1-u)e^{-1/\kappa}$，故
-\begin{align*}
- Q(u)&=\kappa^{-1}\log\!\left[-\kappa W_{-1}\!\left(-\frac{1-u}{\kappa}e^{-1/\kappa}\right)\right].
-\end{align*}
-须取 $W_{-1}$ 分支，因为 $-y/\kappa<-1$.
+\begin{proptable}
+支撑与参数 & 支撑 $x>0$（闭支撑 $[0,\infty)$）；形状参数 $0<\kappa\le 1$（平均寿命固定为 $1$）. \proprowsep
+分布函数 $F(x)$ & $F(x)=1-\exp\!\left[\kappa x-\dfrac{e^{\kappa x}-1}{\kappa}\right]$（$x>0$；$x\le 0$ 时 $F(x)=0$）. \proprowsep
+生存函数 $S(x)$ & $S(x)=\exp\!\left[\kappa x-\dfrac{e^{\kappa x}-1}{\kappa}\right]$（$x>0$；平均剩余寿命 $\mathbb{E}[X-x\mid X>x]=e^{-\kappa x}$）. \proprowsep
+风险与累积风险 & $h(x)=e^{\kappa x}-\kappa$，$H(x)=\dfrac{e^{\kappa x}-1}{\kappa}-\kappa x$（$x>0$；失效率严格递增，且 $h(0+)=1-\kappa$）. \proprowsep
+分位数与位置 & 分位数 $F^{-1}(u)$ 与中位数在一般参数下无初等闭式（边界极限 $\kappa\downarrow 0$ 趋于 $-\log(1-u)$），可用 Lambert $W_{-1}$ 分支表为 $F^{-1}(u)=\dfrac{1}{\kappa}\log\!\left[-\kappa\,W_{-1}\!\left(-\dfrac{1-u}{\kappa}e^{-1/\kappa}\right)\right]$（$0<u<1$）；\newline 众数：当 $\dfrac{3-\sqrt{5}}{2}<\kappa\le 1$ 时为唯一内点众数 $\dfrac{1}{\kappa}\log\!\left(\dfrac{3+\sqrt{5}}{2}\kappa\right)$；当 $0<\kappa\le\dfrac{3-\sqrt{5}}{2}$ 时密度在 $(0,\infty)$ 严格递减，闭支撑端点众数为 $0$（$f(0+)=1-\kappa$）. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=1+t\displaystyle\int_0^\infty (1+\kappa v)^{t/\kappa}e^{-v}\,dv=1+t\,e^{1/\kappa}\kappa^{t/\kappa}\Gamma\!\left(1+\dfrac{t}{\kappa},\,\dfrac{1}{\kappa}\right)$（对一切 $t\in\mathbb{R}$ 有限；一般 $t$ 下无初等闭式，当 $t/\kappa\in\mathbb{Z}_{\ge 0}$ 时为 $\kappa$ 的有限多项式）；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=1+it\displaystyle\int_0^\infty (1+\kappa v)^{it/\kappa}e^{-v}\,dv$（对一切 $t\in\mathbb{R}$ 存在，一般 $t$ 下无初等闭式）. \proprowsep
+数字特征 & 实幂矩 $\mathbb{E}[X^r]$ 在 $0<\kappa<1$ 时有限当且仅当 $r>-1$，在 $\kappa=1$ 时有限当且仅当 $r>-2$（一切正整数阶矩均有限）；\newline 均值 $\mathbb{E}[X]=1$（与 $\kappa$ 无关）；二阶原点矩 $m_2=2\displaystyle\int_0^\infty\frac{e^{-v}}{1+\kappa v}\,dv=\dfrac{2}{\kappa}e^{1/\kappa}E_1\!\left(\dfrac{1}{\kappa}\right)$，方差 $\operatorname{Var}(X)=m_2-1$；方差、偏度与峰度在 $0<\kappa\le 1$ 上无初等闭式（高阶矩由 $m_j=j(j-1)\int_0^\infty x^{j-2}\exp\bigl[-(e^{\kappa x}-1)/\kappa\bigr]\,dx$ 数值求得）. \\
+\end{proptable}
 
-匹配一阶矩不能识别 $\kappa$. 二阶矩有更便于估计的形式，在 $2\int G(x)dx$ 中作上述换元得
-\begin{align*}
- m_2(\kappa)&=2\int_0^\infty G(x)dx\\
-             &=2\int_0^\infty \frac{e^{-v}}{1+\kappa v}dv.
-\end{align*}
-逐点比较可知它严格递减，并由控制收敛知其值域为 $[m_2(1),2)$. 因此 $\overline{x^2}$ 落在此区间时，二阶矩方程有唯一解，包括合法端点 $1$. 否则无解. 写 $w_i=e^{\kappa x_i}$，则对数似然及其内点得分为
-\begin{align*}
- \ell(\kappa)&=\sum_i[\log(w_i-\kappa)+\kappa x_i-(w_i-1)/\kappa],\\
- \ell'(\kappa)&=\sum_i\left[\frac{x_iw_i-1}{w_i-\kappa}
-     +x_i-\frac{x_iw_i}{\kappa}+\frac{w_i-1}{\kappa^2}\right].
-\end{align*}
-在闭区间 $[0,1]$ 上将 $\ell(0)$ 连续定义为 $-\sum_i x_i$，因此最大值存在. 比较所有内点根及两端. 若只有零端获胜，则原族中无极大值. $\kappa=1$ 是允许的估计. 对数密度在无穷端的首项为 $-e^{\kappa x}/\kappa$，不同 $\kappa$ 的增长速度不同，任何有限组按速率从大到小比较即得线性独立，故此单参数族仍非有限维指数族. 联合似然由有序样本确定.
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
   \node[udrcenter] (c) at (0,0) {\distref{muth}{\shortstack[c]{穆特\\[-1pt]$\mathrm{Muth}(\kappa)$}}};
@@ -1134,20 +701,21 @@ E. J. Muth 在 1977 年从平均剩余寿命函数构造有记忆的可靠性模
   \draw[udrout,udrlimit] (c.east) -- (r0.west);
 \end{udrgraph}
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\textbf{直接出边}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 目标分布 & 类型 & 条件与结果 & 证明 \\
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(1)$}} & 极限 & 均值固定为 $1$，当 $\kappa\downarrow0$ 时依分布收敛到单位速率的指数律. & \edgeref{MuthExponential}{命题} \\
+1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(1)$}} & \edgeref{MuthExponential}{7.8-1} & 极限 & 均值固定为 $1$，当 $\kappa\downarrow0$ 时依分布收敛到单位速率的指数律. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\par\endgroup
 \end{minipage}\par
 
-\begin{proposition*}[出边 1：记忆消失的极限]
+\begin{edgeprop*}[7.8-1 穆特分布 $\mathrm{Muth}(\kappa)\to$ 指数分布 $\mathrm{Exp}(1)$]
 \refstepcounter{udredge}\label{edge:MuthExponential}
 若形状 $\kappa\downarrow0$，则寿命依分布收敛到均值为 $1$ 的指数分布.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 固定 $x\ge0$. 由指数函数在零点的导数，
 \begin{align*}
@@ -1179,139 +747,54 @@ UDR 的 $(\alpha,\beta)$ 对应原论文的 $(\lambda,\kappa)$，两参数均正
 \caption{逻辑斯蒂–指数密度（$\alpha=1$）. 实线（$\beta=1$）与虚线（$\beta=2$）的中位数均为 $\log 2$.}
 \end{figure}
 
-Lan 与 Leemis 在 2008 年研究用寿命数据区分失效率的形状，给出了两参数和三参数模型. 他们解释了名称的来历：在对数逻辑斯蒂生存函数中把幂的底数换成指数函数减一. 此处使用论文中的两参数形式\cite{ch10lan2008}.
+Lan 与 Leemis 在 2008 年为在寿命数据中灵活区分递增、递减、浴盆形与倒浴盆形失效率，提出了两参数与三参数逻辑斯蒂–指数模型\cite{ch10lan2008}. 该分布通过将\distref{log_logistic}{对数逻辑斯蒂分布}生存函数中的幂底数替换为 $e^{\alpha x}-1$ 构造而成，本节讨论其两参数形式.
 
-从几率 $F/(1-F)=w^\beta$ 出发，得
-\begin{align*}
- F(x)&=\frac{w^\beta}{1+w^\beta},\qquad S(x)=\frac{1}{1+w^\beta},\\
- \frac{dw}{dx}&=\alpha e^{\alpha x},\\
- \frac{dF}{dx}&=\frac{\beta w^{\beta-1}}{(1+w^\beta)^2}\frac{dw}{dx}.
-\end{align*}
-$w$ 从零增至无穷，故 $F$ 从 $0$ 增至 $1$，密度归一化.
-\textbf{译注}\quad 图页的累积风险可直接写成 $\log(1+w^\beta)$.
-令 $u=F(x)$，则 $du=f(x)dx$. 反解可将矩与变换都写成有限区间上的积分：
-\begin{align*}
- A_\beta(u)&=\log[1+(u/(1-u))^{1/\beta}],\\
- x&=A_\beta(u)/\alpha,\\
- m_r&=\alpha^{-r}\int_0^1 A_\beta(u)^rdu,\\
- T(z)&=\int_0^1\exp[z A_\beta(u)/\alpha]du .
-\end{align*}
-将前四阶矩代入 $\mathcal C(m)$ 即得均值、方差、偏度与普通峰度. 在零点 $f(x)\sim\beta\alpha^\beta x^{\beta-1}$，右端 $f(x)\sim\alpha\beta e^{-\alpha\beta x}$. 因此幂矩恰对 $r>-\beta$ 有限，$M(t)$ 恰对 $t<\alpha\beta$ 有限，在端点 $t=\alpha\beta$ 也发散. 对每个实频率 $s$，$\varphi(s)=T(is)$.
+\begin{proptable}
+支撑与参数 & 支撑 $x>0$（闭支撑 $[0,\infty)$）；速率参数 $\alpha>0$（时间尺度 $1/\alpha$）、形状参数 $\beta>0$. \proprowsep
+分布函数 $F(x)$ & $F(x)=\dfrac{(e^{\alpha x}-1)^\beta}{1+(e^{\alpha x}-1)^\beta}$（$x>0$；$x\le 0$ 时 $F(x)=0$）. \proprowsep
+生存函数 $S(x)$ & $S(x)=\dfrac{1}{1+(e^{\alpha x}-1)^\beta}$（$x>0$）. \proprowsep
+风险与累积风险 & $h(x)=\dfrac{\alpha\beta e^{\alpha x}(e^{\alpha x}-1)^{\beta-1}}{1+(e^{\alpha x}-1)^\beta}$，$H(x)=\log\bigl[1+(e^{\alpha x}-1)^\beta\bigr]$（$x>0$；$\beta=1$ 时退化为恒定失效率 $\alpha$）. \proprowsep
+分位数与位置 & $F^{-1}(u)=\dfrac{1}{\alpha}\log\!\left[1+\left(\dfrac{u}{1-u}\right)^{1/\beta}\right]$（$0<u<1$）；中位数 $\dfrac{\log 2}{\alpha}$（与 $\beta$ 无关）；\newline 众数：$\beta>1$ 时为唯一内点众数 $x_*=\alpha^{-1}\log(1+w_*)$，其中 $w_*>0$ 满足 $(\beta-1)+\beta w-(\beta+1)w^\beta-\beta w^{\beta+1}=0$（一般参数下无初等闭式）；$\beta=1$ 时密度在 $(0,\infty)$ 严格递减，闭支撑端点众数为 $0$（$f(0+)=\alpha$）；$0<\beta<1$ 时在 $x\downarrow 0$ 处无界发散（无有限众数）. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=\displaystyle\int_0^1\left[1+\left(\dfrac{u}{1-u}\right)^{1/\beta}\right]^{t/\alpha}du$，存在域为 $t<\alpha\beta$（$t\ge\alpha\beta$ 时发散），一般参数下无初等闭式（特例 $\beta=1$ 时为 $(1-t/\alpha)^{-1}$，$t<\alpha$）；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=\displaystyle\int_0^1\left[1+\left(\dfrac{u}{1-u}\right)^{1/\beta}\right]^{it/\alpha}du$（对一切 $t\in\mathbb{R}$ 存在，一般参数下无初等闭式；特例 $\beta=1$ 为 $(1-it/\alpha)^{-1}$）. \proprowsep
+数字特征 & 实幂矩 $\mathbb{E}[X^r]=\alpha^{-r}\displaystyle\int_0^1\Bigl\{\log\bigl[1+\bigl(\tfrac{u}{1-u}\bigr)^{1/\beta}\bigr]\Bigr\}^r du$ 有限当且仅当 $r>-\beta$（一切正整数阶矩均有限）；均值、方差、偏度与峰度在一般参数下无初等闭式（特例 $\beta=1$ 退化为\distref{exponential}{指数分布} $\mathrm{Exp}(1/\alpha)$，均值 $1/\alpha$、方差 $1/\alpha^2$、偏度 $2$、峰度 $9$）. \\
+\end{proptable}
 
-令 $d_j(\beta)=\int_0^1A_\beta(u)^jdu$. 用矩比消去时间尺度，每个正根给出一组参数：
-\begin{align*}
- d_2/d_1^2&=\overline{x^2}/\bar x^2,\\
- \widehat\alpha&=d_1/\bar x .
-\end{align*}
-为判定正根的存在性，令 $p=1/\beta$，$Z=\log[U/(1-U)]$，$A(t)=\log(1+e^t)$，则 $A_\beta(U)=A(pZ)$. 写 $g(t)=tA'(t)/A(t)$. 对 $t<0$，因 $\log(1+e^t)<e^t$，有 $(A'/A)'<0$，故 $g'=A'/A+t(A'/A)'>0$. 对 $t\ge0$，$A-tA'>0$（$A>t$ 且 $A'<1$），$A''>0$，商法则给出
-\begin{align*}
- g'(t)&=[A'(A-tA')+tAA'']/A^2>0 .
-\end{align*}
-以 $A(pZ)^j$ 加权的期望记为 $\mathbb E_j$. 对积分关于 $\log p$ 求导，得
-\begin{align*}
- p\,\partial_p\log d_j&=j\mathbb E_j g(pZ),\\
- p\,\partial_p\log(d_2/d_1^2)&=2[\mathbb E_2 g(pZ)-\mathbb E_1 g(pZ)]>0 .
-\end{align*}
-$A(pZ)$ 与 $g(pZ)$ 都随 $Z$ 严格递增，故增加一次权重严格增大均值. $Z$ 的两尾指数衰减，在任一紧的正参数区间内足以控制上述导数. 下一步求值域的两端. 由 $A(t)\le\log2+\max(t,0)$ 可用控制收敛定理. 当 $p\downarrow0$ 时 $A(pZ)\to\log2$，当 $p\to\infty$ 时 $A(pZ)/p\to Z_+=\max(Z,0)$. 由 $P(Z>z)=1/(1+e^z)$，对正半轴积分，得
-\begin{align*}
- \mathbb E Z_+&=\int_0^\infty(1+e^z)^{-1}dz=\log2,\\
- \mathbb E Z_+^2&=2\int_0^\infty z(1+e^z)^{-1}dz\\
-    &=2\sum_{j=1}^\infty(-1)^{j-1}/j^2=\pi^2/6 .
-\end{align*}
-第二式将分母展开成交错指数级数，各项积分绝对值之和有限. 因而矩方程有唯一正根的充要条件是
-\begin{align*}
- 1<\overline{x^2}/\bar x^2<\pi^2/[6(\log2)^2].
-\end{align*}
-等号只对应形状边界. 若形状已知，只须匹配一阶矩.
+\par\vspace{0.4\baselineskip}\Needspace{6\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:LogisticexponentialS}%
+\badgetag{S}\enspace\textbf{换单位时速率反比变化}：若 $X\sim\mathrm{LE}(\alpha,\beta)$ 且 $c>0$，则 $cX\sim\mathrm{LE}(\alpha/c,\beta)$，时间尺度由 $1/\alpha$ 变为 $c/\alpha$（证明见\hyperref[badgeproof:LogisticexponentialS]{附录~\ref*{app:appC_badges_errata}}）.\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:LogisticexponentialV}%
+\badgetag{V}\enspace\textbf{从均匀几率生成}：若 $U\sim U(0,1)$，则 $F^{-1}(U)=\alpha^{-1}\log\bigl[1+\bigl(U/(1-U)\bigr)^{1/\beta}\bigr]\sim\mathrm{LE}(\alpha,\beta)$（证明见\hyperref[badgeproof:LogisticexponentialV]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.6\baselineskip}
 
-估计两个参数时，写 $y_i=\log(e^{\alpha x_i}-1)$、$g_i=\partial y_i/\partial x_i=\alpha/(1-e^{-\alpha x_i})$. 因 $\beta y_i$ 服从标准逻辑斯蒂律，对数似然及其形状得分为
-\begin{align*}
- \ell&=\sum_i\{\log g_i+\log\beta-2\log[2\cosh(\beta y_i/2)]\},\\
- \partial_\beta\ell&=n/\beta-\sum_i y_i\tanh(\beta y_i/2).
-\end{align*}
-如有 $y_i\ne0$，得分从正无穷降到 $-\sum_i|y_i|$，其导数严格为负. 固定 $\alpha$ 先求唯一的 $\widehat\beta(\alpha)$，再求剖面极大值，其内点满足
-\begin{align*}
- 0=\partial_\alpha\ell
- &=\sum_i\left[\frac1\alpha-\frac{x_i}{e^{\alpha x_i}-1}
- -\frac{\beta x_i\tanh(\beta y_i/2)}{1-e^{-\alpha x_i}}\right].
-\end{align*}
-非常数样本必有内点极大值. 事实上当 $\alpha\downarrow0$，$g_i\to1/x_i$、$y_i\to-\infty$，而对于充分小的 $\alpha$，
-\begin{align*}
- f(x_i)&\le g_i\beta e^{-\beta|y_i|}\\
-       &\le g_i/(e|y_i|)\longrightarrow0 .
-\end{align*}
-故剖面似然趋零. 当 $\alpha\ge\log(2)/\min_i x_i$，换用 $p=\alpha\beta$ 固定考察各项密度. 因 $y_i/\alpha=x_i+\alpha^{-1}\log(1-e^{-\alpha x_i})$ 非负且严格递增，$g_i/\alpha$ 递减，密度 $p(g_i/\alpha)/[2\cosh(p y_i/(2\alpha))]^2$ 随 $\alpha$ 下降. 剖面形状根由严格负的得分导数随 $\alpha$ 连续变化，因而可在有限区间内取得剖面极大值. 若所有观测均为 $x_0$，取 $\alpha=\log(2)/x_0$ 后使 $\beta\to\infty$，似然无界.
-
-全族非有限维指数族. 固定 $\alpha$，以 $y=\log(e^{\alpha x}-1)$ 作与 $\beta$ 无关的坐标变换. 在 $y>0$ 一侧，对数密度除去常数和线性项后为 $-2\log(1+e^{-\beta y})$. 当 $y\to\infty$ 时，首项为 $-2e^{-\beta y}$，比较最慢衰减项并逐一消去可见不同 $\beta$ 对应的函数线性独立. 有序样本充分. 固定 $\beta=1$ 时则回到一参数指数族，仅总寿命已充分.
-
-改变计时单位与反演失效几率给出\badgeref{LogisticexponentialS}{\badgetag{S}}、\badgeref{LogisticexponentialV}{\badgetag{V}}.
-
-\begin{proposition*}[S：换单位时速率反比变化]
-\refstepcounter{udrbadge}\label{badge:LogisticexponentialS}
-$c>0$ 时 $cX$ 的 UDR 参数为 $(\alpha/c,\beta)$.
-\end{proposition*}
-\begin{proof}
-对 $y>0$，正倍数变换保持次序. 比较失效几率，
-\begin{align*}
- F_{cX}(y)&=F_X(y/c),\\
- \frac{F_{cX}(y)}{1-F_{cX}(y)}
-   &=\big(e^{\alpha(y/c)}-1\big)^\beta\\
-   &=\big(e^{(\alpha/c)y}-1\big)^\beta .
-\end{align*}
-形状保持不变，时间尺度乘 $c$.
-\end{proof}
-
-\begin{proposition*}[V：从均匀几率生成]
-\refstepcounter{udrbadge}\label{badge:LogisticexponentialV}
-对 $0<u<1$ 有
-\begin{align*}
- Q(u)&=\alpha^{-1}\log\!\left[1+\left(\frac{u}{1-u}\right)^{1/\beta}\right].
-\end{align*}
-\end{proposition*}
-\begin{proof}
-把 $F=u$ 代入几率等式，对 $0<u<1$ 有
-\begin{align*}
- (e^{\alpha x}-1)^\beta&=u/(1-u),\\
- e^{\alpha x}&=1+[u/(1-u)]^{1/\beta},\\
- x&=\alpha^{-1}\log\!\left[1+[u/(1-u)]^{1/\beta}\right].
-\end{align*}
-$Q$ 把 $(0,1)$ 严格递增地映到正半轴，故 $F(Q(U))=U$. \textbf{译注}\quad 在线勘误标出了标准均匀入边的参数问题\cite{ch08about}. 若生成式写作 $\lambda^{-1}\log[1+(U/(1-U))^{1/\kappa}]$，目标必须为 $(\alpha,\beta)=(\lambda,\kappa)$. 中位数为 $\log(2)/\lambda$，可用来核对外部因子. 入边证明见\edgeref{StandarduniformLogisticexponential}{标准均匀分布的对应命题}.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
   \tikzset{udrnode/.append style={text width=3.12cm, inner xsep=0pt, minimum height=1.05cm}}
   \node[udrcenter] (c) at (0,0) {\distref{logistic_exponential}{\shortstack[c]{逻辑斯蒂–指数\\[-1pt]$\mathrm{LE}(\alpha,\beta)$}}};
-  \node[udrnode] (l0) at (-5,0) {\distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}}};
-  \draw[udrin,udrtrans] (l0.east) -- (c.west);
   \node[udrnode] (r0) at (5,0) {\distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(1/\alpha)$}}};
   \draw[udrout,udrspecial] (c.east) -- (r0.west);
 \end{udrgraph}
+\par\smallskip\noindent\textbf{直接入边}\par\nobreak\smallskip
+\noindent 本分布无直接入边.\par
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\textbf{直接入边}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
+\noindent\textbf{直接出边}\par\nobreak\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 来源分布 & 类型 & 条件与结果 & 证明 \\
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{standard_uniform}{\shortstack[c]{标准均匀\\[-1pt]$U(0,1)$}} & 变换 & $\alpha,\beta>0$，取 $X=\alpha^{-1}\log[1+(U/(1-U))^{1/\beta}]$. & \edgeref{StandarduniformLogisticexponential}{命题} \\
+1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(1/\alpha)$}} & \edgeref{LogisticexponentialExponential}{7.9-1} & 特例 & 置 $\beta=1$，$\alpha>0$ 为指数速率，指数均值为 $1/\alpha$. \\
 \bottomrule
-\end{tabularx}
-\end{minipage}\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}
-\textbf{直接出边}\par\nobreak\smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
-\toprule
-序号 & 目标分布 & 类型 & 条件与结果 & 证明 \\
-\midrule
-1 & \distref{exponential}{\shortstack[c]{指数\\[-1pt]$\mathrm{Exp}(1/\alpha)$}} & 特例 & 置 $\beta=1$，$\alpha>0$ 为指数速率，指数均值为 $1/\alpha$. & \edgeref{LogisticexponentialExponential}{命题} \\
-\bottomrule
-\end{tabularx}
+\end{tabularx}\par\endgroup
 \end{minipage}\par
 
-\begin{proposition*}[出边 1：恢复指数几率]
+\begin{edgeprop*}[7.9-1 逻辑斯蒂–指数分布 $\mathrm{LE}(\alpha,\beta)\to$ 指数分布 $\mathrm{Exp}(1/\alpha)$]
 \refstepcounter{udredge}\label{edge:LogisticexponentialExponential}
 当 $\beta=1$ 时寿命服从速率 $\alpha$、均值 $1/\alpha$ 的指数分布.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 在 $x>0$ 上代入 $\beta=1$，
 \begin{align*}
@@ -1327,7 +810,7 @@ $Q$ 把 $(0,1)$ 严格递增地映到正半轴，故 $F(Q(U))=U$. \textbf{译注
 
 图~\ref{fig:ch10-map} 中，从威布尔分布出发，\edgeref{WeibullRayleigh}{固定形状 $\beta=2$} 得到瑞利分布，\edgeref{WeibullExtremevalue}{对寿命取对数}得到最小值型极值分布. 瑞利寿命平方后服从指数分布，反过来，对指数寿命开平方就得到瑞利寿命.
 
-指向同一节点的箭头也可以代表不同的运算. 例如，\edgeref{IDBExponential}{IDB 分布的边界特例}和\edgeref{MuthExponential}{穆特分布的极限}都通向指数分布. 要得到冈珀茨分布，既可\edgeref{MakehamGompertz}{去掉梅卡姆模型中的恒定死亡力}，也可将标准均匀变量代入\edgeref{StandarduniformGompertz}{冈珀茨分位数函数}. \edgeref{StandarduniformExponentialpower}{指数幂分布}和\edgeref{StandarduniformLogisticexponential}{逻辑斯蒂–指数分布}也可由标准均匀变量经各自的分位数函数生成.
+指向同一节点的箭头也可以代表不同的运算. 例如，\edgeref{IDBExponential}{IDB 分布的边界极限}和\edgeref{MuthExponential}{穆特分布的极限}都通向指数分布. 要得到冈珀茨分布，既可\edgeref{MakehamGompertz}{去掉梅卡姆模型中的恒定死亡力}，也可将标准均匀变量代入\edgeref{StandarduniformGompertz}{冈珀茨分位数函数}. \edgeref{StandarduniformExponentialpower}{指数幂分布}也可由标准均匀变量经其分位数函数生成.
 
 箭头的含义见原论文\cite{leemis-mcqueston-2008}，节点与性质见在线总图\cite{leemis-mcqueston-udr}. 读图时，先看观测值和参数各自怎样变化，就能区分这三种运算.
 \begin{enumerate}
@@ -1344,7 +827,7 @@ $Q$ 把 $(0,1)$ 严格递增地映到正半轴，故 $F(Q(U))=U$. \textbf{译注
              &=\beta a_j t^{\beta-1}e^{-At^\beta}\\
              &=(a_j/A)f_T(t),\qquad t>0 .
 \end{align*}
-所以 $P(J=j)=a_j/A$，$J$ 与 $T$ 独立. 若形状各为 $\beta_i$，则给定失效时刻 $t$ 的原因概率变成 $h_j(t)/\sum_i h_i(t)$，不同幂次使该比值依赖于时间. 若仅知道各部件的边缘分布，要据此相乘得到系统的生存函数，还须假定失效时间独立. 如果两个部件的风险分别恒定和指数增长，相同的乘积推导给出的正是梅卡姆律.
+所以 $P(J=j)=a_j/A$，$J$ 与 $T$ 独立. 若形状各为 $\beta_i$，则给定失效时刻 $t$ 的原因概率变成 $h_j(t)/\sum_i h_i(t)$，不同幂次使该比值依赖于时间. 仅凭各部件的边缘分布通常无法确定系统的生存函数；失效时间相互独立是将其按边缘生存函数相乘的充分条件（一般相关寿命不保证按边缘生存函数相乘）. 如果两个部件的风险分别恒定和指数增长，相同的乘积推导给出的正是梅卡姆律.
 
 \paragraph{改变仪器的时间刻度}
 若威布尔寿命以 $y=\log x$ 记录，生存函数变成 $S_X(e^y)$，密度还需乘雅可比 $e^y$. 当 $\beta=2$ 时，$X^2$ 服从尺度为 $\alpha$ 的指数分布，$\log X$ 服从尺度为 $1/2$ 的最小值型耿贝尔分布. 当 $\alpha=1/2$ 时两个尺度数值相等. 对任意 $\alpha>0$，前者的闭支持为 $[0,\infty)$，偏度为正，后者的支持为 $\mathbb R$，偏度为负. 令 $u$ 表示失效概率，$a=\log\eta$、$b=1/\beta$，则概率图的坐标满足
@@ -1366,15 +849,6 @@ $Q$ 把 $(0,1)$ 严格递增地映到正半轴，故 $F(Q(U))=U$. \textbf{译注
 \end{align*}
 两次交换极限与积分都用单调收敛定理. 每个正 $\delta$ 提供的高斯尾使一切正指数倾斜可积；到达边界时，多项式尾对任何 $t>0$ 都不能抵消 $e^{tx}$.
 
-\paragraph{精确样本与不存在的估计}
-对三个失效时刻 $1,2,9$，要同时拟合初始死亡力和死亡力的增长率，先算样本的无量纲矩比. 冈珀茨模型中，
-\begin{align*}
- \bar x&=4,\qquad \overline{x^2}=86/3,\\
- \overline{x^2}/\bar x^2&=43/24,\\
- \ell_p'(0)/n&=4-\frac{86/3}{8}=\frac5{12}.
-\end{align*}
-矩比在 $(1,2)$ 内，剖面得分在零端为正、在无穷端趋于 $4-9$. 因而矩方程和似然方程各有唯一的内点解. 若加上梅卡姆的常数死亡力，固定 $\gamma>0$，令 $\delta=c e^{-9c}$，$c\to\infty$. 最大观测处的对数失效率为 $\log(\gamma+c)$，它趋于无穷，而三个观测的累积风险之和保持有界. 新模型没有全局极大似然估计.
-
 \paragraph{条件寿命与共同分位数}
 穆特寿命已经超过 $t$ 时，再工作 $x$ 个时间单位的概率和条件均值分别为
 \begin{align*}
@@ -1382,19 +856,19 @@ $Q$ 把 $(0,1)$ 严格递增地映到正半轴，故 $F(Q(U))=U$. \textbf{译注
    &=\exp[\kappa x-e^{\kappa t}(e^{\kappa x}-1)/\kappa],\\
  \mathbb E[X-t\mid X>t]&=e^{-\kappa t}.
 \end{align*}
-故平均剩余寿命在 $t=(\log2)/\kappa$ 时减半. 均值本身恒为 $1$，即使增大样本量，一阶矩也不能识别形状. 若用二阶样本矩估计，恰在 $\overline{x^2}=m_2(1)$ 时得到合法端点 $\kappa=1$；若低于该值或达到、超过 $2$，方程无解.
+故平均剩余寿命在 $t=(\log2)/\kappa$ 时减半.
 
-再取同一个 $U$ 生成两只时间系数同为 $\alpha$ 的逻辑斯蒂–指数寿命，形状满足 $\beta_1<\beta_2$. 当 $u<1/2$ 时，几率 $u/(1-u)<1$，减小幂指数会增大其幂；当 $u>1/2$ 时次序相反. 由递增的对数函数可知
+再用同一个标准均匀变量 $U$ 生成两个逻辑斯蒂–指数寿命，二者的速率参数同为 $\alpha$，形状参数满足 $\beta_1<\beta_2$. 当 $u<1/2$ 时，几率 $u/(1-u)<1$，减小幂指数会增大其幂；当 $u>1/2$ 时次序相反. 由递增的对数函数可知
 \begin{align*}
  Q_{\beta_2}(u)&>Q_{\beta_1}(u),\qquad 0<u<1/2,\\
  Q_{\beta_2}(1/2)&=Q_{\beta_1}(1/2)=(\log2)/\alpha,\\
  Q_{\beta_2}(u)&<Q_{\beta_1}(u),\qquad 1/2<u<1 .
 \end{align*}
-两条分位数曲线在共同中位数处交叉，故两种寿命之间没有一阶随机序. 图~\ref{fig:ch10-synthesis} 中 $Q$ 的下标指明所用的分位数函数，指数节点以均值标参，各箭头的具体换算见相应命题.
+两条分位数曲线在共同中位数处交叉，故两种寿命之间没有一阶随机序. 图~\ref{fig:ch10-synthesis} 中 $Q$ 的下标指明所用的分位数函数，指数节点以均值标参，梅卡姆指向冈珀茨的点线表示参数域闭包中取 $\gamma=0$（域内令 $\gamma\downarrow 0$），各箭头的具体换算见相应命题.
 
 \par\medskip\Needspace{13cm}\refstepcounter{figure}\label{fig:ch10-synthesis}
 \noindent\textbf{图~\thefigure\quad 从风险模型到可观测的寿命}\par\nobreak
-\begin{udrgraph}
+\begin{udrgraph}[0.55\textheight]
   \begin{scope}[box/.style={align=center,text width=3.12cm,inner xsep=0pt,minimum height=1.05cm},
                 op/.style={solid,font=\scriptsize,fill=white,inner sep=1pt}]
     \node[udrcenter,box] (w) at (0,4) {\distref{weibull}{\shortstack[c]{威布尔\\[-1pt]$\mathrm{W}(\alpha,\beta)$}}};
@@ -1413,7 +887,7 @@ $Q$ 把 $(0,1)$ 严格递增地映到正半轴，故 $F(Q(U))=U$. \textbf{译注
     \draw[udrout,udrspecial] ([xshift=0.85cm]w.north) -- ([xshift=-1.08cm]r.south) node[op,midway]{\edgeref{WeibullRayleigh}{$\beta=2$}};
     \draw[udrout,udrtrans] ([xshift=0.5cm]r.south) -- ([xshift=0.5cm]e.north) node[op,midway]{\edgeref{RayleighExponential}{$X^2$}};
     \draw[udrout,udrspecial] (a.south) -- (g.north) node[op,midway]{\edgeref{MakehamGompertz}{$\gamma\downarrow0$}};
-    \draw[udrout,udrspecial] ([xshift=-0.85cm]i.south) -- ([xshift=1.08cm]e.north) node[op,midway]{\edgeref{IDBExponential}{\shortstack[c]{$(\delta,\kappa)\to(0,0)$\\固定 $\gamma>0$}}};
+    \draw[udrout,udrlimit] ([xshift=-0.85cm]i.south) -- ([xshift=1.08cm]e.north) node[op,midway]{\edgeref{IDBExponential}{\shortstack[c]{$(\delta,\kappa)\to(0,0)$\\固定 $\gamma>0$}}};
     \draw[udrout,udrspecial] (i.west) -- (r.east) node[op,midway]{\edgeref{IDBRayleigh}{$\gamma=0$}};
     \draw[udrout,udrlimit] (m.west) -- (e.east) node[op,midway]{\edgeref{MuthExponential}{$\kappa\downarrow0$}};
     \draw[udrout,udrspecial] (l.north) -- (e.south) node[op,midway]{\edgeref{LogisticexponentialExponential}{$\beta=1$}};
@@ -1421,6 +895,5 @@ $Q$ 把 $(0,1)$ 严格递增地映到正半轴，故 $F(Q(U))=U$. \textbf{译注
     \draw[udrin,udrtrans] ([xshift=-0.5cm]e.north) -- ([xshift=-0.5cm]r.south) node[op,midway]{\edgeref{ExponentialRayleigh}{$\sqrt X$}};
     \draw[udrin,udrtrans] (u.east) -- (p.west) node[op,midway]{\edgeref{StandarduniformExponentialpower}{$Q_{\rm EP}(U)$}};
     \draw[udrin,udrtrans] (u.west) -- (g.east) node[op,midway]{\edgeref{StandarduniformGompertz}{$Q_{\rm Gom}(U)$}};
-    \draw[udrin,udrtrans] (u.north) -- (l.south) node[op,midway]{\edgeref{StandarduniformLogisticexponential}{$Q_{\rm LE}(U)$}};
   \end{scope}
 \end{udrgraph}

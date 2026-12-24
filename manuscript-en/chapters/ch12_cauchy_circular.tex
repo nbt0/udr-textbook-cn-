@@ -21,7 +21,7 @@
         font=\scriptsize, text=black!75}]
       \hypersetup{hidelinks}
       \node[core,box] (std) at (0,2.3)
-        {\distref{standard_cauchy}{\atlasbox{\textbf{Standard Cauchy}}{$C(0,1)$\,{\scriptsize$[I, S^{*}, V]$}}}};
+        {\distref{standard_cauchy}{\atlasbox{\textbf{Standard Cauchy}}{$C(0,1)$\,{\scriptsize$[I,V]$}}}};
       \node[core,box] (cau) at (5.7,2.3)
         {\distref{cauchy}{\atlasbox{\textbf{Cauchy}}{$C(a,s)$\,{\scriptsize$[C, I, S, V]$}}}};
       \node[core,box] (arc) at (5.7,-.5)
@@ -29,7 +29,7 @@
       \node[core,box] (hs) at (0,-.5)
         {\distref{hyperbolic_secant}{\atlasbox{\textbf{Hyperbolic Secant}}{$\mathrm{HS}$\,{\scriptsize$[V]$}}}};
       \node[core,box] (vm) at (-2.85,-2.8)
-        {\distref{von_mises}{\atlasbox{\textbf{von Mises}}{$\mathrm{VM}(\mu,\kappa)$\,{\scriptsize$[S^{*}]$}}}};
+        {\distref{von_mises}{\atlasbox{\textbf{von Mises}}{$\mathrm{VM}(\mu,\kappa)$}}};
       \node[ext,box] (norm) at (-5.7,3.45)
         {\distref{standard_normal}{\atlasbox{Standard Normal}{$N(0,1)$}}};
       \node[ext,box] (td) at (-5.7,1.15)
@@ -48,9 +48,9 @@
       \draw[outbound, densely dotted] (vm.east) -- (uni.west)
         node[btag,midway] {\edgeref{VonmisesUniform}{9.5-1}};
       \draw[inbound, solid] (norm.east) -- ([yshift=0.30cm]std.west)
-        node[gtag,midway] {\edgeref{StandardnormalStandardcauchy}{I1}};
+        node[gtag,midway] {\edgeref{StandardnormalStandardcauchy}{6.1-4}};
       \draw[inbound, densely dotted] (td.east) -- ([yshift=-0.30cm]std.west)
-        node[gtag,midway] {\edgeref{TStandardcauchy}{I2}};
+        node[gtag,midway] {\edgeref{TStandardcauchy}{6.4-2}};
 
       \begin{scope}[yshift=-4.65cm, font=\footnotesize]
         \draw[rounded corners=3pt, fill=black!2, draw=black!30]
@@ -62,7 +62,7 @@
         \node[anchor=west,inner sep=0pt] at (-3.00,.37) {Other chapter};
         \draw[outbound,solid] (.05,.37) -- (1.90,.37) node[btag,pos=.44] {9.x-k};
         \node[anchor=west,inner sep=0pt] at (2.05,.37) {Outgoing};
-        \draw[inbound,solid] (4.05,.37) -- (5.75,.37) node[gtag,pos=.43] {I1--I2};
+        \draw[inbound,solid] (4.05,.37) -- (5.75,.37) node[gtag,pos=.43] {6.x-k};
         \node[anchor=west,inner sep=0pt] at (5.90,.37) {Incoming};
         \foreach \a/\b/\kind/\word in {
           -7.30/-6.30/solid/Transformation,
@@ -75,7 +75,7 @@
       \end{scope}
     \end{tikzpicture}
   \end{adjustbox}
-  \caption{Distribution relationship diagram for Chapter~9. Edge numbers link to proofs, and $S^{*}$ denotes a scale property mislabeled in the original chart.}
+  \caption{Distribution relationship diagram for Chapter~9. Edge numbers link to proofs.}
   \label{fig:ch12-map}
 \end{figure}
 
@@ -85,7 +85,7 @@
 
 Draw a line through the origin whose angle $A$ with the horizontal axis is uniformly distributed on $(-\pi/2,\pi/2)$. Its slope $Z=\tan A$ follows the \newterm{ch12stdcauchy}{standard Cauchy distribution}{standard Cauchy distribution}. Nearly vertical directions are rare, yet they occur often enough to make the expected absolute slope diverge.
 
-Following the location--scale ordering of the \distref{cauchy}{general Cauchy distribution}, this chapter denotes the standard law with location $0$ and scale $1$ by $C(0,1)$. The original site instead writes $\mathrm{Cauchy}(1,0)$ for the standard entry. The slope has density:
+Following the location--scale ordering of the \distref{cauchy}{general Cauchy distribution}, this chapter denotes the standard law with location $0$ and scale $1$ by $C(0,1)$ (some references place the scale before the location and write $\mathrm{Cauchy}(1,0)$). The probability density function of the slope is
 \begin{align*}
  f_0(z)&=\frac{1}{\pi(1+z^2)},\qquad z\in\mathbb R,\quad Z\sim C(0,1).
 \end{align*}
@@ -100,91 +100,33 @@ Following the location--scale ordering of the \distref{cauchy}{general Cauchy di
 \caption{Standard Cauchy density. Moving one scale unit from the mode in either direction halves the peak height.}
 \end{figure}
 
-The two gray incoming edges in Figure~\ref{fig:ch12-map} meet here. The \edgeref{StandardnormalStandardcauchy}{ratio} of two independent \distref{standard_normal}{standard normal variables} follows the standard Cauchy distribution, and the \distref{t}{$t$ distribution} with \edgeref{TStandardcauchy}{one degree of freedom} yields the same density. The relationships in the diagram come from the distribution-relationships paper~\cite{leemis-mcqueston-2008}, and the densities and transformations along each edge appear in the online atlas~\cite{leemis-mcqueston-udr}. Below we prove the reciprocal \badgeref{StandardcauchyI}{property~I} and inversion generation \badgeref{StandardcauchyV}{property~V}, and clarify the scope of the \badgeref{StandardcauchyS}{scale badge~S}.
+The two gray incoming edges in Figure~\ref{fig:ch12-map} meet here: the \edgeref{StandardnormalStandardcauchy}{ratio} of two independent \distref{standard_normal}{standard normal variables} follows the standard Cauchy distribution, and the \distref{t}{$t$ distribution} with \edgeref{TStandardcauchy}{one degree of freedom} yields the same density. The relationships in the diagram come from the distribution-relationships paper~\cite{leemis-mcqueston-2008}, and the densities and transformations along each edge appear in the online atlas~\cite{leemis-mcqueston-udr}.
 
-While studying averages of repeated observations in 1824, Poisson already examined this error law whose spread is unchanged by averaging~\cite{ch12poisson1824}. Its present name stems from Cauchy's 1853 paper applying Fourier methods to observation errors~\cite{ch12cauchy1853}. Here ``standard'' refers to the choice of center and scale, without standardizing by a mean or standard deviation.
+While studying averages of repeated observations in 1824, Poisson already examined this error law whose spread is unchanged by averaging~\cite{ch12poisson1824}. Its present name stems from Cauchy's 1853 paper applying Fourier methods to observation errors~\cite{ch12cauchy1853}. Here ``standard'' refers to the canonical choice of location $0$ and scale $1$, since standardization by a mean and standard deviation is neither needed nor possible; in physics and statistics, the distribution serves as a standard reference model for extremely heavy-tailed observation errors and resonance line shapes (Lorentzian profiles).
 
-\begin{derivation}
-The tangent function is strictly increasing on the chosen interval. For any real $z$, the length of the corresponding angular interval gives the cumulative probability:
-\begin{align*}
- F_0(z)&=\Pr(A\le\arctan z)\\
- &=\tfrac12+\pi^{-1}\arctan z,\\
- F_0'(z)&=\frac1{\pi(1+z^2)}.
-\end{align*}
-The two endpoint limits differ by $1$, confirming that the density is normalized, and $F_0(0)=1/2$ gives the median $0$. Near the origin, $|z|^p f_0(z)$ is of order $|z|^p$, whereas at infinity it is of order $|z|^{p-2}$. Integrability therefore requires $p>-1$ and $p<1$, respectively. On this intersection, using symmetry and substituting $v=z^2$, the beta integral yields:
-\begin{align*}
- \mathbb E|Z|^p
- &=\frac{2}{\pi}\int_0^\infty \frac{z^p}{1+z^2}\,dz\\
- &=\frac{1}{\pi}\int_0^\infty \frac{v^{(p-1)/2}}{1+v}\,dv\\
- &=\frac{1}{\sin(\pi(p+1)/2)}\\
- &=\sec(\pi p/2),\qquad -1<p<1.
-\end{align*}
-Both the positive and negative parts of the first-moment integral diverge; the symmetric principal value $0$ is not an expectation. The variance, skewness, raw kurtosis (standardized fourth central moment), and excess kurtosis (raw kurtosis minus $3$) are all undefined. Whenever $t\ne 0$, the factor $e^{tz}$ overwhelms the quadratic decay on one side, so the moment-generating integral is finite only at $t=0$, where it equals $1$.
+\begin{proptable}
+Support and parameters & Support $-\infty<z<\infty$; no free parameters (location fixed at $0$ and scale fixed at $1$). \proprowsep
+Distribution function $F_0(z)$ & $F_0(z)=\Pr(Z\le z)=\dfrac{1}{2}+\dfrac{1}{\pi}\arctan z=\dfrac{\pi+2\arctan z}{2\pi}$, $z\in\mathbb{R}$. \proprowsep
+Survival function $S_0(z)$ & $S_0(z)=\Pr(Z\ge z)=\dfrac{1}{2}-\dfrac{1}{\pi}\arctan z=\dfrac{\pi-2\arctan z}{2\pi}$, $z\in\mathbb{R}$. \proprowsep
+Hazard function $h_0(z)$ & $h_0(z)=\dfrac{f_0(z)}{S_0(z)}=\dfrac{2}{(1+z^2)(\pi-2\arctan z)}$, $z\in\mathbb{R}$. \proprowsep
+Cumulative hazard $H_0(z)$ & $H_0(z)=-\log S_0(z)=\log(2\pi)-\log(\pi-2\arctan z)$, $z\in\mathbb{R}$. \proprowsep
+Quantiles and location & $F_0^{-1}(u)=\tan\!\bigl(\pi(u-\tfrac{1}{2})\bigr)=-\cot(\pi u)$ ($0<u<1$; tends to $-\infty$ as $u\downarrow 0$ and to $+\infty$ as $u\uparrow 1$);\newline quartiles are $-1,0,1$ in order (interquartile range $2$); since the density is symmetric about $z=0$ and strictly decreasing in $|z|$ (unimodal), both the median and the mode equal $0$. \proprowsep
+Moment and characteristic functions & The moment generating function $M_Z(t)=\mathbb{E}[e^{tZ}]$ is finite only at $t=0$ with $M_Z(0)=1$, and diverges for all $t\ne 0$;\newline characteristic function $\varphi_Z(t)=\mathbb{E}[e^{itZ}]=e^{-|t|}$ ($t\in\mathbb{R}$). \proprowsep
+Moments and shape measures & Absolute moments of order $1$ and higher all diverge ($\mathbb{E}|Z|^p=\sec(\pi p/2)<\infty$ if and only if $-1<p<1$; in particular $\mathbb{E}|Z|=\infty$, both positive and negative parts of the first-moment integral diverge, and the symmetric principal value $0$ is not an expectation), so the population mean, variance, skewness, raw kurtosis, and excess kurtosis are all undefined. \\
+\end{proptable}
 
-The characteristic function, by contrast, is defined for all real numbers. To compute it, first evaluate the inverse Fourier transform of the integrable function $g(t)=e^{-|t|}$:
-\begin{align*}
- \frac1{2\pi}\int_{\mathbb R}e^{-itz}g(t)\,dt
- &=\frac1\pi\operatorname{Re}\int_0^\infty e^{-(1+iz)t}\,dt\\
- &=\frac1\pi\operatorname{Re}\frac1{1+iz}\\
- &=\frac1{\pi(1+z^2)}.
-\end{align*}
-The right-hand side is also integrable, so Fourier inversion and the continuity of $g$ yield $\varphi_Z(t)=e^{-|t|}$ for all real $t$.
-\end{derivation}
+\par\vspace{0.35\baselineskip}\Needspace{5\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.45}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:StandardcauchyI}%
+\badgetag{I}\enspace\textbf{Reciprocal}: If $Z\sim C(0,1)$, then $1/Z\sim C(0,1)$ (proof in \hyperref[badgeproof:StandardcauchyI]{Appendix~\ref*{app:appC_badges_errata}}).\par\vspace{0.3\baselineskip}
+\noindent\refstepcounter{udrbadge}\label{badge:StandardcauchyV}%
+\badgetag{V}\enspace\textbf{Inversion generation}: If $U\sim U(0,1)$, then $\tan\!\bigl(\pi(U-1/2)\bigr)=-\cot(\pi U)\sim C(0,1)$ (proof in \hyperref[badgeproof:StandardcauchyV]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-\paragraph{Inference for a fixed law.}
-The parameter space is a singleton, so the joint density itself serves as the parameter-free factor in the factorization theorem, and a constant statistic is minimal sufficient. This model is an exponential family only in the trivial zero-dimensional sense. With no unknown parameters, the method of moments has no moment equations, and the likelihood automatically attains its maximum at the single point.
+\clearpage
 
-\begin{proposition*}[Reciprocal Property I]
-\refstepcounter{udrbadge}\label{badge:StandardcauchyI}%
-\textup{(\theudrbadge)}\enspace
-$1/Z$ also follows the standard Cauchy distribution.
-\end{proposition*}
-\begin{proof}
-By continuity, $\Pr(Z=0)=0$. The reciprocal map is a bijection on each open half-line; for $y\ne 0$, the inverse map has Jacobian absolute value $1/y^2$. Hence:
-\begin{align*}
- f_{1/Z}(y)&=f_0(1/y)\frac1{y^2}\\
- &=\frac{1}{\pi(1+y^{-2})y^2}\\
- &=\frac1{\pi(1+y^2)}.
-\end{align*}
-The value assigned to the density at a single point does not affect the distribution.
-\end{proof}
-\noindent\textbf{Note.}\enspace The \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/StandardcauchyI.pdf}{original site's proof of the reciprocal property} requires correcting the domain, range, and sign of the derivative. Inversion is a bijection from $\mathbb R\setminus\{0\}$ onto itself. The inverse map $x=1/y$ has derivative $dx/dy=-1/y^2$, and the change-of-variables formula takes its absolute value $|dx/dy|=1/y^2$.
-
-\begin{proposition*}[Scope of the Scale Property S]
-\refstepcounter{udrbadge}\label{badge:StandardcauchyS}%
-\textup{(\theudrbadge)}\enspace
-For $k>0$, the random variable $kZ$ follows $C(0,k)$, which equals the fixed standard law if and only if $k=1$.
-\end{proposition*}
-\begin{proof}
-Let $k>0$. Applying the inverse transformation $z=y/k$ gives:
-\begin{align*}
- f_{kZ}(y)&=k^{-1}f_0(y/k)\\
- &=\frac{k}{\pi(k^2+y^2)}=f_{0,k}(y),\\
- f_{kZ}(0)&=\frac1{k\pi}.
-\end{align*}
-Two continuous densities representing the same distribution must agree everywhere. Taking $k=2$ halves the density at the origin, providing a counterexample; equality forces $k=1$, which is also sufficient. Within the family that allows both location and scale to vary, $k(a+sZ)=ka+(ks)Z$, and the new scale $ks$ remains positive.
-\end{proof}
-\noindent\textbf{Remark.}\enspace Positive scaling does not preserve this fixed standard law; for its valid closure in the general location--scale family, see the \badgeref{CauchyS}{scale proposition for the general Cauchy distribution}.
-
-\begin{proposition*}[Inversion Generation V]
-\refstepcounter{udrbadge}\label{badge:StandardcauchyV}%
-\textup{(\theudrbadge)}\enspace
-If $U$ is uniform on $(0,1)$, then $\tan(\pi(U-1/2))$ follows the standard Cauchy distribution.
-\end{proposition*}
-\begin{proof}
-The range of $\arctan$ is $(-\pi/2,\pi/2)$. For $0<u<1$, solving the quantile equation step by step gives:
-\begin{align*}
- F_0(z)=u &\iff \arctan z=\pi(u-1/2),\\
- Q_0(u)&=\tan\bigl(\pi(u-1/2)\bigr)\\
- &=-\cot(\pi u).
-\end{align*}
-Since $Q_0$ is strictly increasing, $\Pr(Q_0(U)\le z)=\Pr(U\le F_0(z))=F_0(z)$.
-\end{proof}
-\noindent\textbf{Note.}\enspace The \href{https://www.math.wm.edu/~leemis/chart/UDR/PDFs/StandardcauchyV.pdf}{original site's proof of inversion generation} misprints the integrand of the distribution function as $1/[\pi(1+w)^2]$, which has a non-integrable double pole at $w=-1$. The denominator should be $\pi(1+w^2)$, whose integral gives:
-\begin{align*}
- F_0(x)&=\int_{-\infty}^x\frac{dw}{\pi(1+w^2)}
-        =\frac12+\frac{\arctan x}{\pi}.
-\end{align*}
 \par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=,minimum width=3.9cm,minimum height=1.15cm}]
@@ -202,42 +144,42 @@ Since $Q_0$ is strictly increasing, $\Pr(Q_0(U)\le z)=\Pr(U\le F_0(z))=F_0(z)$.
 \end{scope}
 \end{udrgraph}
 
-\Needspace{8\baselineskip}
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{5pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source & Type & Conditions and Result & Proof \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{cauchy}{\shortstack[c]{Cauchy\\[-1pt]$C(a,s)$}} & Special case & Setting $a=0,\ s=1$ in $C(a,s)$ gives $C(0,1)$. & \edgeref{CauchyStandardcauchy}{9.2-2} \\
-\addlinespace[.5ex]
-2 & \distref{standard_normal}{\shortstack[c]{Standard Normal\\[-1pt]$N(0,1)$}} & Transformation & If $N_1,N_2$ are independent $N(0,1)$, then $N_2/N_1\sim C(0,1)$. & \edgeref{StandardnormalStandardcauchy}{I1} \\
-\addlinespace[.5ex]
-3 & \distref{t}{\shortstack[c]{Student's $t$\\[-1pt]$t(\nu)$}} & Special case & Setting degrees of freedom $\nu=1$ in $t(\nu)$ gives $C(0,1)$. & \edgeref{TStandardcauchy}{I2} \\
+1 & \distref{cauchy}{\shortstack[c]{Cauchy\\[-1pt]$C(a,s)$}} & \edgeref{CauchyStandardcauchy}{9.2-2} & Special case & Setting $a=0,\ s=1$ in $C(a,s)$ gives $C(0,1)$. \\
+\addlinespace[2.5pt]
+2 & \distref{standard_normal}{\shortstack[c]{Standard Normal\\[-1pt]$N(0,1)$}} & \edgeref{StandardnormalStandardcauchy}{6.1-4} & Transformation & If $N_1,N_2$ are independent $N(0,1)$, then $N_2/N_1\sim C(0,1)$. \\
+\addlinespace[2.5pt]
+3 & \distref{t}{\shortstack[c]{Student's $t$\\[-1pt]$t(\nu)$}} & \edgeref{TStandardcauchy}{6.4-2} & Special case & Setting degrees of freedom $\nu=1$ in $t(\nu)$ gives $C(0,1)$. \\
 \bottomrule
-\end{tabularx}
-\endgroup
+\end{tabularx}\par\endgroup
+\end{minipage}\par
 
-\smallskip
-\Needspace{8\baselineskip}
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{5pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target & Type & Conditions and Result & Proof \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{cauchy}{\shortstack[c]{Cauchy\\[-1pt]$C(a,s)$}} & Transformation & If $Z\sim C(0,1)$ and $a\in\mathbb R,\ s>0$, then $a+sZ\sim C(a,s)$. & \edgeref{StandardcauchyCauchy}{9.1-1} \\
-\addlinespace[.5ex]
-2 & \distref{hyperbolic_secant}{\shortstack[c]{Hyperbolic Secant\\[-1pt]$\mathrm{HS}$}} & Transformation & If $Z\sim C(0,1)$, then $\log|Z|/\pi$ has density $\operatorname{sech}(\pi y)$ on $\mathbb R$. & \edgeref{StandardcauchyHyperbolicsecant}{9.1-2} \\
+1 & \distref{cauchy}{\shortstack[c]{Cauchy\\[-1pt]$C(a,s)$}} & \edgeref{StandardcauchyCauchy}{9.1-1} & Transformation & If $Z\sim C(0,1)$ and $a\in\mathbb R,\ s>0$, then $a+sZ\sim C(a,s)$. \\
+\addlinespace[2.5pt]
+2 & \distref{hyperbolic_secant}{\shortstack[c]{Hyperbolic Secant\\[-1pt]$\mathrm{HS}$}} & \edgeref{StandardcauchyHyperbolicsecant}{9.1-2} & Transformation & If $Z\sim C(0,1)$, then $\log|Z|/\pi$ has density $\operatorname{sech}(\pi y)$ on $\mathbb R$. \\
 \bottomrule
-\end{tabularx}
-\endgroup
+\end{tabularx}\par\endgroup
+\end{minipage}\par
 
-\begin{proposition*}[Outgoing Edge 1: From the Standard Law to the Location--Scale Family]
+\begin{edgeprop*}[9.1-1 Standard Cauchy $C(0,1)\to$ Cauchy $C(a,s)$]
 \refstepcounter{udredge}\label{edge:StandardcauchyCauchy}%
-\textup{(\theudredge)}\enspace
 If $Z\sim C(0,1)$ and $a\in\mathbb R$, $s>0$ are constants, then $X=a+sZ\sim C(a,s)$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Positivity of the scale guarantees that the affine transformation is a strictly increasing bijection on $\mathbb R$. For any real $x$, inverting the event and differentiating yields:
 \begin{align*}
@@ -249,11 +191,10 @@ Positivity of the scale guarantees that the affine transformation is a strictly 
 The limits of the distribution function at the two infinities remain $0$ and $1$. Because only a single random variable is transformed, no independence assumption is needed.
 \end{proof}
 
-\begin{proposition*}[Outgoing Edge 2: From Slope to Log Absolute Slope]
+\begin{edgeprop*}[9.1-2 Standard Cauchy $C(0,1)\to$ Hyperbolic Secant $\mathrm{HS}$]
 \refstepcounter{udredge}\label{edge:StandardcauchyHyperbolicsecant}%
-\textup{(\theudredge)}\enspace
 If $Z\sim C(0,1)$, then $Y=\log|Z|/\pi$ is supported on $\mathbb R$ with density $1/\cosh(\pi y)$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 The point $Z=0$ has probability zero. The magnitude $|Z|$ spans $(0,\infty)$, so taking the logarithm covers all of $\mathbb R$. Both branches of the preimage must be included:
 \begin{align*}
@@ -292,133 +233,35 @@ In the UDR notation, $a$ denotes the location and $\alpha$ denotes the scale; in
 \caption{Two Cauchy density curves sharing the same location $a=1$. Doubling the scale halves the peak height and doubles the interquartile range.}
 \end{figure}
 
-Summing independent Cauchy variables, taking the reciprocal of a Cauchy variable, or applying a positive scale change all stay within the family with updated location and scale; see \badgeref{CauchyC}{property~C}, \badgeref{CauchyI}{property~I}, and \badgeref{CauchyS}{property~S}, respectively. For generating variates from the quantile function, see \badgeref{CauchyV}{property~V}.
+In his 1853 paper, Cauchy formed weighted sums of observation errors and analyzed the distribution of the sum via cosine transforms~\cite{ch12cauchy1853}. For the error law now bearing his name, the arithmetic mean of independent replicate observations retains the original scale, explaining why Poisson's earlier study of error averaging required tail-integrability assumptions~\cite{ch12poisson1824}. In heavy-tailed robust statistics, weakly informative Bayesian priors, and spectral line-broadening models, the Cauchy distribution serves as the standard model for characterizing the effect of extreme outliers.
 
-In his 1853 paper, Cauchy formed weighted sums of observation errors and analyzed the distribution of the sum via cosine transforms~\cite{ch12cauchy1853}. For the error law now bearing his name, the arithmetic mean of independent replicate observations retains the original scale, explaining why Poisson's earlier study of error averaging required tail assumptions~\cite{ch12poisson1824}.
+\begin{proptable}[compact]
+Support and parameters & Support $-\infty<x<\infty$; location parameter $a\in\mathbb{R}$, positive scale parameter $s>0$ (denoted $C(a,s)$, with $s=\alpha$ in the UDR notation). \proprowsep
+Distribution function $F(x)$ & $F(x)=\Pr(X\le x)=\dfrac{1}{2}+\dfrac{1}{\pi}\arctan\!\left(\dfrac{x-a}{s}\right)=\dfrac{1}{2\pi}\!\left[\pi-2\arctan\!\left(\dfrac{a-x}{s}\right)\right]$, $x\in\mathbb{R}$. \proprowsep
+Survival function $S(x)$ & $S(x)=\Pr(X\ge x)=\dfrac{1}{2}-\dfrac{1}{\pi}\arctan\!\left(\dfrac{x-a}{s}\right)=\dfrac{1}{2\pi}\!\left[\pi+2\arctan\!\left(\dfrac{a-x}{s}\right)\right]$, $x\in\mathbb{R}$. \proprowsep
+Hazard function $h(x)$ & $h(x)=\dfrac{f_{a,s}(x)}{S(x)}=\dfrac{2s}{\bigl[(x-a)^2+s^2\bigr]\bigl[\pi-2\arctan\bigl((x-a)/s\bigr)\bigr]}$, $x\in\mathbb{R}$. \proprowsep
+Cumulative hazard $H(x)$ & $H(x)=-\log S(x)=\log(2\pi)-\log\!\left[\pi-2\arctan\!\left(\dfrac{x-a}{s}\right)\right]$, $x\in\mathbb{R}$. \proprowsep
+Quantiles and location & $F^{-1}(u)=a+s\tan\!\bigl(\pi(u-\tfrac{1}{2})\bigr)=a-s\cot(\pi u)$ ($0<u<1$; tends to $-\infty$ as $u\downarrow 0$ and to $+\infty$ as $u\uparrow 1$);\newline quartiles are $a-s,a,a+s$ (interquartile range $2s$); since the density is symmetric about $x=a$ and strictly decreasing in $|x-a|$ (unimodal), both the median and the mode equal $a$. \proprowsep
+Moment and characteristic functions & The moment generating function $M_X(t)=\mathbb{E}[e^{tX}]$ is finite only at $t=0$ with $M_X(0)=1$, and diverges for all $t\ne 0$;\newline characteristic function $\varphi_X(t)=\mathbb{E}[e^{itX}]=e^{ita-s|t|}$ ($t\in\mathbb{R}$). \proprowsep
+Moments and shape measures & Absolute moments of order $1$ and higher all diverge ($\mathbb{E}|X-a|^p=s^p\sec(\pi p/2)<\infty$ for $-1<p<1$, and absolute moments about the origin are likewise finite only for $-1<p<1$; in particular $\mathbb{E}|X|=\infty$), so the population mean, variance, skewness, raw kurtosis, and excess kurtosis are all undefined. \\
+\end{proptable}
 
-\begin{derivation}
-By the \edgeref{StandardcauchyCauchy}{affine transformation proposition}, substituting $z=(x-a)/s$ into the density integral cancels the Jacobian against the scale factor. Therefore:
-\begin{align*}
- \int_{\mathbb R} f_{a,s}(x)\,dx&=\int_{\mathbb R}f_0(z)\,dz=1,\\
- F(x)&=F_0((x-a)/s)\\
- &=\tfrac12+\pi^{-1}\arctan((x-a)/s).
-\end{align*}
-Setting $F(x)$ equal to $1/4$, $1/2$, and $3/4$ yields $a-s$, $a$, and $a+s$, respectively. Taking the characteristic function of the affine transform and computing absolute moments about the location gives:
-\begin{align*}
- \mathbb E e^{itX}&=e^{ita}\varphi_Z(st)\\
- &=e^{ita-s|t|},\qquad t\in\mathbb R,\\
- \mathbb E|X-a|^p&=s^p\mathbb E|Z|^p\\
- &=s^p\sec(\pi p/2),\qquad -1<p<1.
-\end{align*}
-Because $X$ has strictly positive density at the origin and both tails decay at rate $|x|^{-2}$, absolute moments about the origin have the same interval of finiteness even when $a\ne 0$. The mean, variance, skewness, raw kurtosis, and excess kurtosis are all undefined. For any $t\ne 0$, $\mathbb E e^{tX}=e^{ta}\mathbb E e^{tsZ}=\infty$, so only $M_X(0)=1$ is finite.
-\end{derivation}
+\par\vspace{0.3\baselineskip}\Needspace{7\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.3\baselineskip}
+\begingroup
+\linespread{1.42}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:CauchyC}%
+\badgetag{C}\enspace\textbf{Convolution (Unproven)}: If $X_1,\ldots,X_n$ are mutually independent with $X_j\sim C(a_j,s_j)$, then $\sum_{j=1}^n X_j\sim C\!\left(\sum_{j=1}^n a_j,\,\sum_{j=1}^n s_j\right)$; in particular, the arithmetic mean of an independent and identically distributed sample satisfies $\overline X\sim C(a,s)$ (Unproven; the proof is AI-generated for reference only, see \hyperref[badgeproof:CauchyC]{Appendix~\ref*{app:appC_badges_errata}}).\par\vspace{0.28\baselineskip}
+\noindent\refstepcounter{udrbadge}\label{badge:CauchyI}%
+\badgetag{I}\enspace\textbf{Reciprocal (Unproven)}: If $X\sim C(a,s)$ and $d=a^2+s^2>0$, then $1/X\sim C(a/d,\,s/d)$ (Unproven; the proof is AI-generated for reference only, see \hyperref[badgeproof:CauchyI]{Appendix~\ref*{app:appC_badges_errata}}).\par\vspace{0.28\baselineskip}
+\noindent\refstepcounter{udrbadge}\label{badge:CauchyS}%
+\badgetag{S}\enspace\textbf{Positive scaling}: If $X\sim C(a,s)$ and $k>0$, then $kX\sim C(ka,\,ks)$ (proof in \hyperref[badgeproof:CauchyS]{Appendix~\ref*{app:appC_badges_errata}}).\par\vspace{0.28\baselineskip}
+\noindent\refstepcounter{udrbadge}\label{badge:CauchyV}%
+\badgetag{V}\enspace\textbf{Inversion generation}: If $U\sim U(0,1)$, then $a-s\cot(\pi U)\sim C(a,s)$ (proof in \hyperref[badgeproof:CauchyV]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-\paragraph{Exponential family and sufficiency.}
-Fix $s=1$ and let $a$ vary. If this subfamily embedded into a finite-dimensional exponential family, the log-densities across all locations, together with the constant function (accounting for the log of the common base measure), would lie in a finite-dimensional linear space. Yet for any finite collection of distinct $a_j$, if a linear combination of their log-densities is constant, differentiating with respect to $x$ gives:
-\begin{align*}
- \sum_j c_j\,\frac{2(x-a_j)}{(x-a_j)^2+1}=0.
-\end{align*}
-This is a rational-function identity in which each term has a unique simple pole at $a_j+i$, so every $c_j=0$. Hence the full family is not a finite-dimensional exponential family either. For an independent and identically distributed sample, the likelihood is symmetric in the observations, so the full vector of order statistics is sufficient. To prove minimal sufficiency, suppose two samples $\boldsymbol x,\boldsymbol y$ of equal length have a likelihood ratio independent of the parameters. Fix $s=1$ and write out the denominator polynomials:
-\begin{align*}
- P_{\boldsymbol x}(a)&=\prod_{j=1}^n[(a-x_j)^2+1],\\
- \frac{L(a,1;\boldsymbol x)}{L(a,1;\boldsymbol y)}
- &=\frac{P_{\boldsymbol y}(a)}{P_{\boldsymbol x}(a)}.
-\end{align*}
-The two monic polynomials must be proportional; comparing leading coefficients shows that they are equal. Their roots $x_j+i$ in the upper half-plane, counted with multiplicity, uniquely reconstruct the unordered sample. The converse follows from the symmetry of the product via the likelihood-ratio criterion.
+\clearpage
 
-\paragraph{Parameter estimation.}
-Ordinary raw moments do not furnish method-of-moments estimators. Instead, the quantile formulas allow $a$ and $s$ to be estimated by the sample median and semi-interquartile range, respectively. For a complete independent and identically distributed sample $x_1,\ldots,x_n$, set $D_j=(x_j-a)^2+s^2$. The log-likelihood and its interior score equations are:
-\begin{align*}
- \ell(a,s)&=n\log(s/\pi)-\sum_j\log D_j,\\
- 0&=\partial_a\ell=\sum_j\frac{2(x_j-a)}{D_j},\\
- 0&=\partial_s\ell=\frac ns-\sum_j\frac{2s}{D_j}.
-\end{align*}
-When every observed value has multiplicity strictly less than $n/2$, the global maximum is attained in the interior. Indeed, as $s\to\infty$, each density factor is at most $1/(\pi s)$. As $|a|\to\infty$, the inequality $D_j\ge 2s|x_j-a|$ likewise forces the likelihood to zero. Suppose an observed value $b$ occurs with multiplicity $m$. As $a\to b$ and $s\downarrow 0$, each observation equal to $b$ satisfies $D_j\ge s^2$, while the remaining $D_j$ converge to positive constants $(x_j-b)^2$. Thus:
-\begin{align*}
- L(a,s)&=\frac{s^n}{\pi^n[(b-a)^2+s^2]^m}
-           \prod_{j:x_j\ne b}D_j^{-1}
-         =O(s^{n-2m}),\\
- L(b,s)&=\frac{s^{n-2m}}{\pi^n}
-           \prod_{j:x_j\ne b}\frac{1}{(x_j-b)^2+s^2}
-         \sim c_b s^{n-2m},\\
- c_b&=\pi^{-n}\prod_{j:x_j\ne b}(x_j-b)^{-2}>0 .
-\end{align*}
-If $a$ approaches a finite limit distinct from all observations, the product is $O(s^n)$. Consequently, when every multiplicity is strictly below $n/2$, the likelihood vanishes on the boundary and attains its maximum on a compact subset, found by solving the score equations above and comparing likelihood values. If some value has $m>n/2$, then $n-2m<0$, and the asymptotic along $a=b$ shows that the likelihood diverges to infinity.
-
-When exactly half the observations equal $b$, pair them one-to-one with the remaining observations $y\ne b$. The identity
-\begin{align*}
- [(b-a)^2+s^2][(y-a)^2+s^2]-s^2(b-y)^2
- =[(b-a)(y-a)+s^2]^2
-\end{align*}
-shows that each pair contributes at most $1/[\pi^2(b-y)^2]$ to the likelihood. Setting $a=b$ and letting $s\downarrow 0$ approaches all pair bounds simultaneously. If all remaining observations equal the same value $y$, then the entire upper semicircle $(b-a)(y-a)+s^2=0$ achieves the maximum. If the remaining observations contain distinct values, equality cannot hold simultaneously across all pairs, leaving only a boundary supremum.
-
-\begin{proposition*}[Convolution Property C]
-\refstepcounter{udrbadge}\label{badge:CauchyC}%
-\textup{(\theudrbadge)}\enspace
-Let $X_j\sim C(a_j,s_j)$ for $j=1,\ldots,n$ be mutually independent. Then $\sum_j X_j\sim C(\sum_j a_j,\sum_j s_j)$.
-\end{proposition*}
-\begin{proof}
-Set $T=\sum_{j=1}^n X_j$. Independence turns the characteristic function into a product, and the exponent of the Cauchy characteristic function is linear in both parameters:
-\begin{align*}
- \varphi_T(t)&=\prod_{j=1}^n\varphi_{X_j}(t)\\
- &=\prod_{j=1}^n\exp(ia_jt-s_j|t|)\\
- &=\exp\!\left(it\sum_{j=1}^n a_j-|t|\sum_{j=1}^n s_j\right).
-\end{align*}
-The conclusion follows by uniqueness of characteristic functions. In the identically distributed case, substituting $t/n$ yields $\overline X\sim C(a,s)$: increasing the sample size does not shrink the interquartile range of the sample mean.
-\end{proof}
-\noindent\textbf{Remark.}\enspace Multiplying the characteristic functions above yields the convolution closure formula for arbitrary positive scales.
-
-\begin{proposition*}[Reciprocal Property I]
-\refstepcounter{udrbadge}\label{badge:CauchyI}%
-\textup{(\theudrbadge)}\enspace
-Let $X\sim C(a,s)$ and set $d=a^2+s^2$. Then $1/X\sim C(a/d,s/d)$.
-\end{proposition*}
-\begin{proof}
-Excluding the probability-zero point $X=0$, apply the change of variables on each open half-line. For $y\ne 0$:
-\begin{align*}
- f_{1/X}(y)&=y^{-2}f_{a,s}(1/y)\\
- &=\frac{s}{\pi[(1-ay)^2+s^2y^2]}.
-\end{align*}
-To read off the parameters, complete the square in the denominator:
-\begin{align*}
- (1-ay)^2+s^2y^2&=dy^2-2ay+1\\
- &=d\left[(y-a/d)^2+(s/d)^2\right],\\
- f_{1/X}(y)&=\frac{s/d}{\pi[(y-a/d)^2+(s/d)^2]}.
-\end{align*}
-Since $d>0$, the new scale is positive and the support remains the entire real line.
-\end{proof}
-\noindent\textbf{Note.}\enspace The original site's reciprocal entry states the transformation idea and result; completing the square determines both the new location and the new scale simultaneously.
-
-\begin{proposition*}[Positive Scale Property S]
-\refstepcounter{udrbadge}\label{badge:CauchyS}%
-\textup{(\theudrbadge)}\enspace
-For $k>0$, if $X\sim C(a,s)$, then $kX\sim C(ka,ks)$.
-\end{proposition*}
-\begin{proof}
-Write $Z=(X-a)/s$, so $kX=ka+(ks)Z$ with $ks>0$. For $y\in\mathbb R$, we have:
-\begin{align*}
- F_{kX}(y)&=F_X(y/k)\\
- &=\frac12+\frac1\pi\arctan\frac{y/k-a}{s}\\
- &=\frac12+\frac1\pi\arctan\frac{y-ka}{ks}.
-\end{align*}
-This is precisely the distribution function of $C(ka,ks)$.
-\end{proof}
-\noindent\textbf{Note.}\enspace In the original site's scale proof, the lower limit of integration from the density to the distribution function should be $-\infty$; integrating from $0$ to $x$ yields $F(x)-F(0)$.
-
-\begin{proposition*}[Inversion Generation V]
-\refstepcounter{udrbadge}\label{badge:CauchyV}%
-\textup{(\theudrbadge)}\enspace
-If $U$ is uniform on $(0,1)$, then $a-s\cot(\pi U)\sim C(a,s)$.
-\end{proposition*}
-\begin{proof}
-Since $s>0$, quantiles transform by the same affine map as the random variable. For $0<u<1$:
-\begin{align*}
- F(x)=u&\iff F_0((x-a)/s)=u,\\
- Q(u)&=a+sQ_0(u)\\
- &=a-s\cot(\pi u).
-\end{align*}
-This function is strictly increasing, so $Q(U)$ has the desired distribution.
-\end{proof}
 \par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=,minimum width=3.9cm,minimum height=1.15cm}]
@@ -432,38 +275,38 @@ This function is strictly increasing, so $Q(U)$ has the desired distribution.
 \end{scope}
 \end{udrgraph}
 
-\Needspace{8\baselineskip}
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{5pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source & Type & Conditions and Result & Proof \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{standard_cauchy}{\shortstack[c]{Standard Cauchy\\[-1pt]$C(0,1)$}} & Transformation & If $Z\sim C(0,1)$ and $a\in\mathbb R,\ s>0$, then $a+sZ\sim C(a,s)$. & \edgeref{StandardcauchyCauchy}{9.1-1} \\
+1 & \distref{standard_cauchy}{\shortstack[c]{Standard Cauchy\\[-1pt]$C(0,1)$}} & \edgeref{StandardcauchyCauchy}{9.1-1} & Transformation & If $Z\sim C(0,1)$ and $a\in\mathbb R,\ s>0$, then $a+sZ\sim C(a,s)$. \\
 \bottomrule
-\end{tabularx}
-\endgroup
+\end{tabularx}\par\endgroup
+\end{minipage}\par
 
-\smallskip
-\Needspace{8\baselineskip}
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{5pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target & Type & Conditions and Result & Proof \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{arctangent}{\shortstack[c]{Arctangent\\[-1pt]$\mathrm{AT}(\lambda,\phi)$}} & Transformation & If $X\sim C(a,s)$ with $s>0$, conditioning on $X>0$ gives $\mathrm{AT}(1/s,a)$. & \edgeref{CauchyArctangent}{9.2-1} \\
-\addlinespace[.5ex]
-2 & \distref{standard_cauchy}{\shortstack[c]{Standard Cauchy\\[-1pt]$C(0,1)$}} & Special case & Setting $a=0,\ s=1$ in $C(a,s)$ gives $C(0,1)$. & \edgeref{CauchyStandardcauchy}{9.2-2} \\
+1 & \distref{arctangent}{\shortstack[c]{Arctangent\\[-1pt]$\mathrm{AT}(\lambda,\phi)$}} & \edgeref{CauchyArctangent}{9.2-1} & Transformation & If $X\sim C(a,s)$ with $s>0$, conditioning on $X>0$ gives $\mathrm{AT}(1/s,a)$. \\
+\addlinespace[2.5pt]
+2 & \distref{standard_cauchy}{\shortstack[c]{Standard Cauchy\\[-1pt]$C(0,1)$}} & \edgeref{CauchyStandardcauchy}{9.2-2} & Special case & Setting $a=0,\ s=1$ in $C(a,s)$ gives $C(0,1)$. \\
 \bottomrule
-\end{tabularx}
-\endgroup
+\end{tabularx}\par\endgroup
+\end{minipage}\par
 
-\begin{proposition*}[Outgoing Edge 1: Conditioning on the Positive Half-Line]
+\begin{edgeprop*}[9.2-1 Cauchy $C(a,s)\to$ Arctangent $\mathrm{AT}(\lambda,\phi)$]
 \refstepcounter{udredge}\label{edge:CauchyArctangent}%
-\textup{(\theudredge)}\enspace
 If $X\sim C(a,s)$, then the conditional distribution of $X$ given $X>0$ is the arctangent distribution with UDR parameters $\lambda=1/s$ and $\phi=a$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 First compute the retention probability on the real line. Setting $D=\pi/2+\arctan(a/s)\in(0,\pi)$, we obtain:
 \begin{align*}
@@ -479,11 +322,10 @@ Dividing the original density by this probability on the positive half-line and 
 The density vanishes on the negative half-line, and there is no atom at zero. This is the conditional law of a single variable; to sample by rejection over repeated trials, draw independent copies of $X$ and retain the first positive value.
 \end{proof}
 
-\begin{proposition*}[Outgoing Edge 2: The Standard Special Case of the Cauchy Family]
+\begin{edgeprop*}[9.2-2 Cauchy $C(a,s)\to$ Standard Cauchy $C(0,1)$]
 \refstepcounter{udredge}\label{edge:CauchyStandardcauchy}%
-\textup{(\theudredge)}\enspace
 Setting $a=0,s=1$ in the Cauchy family yields the standard Cauchy law.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Fixing both location and scale simultaneously, we have for every $x\in\mathbb R$:
 \begin{align*}
@@ -520,150 +362,30 @@ In the UDR notation, $\lambda>0$ is the reciprocal of the parent Cauchy scale $s
 \caption{Arctangent density with $\lambda=1,\ \phi=1$. The retained positive half-line originally carries probability $3/4$, so the density is scaled by $4/3$.}
 \end{figure}
 
-Changing the unit of measurement for lifetimes alters both $\lambda$ and $\phi$; see \badgeref{ArctangentS}{property~S}. Conditioning shifts the left endpoint of the angular interval to $-B$, and drawing an angle uniformly on this interval gives the \badgeref{ArctangentV}{inversion generation formula}.
+In 1997, Glen and Leemis constructed a survival function from the arctangent function to model nonnegative lifetimes whose hazard rate first rises and then falls, illustrating it with bearing failure times~\cite{ch12glenleemis1997}. They named the model after the form of its survival function and noted its equivalence to a \distref{cauchy}{Cauchy distribution} left-truncated at zero.
 
-In 1997, Glen and Leemis constructed a survival function from the arctangent function to model lifetimes whose hazard rate first rises and then falls, illustrating it with bearing failure times~\cite{ch12glenleemis1997}. They named the model after the form of its survival function and noted its equivalence to a Cauchy distribution left-truncated at zero.
+\begin{proptable}
+Support and parameters & Support $x\ge 0$; reciprocal scale parameter $\lambda>0$ (corresponding to parent Cauchy scale $s=1/\lambda$), location (phase-shift) parameter $\phi\in\mathbb{R}$; auxiliary constants $B=\arctan(\lambda\phi)\in(-\pi/2,\pi/2)$ and $D=\pi/2+B\in(0,\pi)$. \proprowsep
+Distribution function $F(x)$ & $F(x)=\Pr(X\le x)=\dfrac{\arctan\bigl(\lambda(x-\phi)\bigr)+B}{D}=\dfrac{2\bigl[\arctan(\lambda\phi)-\arctan\bigl(\lambda(\phi-x)\bigr)\bigr]}{2\arctan(\lambda\phi)+\pi}$, $x\ge 0$ ($0$ for $x<0$). \proprowsep
+Survival function $S(x)$ & $S(x)=\Pr(X\ge x)=\dfrac{\pi/2-\arctan\bigl(\lambda(x-\phi)\bigr)}{D}=\dfrac{\pi+2\arctan\bigl(\lambda(\phi-x)\bigr)}{2\arctan(\lambda\phi)+\pi}$, $x\ge 0$. \proprowsep
+Hazard function $h(x)$ & $h(x)=\dfrac{f(x)}{S(x)}=\dfrac{2\lambda}{\bigl[1+\lambda^2(x-\phi)^2\bigr]\bigl[\pi-2\arctan\bigl(\lambda(x-\phi)\bigr)\bigr]}$, $x\ge 0$. \proprowsep
+Cumulative hazard $H(x)$ & $H(x)=-\log S(x)=\log(2D)-\log\!\bigl[\pi-2\arctan\bigl(\lambda(x-\phi)\bigr)\bigr]$, $x\ge 0$. \proprowsep
+Quantiles and location & $F^{-1}(u)=\phi+\lambda^{-1}\tan(Du-B)$ ($0<u<1$; tends to $0$ as $u\downarrow 0$ and to $+\infty$ as $u\uparrow 1$);\newline median $\sqrt{\phi^2+\lambda^{-2}}$; mode $\max(\phi,0)$ (unique interior maximum at $x=\phi$ when $\phi>0$; when $\phi\le 0$, the density is strictly decreasing on $[0,\infty)$ and attains its maximum at the left endpoint $x=0$). \proprowsep
+Moment and characteristic functions & Since the right tail obeys $f(x)\sim 1/(D\lambda x^2)$, the moment generating function $M_X(t)=\mathbb{E}[e^{tX}]$ diverges for all $t>0$ and is finite only for $t\le 0$ ($M_X(0)=1$; for $t<0$ it can be expressed via the exponential integral or an angular integral with no elementary closed form, and it is not finite on any open neighborhood of the origin);\newline the characteristic function $\varphi_X(t)=\mathbb{E}[e^{itX}]=D^{-1}\int_{-B}^{\pi/2}\exp\!\bigl[it(\phi+\lambda^{-1}\tan v)\bigr]\,dv$ exists for all $t\in\mathbb{R}$ (equals $1$ at $t=0$, with no elementary closed form for $t\ne 0$). \proprowsep
+Moments and shape measures & Since $X\ge 0$ and the right tail decays on the order of $x^{-2}$, all absolute moments of order $1$ and higher diverge ($\mathbb{E}[X]=+\infty$; the real-order moment $\mathbb{E}[X^p]<\infty$ if and only if $-1<p<1$, on which interval $\mathbb{E}[X^p]=(\phi^2+\lambda^{-2})^{p/2}\frac{\pi\sin(pD)}{D\sin(\pi p)}$, with $p=0$ taking the value $1$ by continuous extension), so the population mean does not exist as a finite value (diverging to $+\infty$), and the variance, skewness, raw kurtosis, and excess kurtosis are all undefined. \\
+\end{proptable}
 
-\begingroup\setlength{\emergencystretch}{1em}
-\begin{derivation}
-Substitute $v=\arctan((x-\phi)/s)$, mapping the positive half-line onto $-B<v<\pi/2$. The Jacobian cancels the Cauchy kernel:
-\begin{align*}
- x&=\phi+s\tan v,\\
- f(x)\,dx&=\frac{s\sec^2 v}{sD(1+\tan^2v)}\,dv=\frac{dv}{D},\\
- \int_0^\infty f(x)\,dx&=\frac1D\int_{-B}^{\pi/2}dv=1.
-\end{align*}
-Integrating up to the angle corresponding to $x$ gives the distribution function:
-\begin{align*}
- F(x)&=\begin{cases}
- 0,&x<0,\\
- [\arctan(\lambda(x-\phi))+B]/D,&x\ge0.
- \end{cases}
-\end{align*}
-From a lifetime perspective, a more natural quantity is the instantaneous hazard rate for an item that has survived to age $x$. Let $v_x=\arctan((x-\phi)/s)$; the angular interval corresponding to survival beyond $x$ has length $\pi/2-v_x$. Hence for $x\ge 0$:
-\begin{align*}
- S(x)&=\Pr(X>x)=\frac{\pi/2-v_x}{D},\\
- h(x)&=\frac{f(x)}{S(x)}\\
- &=\frac{s}{[(x-\phi)^2+s^2](\pi/2-v_x)}.
-\end{align*}
-Truncation alters the survival probability, yet the normalizing constant cancels out in the ratio defining the hazard rate.
+\par\vspace{0.35\baselineskip}\Needspace{5\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.45}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:ArctangentS}%
+\badgetag{S}\enspace\textbf{Positive scaling}: If $X\sim\mathrm{AT}(\lambda,\phi)$ and $k>0$, then $kX\sim\mathrm{AT}(\lambda/k,\,k\phi)$ (proof in \hyperref[badgeproof:ArctangentS]{Appendix~\ref*{app:appC_badges_errata}}).\par\vspace{0.3\baselineskip}
+\noindent\refstepcounter{udrbadge}\label{badge:ArctangentV}%
+\badgetag{V}\enspace\textbf{Inversion generation}: If $U\sim U(0,1)$, with $B=\arctan(\lambda\phi)$ and $D=\pi/2+B$, then $\phi+\lambda^{-1}\tan(DU-B)\sim\mathrm{AT}(\lambda,\phi)$ (proof in \hyperref[badgeproof:ArctangentV]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-Integrating over the same angular interval also yields the integral transforms. For $\operatorname{Re}z\le 0$, the exponential integrand has modulus at most $1$, giving:
-\begin{align*}
- H(z)&=\mathbb E e^{zX}\\
- &=D^{-1}\int_{-B}^{\pi/2}\exp[z(\phi+s\tan v)]\,dv,\\
- M_X(t)&=H(t),\qquad t\le0,\\
- \varphi_X(t)&=H(it),\qquad t\in\mathbb R.
-\end{align*}
-Since the right tail obeys $f(x)\sim s/(Dx^2)$, the moment-generating integral diverges for $t>0$. Moreover $f(0)>0$; combined with right-tail integrability, $\mathbb E X^p$ is finite if and only if $-1<p<1$. Because the random variable is nonnegative, the mean diverges to $+\infty$, while the variance, skewness, raw kurtosis, and excess kurtosis are all undefined.
-
-On the negative real axis, the moment-generating function can also be expressed in terms of the exponential integral. Set $q>0$ and $c=-\phi+is$. Since $c-\bar c=2is$, the density on the positive half-line decomposes as:
-\begin{align*}
- f(x)&=\frac{s}{D(x+\bar c)(x+c)}
-      =\frac{1}{2iD}\left(\frac1{x+\bar c}-\frac1{x+c}\right).
-\end{align*}
-Let $E_1(z)$ denote the principal branch of $\int_z^\infty e^{-v}\,dv/v$, analytically continued from the positive real axis to the complex plane cut along the negative real axis. Changing variables for positive real $c$ and then continuing analytically in $c$ gives:
-\begin{align*}
- K_q(c)&=\int_0^\infty\frac{e^{-qx}}{x+c}\,dx\\
- &=e^{qc}E_1(qc),\\
- M_X(-q)&=\int_0^\infty e^{-qx}f(x)\,dx
-          =\frac{K_q(\bar c)-K_q(c)}{2iD}\\
- &=-\frac{\operatorname{Im}K_q(c)}{D}.
-\end{align*}
-The last equality uses $K_q(\bar c)=\overline{K_q(c)}$. For any real frequency, evaluating $H(it)$ directly via the angular integral above avoids choosing a branch of the complex logarithm.
-
-Fractional moments also separate scale from shape. Set $r=(\phi^2+s^2)^{1/2}$, so that $\phi=-r\cos D$ and $s=r\sin D$. Writing $w=x/r$ turns the quadratic in the denominator into $w^2+2w\cos D+1$. For $-1<p<0$, resolve it into two linear factors and evaluate via $\int_0^\infty w^p/(w+c)\,dw=-\pi c^p/\sin(\pi p)$ (first using a beta integral for $c>0$ and then analytically continuing to the cut plane with the principal branch of the complex power). Thus:
-\begin{align*}
- \mathbb E X^p
- &=\frac{r^p}{2iD}\int_0^\infty w^p
- \left(\frac{1}{w+e^{-iD}}-\frac{1}{w+e^{iD}}\right)dw\\
- &=r^p\frac{\pi\sin(pD)}{D\sin(\pi p)}.
-\end{align*}
-The density of the standardized variable $W=X/r$ is invariant under $w\mapsto 1/w$ together with its Jacobian, so $\mathbb E W^p=\mathbb E W^{-p}$. The same formula therefore extends to $0<p<1$, taking the continuous limiting value $1$ at $p=0$.
-\end{derivation}
-\endgroup
-
-\noindent\textbf{Note.}\enspace The UDR entry refers to $\lambda$ as a positive location parameter. The density and the scale proposition show that $\lambda$ has dimensions of inverse lifetime, whereas the shiftable parent Cauchy location is $\phi$. The entry's statement that ``moments do not exist'' should be qualified by order; the positive first moment precisely diverges to $+\infty$.
-
-\paragraph{Exponential family and sufficiency.}
-For an independent and identically distributed positive sample $\boldsymbol x$, write $P_{\boldsymbol x}(\phi,s)=\prod_{j=1}^n[(x_j-\phi)^2+s^2]$. Comparing the likelihoods of two samples of equal length, the normalizing constants cancel:
-\begin{align*}
- \frac{L(\phi,s;\boldsymbol x)}{L(\phi,s;\boldsymbol y)}
- &=\frac{(s/D)^n/P_{\boldsymbol x}(\phi,s)}{(s/D)^n/P_{\boldsymbol y}(\phi,s)}
-   =\frac{P_{\boldsymbol y}(\phi,s)}{P_{\boldsymbol x}(\phi,s)}.
-\end{align*}
-If this ratio equals a constant $k$, fixing $s=1$ and comparing leading coefficients in $\phi$ gives $k=1$, so that:
-\begin{align*}
- P_{\boldsymbol y}(\phi,1)&=kP_{\boldsymbol x}(\phi,1)=P_{\boldsymbol x}(\phi,1),\\
- \prod_{j=1}^n[(\phi-y_j)^2+1]&=\prod_{j=1}^n[(\phi-x_j)^2+1].
-\end{align*}
-Both sides share the same upper half-plane roots with the same multiplicities, so the two samples coincide after sorting. Conversely, permuting the observations leaves the likelihood unchanged; thus the full vector of order statistics is minimal sufficient.
-
-Fix $s=1$, so that the normalizing constant does not depend on $x$. For any location $\phi$:
-\begin{align*}
- \frac{d}{dx}\log f_{\phi,1}(x)&=-\frac{2(x-\phi)}{(x-\phi)^2+1},\qquad x>0.
-\end{align*}
-If a linear combination of log-densities at distinct locations is constant, differentiating gives a rational function vanishing on $(0,\infty)$, which must therefore vanish identically. Each term has a simple pole uniquely at $\phi+i$, forcing every coefficient to be zero. Because arbitrarily many distinct locations may be chosen, while the log-densities of a finite-dimensional exponential family (together with the log of the common base measure) span only a finite-dimensional space, the truncated family is not a finite-dimensional exponential family either.
-
-\paragraph{Method of moments and likelihood estimation.}
-The ordinary first- and second-order method of moments is unavailable. Fixing $0<p<1$, one may instead use the fractional moments of orders $p$ and $-p$. Set $m_\pm=n^{-1}\sum_j x_j^{\pm p}$; equating sample and population moments, then taking their ratio and geometric mean to eliminate one unknown at a time, yields:
-\begin{align*}
- m_+/m_-&=\widehat r^{2p},\\
- \widehat r&=(m_+/m_-)^{1/(2p)},\\
- \sqrt{m_+m_-}&=\frac{\pi\sin(p\widehat D)}{\widehat D\sin(\pi p)}.
-\end{align*}
-The right-hand side of the last equation decreases strictly on $(0,\pi)$ from $\pi p/\sin(\pi p)$ to $1$ (since $\sin v/v$ is strictly decreasing on $(0,\pi)$). A unique interior solution exists if and only if the left-hand side lies strictly between these two bounds, after which we set $\widehat\phi=-\widehat r\cos\widehat D$ and $\widehat\lambda=1/(\widehat r\sin\widehat D)$.
-
-For uncensored positive observations, set $Q_j=(x_j-\phi)^2+s^2$ and $r^2=\phi^2+s^2$. Using $D_\phi=s/r^2$ and $D_s=-\phi/r^2$, we obtain:
-\begin{align*}
- \ell&=n\log s-n\log D-\sum_j\log Q_j,\\
- \partial_\phi\ell&=\sum_j\frac{2(x_j-\phi)}{Q_j}-\frac{ns}{Dr^2},\\
- \partial_s\ell&=\frac ns-\sum_j\frac{2s}{Q_j}+\frac{n\phi}{Dr^2}.
-\end{align*}
-Interior maxima can be found by numerically solving the two zero-score equations and comparing the resulting likelihood values. Omitting the derivatives of $D$ would mistakenly treat conditional sampling as untruncated sampling. To locate the global maximum, reparametrize by $(r,D)$, giving:
-\begin{align*}
- f(x)=\frac{r(\sin D/D)}{x^2+2rx\cos D+r^2},\qquad x>0.
-\end{align*}
-For a fixed positive observation, the density tends uniformly to zero as $r\to 0$ or $r\to\infty$, since the denominator is at least $(x-r)^2$. When $r$ approaches a finite positive limit, both endpoints of $D$ must be examined separately.
-\begin{enumerate}
-\item As $r\to b>0$ and $D\downarrow 0$, the density converges to $b/(x+b)^2$. Multiplying the limiting densities over all observations, taking the logarithm, and differentiating gives:
-\begin{align*}
- \ell_0(b)&=n\log b-2\sum_{j=1}^n\log(x_j+b),\\
- b\ell_0'(b)&=n-2\sum_{j=1}^n\frac{b}{x_j+b}.
-\end{align*}
-Because $x_j>0$, each term $b/(x_j+b)$ increases strictly from $0$ to $1$ as $b$ runs from $0$ to $\infty$. Thus $b\ell_0'(b)$ decreases strictly from $n$ to $-n$, and its unique zero satisfies $\sum_j b/(x_j+b)=n/2$. Across this point $\ell_0'$ changes sign from positive to negative, so the boundary maximum is attained there. The limiting density itself does not lie in the original parameter space.
-\item As $r\to b>0$ and $D\uparrow\pi$, we have $\phi\to b$ and $s\downarrow 0$, while the conditioning factor satisfies $\pi/D\to 1$. By the multiplicity criterion for the \distref{cauchy}{Cauchy likelihood}, the likelihood tends to zero if $b$ has multiplicity strictly less than $n/2$, and can be made unbounded if its multiplicity exceeds $n/2$. When the multiplicity equals $n/2$ exactly, the product of the pairwise upper bounds gives the boundary supremum here, approached along $\phi=b$.
-\end{enumerate}
-These boundary values must be compared against all interior candidates. If the supremum can only be approached on the boundary, the original model admits no maximum likelihood estimate.
-
-\begin{proposition*}[Positive Scale Property S]
-\refstepcounter{udrbadge}\label{badge:ArctangentS}%
-\textup{(\theudrbadge)}\enspace
-For $k>0$, the arctangent parameters of $kX$ transform from $(\lambda,\phi)$ to $(\lambda/k,k\phi)$.
-\end{proposition*}
-\begin{proof}
-Multiplication by $k>0$ preserves the positive half-line. The product of the new parameters is $(\lambda/k)(k\phi)=\lambda\phi$, so the normalizing factor remains $D$. For $y>0$:
-\begin{align*}
- f_{kX}(y)&=k^{-1}f_X(y/k)\\
- &=\frac{\lambda/k}{D[1+\lambda^2(y/k-\phi)^2]}\\
- &=\frac{\lambda/k}{D[1+(\lambda/k)^2(y-k\phi)^2]}.
-\end{align*}
-The density still vanishes on the negative half-line.
-\end{proof}
-
-\begin{proposition*}[Inversion Generation V]
-\refstepcounter{udrbadge}\label{badge:ArctangentV}%
-\textup{(\theudrbadge)}\enspace
-If $U$ is uniform on $(0,1)$, then $X=\phi+s\tan(DU-B)$ follows the arctangent law above.
-\end{proposition*}
-\begin{proof}
-The angle $DU-B$ is uniform on $(-B,\pi/2)$, where the tangent is strictly increasing. For $0<u<1$:
-\begin{align*}
- F(x)=u&\iff\arctan((x-\phi)/s)=Du-B,\\
- Q(u)&=\phi+s\tan(Du-B),\\
- F(Q(u))&=\frac{Du-B+B}{D}=u.
-\end{align*}
-The left- and right-endpoint limits are $0$ and $+\infty$, respectively, so $Q(U)$ sweeps out the entire positive half-line.
-\end{proof}
+\clearpage
 
 \par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
@@ -674,17 +396,19 @@ The left- and right-endpoint limits are $0$ and $+\infty$, respectively, so $Q(U
 \end{scope}
 \end{udrgraph}
 
-\Needspace{8\baselineskip}
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{5pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source & Type & Conditions and Result & Proof \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{cauchy}{\shortstack[c]{Cauchy\\[-1pt]$C(a,s)$}} & Transformation & If $X\sim C(a,s)$ with $s>0$, conditioning on $X>0$ gives $\mathrm{AT}(1/s,a)$. & \edgeref{CauchyArctangent}{9.2-1} \\
+1 & \distref{cauchy}{\shortstack[c]{Cauchy\\[-1pt]$C(a,s)$}} & \edgeref{CauchyArctangent}{9.2-1} & Transformation & If $X\sim C(a,s)$ with $s>0$, conditioning on $X>0$ gives $\mathrm{AT}(1/s,a)$. \\
 \bottomrule
-\end{tabularx}
-\endgroup
+\end{tabularx}\par\endgroup
+\end{minipage}
+\tablenote{Note: No direct outgoing edges are listed for this distribution in the relationship chart.}
 
 \clearpage
 \subsection{Hyperbolic Secant Distribution}
@@ -707,61 +431,28 @@ The commonly used unit-variance variable $W=2Y$ has density $\tfrac12\operatorna
 \caption{Hyperbolic secant density on the UDR scale. The logarithm maps the absolute values of positive and negative slopes onto the same real line.}
 \end{figure}
 
-The density attains its maximum at zero; symmetry and strict positivity further imply that zero is the unique median. The distribution function of the log absolute value can be inverted directly; see the \badgeref{HyperbolicsecantV}{inversion generation proposition}.
+In 1934, Baten~\cite{ch12baten1934} studied sums of independent variables with density $(2c)^{-1}\operatorname{sech}(\pi x/(2c))$ ($c>0$), and the name ``hyperbolic secant'' derives directly from this functional form: setting $c=1/2$ yields the $\mathrm{HS}$ scale of this section, whereas setting $c=1$ yields the unit-variance scale. Combining a bell-shaped symmetric profile with exponentially decaying tails and an excess kurtosis of $2$, the distribution is frequently used as a benchmark for heavy-tailed symmetric errors and financial log-returns.
 
-In 1934, Baten \cite{ch12baten1934} studied sums of independent variables with density $(2h)^{-1}\operatorname{sech}(\pi x/(2h))$. The title of the paper displays this density directly, and the name ``hyperbolic secant'' likewise derives from its functional form. Setting $h=1/2$ yields the UDR scale, whereas $h=1$ yields the unit-variance scale. That paper documents an early appearance; attribution to an original discoverer would require additional historical evidence.
+\begin{proptable}
+Support and parameters & Support $-\infty<y<\infty$; no free parameters (fixed $\mathrm{HS}$ scale; the unit-variance scale corresponds to $W=2Y$). \proprowsep
+Distribution function $F_Y(y)$ & $F_Y(y)=\Pr(Y\le y)=\dfrac{2}{\pi}\arctan(e^{\pi y})=\dfrac{\pi+2\arctan(\sinh(\pi y))}{2\pi}$, $y\in\mathbb{R}$. \proprowsep
+Survival function $S_Y(y)$ & $S_Y(y)=\Pr(Y\ge y)=\dfrac{2}{\pi}\arctan(e^{-\pi y})=\dfrac{\pi-2\arctan(\sinh(\pi y))}{2\pi}$, $y\in\mathbb{R}$. \proprowsep
+Hazard function $h_Y(y)$ & $h_Y(y)=\dfrac{f_Y(y)}{S_Y(y)}=\dfrac{\pi}{2\cosh(\pi y)\arctan(e^{-\pi y})}=\dfrac{2\pi}{\cosh(\pi y)\bigl[\pi-2\arctan(\sinh(\pi y))\bigr]}$, $y\in\mathbb{R}$. \proprowsep
+Cumulative hazard $H_Y(y)$ & $H_Y(y)=-\log S_Y(y)=\log(\pi/2)-\log\arctan(e^{-\pi y})=\log(2\pi)-\log\!\bigl[\pi-2\arctan(\sinh(\pi y))\bigr]$, $y\in\mathbb{R}$. \proprowsep
+Quantiles and location & $F_Y^{-1}(u)=\dfrac{1}{\pi}\log\tan\!\left(\dfrac{\pi u}{2}\right)=\dfrac{1}{\pi}\operatorname{arsinh}\bigl(-\cot(\pi u)\bigr)$ ($0<u<1$; tends to $-\infty$ as $u\downarrow 0$ and to $+\infty$ as $u\uparrow 1$);\newline since the density is symmetric about $y=0$ and strictly decreasing in $|y|$ (unimodal), both the median and the mode equal $0$. \proprowsep
+Moment and characteristic functions & Moment generating function $M_Y(t)=\mathbb{E}[e^{tY}]=\sec(t/2)$ (finite only for $|t|<\pi$, divergent for $|t|\ge\pi$);\newline characteristic function $\varphi_Y(t)=\mathbb{E}[e^{itY}]=\operatorname{sech}(t/2)$ ($t\in\mathbb{R}$). Note: the unit-variance scale $W=2Y$ has $M_W(t)=\sec t$ ($|t|<\pi/2$) and $\varphi_W(t)=\operatorname{sech}t$; the scale $V=\pi Y$ (density $\frac{1}{\pi}\operatorname{sech}v$) has $\varphi_V(t)=\operatorname{sech}(\pi t/2)$. \proprowsep
+Moments and shape measures & All positive integer moments are finite ($\mathbb{E}|Y|^p<\infty\iff p>-1$); mean $\mathbb{E}[Y]=0$, variance $\operatorname{Var}(Y)=1/4$ (variance $1$ on the unit-variance scale $W=2Y$), fourth moment $\mathbb{E}[Y^4]=5/16$;\newline skewness $0$, raw kurtosis $\mathbb{E}[Y^4]/(\operatorname{Var}Y)^2=5$ (excess kurtosis $2$). \\
+\end{proptable}
 
-\begin{derivation}
-By the \edgeref{StandardcauchyHyperbolicsecant}{log absolute value proposition}, substituting $v=e^{\pi y}$ reduces the normalizing integral to the area under half of the Cauchy curve:
-\begin{align*}
- \int_{-\infty}^y\operatorname{sech}(\pi u)\,du
- &=\frac2\pi\int_0^{e^{\pi y}}\frac{dv}{1+v^2}\\
- &=\frac2\pi\arctan(e^{\pi y})=F_Y(y),\\
- F_Y(+\infty)-F_Y(-\infty)&=1.
-\end{align*}
-Near the origin $f_Y(y)\to 1$, and in the tails $f_Y(y)\sim 2e^{-\pi|y|}$, so absolute power moments are finite if and only if $p>-1$. Exponential moments require $|t|<\pi$ and diverge outside this interval, including at both endpoints, where the integrand tends to a positive constant on at least one side. Writing $Y=\log|Z|/\pi$ back in terms of $Z$ turns the real exponential moment into the power moment evaluated earlier:
-\begin{align*}
- M_Y(t)&=\mathbb E|Z|^{t/\pi}\\
- &=\sec(t/2),\qquad |t|<\pi.
-\end{align*}
-For purely imaginary exponents, apply the same beta integral, whose two parameters both have real part $1/2$:
-\begin{align*}
- \varphi_Y(t)&=\frac1\pi\int_0^\infty\frac{v^{(it/\pi-1)/2}}{1+v}\,dv\\
- &=\frac1{\cos(it/2)}\\
- &=\operatorname{sech}(t/2),\qquad t\in\mathbb R.
-\end{align*}
-Because the density is symmetric about zero, all odd moments vanish; in particular, both the mean and the skewness are zero. Differentiating term by term inside the domain of convergence of the moment-generating function yields:
-\begin{align*}
- M_Y(t)&=1+t^2/8+5t^4/384+O(t^6),\\
- \operatorname{Var}Y&=M_Y''(0)=1/4,\\
- \mathbb E Y^4&=M_Y^{(4)}(0)=5/16,\\
- \frac{\mathbb E Y^4}{(\operatorname{Var}Y)^2}&=\frac{5/16}{(1/4)^2}=5.
-\end{align*}
-The raw kurtosis is $5$, and the excess kurtosis is $2$.
-\end{derivation}
+\par\vspace{0.35\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.45}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:HyperbolicsecantV}%
+\badgetag{V}\enspace\textbf{Inversion generation}: If $U\sim U(0,1)$, then $\dfrac{1}{\pi}\log\tan(\pi U/2)\sim\mathrm{HS}$ (proof in \hyperref[badgeproof:HyperbolicsecantV]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-\noindent\textbf{Note.}\enspace The original site's main entry mixes up the variable of integration and the transform parameter in its transform formulas, and its quantile formula is inconsistent with the listed distribution function. For the density explicitly displayed in that entry, the correct transforms appear above and the correct quantile function appears in the proposition below. A variance of $1$ corresponds to $2Y$. The value $2$ in the kurtosis field is the excess kurtosis and should not be equated to the standardized fourth moment.
-
-\paragraph{Fixed law and sufficiency.}
-The likelihood of an independent sample is simply the known constant $\prod_j\operatorname{sech}(\pi y_j)$, so a constant statistic is minimal sufficient and the model is a zero-dimensional exponential family. Neither the method of moments nor maximum likelihood has any parameter to estimate. If instead one forms the exponentially tilted densities $e^{ty}f(y)/M_Y(t)$, then $|t|<\pi$ defines a genuine natural exponential family with a free parameter; its existence explains the role of the moment-generating function without altering the parameter count of the node in the chart.
-
-\begin{proposition*}[Inversion Generation V]
-\refstepcounter{udrbadge}\label{badge:HyperbolicsecantV}%
-\textup{(\theudrbadge)}\enspace
-If $U$ is uniform on $(0,1)$, then a hyperbolic secant variate on the UDR scale is given by:
-\begin{align*}
- Y=\frac1\pi\log\tan(\pi U/2).
-\end{align*}
-\end{proposition*}
-\begin{proof}
-For $0<u<1$, undo the arctangent and exponential in turn:
-\begin{align*}
- F(y)=u &\iff \arctan(e^{\pi y})=\pi u/2\\
- &\iff e^{\pi y}=\tan(\pi u/2),\\
- Q(u)&=\pi^{-1}\log\tan(\pi u/2).
-\end{align*}
-The tangent is strictly positive on this interval, so $Q$ is strictly increasing and maps onto all of $\mathbb R$. Hence $\Pr(Q(U)\le y)=F(y)$.
-\end{proof}
+\clearpage
 
 \par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
@@ -772,17 +463,19 @@ The tangent is strictly positive on this interval, so $Q$ is strictly increasing
 \end{scope}
 \end{udrgraph}
 
-\Needspace{8\baselineskip}
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{5pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Source & Type & Conditions and Result & Proof \\
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{standard_cauchy}{\shortstack[c]{Standard Cauchy\\[-1pt]$C(0,1)$}} & Transformation & If $Z\sim C(0,1)$, then $\log|Z|/\pi$ has density $\operatorname{sech}(\pi y)$ on $\mathbb R$. & \edgeref{StandardcauchyHyperbolicsecant}{9.1-2} \\
+1 & \distref{standard_cauchy}{\shortstack[c]{Standard Cauchy\\[-1pt]$C(0,1)$}} & \edgeref{StandardcauchyHyperbolicsecant}{9.1-2} & Transformation & If $Z\sim C(0,1)$, then $\log|Z|/\pi$ has density $\operatorname{sech}(\pi y)$ on $\mathbb R$. \\
 \bottomrule
-\end{tabularx}
-\endgroup
+\end{tabularx}\par\endgroup
+\end{minipage}
+\tablenote{Note: No direct outgoing edges are listed for this distribution in the relationship chart.}
 
 \clearpage
 \subsection{von Mises Distribution}
@@ -807,142 +500,21 @@ Place the cut on the circle $\mathbb R/(2\pi\mathbb Z)$ at $0$. In the UDR notat
 \caption{Density over one full circle centered at direction $\pi$. The solid curve has $\kappa=1$ and the dashed line has $\kappa=0$; both sides of the cut correspond to the same direction.}
 \end{figure}
 
-Rotating the compass dial changes only $\mu$. Multiplying numerical angles by a constant, by contrast, requires specifying how representatives are chosen and whether values wrap back onto the same circle; see the \badgeref{VonmisesS}{counterexample to the scale property}.
+Rotating the compass dial changes only the direction parameter $\mu$; when the concentration drops to zero, the circular distribution reduces to the \distref{uniform}{uniform distribution} $U(0,2\pi)$ (see \edgeref{VonmisesUniform}{Relation~9.5-1}).
 
-In 1918, Richard von Mises investigated the ``integrality'' of atomic weights~\cite{ch12vonmises1918}. When measuring how far a number departs from an integer, remainders after shifting by integers carry the same meaning, and joining the two ends of one period yields a position on the circle. The model now bearing his name uses a periodic density to describe clustering around a preferred phase.
+In 1918, Richard von Mises introduced this periodic density while investigating the ``integrality'' of atomic weights~\cite{ch12vonmises1918}: when measuring how far a number departs from an integer, remainders after shifting by integers carry the same meaning, and joining the two ends of one period yields a position on the circle. Often called the ``circular normal distribution,'' the von Mises distribution is widely used for directional data such as wind and ocean-current bearings, animal migration headings, geological dip angles, and circadian phases.
 
-\begin{derivation}
-For an integer $j\ge 0$, the modified Bessel function of the first kind has the integral representation:
-\begin{align*}
- I_j(\kappa)&=\frac1{2\pi}\int_0^{2\pi}e^{\kappa\cos v}\cos(jv)\,dv.
-\end{align*}
-Set $h=\kappa/2$. Writing the cosine as the sum of two complex exponentials and expanding each exponential gives:
-\begin{align*}
- e^{\kappa\cos v}
- &=e^{h e^{-iv}}e^{h e^{iv}}\\
- &=\left(\sum_{m=0}^\infty\frac{h^m e^{-imv}}{m!}\right)
-   \left(\sum_{n=0}^\infty\frac{h^n e^{inv}}{n!}\right).
-\end{align*}
-The product series converges absolutely and uniformly, permitting term-by-term integration. For any integer $j$, integration over a full period retains only the terms with $m-n=j$, while the sine part vanishes by reflection symmetry. Hence:
-\begin{align*}
- \frac1{2\pi}\int_0^{2\pi}e^{i(j-m+n)v}\,dv
- &=\begin{cases}1,&m-n=j,\\0,&m-n\ne j,\end{cases}\\
- I_{|j|}(\kappa)
- &=\frac1{2\pi}\int_0^{2\pi}e^{ijv}e^{\kappa\cos v}\,dv\\
- &=\sum_{\substack{m,n\ge0\\m-n=j}}\frac{h^{m+n}}{m!\,n!}
-   =\sum_{\ell=0}^\infty\frac{(\kappa/2)^{2\ell+|j|}}{\ell!(\ell+|j|)!}.
-\end{align*}
-Setting $j=0$ yields the normalizing constant $2\pi I_0(\kappa)$. Write $A_j=I_j(\kappa)/I_0(\kappa)$ for $j\ge 0$. Substituting $v=\theta-\mu$ and using translation invariance of full-period integrals gives the integer-frequency moments and the Fourier expansion of the density:
-\begin{align*}
- \mathbb E e^{ij\Theta}
- &=\frac{e^{ij\mu}}{2\pi I_0(\kappa)}
-   \int_0^{2\pi}e^{ijv}e^{\kappa\cos v}\,dv
-   =e^{ij\mu}A_{|j|},\\
- f(\theta)&=\frac1{2\pi}
- \left[1+2\sum_{j=1}^\infty A_j\cos(j(\theta-\mu))\right].
-\end{align*}
-Taking $j=1$ in the first identity gives the mean resultant length $A_1$, and the circular variance is $1-A_1$. When $\kappa>0$, we have $I_1(\kappa)>0$ and the mean direction is $\mu$. Taking $j=2$ gives the second harmonic centered at the mean direction; under the unstandardized definitions of circular skewness $\mathbb E\sin(2(\Theta-\mu))$ and circular kurtosis $\mathbb E\cos(2(\Theta-\mu))$, these equal $0$ and $A_2$, respectively. These names follow circular-moment conventions; if the representative is treated as a real-valued observation, its linear moments must be computed separately.
+\begin{proptable}[compact]
+Support and parameters & Circular support $\mathbb{R}/(2\pi\mathbb{Z})$, commonly represented on $[0,2\pi)$ (or on a symmetric interval $(-\pi,\pi]$ or $(\mu-\pi,\mu+\pi]$); direction parameter $\mu\in\mathbb{R}/(2\pi\mathbb{Z})$, concentration $\kappa\ge 0$; modified Bessel function of the first kind of order zero $I_0(\kappa)=\sum_{\ell=0}^\infty\frac{(\kappa/2)^{2\ell}}{(\ell!)^2}$. Reduces to the circular uniform distribution $U(0,2\pi)$ when $\kappa=0$. \proprowsep
+Distribution function $F(\theta)$ & On the cut $[0,2\pi)$, $F(\theta)=\Pr(\Theta\le\theta)=\dfrac{1}{2\pi I_0(\kappa)}\int_0^\theta e^{\kappa\cos(v-\mu)}\,dv=\dfrac{\theta}{2\pi}+\dfrac{1}{\pi}\sum_{j=1}^\infty\dfrac{A_j(\kappa)}{j}\bigl[\sin\bigl(j(\theta-\mu)\bigr)+\sin(j\mu)\bigr]$ ($0\le\theta<2\pi$, where $A_j(\kappa)=I_j(\kappa)/I_0(\kappa)$). No elementary closed form for general $\kappa>0$; $F(\theta)=\theta/(2\pi)$ when $\kappa=0$. \proprowsep
+Survival function $S(\theta)$ & $S(\theta)=1-F(\theta)$ ($0\le\theta<2\pi$), with no elementary closed form for general $\kappa>0$; $S(\theta)=1-\theta/(2\pi)$ when $\kappa=0$. \proprowsep
+Hazard and cumulative hazard & $h(\theta)=f(\theta)/S(\theta)$ and $H(\theta)=-\log S(\theta)$ have no elementary closed form for general $\kappa>0$; when $\kappa=0$, $h(\theta)=(2\pi-\theta)^{-1}$ and $H(\theta)=-\log\bigl(1-\theta/(2\pi)\bigr)$ ($0\le\theta<2\pi$). \proprowsep
+Quantiles and location & The quantile $F^{-1}(u)$ ($0<u<1$) has no elementary closed form for general $\kappa>0$ ($F^{-1}(u)=2\pi u$ when $\kappa=0$);\newline when $\kappa>0$, $\cos(\theta-\mu)$ attains a unique strict maximum on the circle at $\theta\equiv\mu\pmod{2\pi}$, so the circular mode, mean direction, and center of reflection symmetry are all $\mu$ (on the symmetric representative $(\mu-\pi,\mu+\pi]$ the linear median is also $\mu$; on the fixed cut $[0,2\pi)$ the linear median solves $F(\theta)=1/2$, e.g., when $\mu=0$ the representative is symmetric about $\pi$ and the linear median is $\pi$); when $\kappa=0$ the circular density is constant at $1/(2\pi)$, direction is unidentifiable, and the linear median on $[0,2\pi)$ is $\pi$. \proprowsep
+Moment and characteristic functions & Because the representative $\Theta\in[0,2\pi)$ is bounded, both the linear moment generating function $M_\Theta(t)=\mathbb{E}[e^{t\Theta}]$ and the linear characteristic function $\varphi_\Theta(t)=\mathbb{E}[e^{it\Theta}]$ converge for all $t\in\mathbb{R}$ (no elementary closed form for general $\kappa>0$; when $\kappa=0$, $M_\Theta(t)=(e^{2\pi t}-1)/(2\pi t)$ and $\varphi_\Theta(t)=(e^{2\pi it}-1)/(2\pi it)$ for $t\ne 0$, with $M_\Theta(0)=\varphi_\Theta(0)=1$);\newline at integer frequencies, the circular characteristic function is independent of the cut: $\varphi_\Theta(j)=\mathbb{E}[e^{ij\Theta}]=e^{ij\mu}A_{|j|}(\kappa)$ ($j\in\mathbb{Z}$). \proprowsep
+Moments and shape measures & Circular summaries (cut-invariant): mean resultant length $R_1=A_1(\kappa)=I_1(\kappa)/I_0(\kappa)$, circular variance $1-A_1(\kappa)$, mean direction $\mu$ when $\kappa>0$, unstandardized circular skewness $\mathbb{E}[\sin(2(\Theta-\mu))]=0$, and circular kurtosis $\mathbb{E}[\cos(2(\Theta-\mu))]=A_2(\kappa)$;\newline linear summaries (cut-dependent): on $(\mu-\pi,\mu+\pi]$ the linear mean is $\mu$, whereas on $[0,2\pi)$ the linear mean, variance, skewness, and kurtosis for general $\kappa>0$ are obtained via Fourier--Bessel series or numerical integration (no elementary closed form); when $\kappa=0$, the uniform representative on $[0,2\pi)$ has linear mean $\pi$, variance $\pi^2/3$, skewness $0$, and raw kurtosis $9/5$ (excess kurtosis $-6/5$). \\
+\end{proptable}
 
-The same expansion also yields the characteristic function at arbitrary real frequencies and the moments relative to the cut. With the cut fixed at $0$, the distribution function equals $0$ for $x<0$ and $1$ for $x\ge 2\pi$. On the middle range, integrating the Fourier series of the density term by term gives:
-\begin{align*}
- F(x)&=\int_0^x f(v)\,dv\\
- &=\frac{x}{2\pi}+\frac1\pi\sum_{j=1}^\infty\frac{A_j}{j}
-    \bigl[\sin(j(x-\mu))+\sin(j\mu)\bigr],\qquad 0\le x<2\pi.
-\end{align*}
-Define $H(z)=\int_0^{2\pi}e^{zv}f(v)\,dv$ and $J(q)=(e^{2\pi q}-1)/(2\pi q)$, extended continuously by $J(0)=1$. Integrating the representative over the full period and differentiating at the origin gives:
-\begin{align*}
- H(z)&=\sum_{j\in\mathbb Z} A_{|j|} e^{-ij\mu} J(z+ij),\\
- b_j&=H^{(j)}(0)=\mathbb E\Theta^j,\qquad m=b_1,\\
- c_j&=\sum_{\ell=0}^j \binom{j}{\ell}(-m)^{j-\ell} b_\ell .
-\end{align*}
-Since $0\le\Theta<2\pi$, the exponential and all its derivatives are bounded on every compact set of $z$, justifying differentiation under the integral sign. Thus $H$ is an entire function, and $M_\Theta(t)=H(t)$ is finite for all real $t$. For this representative, the mean is $m$, and the remaining linear shape summaries follow from the central moments:
-\begin{align*}
- c_j&=\int_0^{2\pi}(v-m)^j f(v)\,dv,\\
- \operatorname{Var}\Theta&=c_2,\qquad
- \text{skewness}=\frac{c_3}{c_2^{3/2}},\\
- \text{raw kurtosis}&=\frac{c_4}{c_2^2},\qquad
- \text{excess kurtosis}=\frac{c_4}{c_2^2}-3.
-\end{align*}
-Setting $z=it$ gives the linear characteristic function at real frequencies; only integer frequencies are invariant to the choice of angle representative. For real power moments, only the behavior near zero matters, and $f(0)>0$ gives the condition $p>-1$. When $\kappa=0$, every $A_j$ ($j\ge 1$) vanishes, the mean vector is zero, and the mean direction is unidentifiable. In that case the representative is uniform over one period, with linear mean $\pi$ and vanishing odd central moments. For positive integers $k$, we have:
-\begin{align*}
- c_{2k}&=\frac{1}{2\pi}\int_{-\pi}^{\pi}u^{2k}\,du\\
- &=\frac{\pi^{2k}}{2k+1}.
-\end{align*}
-Taking $k=1,2$ gives variance $\pi^2/3$ and fourth central moment $\pi^4/5$; the skewness is $0$, the raw kurtosis is $9/5$, and the excess kurtosis is $-6/5$.
-\end{derivation}
-
-\noindent\textbf{Note.}\enspace The original site permits concentration parameters of either sign, which parametrizes the same density twice because $\cos(v-\pi)=-\cos v$; restricting to nonnegative concentration eliminates this redundancy. The entry lists $\mu$ as both the mean and the median. For $\kappa>0$, it gives the mean direction and the center of reflection symmetry, whereas after fixing a cut, the linear mean and median must be found from $H'(0)$ and $F(x)=1/2$, respectively. For example, when $\mu=0$, the representative is symmetric about $\pi$, so both its linear mean and median equal $\pi$. Although the transforms generally involve integrals or series, they are represented exactly by the formulas above.
-
-\paragraph{Exponential family, sufficiency, and estimation.}
-Set $\eta=(\kappa\cos\mu,\kappa\sin\mu)$ and $u(\theta)=(\cos\theta,\sin\theta)$. Then $\eta$ ranges over all of $\mathbb R^2$, and the log-density is:
-\begin{align*}
- \log f_\eta(\theta)
- &=\eta\cdot u(\theta)-\log\!\left(2\pi I_0(\|\eta\|)\right).
-\end{align*}
-This is a full-rank two-parameter natural exponential family, because the constant, sine, and cosine functions are linearly independent. For independent and identically distributed angles $\theta_j$, let $T=(C,S)=\sum_j u(\theta_j)$ and $R=\sqrt{C^2+S^2}/n$. For two angle samples $\boldsymbol x,\boldsymbol y$ of equal length, write their corresponding statistics as $T_{\boldsymbol x},T_{\boldsymbol y}$. Independence gives:
-\begin{align*}
- \log L_\eta(\boldsymbol x)
- &=\sum_{j=1}^n\log f_\eta(x_j)
-   =\eta\cdot T_{\boldsymbol x}-n\log\!\left(2\pi I_0(\|\eta\|)\right),\\
- \log L_\eta(\boldsymbol x)-\log L_\eta(\boldsymbol y)
- &=\eta\cdot(T_{\boldsymbol x}-T_{\boldsymbol y}).
-\end{align*}
-The first equation yields sufficiency of $T$ by the factorization criterion. The second vanishes at $\eta=0$, so it is constant over all of $\mathbb R^2$ if and only if $T_{\boldsymbol x}=T_{\boldsymbol y}$. By the likelihood-ratio criterion, $T$ is minimal sufficient.
-
-Equating the first sample trigonometric moment to its population counterpart gives the two method-of-moments equations for direction and concentration, which combine into a single vector equation:
-\begin{align*}
- n^{-1}(C,S)&=A_1(\kappa)(\cos\mu,\sin\mu).
-\end{align*}
-The same system follows from the likelihood. When $R>0$ and $\kappa>0$, choosing $\widehat\mu=\arg(C+iS)$ maximizes the inner product. Writing $\ell_p$ for the resulting profile log-likelihood yields:
-\begin{align*}
- \ell(\mu,\kappa)&=\kappa(C\cos\mu+S\sin\mu)-n\log(2\pi I_0(\kappa)),\\
- \ell_p(\kappa)&=n\kappa R-n\log(2\pi I_0(\kappa)),\\
- \ell_p'(\kappa)&=n[R-A_1(\kappa)].
-\end{align*}
-The last step uses $I_0'=I_1$. Differentiating under the integral sign again and expressing the ratio as an expectation under $\mathrm{VM}(0,\kappa)$ gives:
-\begin{align*}
- A_1'(\kappa)&=\frac{I_0''(\kappa)}{I_0(\kappa)}
-             -\left(\frac{I_0'(\kappa)}{I_0(\kappa)}\right)^2\\
- &=\operatorname{Var}_{\mathrm{VM}(0,\kappa)}(\cos\Theta)>0.
-\end{align*}
-Clearly $A_1(0)=0$. To identify the limit at the other end, pick any $0<\delta<\pi$; working on the representative interval centered at zero, upper-bound the numerator and retain only the region $|\Theta|\le\delta/2$ in the denominator:
-\begin{align*}
- \Pr_{0,\kappa}(|\Theta|\ge\delta)
- &\le \frac{2\pi e^{\kappa\cos\delta}}{\delta e^{\kappa\cos(\delta/2)}}\\
- &= (2\pi/\delta)\exp\{-\kappa[\cos(\delta/2)-\cos\delta]\}
- \longrightarrow0.
-\end{align*}
-Hence $\cos\Theta$ converges in probability to $1$, and boundedness ensures $A_1(\kappa)\uparrow 1$. All sample cases can now be classified.
-\begin{enumerate}
-\item When $0<R<1$, the unique concentration solution is $\widehat\kappa=A_1^{-1}(R)$, with direction given by the argument above. Monotonicity guarantees a global maximum and allows root-finding by bisection.
-\item When $R=0$, the maximum is attained at $\widehat\kappa=0$: every direction yields the same uniform law, and the natural-parameter estimate is simply the zero vector.
-\item When $R=1$, all observed directions coincide. The moment equation has no finite concentration solution, and the likelihood increases strictly with $\kappa$ along that direction. Indeed, $2\pi e^{-\kappa}I_0(\kappa)=\int_0^{2\pi}e^{-\kappa(1-\cos v)}\,dv\to 0$ by dominated convergence, so the likelihood is unbounded.
-\end{enumerate}
-
-\begin{proposition*}[Counterexample to the Scale Badge S]
-\refstepcounter{udrbadge}\label{badge:VonmisesS}%
-\textup{(\theudrbadge)}\enspace
-On a circle of fixed circumference $2\pi$, the von Mises family is closed under rotations, but not under multiplication of angles by arbitrary positive constants. Even among well-defined angle-multiplying maps on the circle, angle doubling can leave the family.
-\end{proposition*}
-\begin{proof}
-Rotation $\theta\mapsto\theta+b$ (modulo $2\pi$) shifts the direction to $\mu+b$ while preserving concentration. By contrast, choosing representatives in $[0,2\pi)$ and multiplying by $1/2$ maps the entire circle into a semicircle, whereas every von Mises density with finite concentration is strictly positive everywhere on the circle. For a general non-integer $c$, multiplication also depends on the choice of representative, since inputs differing by $2\pi$ differ by $2\pi c$ after scaling.
-
-Angle doubling is a well-defined map on the circle. Take $\mu=0,\ \kappa>0$, and let $Y=2\Theta\bmod 2\pi$. For $0<y<2\pi$, both preimages have Jacobian absolute value $1/2$, so:
-\begin{align*}
- g(y)&=\tfrac12 f(y/2)+\tfrac12 f(y/2+\pi)\\
- &=\frac{e^{\kappa\cos(y/2)}+e^{-\kappa\cos(y/2)}}{4\pi I_0(\kappa)}\\
- &=\frac{\cosh(\kappa\cos(y/2))}{2\pi I_0(\kappa)}.
-\end{align*}
-This density extends continuously to the entire circle and is even and nonconstant. If it belonged to the von Mises family, evenness would force the sine component of the natural parameter to be zero, yielding $\log g(y)=d+h\cos y$ and hence $g(\pi/2)^2=g(0)g(\pi)$. On the other hand:
-\begin{align*}
- (2\pi I_0(\kappa))^2g(\pi/2)^2
- &=\cosh^2(\kappa/\sqrt2)\\
- &=\tfrac12[1+\cosh(\sqrt2\kappa)]\\
- &>\cosh\kappa=(2\pi I_0(\kappa))^2g(0)g(\pi).
-\end{align*}
-The strict inequality follows from the power series, whose coefficients from the quartic term onward are strictly larger on the left-hand side, contradicting the required identity.
-\end{proof}
-\noindent\textbf{Remark.}\enspace Changing the angular unit and the circumference simultaneously is merely a change of coordinates; when the circumference is held fixed, the counterexample above shows that closure under positive scaling fails.
+\clearpage
 
 \par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
@@ -953,23 +525,24 @@ The strict inequality follows from the power series, whose coefficients from the
 \end{scope}
 \end{udrgraph}
 
-\Needspace{8\baselineskip}
+\par\smallskip\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{5pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c >{\raggedright\arraybackslash}X l@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-No. & Target & Type & Conditions and Result & Proof \\
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
 \midrule
-1 & \distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(0,2\pi)$}} & Special case & $\kappa=0$ with $\mu$ arbitrary; taking the representative in $[0,2\pi)$ gives $U(0,2\pi)$. & \edgeref{VonmisesUniform}{9.5-1} \\
+1 & \distref{uniform}{\shortstack[c]{Uniform\\[-1pt]$U(0,2\pi)$}} & \edgeref{VonmisesUniform}{9.5-1} & Special case & $\kappa=0$ with $\mu$ arbitrary; taking the representative in $[0,2\pi)$ gives $U(0,2\pi)$. \\
 \bottomrule
-\end{tabularx}
-\endgroup
+\end{tabularx}\par\endgroup
+\end{minipage}
+\tablenote{Note: No direct incoming edges are listed for this distribution in the relationship chart.}
 
-\begin{proposition*}[Outgoing Edge 1: Zero Concentration and the Uniform Distribution]
+\begin{edgeprop*}[9.5-1 von Mises $\mathrm{VM}(\mu,\kappa)\to$ Uniform $U(0,2\pi)$]
 \refstepcounter{udredge}\label{edge:VonmisesUniform}%
-\textup{(\theudredge)}\enspace
 For any direction $\mu$, the representative of $\mathrm{VM}(\mu,0)$ follows the \distref{uniform}{uniform distribution} $U(0,2\pi)$. Moreover, taking $\kappa\downarrow 0$ for any direction parameter converges to this law in total variation.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 From the constant term of the power series, for $0\le\theta<2\pi$:
 \begin{align*}
@@ -998,69 +571,33 @@ A pair of independent standard normal readings $(N_1,N_2)$ simultaneously suppli
 Each factor integrates to $1$, so the direction is uniform and independent of the radius. Reducing the direction modulo $\pi$ into $(-\pi/2,\pi/2)$ and omitting the probability-zero vertical direction still leaves a uniform angle. Its tangent is $Z=N_2/N_1\sim C(0,1)$; the other entry edge $t(1)$ arrives at the same standard law and therefore shares the same quantile formula.
 
 \paragraph{How tail probabilities change with the readout.}
-For $x>0$, applying $\arctan x+\arctan(1/x)=\pi/2$ yields:
+For $x>0$, applying $\arctan x+\arctan(1/x)=\pi/2$ yields
 \begin{align*}
- \Pr(|Z|>x)&=1-\tfrac2\pi\arctan x\\
- &=\tfrac2\pi\arctan(1/x)\\
- &\sim \tfrac{2}{\pi x},\qquad x\to\infty.
+ \Pr(|Z|>x)&=1-\tfrac2\pi\arctan x=\tfrac2\pi\arctan(1/x)\sim \tfrac{2}{\pi x},\qquad x\to\infty.
 \end{align*}
-The divergence of the integral of this tail probability over $x$ is precisely the geometric reason why $\mathbb E|Z|=\infty$. Retaining only positive slopes gives the same tail probability by symmetry. Switching instead to the readout $Y=\log|Z|/\pi$ changes the threshold exponentially:
+The divergence of the integral of this tail probability over $x$ is precisely the geometric reason why $\mathbb E|Z|=\infty$. Switching instead to the readout $Y=\log|Z|/\pi$ (see \edgeref{StandardcauchyHyperbolicsecant}{Relation~9.1-2}) applies a logarithmic compression to the original threshold, so that a new threshold $y$ corresponds to the original threshold $e^{\pi y}$:
 \begin{align*}
- \Pr(Y>y)&=\Pr(|Z|>e^{\pi y})\\
- &=\tfrac2\pi\arctan(e^{-\pi y})\\
- &\sim \tfrac2\pi e^{-\pi y},\qquad y\to\infty.
+ \Pr(Y>y)&=\Pr(|Z|>e^{\pi y})=\tfrac2\pi\arctan(e^{-\pi y})\sim \tfrac2\pi e^{-\pi y},\qquad y\to\infty,
 \end{align*}
-On the unit-variance scale $W=2Y$, the corresponding right-tail decay rate drops from $\pi$ to $\pi/2$. Comparing coefficients up to degree six in $M_Y(t)\cos(t/2)=1$ gives:
-\begin{align*}
- [t^6]M_Y(t)&=\frac{5}{384\cdot8}-\frac1{8\cdot384}+\frac1{46080}
- =\frac{61}{46080},\\
- \mathbb E Y^6&=6!\,[t^6]M_Y(t)=61/64,\\
- \frac{\mathbb E Y^6}{(\operatorname{Var}Y)^3}
- &=\frac{\mathbb E W^6}{(\operatorname{Var}W)^3}=61 .
-\end{align*}
-Here $[t^6]$ denotes the coefficient of $t^6$. The two scales yield different sixth moments, yet the exact same standardized sixth moment.
+converting the heavy power-law tails into exponentially decaying tails and immediately restoring finiteness of all positive integer moments.
 
 \paragraph{Retaining positive values versus folding negative values.}
-If $X\sim C(a,s)$, conditioning on $X>0$ discards negative observations, whereas taking $|X|$ folds them onto the positive half-line. Write $p_+=\Pr(X>0)=D/\pi$. For $x>0$:
+If $X\sim C(a,s)$, conditioning on $X>0$ discards negative observations and yields the \distref{arctangent}{arctangent distribution} $\mathrm{AT}(1/s,a)$ (see \edgeref{CauchyArctangent}{Relation~9.2-1}), whereas taking $|X|$ folds negative observations onto the positive half-line. Set $D=\pi/2+\arctan(a/s)$ and $p_+=\Pr(X>0)=D/\pi$; then for $x>0$,
 \begin{align*}
- f_{X\mid X>0}(x)&=f_{a,s}(x)/p_+,\\
+ f_{X\mid X>0}(x)&=f_{a,s}(x)/p_+,&
  f_{|X|}(x)&=f_{a,s}(x)+f_{a,s}(-x).
 \end{align*}
-Equality of the two expressions requires $f_{a,s}(-x)/f_{a,s}(x)$ to equal the constant $(1-p_+)/p_+$. As $x\to\infty$, this ratio tends to $1$, forcing $p_+=1/2$, that is, $a=0$. Conversely, when $a=0$ the density is even and the two expressions indeed coincide. For $n$ independently retained positive observations, the conditional likelihood differs from the likelihood of those same values under the full model by an extra factor of $(\pi/D)^n$.
+Equality of the two densities requires $f_{a,s}(-x)/f_{a,s}(x)\equiv(1-p_+)/p_+$; letting $x\to\infty$ shows that the two readouts have the same distribution only when $p_+=1/2$ (that is, $a=0$, where the density is even). Separately, let $T\sim\mathrm{AT}(1/s,\phi)$ (distinct from the untruncated Cauchy variable $X$ above), and set $\rho=(\phi^2+s^2)^{1/2}$ and $W=T/\rho$. Then $w^{-2}f_W(1/w)=f_W(w)$ for $w>0$, so $W$ and $1/W$ have the same distribution. By continuity and strict positivity of the density on the positive half-line, the unique median of $W$ is $1$, and hence the unique median of $T$ is $\rho$.
 
-In the arctangent family, $r=(\phi^2+s^2)^{1/2}$ carries a direct quantile interpretation. Setting $T=X/r$, its density satisfies:
-\begin{align*}
- f_T(w)&=\frac{\sin D}{D(w^2+2w\cos D+1)},\qquad w>0,\\
- w^{-2}f_T(1/w)&=f_T(w).
-\end{align*}
-Hence $\Pr(T\le 1)=\Pr(T\ge 1)=1/2$, and $r$ is the unique median of $X$. Fixing $r$ and letting $D\downarrow 0$, the density converges uniformly on every finite interval $[0,x]$ to $r/(v+r)^2$. For $x\ge 0$, the limiting distribution function is:
-\begin{align*}
- F_*(x)&=\int_0^x\frac{r}{(v+r)^2}\,dv\\
- &=\frac{x}{x+r}.
-\end{align*}
-On the negative half-line $F_*=0$, and at $r$ we still have $F_*(r)=1/2$. This boundary encountered in maximum likelihood estimation therefore preserves the original median.
+\paragraph{Heavy-tailed averaging on the line and vector summation on the circle.}
+On the real line, the extremely heavy tails prevent linear averages from concentrating around the location. Let $X_1,\ldots,X_n$ be independent and identically distributed from $C(a,s)$, and let $c_j$ be real weights not all zero. By multiplying characteristic functions (see the \badgeref{CauchyC}{convolution property}), $T=\sum_j c_j X_j\sim C\bigl(a\sum_j c_j,\,s\sum_j|c_j|\bigr)$. Whenever $\sum_j c_j=1$, the scale is at least $s$, with equality precisely when all weights are nonnegative; in particular, the arithmetic mean $\overline X\sim C(a,s)$ satisfies $\Pr(|\overline X-a|>s)=1/2$ for every sample size $n$ and fails to converge in probability to the location $a$.
 
-\paragraph{Estimating location and mean direction.}
-On the real line, the median identifies the Cauchy location. Even when the averaging weights are varied, the extremely heavy tails prevent weighted averages from concentrating. Let $X_1,\dots,X_n$ be independent and identically distributed from $C(a,s)$, and let $w_j$ be real weights not all zero. For $T=\sum_j w_jX_j$:
-\begin{align*}
- \varphi_T(t)&=\prod_j\exp(iaw_jt-s|w_jt|)\\
- &=\exp\!\left(iat\sum_j w_j-s|t|\sum_j|w_j|\right).
-\end{align*}
-The resulting location is $a\sum_j w_j$, and the resulting scale is $s\sum_j|w_j|$. If the weights sum to $1$, the scale is at least $s$, with equality precisely when all weights are nonnegative. In particular, $\Pr(|\overline X-a|>s)=1/2$ holds for every $n$; the arithmetic mean fails to converge in probability to $a$, whereas the sorted sample can be used to estimate the median.
-
-On the circle, summing unit vectors first brings neighboring readings on opposite sides of the cut into the same direction. Consider two pairs of observations:
-\begin{align*}
- (0,\pi):\quad &e^{i0}+e^{i\pi}=0,\\
- (\varepsilon,2\pi-\varepsilon):\quad
- &e^{i\varepsilon}+e^{-i\varepsilon}=2\cos\varepsilon,
- \qquad 0<\varepsilon<\pi/2.
-\end{align*}
-The first pair yields $\widehat\kappa=0$, leaving the direction unidentifiable. The second yields $\widehat\mu=0$ and $\widehat\kappa=A_1^{-1}(\cos\varepsilon)$, which diverges to infinity as $\varepsilon\downarrow 0$. The arithmetic means of the raw representatives are $\pi/2$ and $\pi$, respectively: the former assigns a direction to cancelling vectors, while the latter points directly opposite to the cluster.
+On the circle, mapping angles to unit vectors $e^{i\theta}$ before summing ensures that the mean direction does not depend on the choice of cut. For instance, for the pair $(0,\pi)$, the vector sum $e^{i0}+e^{i\pi}=0$ leaves the direction unidentifiable; for the pair $(\varepsilon,2\pi-\varepsilon)$ near the cut $0$ ($0<\varepsilon<\pi/2$), the vector sum $e^{i\varepsilon}+e^{-i\varepsilon}=2\cos\varepsilon$ points accurately in direction $0$, whereas taking the arithmetic average of the raw representatives on $[0,2\pi)$ points in the opposite direction $\pi$.
 
 \par\medskip\Needspace{15\baselineskip}
 \refstepcounter{figure}\label{fig:ch12-paths}
 \noindent\textbf{Figure~\thefigure\quad Transformations of Cauchy variables and the uniform special case on the circle}\par\nobreak
-\begin{udrgraph}
+\begin{udrgraph}[0.55\textheight]
 \begin{scope}[box/.style={text width=,minimum width=3.8cm,minimum height=1.12cm,align=center},
               op/.style={font=\scriptsize,inner sep=2pt}]
   \node[udrnode,box] (norm) at (0,3.8)

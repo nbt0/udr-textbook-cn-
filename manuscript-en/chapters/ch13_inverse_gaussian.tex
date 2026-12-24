@@ -16,11 +16,11 @@
         inner sep=1.8pt, font=\scriptsize\bfseries, text=blue!76!black}]
       \hypersetup{hidelinks}
       \node[core,box] (ig) at (2,5.5)
-        {\distref{inverse_gaussian}{\atlasbox{\shortstack[c]{\textbf{Inverse Gaussian}\\[1pt]$\mathrm{IG}(\mu,\lambda)$~{\scriptsize[L]}}}}};
+        {\distref{inverse_gaussian}{\atlasbox{\shortstack[c]{\textbf{Inverse Gaussian}\\[1pt]$\mathrm{IG}(\mu,\lambda)$~{\scriptsize[L,S]}}}}};
       \node[ext,box] (chi) at (11.2,5.5)
         {\distref{chi_square}{\atlasbox{\shortstack[c]{Chi-Square\\[1pt]$\chi^2_1$}}}};
       \node[core,box] (wald) at (2,1.6)
-        {\distref{standard_wald}{\atlasbox{\shortstack[c]{\textbf{Standard Wald}\\[1pt]$\mathrm{SW}(\lambda)$~{\scriptsize[S]}}}}};
+        {\distref{standard_wald}{\atlasbox{\shortstack[c]{\textbf{Standard Wald}\\[1pt]$\mathrm{SW}(\lambda)$}}}};
       \node[ext,box] (normal) at (11.2,1.6)
         {\distref{standard_normal}{\atlasbox{\shortstack[c]{Standard Normal\\[1pt]$N(0,1)$}}}};
 
@@ -51,14 +51,14 @@
       \end{scope}
     \end{tikzpicture}
   \end{adjustbox}
-  \caption{The three outgoing edges for the inverse Gaussian distribution in Chapter~13 give, in order, a chi-square pivot, a normal limit after standardization, and the unit-mean standard Wald distribution.}
+  \caption{The three outgoing edges for the inverse Gaussian distribution in Chapter~13 give, in order, a chi-square pivot, a normal limit after standardization, and the unit-mean standard Wald distribution. The L badge is conditional on compatible weights and parameters.}
   \label{fig:ch13-map}
 \end{figure}
 
 \clearpage
 \subsection{Inverse Gaussian Distribution}\label{dist:inverse_gaussian}
 
-Recording a particle's position once a second and recording the first time it reaches a fixed mark are two different ways to observe its motion. For Brownian motion with positive drift, the position at a fixed time is normally distributed, and the time of first arrival follows an \newterm{ch13ig}{inverse Gaussian distribution}{inverse Gaussian distribution}. Denote this time by $X$, with mean $\mu>0$ and shape parameter $\lambda>0$. This chapter writes the UDR notation $\mathrm{inverseGaussian}(\lambda,\mu)$ as $\mathrm{IG}(\mu,\lambda)$. In the dispersion parametrization, $\varphi$ is given by $\varphi=1/\lambda$. The density is
+Recording a particle's position once a second and recording the first time it reaches a fixed mark are two different ways to observe its motion. For Brownian motion with positive drift, the former is normally distributed at a given time, whereas the latter---the \newterm{ch13hitting}{first-passage time}{first-passage time} at which the drifted Brownian motion reaches a given distance---follows an \newterm{ch13ig}{inverse Gaussian distribution}{inverse Gaussian distribution}. Denote this first-passage time by $X$, with mean $\mu>0$ and shape parameter $\lambda>0$. This chapter writes $X\sim\mathrm{IG}(\mu,\lambda)$ (corresponding to $\mathrm{inverseGaussian}(\lambda,\mu)$ in UDR). The density is
 \begin{align*}
  f_{\mu,\lambda}(x)
  &=\begin{cases}
@@ -82,170 +82,32 @@ Recording a particle's position once a second and recording the first time it re
 \label{fig:ch13-ig-pdf}
 \end{figure}
 
-In 1915, Schrödinger studied how long a particle subject to Brownian fluctuations takes to rise or fall a given distance. Smoluchowski also used repeated measurements of fall times to study the effects of directed motion and molecular motion~\cite{ch13schrodinger1915,ch13smoluchowski1915}. In 1945, Tweedie linked displacement over a fixed time to arrival time over a fixed distance. He showed that the two logarithmic transforms are inverses, giving the distribution its name~\cite{ch13tweedie1945}. In 1957, he studied the sampling properties of parameter estimators for the inverse Gaussian distribution~\cite{ch13tweedie1957}.
+In 1915, Schrödinger studied the time required for a particle under Brownian fluctuations to rise or fall a given distance, and Smoluchowski likewise used repeated measurements of fall times to study the effects of directed motion and molecular motion~\cite{ch13schrodinger1915,ch13smoluchowski1915}. In 1945, Tweedie connected displacement over a fixed time with first-passage time over a fixed distance, showing that the log-Laplace transforms of the unit-time displacement and the first-passage time to unit distance are inverse functions of each other near zero; this accounts for the word ``inverse'' in the name~\cite{ch13tweedie1945}. In 1957, under the title of the inverse Gaussian distribution, he systematically studied its parameter estimation and sampling properties~\cite{ch13tweedie1957}.
 
-In the left half of the UDR map, the inverse Gaussian node lies above and to the right of the standard Wald node. In Figure~\ref{fig:ch13-map}, the downward dotted edge shows that setting $\mu=1$ gives the \distref{standard_wald}{standard Wald distribution}. The solid and dashed edges lead, respectively, to the \distref{chi_square}{chi-square distribution} and the \distref{standard_normal}{standard normal distribution} in Chapter~\ref{ch:ch08_normal_sampling}. The original paper classifies the relationships~\cite{leemis-mcqueston-2008}, and the online atlas lists the nodes and directed edges~\cite{leemis-mcqueston-udr}.
+For Brownian motion $D_s=vs+\sigma B_s$ with positive drift speed $v>0$ and diffusion intensity $\sigma>0$, the first-passage time $T_d=\inf\{s\ge0:D_s=d\}$ to a distance $d>0$ follows $\mathrm{IG}(d/v,d^2/\sigma^2)$ exactly. The distribution is widely used to model device lifetimes, first-passage times of degradation processes, and the diffusion of pollen grains in water. In the relationship network (Figure~\ref{fig:ch13-map}), setting $\mu=1$ gives the \distref{standard_wald}{standard Wald distribution}, while the other two outgoing edges lead to the \distref{chi_square}{chi-square distribution} and the \distref{standard_normal}{standard normal distribution} in Chapter~\ref{ch:ch08_normal_sampling}~\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}.
 
-\subsubsection*{Probability of Arrival by a Given Time}
-Let $\phi,\Phi$ denote the standard normal density and distribution function. To integrate the density up to time $x>0$, observe that its exponent is minus one-half of a square. Replacing the minus sign inside the square with a plus sign gives a second normal argument. The squares of these two arguments differ by a constant.
-\begin{align*}
- a_\mu(x)&=\sqrt{\lambda/x}\,(x/\mu-1),\\
- b_\mu(x)&=\sqrt{\lambda/x}\,(x/\mu+1),\\
- b_\mu(x)^2-a_\mu(x)^2&=4\lambda/\mu,\\
- e^{2\lambda/\mu}\phi(b_\mu(x))&=\phi(a_\mu(x)).
-\end{align*}
-When the two normal distribution terms are added, the derivative of the second cancels the extra part of the derivative of the first. Set $G(x)=\Phi(a_\mu(x))+e^{2\lambda/\mu}\Phi(-b_\mu(x))$ and differentiate term by term to obtain
-\begin{align*}
- G'(x)&=\phi(a_\mu(x))a_\mu'(x)-e^{2\lambda/\mu}\phi(b_\mu(x))b_\mu'(x)\\
- &=\phi(a_\mu(x))\,\frac{d}{dx}\bigl(-2\sqrt{\lambda/x}\bigr)\\
- &=\sqrt{\lambda}\,x^{-3/2}\phi(a_\mu(x))\\
- &=f_{\mu,\lambda}(x).
-\end{align*}
-As $x\downarrow0$, both $a_\mu(x)$ and $-b_\mu(x)$ tend to $-\infty$. As $x\to\infty$, they tend to $+\infty$ and $-\infty$, respectively. These limits give both the distribution function and the total probability.
-\begin{align*}
- F_X(x)&=\begin{cases}
- 0,&x\le0,\\
- \Phi(a_\mu(x))+e^{2\lambda/\mu}\Phi(-b_\mu(x)),&x>0 ,
- \end{cases}\\
- \int_0^\infty f_{\mu,\lambda}(x)\,dx&=G(\infty)-G(0+)=1.
-\end{align*}
+\begin{proptable}
+Support and parameters & Support $x>0$; mean $\mu>0$, shape parameter $\lambda>0$ (in the drifted Brownian motion first-passage model, $\mu=d/v$ and $\lambda=d^2/\sigma^2$). \proprowsep
+Distribution function $F(x)$ & $F(x)=\Phi\bigl(a_\mu(x)\bigr)+e^{2\lambda/\mu}\Phi\bigl(-b_\mu(x)\bigr)$ ($x>0$; $F(x)=0$ for $x\le 0$), where $a_\mu(x)=\sqrt{\dfrac{\lambda}{x}}\!\left(\dfrac{x}{\mu}-1\right)$, $b_\mu(x)=\sqrt{\dfrac{\lambda}{x}}\!\left(\dfrac{x}{\mu}+1\right)$, and $\Phi$ is the \distref{standard_normal}{standard normal} distribution function (no elementary closed form for general parameters). \proprowsep
+Survival function $S(x)$ & $S(x)=1-F(x)=\Phi\bigl(-a_\mu(x)\bigr)-e^{2\lambda/\mu}\Phi\bigl(-b_\mu(x)\bigr)$, $x>0$ ($S(x)=1$ for $x\le 0$). \proprowsep
+Hazard function $h(x)$ & $h(x)=\dfrac{f_{\mu,\lambda}(x)}{S(x)}=\dfrac{f_{\mu,\lambda}(x)}{\Phi(-a_\mu(x))-e^{2\lambda/\mu}\Phi(-b_\mu(x))}$, $x>0$ (no elementary closed form for general parameters). \proprowsep
+Cumulative hazard $H(x)$ & $H(x)=-\log S(x)=-\log\bigl[\Phi(-a_\mu(x))-e^{2\lambda/\mu}\Phi(-b_\mu(x))\bigr]$, $x>0$ (no elementary closed form for general parameters). \proprowsep
+Quantiles and location & The quantile $F^{-1}(u)$ ($0<u<1$) and median have no elementary closed form for general parameters (since $F(\mu)=\tfrac{1}{2}+e^{2\lambda/\mu}\Phi(-2\sqrt{\lambda/\mu})>\tfrac{1}{2}$, the median is strictly less than $\mu$);\newline mode $\mu\!\left(\sqrt{1+\dfrac{9\mu^2}{4\lambda^2}}-\dfrac{3\mu}{2\lambda}\right)$. \proprowsep
+MGF \& char.\ function & $M(t)=\mathbb{E}[e^{tX}]=\exp\!\left\{\dfrac{\lambda}{\mu}\!\left(1-\sqrt{1-\dfrac{2\mu^2 t}{\lambda}}\right)\right\}$ ($t\le\dfrac{\lambda}{2\mu^2}$; analytic on the open interval $t<\dfrac{\lambda}{2\mu^2}$, with right-endpoint value $M\!\left(\dfrac{\lambda}{2\mu^2}\right)=e^{\lambda/\mu}$, and divergent for $t>\dfrac{\lambda}{2\mu^2}$);\newline $\varphi(t)=\mathbb{E}[e^{itX}]=\exp\!\left\{\dfrac{\lambda}{\mu}\!\left(1-\sqrt{1-\dfrac{2i\mu^2 t}{\lambda}}\right)\right\}$ ($t\in\mathbb{R}$, principal branch of the square root). \proprowsep
+Numerical characteristics & Mean $\mathbb{E}[X]=\mu$, variance $\operatorname{Var}(X)=\dfrac{\mu^3}{\lambda}$;\newline skewness $3\sqrt{\dfrac{\mu}{\lambda}}$, kurtosis $3+\dfrac{15\mu}{\lambda}$ (excess kurtosis $\dfrac{15\mu}{\lambda}$); $\mathbb{E}[X^p]<\infty$ for every $p\in\mathbb{R}$. \\
+\end{proptable}
 
-\subsubsection*{Exponential Tilting and First-Passage Times}
-Multiply the density by $e^{tx}$ and examine the coefficients of $x$ and $1/x$ in the exponent. Let $t_*=\lambda/(2\mu^2)$. For $t<t_*$, adjusting the mean lets us renormalize the tilted density.
-\begin{align*}
- e^{tx}f_{\mu,\lambda}(x)
- &=\sqrt{\frac{\lambda}{2\pi}}\,x^{-3/2}
-   \exp\!\left\{\frac{\lambda}{\mu}-(t_*-t)x-\frac{\lambda}{2x}\right\},\\
- \mu_t&=(\mu^{-2}-2t/\lambda)^{-1/2},\\
- e^{tx}f_{\mu,\lambda}(x)
- &=e^{\lambda/\mu-\lambda/\mu_t}f_{\mu_t,\lambda}(x),\\
- M_X(t)&=\int_0^\infty e^{tx}f_{\mu,\lambda}(x)\,dx\\
- &=\exp\!\left\{\frac{\lambda}{\mu}
-       \left(1-\sqrt{1-2\mu^2t/\lambda}\right)\right\}.
-\end{align*}
-As $t\uparrow t_*$, monotone convergence gives $M_X(t_*)=e^{\lambda/\mu}$. For $t>t_*$, the integrand grows exponentially at infinity. Thus the real domain on which the moment-generating function is finite is $(-\infty,t_*]$. Setting $t=0$ reveals the density's behavior at the two ends of its support. The factors $e^{-\lambda/(2x)}$ near zero and $e^{-t_*x}$ at infinity dominate any power, so for every $p\in\mathbb R$ we have $\mathbb E X^p<\infty$.
+\par\vspace{0.35\baselineskip}\Needspace{5\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.45}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:InversegaussianL}%
+\badgetag{L}\enspace\textbf{Positive-weight linear combination (Unproven)}: Let $X_i\sim\mathrm{IG}(\mu_i,\lambda_i)$ be independent with $a_i>0$ ($1\le i\le n$), and set $m_i=a_i\mu_i$, $q_i=a_i\mu_i^2/\lambda_i$, and $m=\sum_{i=1}^n m_i$. Then $\sum_{i=1}^n a_iX_i$ follows an inverse Gaussian distribution if and only if all $q_i$ are equal (say to $q$), in which case the sum follows $\mathrm{IG}(m,m^2/q)$ (Unproven; the proof is AI-generated for reference only, see \hyperref[badgeproof:InversegaussianL]{Appendix~\ref*{app:appC_badges_errata}}).\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:InversegaussianS}%
+\badgetag{S}\enspace\textbf{Positive scaling (Potential)}: If $X\sim\mathrm{IG}(\mu,\lambda)$ and $c>0$, then $cX\sim\mathrm{IG}(c\mu,c\lambda)$ (Potential; the proof is AI-generated for reference only, see \hyperref[badgeproof:InversegaussianS]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-Define $H(z)=(\lambda/\mu)(1-\sqrt{1-2\mu^2z/\lambda})$ using the principal square root. On each compact subset of $\operatorname{Re}z<t_*$, the integrand and its derivatives of every order admit integrable dominating functions. The identity theorem for analytic functions extends the equality on the real axis to this half-plane, giving
-\begin{align*}
- \varphi_X(u)&=\mathbb E e^{iuX}\\
- &=e^{H(iu)},\qquad u\in\mathbb R.
-\end{align*}
-
-\noindent\textbf{Note.}\enspace The original distribution page describes the distribution function as intractable and gives the transform the bound $t<\lambda/2$. The differentiation above yields a two-term formula involving only $\Phi$. The endpoint of the moment-generating function's domain of finiteness depends on $\mu$ and belongs to that domain. The characteristic function is defined on the entire real axis.
-
-We now derive this distribution from the particle's motion. Let $B_s$ be standard Brownian motion started at zero and set $D_s=vs+\sigma B_s$, where $v,\sigma>0$. For a distance $d>0$, define the \newterm{ch13hitting}{first-passage time}{first-passage time} $T_d=\inf\{s\ge0:D_s=d\}$. For $h>0$, to compute $\mathbb E e^{-hT_d}$, first choose $q>0$ so that the cumulant-generating function of the unit-time displacement equals $h$.
-\begin{align*}
- \log\mathbb E e^{qD_1}&=vq+\sigma^2q^2/2=h,\\
- q&=\frac{\sqrt{v^2+2\sigma^2 h}-v}{\sigma^2}.
-\end{align*}
-Since Brownian motion has independent Gaussian increments, $\exp(qD_s-hs)$ is a martingale with initial value one. At the bounded stopping time $T_d\wedge s$, its expectation is still one. By continuity of the paths and the fact that $D_s<d$ before the first passage, the stopped exponential martingale is bounded above by $e^{qd}$. Since $D_s/s\to v$ almost surely, $T_d$ is almost surely finite. Bounded convergence gives
-\begin{align*}
- 1&=\lim_{s\to\infty}\mathbb E\exp\{qD_{T_d\wedge s}-h(T_d\wedge s)\}\\
- &=e^{qd}\mathbb E e^{-hT_d},\\
- \mathbb E e^{-hT_d}&=e^{-qd}\\
- &=\exp\!\left\{\frac{dv}{\sigma^2}
-       \left(1-\sqrt{1+2\sigma^2 h/v^2}\right)\right\}.
-\end{align*}
-Substituting $\mu=d/v,\ \lambda=d^2/\sigma^2$ identifies the last expression as $M_X(-h)$. By uniqueness of Laplace transforms for nonnegative random variables, $T_d\sim\mathrm{IG}(d/v,d^2/\sigma^2)$. The cumulant-generating function of the unit-time displacement maps $q$ to $h$, and $-\log\mathbb E e^{-hT_d}/d$ maps $h$ back to $q$. This is the inverse-function relationship described earlier.
-
-\subsubsection*{Dispersion and Shape}
-Set $q=\mu^2/\lambda$. The derivatives of $H$ at zero describe fluctuations about the mean. Each differentiation lowers the exponent by one and introduces another factor of $q$ into the coefficient.
-\begin{align*}
- H'(t)&=\mu(1-2qt)^{-1/2},\\
- H''(t)&=\mu q(1-2qt)^{-3/2},\\
- H'''(t)&=3\mu q^2(1-2qt)^{-5/2},\\
- H^{(4)}(t)&=15\mu q^3(1-2qt)^{-7/2}.
-\end{align*}
-Thus $\kappa_1=\mu$, $\kappa_2=\mu q$, $\kappa_3=3\mu q^2$, and $\kappa_4=15\mu q^3$. The third central moment equals the third cumulant. The fourth central moment equals the fourth cumulant plus three times the squared variance. The resulting dimensionless measures are skewness $\gamma_1$, kurtosis $\beta_2$, and excess kurtosis $\gamma_2$.
-\begin{align*}
- \mathbb EX&=\mu,\qquad \operatorname{Var}(X)=\mu^3/\lambda,\\
- \gamma_1&=\kappa_3/\kappa_2^{3/2}=3\sqrt{\mu/\lambda},\\
- \beta_2&=(\kappa_4+3\kappa_2^2)/\kappa_2^2=3+15\mu/\lambda,\\
- \gamma_2&=\beta_2-3=15\mu/\lambda.
-\end{align*}
-The ratio $\mu/\lambda$ therefore determines the skewness. Whether a shape parameter is large depends on the scale of the mean.
-
-\subsubsection*{Estimating the Mean Arrival Time and Shape}
-Let $x_1,\ldots,x_n>0$ be an independent and identically distributed sample, with $n\ge1$. Expanding the exponent of the density shows how very small observations affect the likelihood. The likelihood depends on both the sum of the observations and the sum of their reciprocals. Write $S_1=\sum_i x_i,\ S_{-1}=\sum_i 1/x_i$ and collect the parameter-independent terms in $C(\boldsymbol x)$ to obtain
-\begin{align*}
- \ell(\mu,\lambda)
- &=C(\boldsymbol x)+\frac n2\log\lambda
-     -\frac{\lambda}{2}\sum_i\left(\frac{x_i}{\mu^2}-\frac2\mu+\frac1{x_i}\right)\\
- &=C(\boldsymbol x)+\frac n2\log\lambda+\frac{n\lambda}{\mu}
-     -\frac{\lambda}{2\mu^2}S_1-\frac{\lambda}{2}S_{-1}.
-\end{align*}
-The natural parameters $(\eta_1,\eta_2)=(-\lambda/(2\mu^2),-\lambda/2)$ range over the open negative quadrant, since $\lambda=-2\eta_2,\ \mu=\sqrt{\eta_2/\eta_1}$. This is a regular two-parameter exponential family of full rank. By factorization, $(S_1,S_{-1})$ is sufficient. For two samples $\boldsymbol x,\boldsymbol y\in(0,\infty)^n$, write $\Delta S_r=S_r(\boldsymbol x)-S_r(\boldsymbol y)$ ($r=1,-1$) and $C=C(\boldsymbol x)-C(\boldsymbol y)$. Both samples have the same $n$, so the terms that depend only on the parameters cancel in the log-likelihood ratio.
-\begin{align*}
- \log\frac{L(\mu,\lambda\mid\boldsymbol x)}{L(\mu,\lambda\mid\boldsymbol y)}
- &=C-\frac{\lambda}{2\mu^2}\sum_i(x_i-y_i)
-     -\frac{\lambda}{2}\sum_i\left(\frac1{x_i}-\frac1{y_i}\right)\\
- &=C+\eta_1\Delta S_1+\eta_2\Delta S_{-1}.
-\end{align*}
-The two natural parameters can vary independently in the open negative quadrant. The expression is therefore constant if and only if $\Delta S_1=\Delta S_{-1}=0$. By the likelihood-ratio criterion, the pair of statistics is minimal sufficient.
-
-Write $\bar x=S_1/n$ and $m_2=n^{-1}\sum_i(x_i-\bar x)^2$. Matching the sample mean and the sample variance with denominator $n$ to their population counterparts is equivalent to matching the first two raw moments. When $m_2>0$, this gives
-\begin{align*}
- \widehat\mu_{\rm MM}&=\bar x,\\
- \widehat\mu_{\rm MM}^3/\widehat\lambda_{\rm MM}&=m_2,\\
- \widehat\lambda_{\rm MM}&=\bar x^3/m_2 .
-\end{align*}
-For maximum likelihood, first fix any $\lambda>0$ and optimize over the mean. The score is positive below $\bar x$ and negative above it, so $\bar x$ is the unique maximizing value of $\mu$ for every $\lambda$. At that value, the remaining measure of deviation is $D$.
-\begin{align*}
- \partial_\mu\ell&=\lambda(S_1-n\mu)/\mu^3,\\
- D&=\sum_i\frac{(x_i-\bar x)^2}{\bar x^2 x_i}\\
- &=S_1/\bar x^2-2n/\bar x+S_{-1}\\
- &=S_{-1}-n/\bar x .
-\end{align*}
-Of two samples with the same mean, the one with observations closer to zero can have a larger sum of reciprocals. Substituting $D$ into the profile log-likelihood gives
-\begin{align*}
- \ell(\bar x,\lambda)&=C(\boldsymbol x)+\tfrac n2\log\lambda-\tfrac\lambda2D,\\
- \frac{d}{d\lambda}\ell(\bar x,\lambda)&=\frac n{2\lambda}-\frac D2,\\
- \frac{d^2}{d\lambda^2}\ell(\bar x,\lambda)&=-\frac n{2\lambda^2}<0 .
-\end{align*}
-Thus, when $D>0$, the unique maximum likelihood estimate is $(\bar x,n/D)$. If all observations are equal (including the case $n=1$), then $D=m_2=0$. The moment equation for the variance has no finite solution, and the profile likelihood grows without bound as $\lambda\to\infty$. The fitted variance tends to zero, and the limiting distribution is a point mass at $\bar x$.
-
-If the shape is known, only the coefficient of $S_1$ varies with $\mu$, so $S_1$ is sufficient. Both the method-of-moments and maximum likelihood estimates of the mean equal $\bar x$. If the mean $\mu_0>0$ is known, compute deviations directly from $\mu_0$. Then $D_{\mu_0}$ is sufficient. The method of moments uses the second central moment about the known mean, and maximum likelihood uses squared deviations weighted by reciprocals.
-\begin{align*}
- D_{\mu_0}&=\sum_i\frac{(x_i-\mu_0)^2}{\mu_0^2x_i},\\
- \widehat\lambda_{\rm MM}&=\frac{n\mu_0^3}{\sum_i(x_i-\mu_0)^2},\\
- \widehat\lambda_{\rm ML}&=\frac{n}{D_{\mu_0}} .
-\end{align*}
-Both denominators vanish only when all $x_i=\mu_0$, in which case the fit again occurs only at the boundary $\lambda\to\infty$. When both parameters are fixed, the model consists of a single density, and a constant statistic is sufficient.
-
-\subsubsection*{When Do Independent First-Passage Times Add?}
-Consider independent waiting times for separate stretches of a journey. Change the time unit for each stretch and add the resulting times. The atlas's \badgeref{InversegaussianL}{\badgetag{L} Linear Combination} property requires a condition on the parameters. The cumulants show why that condition is necessary.
-
-\begin{proposition*}[Necessary and Sufficient Condition for Positive Linear Combinations]
-\refstepcounter{udrbadge}\label{badge:InversegaussianL}
-Let $X_i\sim\mathrm{IG}(\mu_i,\lambda_i)$ be independent, with $\mu_i,\lambda_i,a_i>0$ and $1\le i\le n$. Set $m_i=a_i\mu_i,\ q_i=a_i\mu_i^2/\lambda_i,\ m=\sum_i m_i$. The sum $S=\sum_i a_iX_i$ has an inverse Gaussian distribution if and only if all $q_i$ equal a common $q$. Its parameters are then $(m,m^2/q)$.
-\end{proposition*}
-\begin{proof}
-Write $H_V(t)=\log\mathbb E e^{tV}$. In a common neighborhood of zero, independence gives a product of moment-generating functions, whose logarithm is a sum.
-\begin{align*}
- H_{a_iX_i}(t)&=H_{X_i}(a_i t)\\
- &=\frac{m_i}{q_i}\left(1-\sqrt{1-2q_it}\right),\\
- H_S(t)&=\sum_i\frac{m_i}{q_i}\left(1-\sqrt{1-2q_it}\right).
-\end{align*}
-If all $q_i=q$, the last expression reduces to $(m/q)(1-\sqrt{1-2qt})$, the cumulant-generating function of $\mathrm{IG}(m,m^2/q)$. Conversely, the first three cumulants of any inverse Gaussian variable satisfy $\kappa_1\kappa_3=3\kappa_2^2$. Since cumulants add for independent sums, we have
-\begin{align*}
- \kappa_1(S)&=\sum_i m_i,\qquad \kappa_2(S)=\sum_i m_iq_i,\\
- \kappa_3(S)&=3\sum_i m_iq_i^2,\\
- \frac{\kappa_1(S)\kappa_3(S)}3-\kappa_2(S)^2
- &=\left(\sum_i m_i\right)\left(\sum_i m_iq_i^2\right)-\left(\sum_i m_iq_i\right)^2\\
- &=\sum_{i<j}m_im_j(q_i-q_j)^2 .
-\end{align*}
-If $S$ belongs to the inverse Gaussian family, the left-hand side must vanish. Each $m_i$ is strictly positive, so all $q_i$ must be equal.
-\end{proof}
-\noindent\textbf{Note.}\enspace If the atlas's \badgetag{L} badge is read as allowing arbitrary nonzero real weights, even the support can change. For example, $-X_1<0$. More generally, if any weight is negative, independence gives positive probability that the corresponding observation exceeds any prescribed finite threshold while all the other observations lie in $(1,2)$. The weighted sum can therefore be negative. Even with $a_1=a_2=1$, independent variables with distributions $\mathrm{IG}(1,1)$ and $\mathrm{IG}(1,2)$ have $q_i$ values of $1$ and $1/2$, respectively, so their sum fails the cumulant identity above. For independent, identically distributed observations, however, $\sum_i X_i\sim\mathrm{IG}(n\mu,n^2\lambda)$.
-
-The original atlas retains the bound $t<\lambda_i/2$ after weighting. For example, if $X\sim\mathrm{IG}(1,1)$, then $t=1/3$ satisfies this bound, but $M_{2X}(1/3)=M_X(2/3)=\infty$. For positive weights $a_i$, the domain of finiteness of each moment-generating function and independence give
-\begin{align*}
- M_{a_iX_i}(t)=M_{X_i}(a_it)<\infty
- &\iff t\le\frac{\lambda_i}{2a_i\mu_i^2},\\
- M_S(t)=\prod_{i=1}^n M_{X_i}(a_it)<\infty
- &\iff t\le\min_{1\le i\le n}\frac{\lambda_i}{2a_i\mu_i^2}.
-\end{align*}
-Every factor is finite at the smallest endpoint, so the moment-generating function of the sum is finite there as well.
+\clearpage
 
 \tikzset{first passage graph/.style={
   udrnode/.append style={text width=, minimum width=3.2cm, minimum height=1.2cm},
@@ -265,10 +127,10 @@ Every factor is finite at the smallest endpoint, so the moment-generating functi
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c l >{\raggedright\arraybackslash}X@{}}
-\toprule No. & Source & Proof & Type & Conditions and Result \\ \midrule
-\multicolumn{5}{@{}l}{The original atlas lists no direct incoming edges.}\\
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source distribution & Proof & Type & Conditions and conclusion \\ \midrule
+\multicolumn{5}{@{}l}{No direct incoming edges are listed.}\\
 \bottomrule
 \end{tabularx}
 \endgroup
@@ -276,28 +138,29 @@ Every factor is finite at the smallest endpoint, so the moment-generating functi
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c l >{\raggedright\arraybackslash}X@{}}
-\toprule No. & Target & Proof & Type & Conditions and Result \\ \midrule
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target distribution & Proof & Type & Conditions and conclusion \\ \midrule
 1 & \distref{chi_square}{\shortstack[c]{Chi-Square\\[-1pt]Distribution\\[-1pt]$\chi^2_1$}} & \edgeref{InversegaussianChisquare}{13.1-1} & Transformation &
-  If $X\sim\mathrm{IG}(\mu,\lambda)$, then $\lambda(X-\mu)^2/(\mu^2X)\sim\chi^2_1$.\\
-\addlinespace[3pt]
+  If $X\sim\mathrm{IG}(\mu,\lambda)$, then $\lambda(X-\mu)^2/(\mu^2X)\sim\chi^2_1$ (Unproven).\\
+\addlinespace[2.5pt]
 2 & \distref{standard_normal}{\shortstack[c]{Standard Normal\\[-1pt]Distribution\\[-1pt]$N(0,1)$}} & \edgeref{InversegaussianStandardnormal}{13.1-2} & Limiting &
-  As $\lambda/\mu\to\infty$, $(X-\mu)/\sqrt{\mu^3/\lambda}\Rightarrow N(0,1)$.\\
-\addlinespace[3pt]
+  As $\lambda/\mu\to\infty$, $(X-\mu)/\sqrt{\mu^3/\lambda}\Rightarrow N(0,1)$ (Unproven).\\
+\addlinespace[2.5pt]
 3 & \distref{standard_wald}{\shortstack[c]{Standard Wald\\[-1pt]Distribution\\[-1pt]$\mathrm{SW}(\lambda)$}} & \edgeref{InversegaussianStandardwald}{13.1-3} & Special case &
   For $\mu=1$ and $\lambda>0$, $\mathrm{IG}(1,\lambda)=\mathrm{SW}(\lambda)$.\\
 \bottomrule
 \end{tabularx}
 \endgroup
-\end{minipage}\par
+\end{minipage}
+\tablenote{Note: Rows~1 and~2 are marked Unproven; the corresponding proofs below are AI-generated for reference only.}
 
-\begin{proposition*}[Outgoing Edge 1. A Chi-Square Pivot from One Observation]
+\begin{edgeprop*}[13.1-1 Inverse Gaussian $\mathrm{IG}(\mu,\lambda)\to$ Chi-Square $\chi^2_1$ (Unproven)]
 \refstepcounter{udredge}\label{edge:InversegaussianChisquare}
 Let $X\sim\mathrm{IG}(\mu,\lambda)$, with $\mu,\lambda>0$. Then $Y=\lambda(X-\mu)^2/(\mu^2X)$ has a chi-square distribution with one degree of freedom.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
-First retain the sign of the deviation. The function $r=a_\mu(x)$ maps $(0,\infty)$ strictly increasingly onto $\mathbb R$. Let $x(r)$ be its inverse, and set $R=a_\mu(X)$. Changing variables in the density at $x=x(r)$ gives
+(Note: This relationship is marked Unproven; the following derivation is AI-generated for reference only.) First retain the sign of the deviation. The function $r=a_\mu(x)$ maps $(0,\infty)$ strictly increasingly onto $\mathbb R$. Let $x(r)$ be its inverse, and set $R=a_\mu(X)$. Changing variables in the density at $x=x(r)$ gives
 \begin{align*}
  \frac{dr}{dx}&=\frac{\sqrt\lambda(x+\mu)}{2\mu x^{3/2}},\\
  f_R(r)&=f_{\mu,\lambda}(x)\frac{dx}{dr}\\
@@ -319,12 +182,11 @@ For $y>0$, the two inverse branches of the squaring map are $r=\pm\sqrt y$. Thei
 \end{align*}
 The event $Y=0$ occurs only when $X=\mu$ and has probability zero. For $y<0$, the density is zero. This is the chi-square density with one degree of freedom.
 \end{proof}
-\noindent\textbf{Note.}\enspace The original relationship page keeps only the positive root after squaring. The asymmetric weights cancel only when both contributions, from $X<\mu$ and $X>\mu$, are included.
 
-The proof also gives a way to recover a first-passage time from a chi-square variable. Given $Y=y>0$, set $h=\mu y/\lambda$. The two roots of $a_\mu(x)^2=y$ lie on opposite sides of $\mu$.
+The proof also gives a way to recover a first-passage time from a chi-square variable. Given $Y=y>0$, set $v=\mu y/\lambda$. The two roots of $a_\mu(x)^2=y$ lie on opposite sides of $\mu$.
 \begin{align*}
- (x/\mu)^2-(2+h)(x/\mu)+1&=0,\\
- x_-&=\frac{2\mu}{2+h+\sqrt{h(h+4)}},\\
+ (x/\mu)^2-(2+v)(x/\mu)+1&=0,\\
+ x_-&=\frac{2\mu}{2+v+\sqrt{v(v+4)}},\\
  x_+&=\mu^2/x_- .
 \end{align*}
 The two branches from $Y$ back to $R$ have Jacobian factors of equal absolute value. The negative branch corresponds to the smaller root, so its conditional probability equals its share of $f_Y(y)$.
@@ -335,16 +197,16 @@ The two branches from $Y$ back to $R$ have Jacobian factors of equal absolute va
 \end{align*}
 Here $x_-$ depends on $y$. First draw $Y\sim\chi^2_1$, then independently draw a uniform random variable $U$ on $(0,1)$. Choose $x_-$ if $U\le\mu/(\mu+x_-)$ and $x_+$ otherwise. The result has the original inverse Gaussian distribution.
 
-\begin{proposition*}[Outgoing Edge 2. A Normal Limit after Standardization]
+\begin{edgeprop*}[13.1-2 Inverse Gaussian $\mathrm{IG}(\mu,\lambda)\to$ Standard Normal $N(0,1)$ (Unproven)]
 \refstepcounter{udredge}\label{edge:InversegaussianStandardnormal}
 Let $X_j\sim\mathrm{IG}(\mu_j,\lambda_j)$, with $\mu_j,\lambda_j>0$. If $\rho_j=\lambda_j/\mu_j\to\infty$, then
 \begin{align*}
  Z_j=\frac{X_j-\mu_j}{\sqrt{\mu_j^3/\lambda_j}}
  \ \xrightarrow{\ \mathcal D\ }\ N(0,1).
 \end{align*}
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
-The conclusion depends only on the marginal distributions, so the $X_j$ may be dependent. The range of $Z_j$ is $(-\sqrt{\rho_j},\infty)$. Fix a real $t$. For sufficiently large $j$, we have $2t<\sqrt{\rho_j}$. Put $s_j=\sqrt{1-2t/\sqrt{\rho_j}}$ and rationalize the difference involving the square root twice to obtain
+(Note: This relationship is marked Unproven; the following derivation is AI-generated for reference only.) The conclusion depends only on the marginal distributions, so the $X_j$ need not be independent. The range of $Z_j$ is $(-\sqrt{\rho_j},\infty)$. Fix a real $t$. For sufficiently large $j$, we have $2t<\sqrt{\rho_j}$. Put $s_j=\sqrt{1-2t/\sqrt{\rho_j}}$ and rationalize the difference involving the square root twice to obtain
 \begin{align*}
  \log M_{Z_j}(t)
  &=-t\sqrt{\rho_j}+\rho_j(1-s_j)\\
@@ -355,12 +217,12 @@ The conclusion depends only on the marginal distributions, so the $X_j$ may be d
 \end{align*}
 Thus the moment-generating functions converge to the standard normal moment-generating function in a neighborhood of zero. The conclusion follows from the convergence theorem for moment-generating functions~\cite{curtiss-1942}.
 \end{proof}
-\noindent\textbf{Note.}\enspace With $\mu$ fixed and $\lambda\to\infty$, the variance of the original variable tends to zero, so $X\to\mu$ in probability. The original relationship page divides only by the standard deviation, giving $Z+\sqrt{\lambda/\mu}$, whose entire distribution shifts to the right. The centering above is necessary for a standard normal limit.
+\noindent\textbf{Note.}\enspace With $\mu$ fixed and $\lambda\to\infty$, the variance of the original variable tends to zero, so $X\to\mu$ in probability. Obtaining a standard normal limit requires both centering and scaling by the standard deviation; if one only divides by the standard deviation without centering, the resulting variable has mean $\sqrt{\lambda/\mu}$, which diverges to $+\infty$ as $\lambda\to\infty$.
 
-\begin{proposition*}[Outgoing Edge 3. The Unit-Mean Special Case]
+\begin{edgeprop*}[13.1-3 Inverse Gaussian $\mathrm{IG}(\mu,\lambda)\to$ Standard Wald $\mathrm{SW}(\lambda)$]
 \refstepcounter{udredge}\label{edge:InversegaussianStandardwald}
 For every $\lambda>0$, $\mathrm{IG}(1,\lambda)$ is the UDR standard Wald distribution $\mathrm{SW}(\lambda)$. More generally, if $X\sim\mathrm{IG}(\mu,\lambda)$, then $X/\mu\sim\mathrm{SW}(\lambda/\mu)$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 First set the mean in the density equal to one. For $w>0$, this gives
 \begin{align*}
@@ -383,7 +245,7 @@ Both operations involve a single random variable, and the support remains the po
 \clearpage
 \subsection{Standard Wald Distribution}\label{dist:standard_wald}
 
-If the target marks are at different distances in two experiments, divide each arrival time by its experiment's mean arrival time before comparing variability. The resulting variable $W$ has mean one and follows a \newterm{ch13wald}{standard Wald distribution}{standard Wald distribution}. We write the UDR notation $\mathrm{standardWald}(\lambda)$ as $\mathrm{SW}(\lambda)=\mathrm{IG}(1,\lambda)$, with $\lambda>0$. If the original times have parameters $(\mu_0,\lambda_0)$, then $\lambda=\lambda_0/\mu_0$. The density is
+If the target marks are at different distances in two experiments, divide each arrival time by its experiment's mean arrival time before comparing variability. The resulting variable $W$ has mean one and follows a \newterm{ch13wald}{standard Wald distribution}{standard Wald distribution}. We write the UDR notation $\mathrm{standardWald}(\lambda)$ as $\mathrm{SW}(\lambda)=\mathrm{IG}(1,\lambda)$, with $\lambda>0$; if the original first-passage times have parameters $(\mu_0,\lambda_0)$, then the relative time $W=X/\mu_0$ has shape parameter $\lambda=\lambda_0/\mu_0$. The density is
 \begin{align*}
  f_W(w)&=\begin{cases}
   \displaystyle\sqrt{\frac{\lambda}{2\pi w^3}}\,
@@ -410,113 +272,20 @@ If the target marks are at different distances in two experiments, divide each a
 \label{fig:ch13-wald-pdf}
 \end{figure}
 
-In his 1947 book \emph{Sequential Analysis}, Wald studied when the likelihood ratio first crosses a stopping boundary as observations arrive one at a time, and how many observations are needed before stopping~\cite{ch13wald1947}. The inverse Gaussian law also appears in sample-size approximations for some sequential tests, a connection reflected in the alternative name ``Wald distribution''. This chapter follows the online atlas in using ``standard'' for the unit-mean case~\cite{leemis-mcqueston-udr}. The variance still depends on the shape parameter.
+In his 1947 book \emph{Sequential Analysis}, Wald studied when the likelihood ratio first crosses a stopping boundary as observations arrive one at a time, and how many observations are needed before stopping~\cite{ch13wald1947}. The inverse Gaussian law also appears in sample-size approximations for certain sequential tests, a connection reflected in the alternative name ``Wald distribution''. This chapter follows the online atlas in using ``standard'' for the unit-mean convention~\cite{leemis-mcqueston-udr}; the variance still depends on the shape parameter $\lambda$.
 
-\subsubsection*{Probabilities and Moments on the Unit-Mean Scale}
-Set $\mu=1$ in the inverse Gaussian distribution function from Section~\ref{dist:inverse_gaussian}, and write $a=(w-1)\sqrt{\lambda/w}$ and $b=(w+1)\sqrt{\lambda/w}$. For $w>0$, adding the derivatives of the two normal terms gives the density.
-\begin{align*}
- F_W(w)&=\Phi(a)+e^{2\lambda}\Phi(-b),\\
- F_W'(w)&=\phi(a)(a'-b')\\
- &=\sqrt{\lambda}\,w^{-3/2}\phi(a)\\
- &=f_W(w).
-\end{align*}
-For $w\le0$, we have $F_W(w)=0$. The limits $F_W(0+)=0$ and $F_W(\infty)=1$ show that the density integrates to one. Likewise, set $\mu=1$ in the cumulant-generating function and write $J(z)=\lambda(1-\sqrt{1-2z/\lambda})$, again using the principal square root. The two transforms are
-\begin{align*}
- M_W(t)&=e^{J(t)},\qquad -\infty<t\le\lambda/2,\\
- M_W(\lambda/2)&=e^\lambda,\\
- \varphi_W(u)&=e^{J(iu)},\qquad u\in\mathbb R.
-\end{align*}
-Expanding the exponent reveals the factors $e^{-\lambda/(2w)}$ near zero and $e^{-\lambda w/2}$ at infinity. Thus $\mathbb EW^p<\infty$ for every real $p$. For $t>\lambda/2$, the integrand defining the moment-generating function grows exponentially as $w$ increases.
+\begin{proptable}[compact]
+Support and parameters & Support $w>0$; shape parameter $\lambda>0$ (mean fixed at $1$, i.e., $\mathrm{SW}(\lambda)=\mathrm{IG}(1,\lambda)$). \proprowsep
+Distribution function $F(w)$ & $F(w)=\Phi\bigl(a_1(w)\bigr)+e^{2\lambda}\Phi\bigl(-b_1(w)\bigr)$ ($w>0$; $F(w)=0$ for $w\le 0$), where $a_1(w)=\sqrt{\dfrac{\lambda}{w}}(w-1)$, $b_1(w)=\sqrt{\dfrac{\lambda}{w}}(w+1)$, and $\Phi$ is the \distref{standard_normal}{standard normal} distribution function (no elementary closed form for general parameters). \proprowsep
+Survival function $S(w)$ & $S(w)=1-F(w)=\Phi\bigl(-a_1(w)\bigr)-e^{2\lambda}\Phi\bigl(-b_1(w)\bigr)$, $w>0$ ($S(w)=1$ for $w\le 0$). \proprowsep
+Hazard function $h(w)$ & $h(w)=\dfrac{f_W(w)}{S(w)}=\dfrac{f_W(w)}{\Phi(-a_1(w))-e^{2\lambda}\Phi(-b_1(w))}$, $w>0$ (no elementary closed form for general parameters). \proprowsep
+Cumulative hazard $H(w)$ & $H(w)=-\log S(w)=-\log\bigl[\Phi(-a_1(w))-e^{2\lambda}\Phi(-b_1(w))\bigr]$, $w>0$ (no elementary closed form for general parameters). \proprowsep
+Quantiles and location & The quantile $F^{-1}(u)$ ($0<u<1$) and median have no elementary closed form for general parameters (since $F(1)=\tfrac{1}{2}+e^{2\lambda}\Phi(-2\sqrt{\lambda})>\tfrac{1}{2}$, the median is strictly less than $1$);\newline mode $\sqrt{1+\dfrac{9}{4\lambda^2}}-\dfrac{3}{2\lambda}$. \proprowsep
+MGF \& char.\ function & $M(t)=\mathbb{E}[e^{tW}]=\exp\!\left\{\lambda\!\left(1-\sqrt{1-\dfrac{2t}{\lambda}}\right)\right\}$ ($t\le\dfrac{\lambda}{2}$; analytic on the open interval $t<\dfrac{\lambda}{2}$, with right-endpoint value $M(\lambda/2)=e^\lambda$, and divergent for $t>\dfrac{\lambda}{2}$);\newline $\varphi(t)=\mathbb{E}[e^{itW}]=\exp\!\left\{\lambda\!\left(1-\sqrt{1-\dfrac{2it}{\lambda}}\right)\right\}$ ($t\in\mathbb{R}$, principal branch of the square root). \proprowsep
+Numerical characteristics & Mean $\mathbb{E}[W]=1$, variance $\operatorname{Var}(W)=\dfrac{1}{\lambda}$ (the squared coefficient of variation is also $1/\lambda$);\newline skewness $\dfrac{3}{\sqrt{\lambda}}$, kurtosis $3+\dfrac{15}{\lambda}$ (excess kurtosis $\dfrac{15}{\lambda}$); $\mathbb{E}[W^p]<\infty$ for every $p\in\mathbb{R}$. \\
+\end{proptable}
 
-\noindent\textbf{Note.}\enspace The standard Wald distribution page also attaches the real moment-generating function's bound to the characteristic function. The moment-generating function is finite at its right endpoint $\lambda/2$, and the characteristic function exists at every real frequency.
-
-Successive derivatives of $J'(t)=(1-2t/\lambda)^{-1/2}$ at zero yield the cumulants. The skewness formula below quantifies the right skew visible in Figure~\ref{fig:ch13-wald-pdf}.
-\begin{align*}
- \kappa_1&=1,\qquad \kappa_2=1/\lambda,\\
- \kappa_3&=3/\lambda^2,\qquad \kappa_4=15/\lambda^3,\\
- \gamma_1&=\kappa_3/\kappa_2^{3/2}=3/\sqrt\lambda,\\
- \beta_2&=3+\kappa_4/\kappa_2^2=3+15/\lambda,\\
- \gamma_2&=\beta_2-3=15/\lambda .
-\end{align*}
-Here $\beta_2$ is the standardized fourth central moment, and $\gamma_2$ is the excess kurtosis. Since the mean is one, the squared coefficient of variation equals the variance $1/\lambda$.
-
-\subsubsection*{Sufficiency and Estimation with Known Mean}
-Let $w_1,\ldots,w_n>0$ be an independent and identically distributed sample, with $n\ge1$. Write $d(w)=(w-1)^2/w=w+1/w-2$ and $D_1=\sum_i d(w_i)$. For two observations equally far from one, the earlier arrival contributes more to $D_1$. The sample likelihood is
-\begin{align*}
- L(\lambda)&=\left(\prod_i(2\pi w_i^3)^{-1/2}\right)
-                 \lambda^{n/2}e^{-\lambda D_1/2},\\
- \ell(\lambda)-C(\boldsymbol w)&=\tfrac n2\log\lambda-\tfrac\lambda2D_1 .
-\end{align*}
-The natural parameter $-\lambda/2$ ranges over $(-\infty,0)$, so this is a regular one-parameter exponential family. By factorization, $D_1$ is sufficient. For two samples $\boldsymbol w,\boldsymbol v\in(0,\infty)^n$, write $\Delta D_1=D_1(\boldsymbol w)-D_1(\boldsymbol v)$ and $C=C(\boldsymbol w)-C(\boldsymbol v)$. The factor $\lambda^{n/2}$ cancels in the likelihood ratio. Taking logarithms gives
-\begin{align*}
- \log\frac{L(\lambda\mid\boldsymbol w)}{L(\lambda\mid\boldsymbol v)}
- &=-\frac32\sum_i\log\frac{w_i}{v_i}
-    -\frac{\lambda}{2}\sum_i\bigl(d(w_i)-d(v_i)\bigr)\\
- &=C-\frac{\lambda}{2}\Delta D_1.
-\end{align*}
-The expression is constant as a function of $\lambda>0$ if and only if its slope $-\Delta D_1/2$ is zero. Thus $D_1$ is minimal sufficient by the likelihood-ratio criterion.
-
-The first moment is always one and therefore cannot identify $\lambda$. Matching the second central moment about the known mean and matching the second raw moment give two different method-of-moments estimates.
-\begin{align*}
- \mathbb E(W-1)^2&=1/\lambda,&
- \widehat\lambda_{\rm MM,c}&=\frac{n}{\sum_i(w_i-1)^2},\\
- \mathbb EW^2&=1+1/\lambda,&
- \widehat\lambda_{\rm MM,r}&=\frac1{\overline{w^2}-1},\qquad
- \overline{w^2}=\frac1n\sum_i w_i^2 .
-\end{align*}
-The second raw moment equation has a positive solution only if $\overline{w^2}>1$. Equality corresponds to the limit $\lambda\to\infty$, and a value below one cannot be matched even at the boundary. The central moment equation lacks a finite solution only when all $w_i=1$. For maximum likelihood, we have
-\begin{align*}
- \ell'(\lambda)&=n/(2\lambda)-D_1/2,\\
- \ell''(\lambda)&=-n/(2\lambda^2)<0,\\
- \widehat\lambda_{\rm ML}&=n/D_1,\qquad D_1>0 .
-\end{align*}
-If all $w_i=1$, the likelihood grows without bound as $\lambda\to\infty$. If $n=1$ and $w_1\ne1$, the shape can still be estimated because the mean is known.
-
-For example, suppose two independent observations are $1/2$ and $2$. Their sum of squared deviations from one is $5/4$, the second sample raw moment is $17/8$, and $d(1/2)=d(2)=1/2$. The three shape estimates are
-\begin{align*}
- \widehat\lambda_{\rm MM,c}&=2/(5/4)=8/5,\\
- \widehat\lambda_{\rm MM,r}&=1/(17/8-1)=8/9,\\
- \widehat\lambda_{\rm ML}&=2/(1/2+1/2)=2 .
-\end{align*}
-If the experiment leaves the mean unspecified, retain $(S_1,S_{-1})=(5/2,5/2)$ and refit using $\bar w=5/4$.
-\begin{align*}
- D&=5/2-2/(5/4)=9/10,\\
- (\widehat\mu_{\rm ML},\widehat\lambda_{\rm ML})&=(5/4,20/9).
-\end{align*}
-
-\begin{example*}[From a Single First-Passage Time to an Exact Confidence Interval]
-Suppose the mean is known to be one and the first-passage times are independent. By the \edgeref{InversegaussianChisquare}{chi-square transformation}, the $\lambda d(W_i)$ are independent chi-square variables with one degree of freedom. Thus for $D_1$ computed from the random sample, we have
-\begin{align*}
- \lambda D_1&=\sum_{i=1}^n\lambda d(W_i)\sim\chi^2_n .
-\end{align*}
-Let $c_p$ be the $p$th quantile of $\chi^2_n$, and take $0<\alpha<1$. Under the continuous model, $D_1>0$ almost surely, so we can solve the inequalities directly for $\lambda$.
-\begin{align*}
- 1-\alpha&=\Pr_\lambda\{c_{\alpha/2}\le\lambda D_1\le c_{1-\alpha/2}\}\\
- &=\Pr_\lambda\!\left\{\frac{c_{\alpha/2}}{D_1}\le\lambda
-                          \le\frac{c_{1-\alpha/2}}{D_1}\right\}.
-\end{align*}
-The two bounds inside the probability give an exact confidence interval with confidence level $1-\alpha$. If the unknown population mean is replaced with the sample mean, the terms share a common random quantity, so the independence argument for the sum no longer applies.
-\end{example*}
-
-Scaling by a positive factor rescales both inverse Gaussian parameters. To assess the atlas's \badgeref{StandardwaldS}{\badgetag{S} Scaling} property, check whether the scaled time still has mean one.
-
-\begin{proposition*}[How Scaling Changes the Mean and Shape]
-\refstepcounter{udrbadge}\label{badge:StandardwaldS}
-If $X\sim\mathrm{IG}(\mu,\lambda)$, with $\mu,\lambda>0$ and $k>0$, then $kX\sim\mathrm{IG}(k\mu,k\lambda)$. For $W\sim\mathrm{SW}(\lambda)$, the scaled variable $kW$ remains in the standard Wald subfamily if and only if $k=1$.
-\end{proposition*}
-\begin{proof}
-On the positive half-line, the inverse transformation is $x=y/k$, with Jacobian factor $1/k$. For $y>0$, we have
-\begin{align*}
- f_{kX}(y)&=\frac1k f_{\mu,\lambda}(y/k)\\
- &=\frac1k\sqrt{\frac{\lambda}{2\pi(y/k)^3}}\,
-      \exp\!\left\{-\frac{\lambda(y/k-\mu)^2}{2\mu^2(y/k)}\right\}\\
- &=\sqrt{\frac{k\lambda}{2\pi y^3}}\,
-      \exp\!\left\{-\frac{k\lambda(y-k\mu)^2}{2(k\mu)^2y}\right\}\\
- &=f_{k\mu,k\lambda}(y).
-\end{align*}
-Both sides are zero for $y\le0$. In particular, $2W\sim\mathrm{IG}(2,2\lambda)$ has mean two, whereas every $\mathrm{SW}(\lambda')$ has mean one. In general, $kW$ has mean $k$, so it stays in the subfamily only when $k=1$.
-\end{proof}
-\noindent\textbf{Note.}\enspace The original atlas assigns the full inverse Gaussian family's scaling property to the unit-mean subfamily through its \badgetag{S} badge. The term $(y-k)^2$ in the transformed density on the original relationship page shows that the mean has shifted to $k$.
+\clearpage
 
 \par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
@@ -529,9 +298,9 @@ Both sides are zero for $y\le0$. In particular, $2W\sim\mathrm{IG}(2,2\lambda)$ 
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c l >{\raggedright\arraybackslash}X@{}}
-\toprule No. & Source & Proof & Type & Conditions and Result \\ \midrule
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Source distribution & Proof & Type & Conditions and conclusion \\ \midrule
 1 & \distref{inverse_gaussian}{\shortstack[c]{Inverse Gaussian\\[-1pt]Distribution\\[-1pt]$\mathrm{IG}(\mu,\lambda)$}} & \edgeref{InversegaussianStandardwald}{13.1-3} & Special case &
   Fixing $\mu=1$ and retaining $\lambda>0$ gives $\mathrm{SW}(\lambda)$.\\
 \bottomrule
@@ -541,10 +310,10 @@ Both sides are zero for $y\le0$. In particular, $2W\sim\mathrm{IG}(2,2\lambda)$ 
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c l >{\raggedright\arraybackslash}X@{}}
-\toprule No. & Target & Proof & Type & Conditions and Result \\ \midrule
-\multicolumn{5}{@{}l}{The original atlas lists no direct outgoing edges.}\\
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
+\toprule No. & Target distribution & Proof & Type & Conditions and conclusion \\ \midrule
+\multicolumn{5}{@{}l}{No direct outgoing edges are listed.}\\
 \bottomrule
 \end{tabularx}
 \endgroup
@@ -575,20 +344,13 @@ For example, with $v=2$ and $\sigma^2=3$, the distances $6$ and $12$ give mean t
 \end{align*}
 This probability is slightly greater than one-half, consistent with the right skew of the density.
 
-\par\medskip\noindent\textbf{Exercises and Discussion}\par
-\begin{enumerate}
- \item Let the nondegenerate variables $X_i\sim\mathrm{IG}(\mu_i,\lambda_i)$ be independent, with positive weights satisfying $\sum_i a_i=1$. Use the condition that all $q_i$ are equal to find all weights for which $\sum_i a_iX_i$ remains in the inverse Gaussian family. For an identically distributed sample, give both parameters of $\bar X$ and use them to check its variance.
- \item For an independent sample from $\mathrm{SW}(\lambda)$, use $\lambda D_1\sim\chi^2_n$ to find the expectation and variance of $\widehat\lambda_{\rm ML}$ and the conditions under which each exists. When the expectation exists, find a multiplier depending only on $n$ that makes the estimator unbiased.
- \item Set $\mu_j=j$ and consider $\lambda_j=j$ and $\lambda_j=j^2$. Both sequences of shape parameters tend to infinity. Use the distribution of $X_j/\mu_j$ to determine in each case whether centering and dividing by the standard deviation yields a standard normal limit. Compare the skewness of the two sequences.
-\end{enumerate}
-
-\par\medskip\Needspace{16\baselineskip}
+\par\medskip
 In Figure~\ref{fig:ch13-synthesis}, the squaring transformation gives an exact chi-square pivot for every $d>0$. The dotted edge shows the \edgeref{InversegaussianStandardwald}{unit-mean special case}. In general, $T_d/\mu$ has a standard Wald distribution with shape parameter $\rho=\lambda/\mu$. To approximate the fluctuations by a normal law, center the variable, divide by its standard deviation, and let the relative variance tend to zero.
 
 \par\medskip
 \refstepcounter{figure}\label{fig:ch13-synthesis}
 \noindent\textbf{Figure~\thefigure\quad Distance and Time Scale in First-Passage Experiments}\par\nobreak
-\begin{udrgraph}
+\begin{udrgraph}[0.55\textheight]
   \tikzset{first passage graph}
   \node[udrnode] (pass) at (-4.45,0) {Reach distance $d$\\[-1pt]$D_s=vs+\sigma B_s$};
   \node[udrcenter] (ig) at (0,0)

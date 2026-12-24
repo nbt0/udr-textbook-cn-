@@ -64,9 +64,9 @@
 
 % Book metadata.
 \hypersetup{
-  pdftitle={Univariate Probability Distributions and Their Relationship Network (Fourth Edition, English)},
+  pdftitle={Univariate Probability Distributions and Their Relationship Network (Sixth Edition, English)},
   pdfauthor={Penghaoren \&\& Fangmu; AI: Gemini 4 Neon \&\& GPT-6.2 Astra -> GPT-6.3 Astra},
-  pdfsubject={Open-source textbook and lookup handbook covering 76 univariate distributions and 124 directed relationships in the Leemis \& McQueston (UDR) framework},
+  pdfsubject={Open-source textbook and lookup handbook covering 76 nodes (75 univariate distributions and 1 bivariate prior) and 123 directed relationships in the Leemis \& McQueston (UDR) framework},
   pdfkeywords={probability, univariate distributions, UDR, Central Limit Theorem, statistics, Leemis, McQueston}
 }
 
@@ -157,6 +157,19 @@
 \newtheorem*{definition*}{Definition}
 \newtheorem*{remark*}{Remark}
 \newtheorem*{example*}{Example}
+
+\newtheoremstyle{udredgeproof}%
+  {10pt plus 2pt minus 2pt}{6pt}%
+  {\normalfont\emergencystretch=3.5em}%
+  {0pt}%
+  {\bfseries}%
+  {}%
+  {\newline}%
+  {\thmnote{#3}}
+\theoremstyle{udredgeproof}
+\newtheorem*{edgeprop*}{}
+\AtBeginEnvironment{edgeprop*}{\Needspace{6\baselineskip}}
+\theoremstyle{udrplain}
 
 \newcommand{\envenddiamond}{%
   \ifhmode
@@ -290,6 +303,73 @@
 % ================================================================
 %                UDR Cross-References, Cards & Graphs
 % ================================================================
+% Unified quick-reference property table for all 76 distributions (UDR v6).
+% Default: balanced airy preset; optional [compact] for extra-dense tables.
+\makeatletter
+\newsavebox{\udr@hdrstrutbox}
+\newcommand{\udr@prophdr}[2]{%
+  \omit\unhcopy\udr@hdrstrutbox #1\hfil\hskip\tabcolsep &%
+  \omit\hskip\tabcolsep\unhcopy\udr@hdrstrutbox #2\hfil
+}
+% proptable is a longtable (rows may break across pages; header repeats). The
+% first column keeps its natural width as in tabularx: a dry run of the body
+% in a discarded box measures the widest cell, the second column takes the rest.
+\newdimen\udr@colw
+\newdimen\udr@pw
+\newcolumntype{Q}{>{\setbox\z@\hbox\bgroup}l<{\egroup}}
+\newcolumntype{U}{>{\setbox\z@\hbox\bgroup}l<{\egroup
+  \ifdim\wd\z@>\udr@colw\global\udr@colw\wd\z@\fi\box\z@}}
+\NewDocumentEnvironment{proptable}{O{} +b}{%
+  \par\vspace{0.75\baselineskip}\Needspace{10\baselineskip}%
+  \noindent\textbf{Summary of Properties}\par\nobreak\vspace{0.4\baselineskip}%
+  \begingroup
+  \small
+  \setlength{\tabcolsep}{5pt}%
+  \ifstrequal{#1}{compact}{%
+    \linespread{1.34}\selectfont
+    \def\udr@body@stretch{1.35}%
+    \def\udr@body@extra{1.5pt}%
+  }{%
+    \ifstrempty{#1}{}{%
+      \PackageWarning{udr-textbook}{Unknown proptable option '#1'; using default}%
+    }%
+    \linespread{1.42}\selectfont
+    \def\udr@body@stretch{1.45}%
+    \def\udr@body@extra{2pt}%
+  }%
+  \setbox\udr@hdrstrutbox\hbox{%
+    \vrule \@height 1.05\ht\strutbox \@depth 1.05\dp\strutbox \@width\z@}%
+  \renewcommand{\arraystretch}{\udr@body@stretch}%
+  \setlength{\extrarowheight}{\udr@body@extra}%
+  \global\udr@colw\z@
+  \setbox\z@\vbox{\hsize\linewidth
+    \let\newline\relax\begin{tabular}{@{}UQ@{}}#2\end{tabular}}%
+  \setbox\z@\hbox{Property}%
+  \ifdim\wd\z@>\udr@colw\global\udr@colw\wd\z@\fi
+  \udr@pw\dimexpr\linewidth-\udr@colw-2\tabcolsep\relax
+  \setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}%
+  \setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}%
+  \noindent\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{\udr@pw}@{}}%
+    \toprule
+    \udr@prophdr{Property}{Formula and Value} \\ \addlinespace[2pt]%
+    \midrule\addlinespace[4pt]%
+    \endfirsthead
+    \toprule
+    \udr@prophdr{Property}{Formula and Value (cont.)} \\ \addlinespace[2pt]%
+    \midrule\addlinespace[4pt]%
+    \endhead
+    \bottomrule
+    \endfoot
+    \bottomrule
+    \endlastfoot
+    #2
+  \end{longtable}%
+  \endgroup\par\vspace{0.85\baselineskip}%
+}{}
+\makeatother
+\newcommand{\proprowsep}{\\ \addlinespace[5pt]}
+\newcommand{\tablenote}[1]{\par\smallskip\noindent{\footnotesize\linespread{1.3}\selectfont #1\par}\medskip}
+
 \NewDocumentEnvironment{distcard}{+b}{%
   \par\smallskip\noindent
   \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
@@ -331,9 +411,11 @@
   udrlabel/.style={font=\footnotesize, align=center, text width=.15\linewidth,
     fill=white, inner sep=1pt},
 }
-\NewDocumentEnvironment{udrgraph}{+b}{%
+\newlength{\udrgraphmaxheight}
+\setlength{\udrgraphmaxheight}{0.27\textheight}
+\NewDocumentEnvironment{udrgraph}{O{\udrgraphmaxheight} +b}{%
   \par\smallskip\noindent\makebox[\linewidth][c]{%
-    \adjustbox{max width=\linewidth}{\begin{tikzpicture}#1\end{tikzpicture}}%
+    \adjustbox{max width=\linewidth, max totalheight=#1}{\begin{tikzpicture}#2\end{tikzpicture}}%
   }\par\smallskip
 }{}
 

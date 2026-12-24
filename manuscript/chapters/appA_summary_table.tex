@@ -1,10 +1,10 @@
-\section{76 种分布核心公式与数字特征总览速查表}
+\section{76 个 UDR 节点的核心公式与数字特征速查表}
 \label{app:appA_summary_table}
 
-本表按第 2--13 章的顺序分为 12 组，行号 01--76 与附录~\ref{app:appB_paths_index} 的分布编号一致.
+76 个 UDR 节点包括 75 种一元分布和 1 个作为扩展内容保留的二元联合先验（伽马–正态分布*）. 本表按第 2--13 章分为 12 组，行号 01--76 与附录~\ref{app:appB_paths_index} 的编号一致.
 第一篇（第 2--6 章）从离散计数出发，经有界支撑分布、指数分布和伽马族，进入正态与经典抽样分布. 第二篇（第 7--9 章）依次讨论寿命与极值、重尾、柯西与圆周分布. 第三篇（第 10--13 章）从有限抽样与离散混合讲到离散重尾、寿命与首位数字律，最后讨论非中心抽样与首达时.
 
-点击分布名可查正文. 左栏列支撑与参数，右栏列概率律、数字特征与矩的存在域. 分布名称参照原论文\cite{leemis-mcqueston-2008}与在线关系图\cite{leemis-mcqueston-udr}，参数顺序易混淆处附有换算公式.
+点击分布名可查正文. 左栏列支撑、参数与第五版核实的性质徽章（全书共 76 项有效徽章，已删去标准柯西、标准沃尔德与冯·米塞斯上误标的 S；标有 Unproven 或 Potential 的推导由 AI 生成，仅供参考），右栏列概率律、数字特征与矩的存在域. 分布名称参照原论文\cite{leemis-mcqueston-2008}与在线关系图\cite{leemis-mcqueston-udr}，参数顺序易混淆处附有换算公式.
 
 \Needspace{13\baselineskip}
 \noindent\textbf{按分布族跳至表内条目}\par\nobreak\smallskip
@@ -80,43 +80,43 @@ $F(x)=\sum_{k\in J,\,k\le\lfloor x\rfloor}p_k$，空和为零.
 第 05 行的 $\lambda$ 是观察期内的平均计数. 第 06、07 行的各个整数点等可能，计算点数时须包括两个端点.
 
 \appArow{01\enspace\distref{bernoulli}{伯努利分布}}
-{单次试验，$0<p<1$.\par $k\in\{0,1\}$.}
+{单次试验，$0<p<1$.\par $k\in\{0,1\}$.\par 性质徽章：\badgetag{M}、\badgetag{P}、\badgetag{X}.}
 {$p_0=q,\ p_1=p$，其中 $q=1-p$.}
 {$T=(p,pq,(q-p)/\sqrt{pq},1/(pq)-6)$.}
 {$D=[0,\infty)$.}
 
 \appArow{02\enspace\distref{binomial}{二项分布}}
-{$n\in\mathbb N$，$0<p<1$.\par $k=0,\ldots,n$.}
+{$n\in\mathbb N$，$0<p<1$.\par $k=0,\ldots,n$.\par 性质徽章：\badgetag{C}.}
 {$p_k=\binom nk p^kq^{n-k}$，$q=1-p$. 各次试验独立且成功概率相同.}
 {$\mu=np,\ v=npq$，$g=(q-p)/\sqrt v$，$e=(1-6pq)/v$.}
 {$D=[0,\infty)$.}
 
 \appArow{03\enspace\distref{geometric}{几何分布}}
-{$0<p<1$，$k\in\mathbb N_0$.}
+{$0<p<1$，$k\in\mathbb N_0$.\par 性质徽章：\badgetag{F}、\badgetag{M}、\badgetag{V}.}
 {$p_k=pq^k$，$q=1-p$. 计首次成功前的失败数. 总次数为 $X+1$.}
 {$T=(q/p,q/p^2,(1+q)/\sqrt q,6+p^2/q)$.}
 {$D=[0,\infty)$.}
 
 \appArow{04\enspace\distref{pascal}{帕斯卡分布}}
-{$r\in\mathbb N$，$0<p<1$.\par $k\in\mathbb N_0$.}
+{$r\in\mathbb N$，$0<p<1$.\par $k\in\mathbb N_0$.\par 性质徽章：\badgetag{C}.}
 {$p_k=\binom{r+k-1}{k}p^rq^k$，$q=1-p$. 计第 $r$ 次成功前的失败数. 总次数为 $X+r$.}
 {$\mu=rq/p,\ v=rq/p^2$，$g=(1+q)/\sqrt{rq}$，$e=(6+p^2/q)/r$.}
 {$D=[0,\infty)$.}
 
 \appArow{05\enspace\distref{poisson}{泊松分布}}
-{$\lambda>0$，$k\in\mathbb N_0$.}
+{$\lambda>0$，$k\in\mathbb N_0$.\par 性质徽章：\badgetag{C}.}
 {$p_k=e^{-\lambda}\lambda^k/k!$. 单位时间速率为 $\rho$、观察时长为 $t$ 时，参数 $\lambda=\rho t$.}
 {$T=(\lambda,\lambda,\lambda^{-1/2},\lambda^{-1})$.}
 {$D=[0,\infty)$.}
 
 \appArow{06\enspace\distref{discrete_uniform}{离散均匀分布}}
-{整数 $a<b$，$k=a,\ldots,b$.}
+{整数 $a<b$，$k=a,\ldots,b$.\par 性质徽章：\badgetag{R}、\badgetag{V}.}
 {$p_k=1/d$，$d=b-a+1$ 是点数.}
 {$\mu=(a+b)/2,\ v=(d^2-1)/12$，$g=0$，$e=-6(d^2+1)/[5(d^2-1)]$.}
 {若 $a\le0\le b$，$D=[0,\infty)$. 其余情形 $D=\mathbb R$.}
 
 \appArow{07\enspace\distref{rectangular}{矩形分布}}
-{$n\in\mathbb N$，$k=0,\ldots,n$.}
+{$n\in\mathbb N$，$k=0,\ldots,n$.\par 性质徽章：\badgetag{V}.}
 {$p_k=1/(n+1)$. 上端点为 $n$，共有 $d=n+1$ 个点.}
 {$\mu=n/2,\ v=n(n+2)/12$，$g=0$，$e=-6(d^2+1)/[5(d^2-1)]$.}
 {$D=[0,\infty)$.}
@@ -127,73 +127,73 @@ $F(x)=\sum_{k\in J,\,k\le\lfloor x\rfloor}p_k$，空和为零.
 第 08--13 行依次列出两种均匀分布、两种三角分布、贝塔分布及其特例反正弦分布. 第 14--17 行依次为标准幂、幂、极小极大和双侧幂分布. 其中双侧幂分布取 $p=1$ 得均匀分布，取 $p=2$ 得三角分布. 第 18 行的非中心贝塔分布取 $\delta=0$ 就回到第 12 行. 第 19 行列出未经 $\sqrt n$ 缩放的双侧统计量 $D_n$ 的分布.
 
 \appArow{08\enspace\distref{standard_uniform}{标准均匀分布}}
-{固定端点，$[0,1]$.}
+{固定端点，$[0,1]$.\par 性质徽章：\badgetag{V}.}
 {$f=1$，$F=x$.}
 {$T=(1/2,1/12,0,-6/5)$.}
 {$D=(-1,\infty)$.}
 
 \appArow{09\enspace\distref{uniform}{均匀分布}}
-{$a<b$，$[a,b]$.}
+{$a<b$，$[a,b]$.\par 性质徽章：\badgetag{R}、\badgetag{S}（Potential）、\badgetag{V}.}
 {$L=b-a$，$f=1/L$，$F=(x-a)/L$. 若 $U$ 在单位区间均匀，则 $X=a+LU$.}
 {$T=((a+b)/2,L^2/12,0,-6/5)$.}
 {若 $0\in[a,b]$，$D=(-1,\infty)$. 否则 $D=\mathbb R$.}
 
 \appArow{10\enspace\distref{standard_triangular}{标准三角分布}}
-{固定端点与众数 $(-1,0,1)$，$[-1,1]$.}
+{固定端点与众数 $(-1,0,1)$，$[-1,1]$.\par 性质徽章：\badgetag{V}.}
 {$f=1-|x|$. 若 $x<0$，$F=(1+x)^2/2$. 若 $x\ge0$，$F=1-(1-x)^2/2$.}
 {$T=(0,1/6,0,-3/5)$.}
 {$D=(-1,\infty)$.}
 
 \appArow{11\enspace\distref{triangular}{三角分布}}
-{$a<m<b$，$[a,b]$.\par $m$ 为众数.}
+{$a<m<b$，$[a,b]$.\par $m$ 为众数.\par 性质徽章：\badgetag{V}.}
 {令 $L=b-a,\ u=(x-a)/L,\ t=(m-a)/L$. 若 $u<t$，$f=2u/(Lt),\ F=u^2/t$. 若 $u\ge t$，$f=2(1-u)/[L(1-t)]$，$F=1-(1-u)^2/(1-t)$.}
 {$\mu=(a+m+b)/3$，$v=(a^2+b^2+m^2-ab-am-bm)/18$，$e=-3/5$. 各阶取 $m_j=2\sum_{h+i+k=j}a^hm^ib^k/[(j+1)(j+2)]$，求和指标为非负整数.}
 {若 $0\in(a,b)$，$r>-1$. 若零为端点，$r>-2$. 否则一切 $r$ 均可.}
 
 \appArow{12\enspace\distref{beta}{贝塔分布}}
-{$a,b>0$，$[0,1]$.}
+{$a,b>0$，$[0,1]$.\par 性质徽章：无.}
 {$f=x^{a-1}(1-x)^{b-1}/B(a,b)$，$F=I_x(a,b)$. 图谱形状 $(\beta,\gamma)=(a,b)$.}
 {$s=a+b$，$m_j=(a)_j/(s)_j$，$\mu=a/s,\ v=ab/[s^2(s+1)]$.}
 {$D=(-a,\infty)$.}
 
 \appArow{13\enspace\distref{arcsin}{反正弦分布}}
-{固定形状 $a=b=1/2$，$[0,1]$.}
+{固定形状 $a=b=1/2$，$[0,1]$.\par 性质徽章：\badgetag{V}.}
 {$f=1/[\pi\sqrt{x(1-x)}]$，$F=(2/\pi)\arcsin\sqrt x$.}
 {$T=(1/2,1/8,0,-3/2)$.}
 {$D=(-1/2,\infty)$.}
 
 \appArow{14\enspace\distref{standard_power}{标准幂分布}}
-{$p>0$，$[0,1]$.}
+{$p>0$，$[0,1]$.\par 性质徽章：\badgetag{V}、\badgetag{X}.}
 {$f=px^{p-1}$，$F=x^p$. 等于形状 $(p,1)$ 的贝塔律.}
 {$m_j=p/(p+j)$，$\mu=p/(p+1)$，$v=p/[(p+2)(p+1)^2]$.}
 {$D=(-p,\infty)$.}
 
 \appArow{15\enspace\distref{power}{幂分布}}
-{$A,p>0$，$[0,A]$.}
+{$A,p>0$，$[0,A]$.\par 性质徽章：\badgetag{S}、\badgetag{V}、\badgetag{X}.}
 {$f=(p/A)(x/A)^{p-1}$，$F=(x/A)^p$. 图谱的 $(\alpha,\beta)=(A,p)$，$X/A$ 服从标准幂律.}
 {$m_j=A^jp/(p+j)$，$\mu=Ap/(p+1)$，$v=A^2p/[(p+2)(p+1)^2]$.}
 {$D=(-p,\infty)$.}
 
 \appArow{16\enspace\distref{minimax}{极小极大分布}}
-{$p,q>0$，$[0,1]$.}
+{$p,q>0$，$[0,1]$.\par 性质徽章：\badgetag{M}、\badgetag{V}.}
 {$f=pqx^{p-1}(1-x^p)^{q-1}$，$F=1-(1-x^p)^q$. 图谱的 $(\beta,\gamma)=(p,q)$ 为 Kumaraswamy 律的两个形状.}
 {$m_j=qB(1+j/p,q)$.}
 {$D=(-p,\infty)$.}
 
 \appArow{17\enspace\distref{tsp}{双侧幂分布}}
-{$a<m<b$，$p>0$，$[a,b]$.\par 图谱次序 $(a,b,m,p)$.}
+{$a<m<b$，$p>0$，$[a,b]$.\par 图谱次序 $(a,b,m,p)$.\par 性质徽章：\badgetag{V}.}
 {令 $A=m-a,\ B_0=b-m,\ L=b-a,\ t=A/L$. 左段 $x<m$ 取 $w=(x-a)/A$，$F=tw^p$. 右段取 $w=(b-x)/B_0$，$F=1-(1-t)w^p$. 两段均有 $f=pw^{p-1}/L$.}
 {对 $Y=X-m$，$\mathbb E Y^j=pB(j+1,p)[t(-A)^j+(1-t)B_0^j]$. 由这四个矩读出 $Y$ 的特征，再将均值加 $m$ 即得 $X$ 的四项.}
 {若 $0\in(a,b)$，$r>-1$. 若零为端点，$r>-p$. 否则一切 $r$ 均可.}
 
 \appArow{18\enspace\distref{noncentral_beta}{非中心贝塔分布}}
-{$a,b>0$，$\delta\ge0$，$[0,1]$.}
+{$a,b>0$，$\delta\ge0$，$[0,1]$.\par 性质徽章：无.}
 {令 $K\sim\mathrm{Pois}(\delta/2)$，非中心性在分子一侧. 若 $b_{u,v}(x)$ 为贝塔密度，则 $f=\mathbb E b_{a+K,b}(x)$，$F=\mathbb E I_x(a+K,b)$. $\delta=0$ 给出中心律.}
 {$m_j=\mathbb E[(a+K)_j/(a+b+K)_j]$.}
 {$D=(-a,\infty)$.}
 
 \appArow{19\enspace\distref{kolmogorov_smirnov}{柯尔莫哥洛夫–斯米尔诺夫分布}}
-{$n\in\mathbb N$，$[1/(2n),1]$.\par 双侧统计量 $D_n$.}
+{$n\in\mathbb N$，$[1/(2n),1]$.\par 双侧统计量 $D_n$.\par 性质徽章：\badgetag{V}.}
 {从已知连续分布 $F_0$ 独立同分布抽样，经验分布函数记为 $F_n$. 取 $D_n=\sup_t|F_n(t)-F_0(t)|$. 在 $0<u_1<\cdots<u_n<1$ 内令 $A_d$ 同时满足 $i/n-d\le u_i\le(i-1)/n+d$（每个 $i$）. 则 $F(d)=n!\operatorname{Vol}(A_d)$，$f=F'$ 几乎处处成立.}
 {$m_j=j\int_0^1 t^{j-1}[1-F(t)]\,dt$. 若采用 $\sqrt n D_n$，其第 $j$ 阶矩乘 $n^{j/2}$.}
 {$D=\mathbb R$，因为左端点严格大于零.}
@@ -204,37 +204,37 @@ $F(x)=\sum_{k\in J,\,k\le\lfloor x\rfloor}p_k$，空和为零.
 从第 20 行的指数分布出发，独立同率的等待时间之和服从第 21 行的埃尔朗分布，两个独立指数变量之差服从第 22 行的拉普拉斯分布. 第 23 行累加不同速率下的独立等待时间，第 24 行则先随机选定一种速率，再按该速率生成等待时间. 第 25 行的误差分布取 $a=0$、$c=2$ 时，得到左右尺度均为 $2b$ 的拉普拉斯分布.
 
 \appArow{20\enspace\distref{exponential}{指数分布}}
-{$\alpha>0$，$[0,\infty)$.}
+{$\alpha>0$，$[0,\infty)$.\par 性质徽章：\badgetag{F}、\badgetag{M}、\badgetag{S}、\badgetag{V}.}
 {尺度 $\alpha$ 对应速率 $\lambda=1/\alpha$. $f=\lambda e^{-\lambda x}$，$S=e^{-\lambda x}$.}
 {$T=(\alpha,\alpha^2,2,6)$.}
 {$D=(-1,\infty)$.}
 
 \appArow{21\enspace\distref{erlang}{埃尔朗分布}}
-{$k\in\mathbb N$，$\alpha>0$，$[0,\infty)$.}
+{$k\in\mathbb N$，$\alpha>0$，$[0,\infty)$.\par 性质徽章：\badgetag{S}.}
 {$k$ 个独立同率指数等待时间之和. 令 $y=x/\alpha$，则 $f=y^{k-1}e^{-y}/[\alpha\Gamma(k)]$，$S=e^{-y}\sum_{i=0}^{k-1}y^i/i!$.}
 {$T=(k\alpha,k\alpha^2,2/\sqrt k,6/k)$，各阶段速率为 $1/\alpha$.}
 {$D=(-k,\infty)$.}
 
 \appArow{22\enspace\distref{laplace}{拉普拉斯分布}}
-{左、右尺度 $a,b>0$，$\mathbb R$.}
+{左、右尺度 $a,b>0$，$\mathbb R$.\par 性质徽章：\badgetag{V}.}
 {$d=a+b$. 若 $x<0$，$f=e^{x/a}/d$，$F=af$. 若 $x\ge0$，$f=e^{-x/b}/d$，$S=bf$. 对称情形取 $a=b$.}
 {$\kappa_j=(j-1)![b^j+(-a)^j]$. $\mu=b-a,\ v=a^2+b^2$.}
 {$D=(-1,\infty)$.}
 
 \appArow{23\enspace\distref{hypoexponential}{低指数分布}}
-{$k\in\mathbb N$ 个独立阶段，$\alpha_i>0$ 两两不同，$[0,\infty)$.}
+{$k\in\mathbb N$ 个独立阶段，$\alpha_i>0$ 两两不同，$[0,\infty)$.\par 性质徽章：\badgetag{C}.}
 {串联各段，$\lambda_i=1/\alpha_i$，$C_i=\prod_{h\ne i}\lambda_h/(\lambda_h-\lambda_i)$. $S=\sum_i C_i e^{-\lambda_i x}$，$f=\sum_i C_i\lambda_i e^{-\lambda_i x}$.}
 {$\kappa_j=(j-1)!\sum_i\alpha_i^j$. 重复速率时独立和仍有此累积量，概率律取不同速率趋同时的极限.}
 {$D=(-k,\infty)$.}
 
 \appArow{24\enspace\distref{hyperexponential}{超指数分布}}
-{有限个阶段，$\alpha_i>0$，$p_i>0$，$\sum_i p_i=1$，$[0,\infty)$.}
+{有限个阶段，$\alpha_i>0$，$p_i>0$，$\sum_i p_i=1$，$[0,\infty)$.\par 性质徽章：无.}
 {以概率 $p_i$ 选择速率 $\lambda_i=1/\alpha_i$ 的指数律. $S=\sum_i p_i e^{-\lambda_i x}$，$f=\sum_i p_i\lambda_i e^{-\lambda_i x}$.}
 {$m_j=j!\sum_i p_i\alpha_i^j$. $\mu=\sum_i p_i\alpha_i$，$v=2\sum_i p_i\alpha_i^2-\mu^2$.}
 {$D=(-1,\infty)$.}
 
 \appArow{25\enspace\distref{error}{误差分布}}
-{图谱位置 $a\in\mathbb R$、尺度 $b>0$、形状 $c>0$，$\mathbb R$.}
+{图谱位置 $a\in\mathbb R$、尺度 $b>0$、形状 $c>0$，$\mathbb R$.\par 性质徽章：\badgetag{S}.}
 {令 $p=2/c,\ s=2^{1/p}b,\ z=|x-a|/s$. $f=p e^{-z^p}/[2s\Gamma(1/p)]$，$F=[1+\operatorname{sgn}(x-a)P(1/p,z^p)]/2$.}
 {$\mu=a,\ v=s^2\Gamma(3/p)/\Gamma(1/p),\ g=0$，$e=\Gamma(5/p)\Gamma(1/p)/\Gamma(3/p)^2-3$.}
 {$D=(-1,\infty)$.}
@@ -245,31 +245,31 @@ $F(x)=\sum_{k\in J,\,k\le\lfloor x\rfloor}p_k$，空和为零.
 若 $Y$ 服从第 26 行的伽马分布，则 $1/Y$ 服从第 27 行的逆伽马分布，形状 $k$ 不变，$b=1/\theta$. 第 28--30 行分别对应伽马变量的幂变换、两个独立同尺度伽马变量的比值和伽马变量的对数变换.
 
 \appArow{26\enspace\distref{gamma}{伽马分布}}
-{形状 $k>0$，尺度 $\theta>0$，$[0,\infty)$.}
+{形状 $k>0$，尺度 $\theta>0$，$[0,\infty)$.\par 性质徽章：\badgetag{C}、\badgetag{S}.}
 {写 $y=x/\theta$，$f=y^{k-1}e^{-y}/[\theta\Gamma(k)]$，$F=P(k,y)$. 图谱的 $(\alpha,\beta)=(\theta,k)$，速率为 $1/\theta$.}
 {$T=(k\theta,k\theta^2,2/\sqrt k,6/k)$.}
 {$D=(-k,\infty)$.}
 
 \appArow{27\enspace\distref{inverted_gamma}{逆伽马分布}}
-{$k,b>0$，$[0,\infty)$.}
+{$k,b>0$，$[0,\infty)$.\par 性质徽章：无.}
 {$f=b^k x^{-k-1}e^{-b/x}/\Gamma(k)$，$F=1-P(k,b/x)$. 图谱参数给出 $k=\alpha,\ b=1/\beta$，即 $1/X$ 的形状为 $k$、速率为 $b$.}
 {$m_j=b^j\Gamma(k-j)/\Gamma(k)$（$j<k$）. $\mu=b/(k-1)$，$v=b^2/[(k-1)^2(k-2)]$，分别需 $k>1,2$.}
 {$D=(-\infty,k)$.}
 
 \appArow{28\enspace\distref{generalized_gamma}{广义伽马分布}}
-{$a,k,p>0$，$[0,\infty)$.}
+{$a,k,p>0$，$[0,\infty)$.\par 性质徽章：无.}
 {令 $y=x/a$，$f=py^{pk-1}e^{-y^p}/[a\Gamma(k)]$，$F=P(k,y^p)$. 图谱的 $(\alpha,\beta,\gamma)=(a,k,p)$，Stacy 记法中 $d=pk$.}
 {$m_j=a^j\Gamma(k+j/p)/\Gamma(k)$.}
 {$D=(-pk,\infty)$.}
 
 \appArow{29\enspace\distref{inverted_beta}{逆贝塔分布}}
-{$a,b>0$，$[0,\infty)$.}
+{$a,b>0$，$[0,\infty)$.\par 性质徽章：无.}
 {$f=x^{a-1}(1+x)^{-a-b}/B(a,b)$，$F=I_{x/(1+x)}(a,b)$. 取标准尺度一，$X/(1+X)$ 服从贝塔律.}
 {$m_j=B(a+j,b-j)/B(a,b)$（$j<b$），$\mu=a/(b-1)$，$v=a(a+b-1)/[(b-2)(b-1)^2]$，分别需 $b>1,2$.}
 {$D=(-a,b)$.}
 
 \appArow{30\enspace\distref{log_gamma}{对数伽马分布}}
-{$m\in\mathbb R$，$k>0$，$\mathbb R$.}
+{$m\in\mathbb R$，$k>0$，$\mathbb R$.\par 性质徽章：无.}
 {令 $y=e^{x-m}$，$f=y^k e^{-y}/\Gamma(k)$，$F=P(k,y)$. 取图谱的 $\alpha=e^m,\ \beta=k$.}
 {$\mu=m+\psi(k)$，$\kappa_j=\psi^{(j-1)}(k)$（$j=2,3,4$），其中 $\psi=(\log\Gamma)'$.}
 {$D=(-1,\infty)$.}
@@ -277,55 +277,55 @@ $F(x)=\sum_{k\in J,\,k\le\lfloor x\rfloor}p_k$，空和为零.
 \Needspace{12\baselineskip}
 \subsection{正态分布与抽样统计量}
 \label{sec:appAgroup8}
-若 $Z$ 服从第 31 行的标准正态分布，则 $m+\sigma Z$ 服从第 32 行的正态分布. 第 33--35 行依次列出卡方、$t$ 和 $F$ 分布. 对正态变量取指数得到第 36 行的对数正态分布，对卡方变量开平方得到第 37 行的卡分布. 第 38 行的伽马–正态分布是二元联合律，均值参数与精度参数的边缘矩分别列出.
+若 $Z$ 服从第 31 行的标准正态分布，则 $m+\sigma Z$ 服从第 32 行的正态分布. 第 33--35 行依次列出卡方、$t$ 和 $F$ 分布. 对正态变量取指数得到第 36 行的对数正态分布，对卡方变量开平方得到第 37 行的卡分布. 第 38 行的伽马–正态分布*为二元联合分布（bivariate distribution），并非一元概率分布，作为扩展内容保留，其均值参数与精度参数的边缘矩分别列出.
 
 \appArow{31\enspace\distref{standard_normal}{标准正态分布}}
-{固定位置与尺度 $(0,1)$，$\mathbb R$.}
+{固定位置与尺度 $(0,1)$，$\mathbb R$.\par 性质徽章：无.}
 {$f(x)=\phi(x)=(2\pi)^{-1/2}e^{-x^2/2}$，$F(x)=\Phi(x)=\int_{-\infty}^x\phi(t)\,dt$.}
 {$T=(0,1,0,0)$.}
 {$D=(-1,\infty)$.}
 
 \appArow{32\enspace\distref{normal}{正态分布}}
-{$m\in\mathbb R$，$\sigma>0$，$\mathbb R$.}
+{$m\in\mathbb R$，$\sigma>0$，$\mathbb R$.\par 性质徽章：\badgetag{L}.}
 {$z=(x-m)/\sigma$，$f=\phi(z)/\sigma$，$F=\Phi(z)$. 记号 $N(m,\sigma^2)$ 的第二个参数是方差，标准化时除以标准差 $\sigma$.}
 {$T=(m,\sigma^2,0,0)$.}
 {$D=(-1,\infty)$.}
 
 \appArow{33\enspace\distref{chi_square}{卡方分布}}
-{$\nu>0$，$[0,\infty)$.}
+{$\nu>0$，$[0,\infty)$.\par 性质徽章：\badgetag{C}.}
 {令 $a=\nu/2,\ y=x/2$，$f=y^{a-1}e^{-y}/[2\Gamma(a)]$，$F=P(a,y)$. 等于形状 $a$、尺度 $2$ 的伽马律. 独立标准正态平方和构造取整数自由度.}
 {$T=(\nu,2\nu,\sqrt{8/\nu},12/\nu)$.}
 {$D=(-\nu/2,\infty)$.}
 
 \appArow{34\enspace\distref{t}{$t$ 分布}}
-{$\nu>0$，$\mathbb R$.}
+{$\nu>0$，$\mathbb R$.\par 性质徽章：无.}
 {令 $a=\nu/2,\ w=\nu/(\nu+x^2)$，$f=(1+x^2/\nu)^{-a-1/2}/[\sqrt\nu B(1/2,a)]$. 若 $x<0$，$F=I_w(a,1/2)/2$. 若 $x\ge0$，$F=1-I_w(a,1/2)/2$.}
 {$\mu=0,\ v=\nu/(\nu-2),\ g=0,\ e=6/(\nu-4)$，依次需 $\nu>1,2,3,4$.}
 {$D=(-1,\nu)$.}
 
 \appArow{35\enspace\distref{f}{$F$ 分布}}
-{分子、分母自由度 $p,q>0$，$[0,\infty)$.}
+{分子、分母自由度 $p,q>0$，$[0,\infty)$.\par 性质徽章：\badgetag{I}.}
 {令 $a=p/2,\ b=q/2,\ c=p/q,\ y=cx/(1+cx)$. $f=c^ax^{a-1}/[B(a,b)(1+cx)^{a+b}]$，$F=I_y(a,b)$. $cX$ 服从标准逆贝塔律.}
 {$m_j=c^{-j}B(a+j,b-j)/B(a,b)$（$j<b$）. $\mu=b/(b-1)$，$v=\mu^2(a+b-1)/[a(b-2)]$，分别需 $b>1,2$.}
 {$D=(-p/2,q/2)$.}
 
 \appArow{36\enspace\distref{log_normal}{对数正态分布}}
-{$\alpha,\beta>0$，$[0,\infty)$.}
+{$\alpha,\beta>0$，$[0,\infty)$.\par 性质徽章：\badgetag{P}（Unproven）.}
 {$z=\log(x/\alpha)/\beta$，$f=\phi(z)/(x\beta)$，$F=\Phi(z)$. 对数均值为 $\log\alpha$，对数方差为 $\beta^2$，原尺度中位数为 $\alpha$.}
 {令 $q=e^{\beta^2}$，$\mu=\alpha\sqrt q,\ v=\mu^2(q-1)$，$g=(q+2)\sqrt{q-1}$，$e=q^4+2q^3+3q^2-6$.}
 {$D=\mathbb R$.}
 
 \appArow{37\enspace\distref{chi}{卡分布}}
-{$\nu>0$，$[0,\infty)$.}
+{$\nu>0$，$[0,\infty)$.\par 性质徽章：无.}
 {$a=\nu/2$，$f=2^{1-a}x^{\nu-1}e^{-x^2/2}/\Gamma(a)$，$F=P(a,x^2/2)$. $X^2$ 为自由度 $\nu$ 的卡方变量.}
 {$m_j=2^{j/2}\Gamma(a+j/2)/\Gamma(a)$，$v=\nu-m_1^2$.}
 {$D=(-\nu,\infty)$.}
 
-\appArow{38\enspace\distref{gamma_normal}{伽马–正态分布}}
-{$h\in\mathbb R$，$\kappa,a,b>0$.\par 联合闭支撑 $\mathbb R\times[0,\infty)$.}
+\appArow{38\enspace\distref{gamma_normal}{伽马–正态分布*}}
+{$h\in\mathbb R$，$\kappa,a,b>0$.\par 二元联合分布（扩展内容），联合闭支撑 $\mathbb R\times[0,\infty)$.\par 性质徽章：无.}
 {精度 $\Lambda$ 为形状 $a$、率 $b$ 的伽马变量，给定 $\Lambda=l$ 时 $\Theta\sim N(h,1/(\kappa l))$. 令 $u_l=(y-h)\sqrt{\kappa l}$，$g_a(l)=b^a l^{a-1}e^{-bl}/\Gamma(a)$. 联合密度为 $g_a(l)\sqrt{\kappa l}\,\phi(u_l)$，联合分布函数为 $\int_0^l g_a(t)\Phi(u_t)\,dt$（$l>0$）. 图谱换算为 $h=\mu_0,\ \kappa=\tau,\ a=\nu/2,\ b=\nu s^2/2$，$\Lambda=\sigma^{-2}$.}
 {$\Lambda$ 的 $T=(a/b,a/b^2,2/\sqrt a,6/a)$，$D_\Lambda=(-a,\infty)$. $\Theta$ 的 $\mu=h,\ v=b/[\kappa(a-1)],\ g=0,\ e=3/(a-2)$，分别需 $2a>1,2,3,4$.}
-{$D_\Theta=(-1,2a)$. 两个边缘分别取矩.}
+{$D_\Theta=(-1,2a)$. 对二元联合先验 $(\Theta,\Lambda)$ 的两个边缘分别取矩.}
 
 \Needspace{12\baselineskip}
 \subsection{寿命与极值}
@@ -333,55 +333,55 @@ $F(x)=\sum_{k\in J,\,k\le\lfloor x\rfloor}p_k$，空和为零.
 设 $X$ 服从第 39 行的威布尔分布. 当 $k=2$ 时，$X$ 服从第 40 行的瑞利分布. 对任意 $k>0$，$\log X$ 都服从第 41 行的最小值型极值分布，$a=\log\eta$，$b=1/k$. 比较第 42--47 行的寿命模型时，可用 $h(x)=f(x)/S(x)$ 计算失效率.
 
 \appArow{39\enspace\distref{weibull}{威布尔分布}}
-{$\eta,k>0$，$[0,\infty)$.}
+{$\eta,k>0$，$[0,\infty)$.\par 性质徽章：\badgetag{M}、\badgetag{S}、\badgetag{V}.}
 {令 $w=(x/\eta)^k$，$S=e^{-w}$，$f=(k/\eta)(x/\eta)^{k-1}S$. 图谱参数 $\alpha=\eta^k,\ \beta=k$.}
 {$m_j=\eta^j\Gamma(1+j/k)$.}
 {$D=(-k,\infty)$.}
 
 \appArow{40\enspace\distref{rayleigh}{瑞利分布}}
-{$\alpha>0$，$[0,\infty)$.}
+{$\alpha>0$，$[0,\infty)$.\par 性质徽章：\badgetag{M}、\badgetag{S}、\badgetag{V}.}
 {$S=e^{-x^2/\alpha}$，$f=2xS/\alpha$. 按每个正态分量的标准差记尺度时 $\alpha=2\sigma^2$.}
 {$m_j=\alpha^{j/2}\Gamma(1+j/2)$，$\mu=\sqrt{\pi\alpha}/2$，$v=\alpha(4-\pi)/4$.}
 {$D=(-2,\infty)$.}
 
 \appArow{41\enspace\distref{extreme_value}{极值分布}}
-{位置 $a\in\mathbb R$，尺度 $b>0$，$\mathbb R$.}
+{位置 $a\in\mathbb R$，尺度 $b>0$，$\mathbb R$.\par 性质徽章：\badgetag{M}、\badgetag{V}.}
 {最小值型，令 $w=e^{(x-a)/b}$，$S=e^{-w}$，$f=wS/b$. 图谱的 $\alpha,\beta>0$ 对应 $a=(\log\alpha)/\beta,\ b=1/\beta$.}
 {$\mu=a-b\gamma_{\rm E},\ v=\pi^2b^2/6$，$g=-12\sqrt6\,\zeta(3)/\pi^3,\ e=12/5$. $\gamma_{\rm E}$ 为欧拉常数.}
 {$D=(-1,\infty)$.}
 
 \appArow{42\enspace\distref{exponential_power}{指数幂分布}}
-{$\lambda,k>0$，$[0,\infty)$.}
+{$\lambda,k>0$，$[0,\infty)$.\par 性质徽章：\badgetag{V}.}
 {寿命尺度 $\eta=\lambda^{-1/k}$. 令 $w=\lambda x^k$，$S=\exp(1-e^w)$，$f=\lambda k x^{k-1}e^w S$.}
 {$m_j=\eta^j\int_0^\infty[\log(1+t)]^{j/k}e^{-t}\,dt$，由 $t=e^{\lambda x^k}-1$ 换元.}
 {$D=(-k,\infty)$.}
 
 \appArow{43\enspace\distref{gompertz}{冈珀茨分布}}
-{$\delta>0$，$\kappa>1$，$[0,\infty)$.}
+{$\delta>0$，$\kappa>1$，$[0,\infty)$.\par 性质徽章：\badgetag{V}.}
 {$c=\log\kappa,\ a=\delta/c$. $S=\exp[-a(e^{cx}-1)]$，$f=\delta e^{cx}S$. 初始失效率为 $\delta$，时间尺度为 $1/c$.}
 {$m_j=c^{-j}\int_0^\infty[\log(1+t/a)]^j e^{-t}\,dt$.}
 {$D=(-1,\infty)$.}
 
 \appArow{44\enspace\distref{makeham}{梅卡姆分布}}
-{$\delta,\gamma>0$，$\kappa>1$，$[0,\infty)$.}
+{$\delta,\gamma>0$，$\kappa>1$，$[0,\infty)$.\par 性质徽章：无.}
 {$c=\log\kappa$，$S=\exp[-\gamma x-(\delta/c)(e^{cx}-1)]$，$f=(\gamma+\delta e^{cx})S$. $\gamma$ 为加在冈珀茨失效率上的常数.}
 {$m_j=J_j(S)$. 特别地 $\mu=\int_0^\infty S(x)\,dx$，$v=2\int_0^\infty xS(x)\,dx-\mu^2$.}
 {$D=(-1,\infty)$.}
 
 \appArow{45\enspace\distref{idb}{IDB分布}}
-{$\delta,\kappa>0$，$\gamma\ge0$，$[0,\infty)$.}
+{$\delta,\kappa>0$，$\gamma\ge0$，$[0,\infty)$.\par 性质徽章：无.}
 {$S=e^{-\delta x^2/2}(1+\kappa x)^{-\gamma/\kappa}$，$f=[\delta x+\gamma/(1+\kappa x)]S$. 取时间单位 $s=\delta^{-1/2}$，$X/s$ 的参数为 $(1,\kappa s,\gamma s)$.}
 {$m_j=J_j(S)$.}
 {若 $\gamma>0$，$D=(-1,\infty)$. 若 $\gamma=0$，密度在原点一阶消失，$D=(-2,\infty)$.}
 
 \appArow{46\enspace\distref{muth}{穆特分布}}
-{$0<k\le1$，$[0,\infty)$.}
+{$0<k\le1$，$[0,\infty)$.\par 性质徽章：无.}
 {$A(x)=\exp[-(e^{kx}-1)/k]$，$S=e^{kx}A(x)$，$f=(e^{kx}-k)S$. 图谱取平均寿命为时间单位.}
 {由 $S=-A'$ 得 $\mu=1$. $m_j=j(j-1)\int_0^\infty x^{j-2}A(x)\,dx$（$j=2,3,4$）.}
 {若 $k<1$，$D=(-1,\infty)$. 若 $k=1$，$D=(-2,\infty)$.}
 
 \appArow{47\enspace\distref{logistic_exponential}{逻辑斯蒂–指数分布}}
-{$\alpha,\beta>0$，$[0,\infty)$.}
+{$\alpha,\beta>0$，$[0,\infty)$.\par 性质徽章：\badgetag{S}、\badgetag{V}.}
 {$w=e^{\alpha x}-1$，$S=1/(1+w^\beta)$，$f=\alpha\beta e^{\alpha x}w^{\beta-1}S^2$. 形状为 $\beta$，时间尺度为 $1/\alpha$.}
 {$m_j=J_j(S)$. 等价地，由分位数 $Q(u)=\alpha^{-1}\log[1+(u/(1-u))^{1/\beta}]$ 得 $m_j=\int_0^1 Q(u)^j\,du$.}
 {$D=(-\beta,\infty)$.}
@@ -392,31 +392,31 @@ $F(x)=\sum_{k\in J,\,k\le\lfloor x\rfloor}p_k$，空和为零.
 查正阶绝对矩时，第 48 行的帕累托分布要求 $r<k$，第 49 行的逻辑斯蒂分布允许任意 $r>0$. 第 50 行的广义帕累托分布取 $\gamma=0$ 得第 51 行的洛马克斯分布. 第 52 行的对数逻辑斯蒂变量取对数后服从第 49 行的逻辑斯蒂分布，$m=\log s$，$b=1/k$.
 
 \appArow{48\enspace\distref{pareto}{帕累托分布}}
-{门槛 $a>0$，形状 $k>0$，$[a,\infty)$.}
+{门槛 $a>0$，形状 $k>0$，$[a,\infty)$.\par 性质徽章：\badgetag{M}、\badgetag{V}.}
 {$S=(a/x)^k$，$f=kS/x$. 图谱参数 $(\lambda,\kappa)=(a,k)$.}
 {$m_j=ka^j/(k-j)$（$j<k$），$\mu=ka/(k-1)$，$v=ka^2/[(k-1)^2(k-2)]$，分别需 $k>1,2$.}
 {$D=(-\infty,k)$.}
 
 \appArow{49\enspace\distref{logistic}{逻辑斯蒂分布}}
-{位置 $m\in\mathbb R$，尺度 $b>0$，$\mathbb R$.}
+{位置 $m\in\mathbb R$，尺度 $b>0$，$\mathbb R$.\par 性质徽章：\badgetag{S}、\badgetag{V}.}
 {$z=(x-m)/b$，$F=(1+e^{-z})^{-1}$，$f=F(1-F)/b$. 图谱的 $\lambda,\kappa>0$ 对应 $m=-\log\lambda,\ b=1/\kappa$.}
 {$T=(m,\pi^2b^2/3,0,6/5)$.}
 {$D=(-1,\infty)$.}
 
 \appArow{50\enspace\distref{generalized_pareto}{广义帕累托分布}}
-{$d>0$，$\gamma\ge0$，$k\ge-d\gamma$，排除 $k=\gamma=0$.\par $[0,\infty)$.}
+{$d>0$，$\gamma\ge0$，$k\ge-d\gamma$，排除 $k=\gamma=0$.\par $[0,\infty)$.\par 性质徽章：无.}
 {图谱的指数截尾型取 $S=e^{-\gamma x}(1+x/d)^{-k}$，$f=[\gamma+k/(x+d)]S$. 以 $d$ 为单位后，指数截尾率变为 $\gamma d$.}
 {$m_j=J_j(S)$（限于存在阶）. $\gamma=0$ 时为尺度 $d$、形状 $k$ 的洛马克斯律.}
 {令 $l=-2$（$k=-d\gamma$）或 $l=-1$（其余情形）. 若 $\gamma>0$，$D=(l,\infty)$. 若 $\gamma=0$，$D=(-1,k)$.}
 
 \appArow{51\enspace\distref{lomax}{洛马克斯分布}}
-{$s,k>0$，$[0,\infty)$.}
+{$s,k>0$，$[0,\infty)$.\par 性质徽章：\badgetag{V}.}
 {$S=(1+x/s)^{-k}$，$f=kS/(s+x)$. 图谱参数 $(\lambda,\kappa)=(1/s,k)$.}
 {$m_j=s^j\Gamma(1+j)\Gamma(k-j)/\Gamma(k)$（$j<k$）. $\mu=s/(k-1)$，$v=ks^2/[(k-1)^2(k-2)]$，分别需 $k>1,2$.}
 {$D=(-1,k)$.}
 
 \appArow{52\enspace\distref{log_logistic}{对数逻辑斯蒂分布}}
-{$s,k>0$，$[0,\infty)$.}
+{$s,k>0$，$[0,\infty)$.\par 性质徽章：\badgetag{I}、\badgetag{S}、\badgetag{V}.}
 {$w=(x/s)^k$，$F=w/(1+w)$，$f=(k/s)(x/s)^{k-1}/(1+w)^2$. 图谱参数 $(\lambda,\kappa)=(1/s,k)$.}
 {$m_j=s^j(\pi j/k)/\sin(\pi j/k)$（$j<k$）.}
 {$D=(-k,k)$.}
@@ -427,31 +427,31 @@ $F(x)=\sum_{k\in J,\,k\le\lfloor x\rfloor}p_k$，空和为零.
 第 53、54 行的柯西分布都关于中位数对称，均值却无定义. 第 55 行将柯西分布截在非负半轴，均值为 $+\infty$. 第 56 行的双曲正割分布关于零对称，方差为 $1/4$. 查第 57 行的冯·米塞斯分布时，须区分依赖切口的线性矩与圆周矩.
 
 \appArow{53\enspace\distref{standard_cauchy}{标准柯西分布}}
-{固定位置与尺度 $(0,1)$，$\mathbb R$.}
+{固定位置与尺度 $(0,1)$，$\mathbb R$.\par 性质徽章：\badgetag{I}、\badgetag{V}.}
 {$f=1/[\pi(1+x^2)]$，$F=1/2+\arctan(x)/\pi$.}
 {均值无定义，两侧的一阶绝对矩积分都发散. 方差、偏度和超额峰度亦无定义. 中位数为零.}
 {$D=(-1,1)$.}
 
 \appArow{54\enspace\distref{cauchy}{柯西分布}}
-{$a\in\mathbb R$，$s>0$，$\mathbb R$.}
+{$a\in\mathbb R$，$s>0$，$\mathbb R$.\par 性质徽章：\badgetag{C}（Unproven）、\badgetag{I}（Unproven）、\badgetag{S}、\badgetag{V}.}
 {$z=(x-a)/s$，$f=1/[\pi s(1+z^2)]$，$F=1/2+\arctan(z)/\pi$. 图谱的 $\alpha=s$ 为尺度.}
 {中位数为 $a$. 均值、方差、偏度与超额峰度均无定义.}
 {$D=(-1,1)$.}
 
 \appArow{55\enspace\distref{arctangent}{反正切分布}}
-{$\lambda>0$，$\varphi\in\mathbb R$，$[0,\infty)$.}
+{$\lambda>0$，$\varphi\in\mathbb R$，$[0,\infty)$.\par 性质徽章：\badgetag{S}、\badgetag{V}.}
 {将位置 $\varphi$、尺度 $1/\lambda$ 的柯西律截在非负半轴. 令 $z=\lambda(x-\varphi)$，$B_0=\arctan(\lambda\varphi)$，$C=\pi/2+B_0$. $f=\lambda/[C(1+z^2)]$，$F=(\arctan z+B_0)/C$.}
 {均值为 $+\infty$. 方差、偏度与超额峰度无定义.}
 {$D=(-1,1)$.}
 
 \appArow{56\enspace\distref{hyperbolic_secant}{双曲正割分布}}
-{图谱固定尺度，$\mathbb R$.}
+{图谱固定尺度，$\mathbb R$.\par 性质徽章：\badgetag{V}.}
 {$f=\operatorname{sech}(\pi x)$，$F=(2/\pi)\arctan(e^{\pi x})$. 单位方差版本取 $2X$.}
 {$T=(0,1/4,0,2)$.}
 {$D=(-1,\infty)$.}
 
 \appArow{57\enspace\distref{von_mises}{冯·米塞斯分布}}
-{$\kappa\ge0$，方向 $a$ 模 $2\pi$. 圆周的代表元取 $[0,2\pi)$.}
+{$\kappa\ge0$，方向 $a$ 模 $2\pi$. 圆周的代表元取 $[0,2\pi)$.\par 性质徽章：无.}
 {$f(x)=e^{\kappa\cos(x-a)}/[2\pi I_0(\kappa)]$，$F(x)=\int_0^x f(t)\,dt$（在所选区间内）. $I_j$ 为第一类修正贝塞尔函数. 负集中参数换为其绝对值，同时将方向加 $\pi$.}
 {按该切口的线性矩为 $m_j=\int_0^{2\pi}x^jf(x)\,dx$. 圆周矩为 $\mathbb E e^{ijX}=e^{ija}I_j(\kappa)/I_0(\kappa)$（$j\in\mathbb N$），圆方差为 $1-I_1(\kappa)/I_0(\kappa)$. $\kappa=0$ 时平均方向无定义.}
 {所选代表元的 $D=(-1,\infty)$.}
@@ -462,49 +462,49 @@ $F(x)=\sum_{k\in J,\,k\le\lfloor x\rfloor}p_k$，空和为零.
 第 58 行固定抽取次数，统计不放回抽样中的成功数. 第 59、60 行分别对二项分布的成功概率和泊松分布的均值作混合. 第 61、62 行的负超几何分布和波利亚分布都可换算为第 59 行的贝塔二项分布. 第 63 行的贝塔帕斯卡分布计失败数. 第 64、65 行给出幂级数分布及其特例对数分布.
 
 \appArow{58\enspace\distref{hypergeometric}{超几何分布}}
-{$N,K,n\in\mathbb N_0$，$K,n\le N$.\par $k=l,\ldots,h$.}
+{$N,K,n\in\mathbb N_0$，$K,n\le N$.\par $k=l,\ldots,h$.\par 性质徽章：无.}
 {从 $N$ 个对象（$K$ 个成功）不放回抽 $n$ 个. $l=\max(0,n+K-N)$，$h=\min(n,K)$，$p_k=\binom Kk\binom{N-K}{n-k}/\binom Nn$. 图谱次序为 $(K,n,N)$.}
 {$d_j=n^{\underline j}K^{\underline j}/N^{\underline j}$（$j\le h$），$j>h$ 取零. 若 $N>1$，$\mu=np$，$v=np(1-p)(N-n)/(N-1)$，$p=K/N$. 若 $l=h$，$X=l$ 几乎处处成立.}
 {$l=0$ 时 $D=[0,\infty)$，否则 $D=\mathbb R$.}
 
 \appArow{59\enspace\distref{beta_binomial}{贝塔二项分布}}
-{$n\in\mathbb N$，$a,b>0$.\par $k=0,\ldots,n$.}
+{$n\in\mathbb N$，$a,b>0$.\par $k=0,\ldots,n$.\par 性质徽章：无.}
 {给定成功率 $P$ 作 $n$ 次独立试验，$P\sim\mathrm{Beta}(a,b)$. 边缘质量 $p_k=\binom nk B(a+k,b+n-k)/B(a,b)$.}
 {令 $s=a+b,\ p=a/s$. $d_j=n^{\underline j}(a)_j/(s)_j$，$\mu=np,\ v=np(1-p)(s+n)/(s+1)$.}
 {$D=[0,\infty)$.}
 
 \appArow{60\enspace\distref{gamma_poisson}{伽马泊松分布}}
-{$\alpha,\beta>0$，$k\in\mathbb N_0$.}
+{$\alpha,\beta>0$，$k\in\mathbb N_0$.\par 性质徽章：无.}
 {泊松均值服从形状 $\beta$、尺度 $\alpha$（率 $1/\alpha$）的伽马律. 令 $p=1/(1+\alpha)$，则 $p_k=(\beta)_kp^\beta(1-p)^k/k!$.}
 {$\mu=\beta\alpha,\ v=\beta\alpha(1+\alpha)$，$g=(1+2\alpha)/\sqrt v$，$e=(1+6\alpha+6\alpha^2)/v$.}
 {$D=[0,\infty)$.}
 
 \appArow{61\enspace\distref{negative_hypergeometric}{负超几何分布}}
-{整数 $1\le r<s$，$n\ge1$.\par $k=0,\ldots,n$.}
+{整数 $1\le r<s$，$n\ge1$.\par $k=0,\ldots,n$.\par 性质徽章：无.}
 {在 $s-1$ 个成功、$n$ 个失败中不放回抽至第 $r$ 个成功，$k$ 计此前失败数. 图谱次序为 $(r,n,s)$. 令 $a=r,\ b=s-r$，则 $p_k=\binom nk B(a+k,b+n-k)/B(a,b)$.}
 {$d_j=n^{\underline j}(a)_j/(s)_j$，$\mu=na/s$，$v=nab(s+n)/[s^2(s+1)]$.}
 {$D=[0,\infty)$.}
 
 \appArow{62\enspace\distref{polya}{波利亚分布}}
-{$n\in\mathbb N$，$0<p<1$，$\delta>0$.\par $k=0,\ldots,n$.}
+{$n\in\mathbb N$，$0<p<1$，$\delta>0$.\par $k=0,\ldots,n$.\par 性质徽章：无.}
 {初始红球占比 $p$，每次归还并增添的同色球数与初始总数之比为 $\delta$. 令 $s=1/\delta,\ a=ps,\ b=(1-p)s$. 则 $p_k=\binom nk(a)_k(b)_{n-k}/(s)_n$.}
 {$d_j=n^{\underline j}(a)_j/(s)_j$，$\mu=np$，$v=np(1-p)(1+n\delta)/(1+\delta)$.}
 {$D=[0,\infty)$.}
 
 \appArow{63\enspace\distref{beta_pascal}{贝塔帕斯卡分布}}
-{$r\in\mathbb N$，$a,b>0$.\par $k\in\mathbb N_0$.}
+{$r\in\mathbb N$，$a,b>0$.\par $k\in\mathbb N_0$.\par 性质徽章：无.}
 {成功率服从 $\mathrm{Beta}(a,b)$，给定成功率时按帕斯卡律计失败数. $p_k=\binom{r+k-1}{k}B(a+r,b+k)/B(a,b)$.}
 {$d_j=(r)_j(b)_j/(a-1)^{\underline j}$（$j<a$）. $\mu=rb/(a-1)$，$v=rb(a+r-1)(a+b-1)/[(a-1)^2(a-2)]$，分别需 $a>1,2$.}
 {$D=[0,a)$. 偏度需 $a>3$，超额峰度需 $a>4$.}
 
 \appArow{64\enspace\distref{power_series}{幂级数分布}}
-{$c>0$，$a_k\ge0$ 固定.\par $k\in J=\{k\in\mathbb N_0:a_k>0\}$.}
-{$A(c)=\sum_{k\in J}a_kc^k$，要求 $0<A(c)<\infty$. $p_k=a_kc^k/A(c)$. 自然参数为 $\log c$.}
+{$c>0$，$a_k\ge0$ 固定.\par $k\in J=\{k\in\mathbb N_0:a_k>0\}$.\par 性质徽章：无.}
+{$A(c)=\sum_{k\in J}a_kc^k$，要求 $0<A(c)<\infty$. $p_k=a_kc^k/A(c)$. 自然参数为 $\log c$. 这是一般分布族. 例如取 $a_k=1/k!$ 得泊松律，取 $a_k=1$ 且 $0<c<1$ 得几何律.}
 {$m_j=\sum_{k\in J}k^ja_kc^k/A(c)$. 在收敛圆内也有 $\kappa_j=(c\,d/dc)^j\log A(c)$.}
 {正阶 $r\in D$ 当且仅当 $\sum k^ra_kc^k<\infty$（含收敛端点）. 负阶 $r\in D$ 当且仅当 $a_0=0$.}
 
 \appArow{65\enspace\distref{logarithm}{对数分布}}
-{$0<c<1$，$k\in\mathbb N$.}
+{$0<c<1$，$k\in\mathbb N$.\par 性质徽章：无.}
 {令 $\theta=1-c,\ L=-\log c$. 对数级数律的质量为 $p_k=\theta^k/(kL)$.}
 {$d_j=(j-1)!(\theta/c)^j/L$. $\mu=\theta/(cL)$，$v=\theta/(c^2L)-\mu^2$.}
 {$D=\mathbb R$.}
@@ -515,25 +515,25 @@ $F(x)=\sum_{k\in J,\,k\le\lfloor x\rfloor}p_k$，空和为零.
 第 66 行的齐普夫分布描述有限范围内的名次，第 67 行的本福德分布描述十进制首位数字. 两者的支撑都有限且不含零. 第 68 行的齐塔分布把幂律延伸到全部正整数，要求 $a>1$ 才能归一化. 第 69 行的离散威布尔分布在零点有正概率，因而没有有限的负阶矩.
 
 \appArow{66\enspace\distref{zipf}{齐普夫分布}}
-{$n\in\mathbb N$，$a\ge0$.\par $k=1,\ldots,n$.}
+{$n\in\mathbb N$，$a\ge0$.\par $k=1,\ldots,n$.\par 性质徽章：无.}
 {$H_{n,a}=\sum_{i=1}^n i^{-a}$，$p_k=k^{-a}/H_{n,a}$. $a$ 是质量指数.}
 {$m_j=H_{n,a-j}/H_{n,a}$. $n=1$ 时 $\mu=1,\ v=0$，两项标准化矩无定义.}
 {$D=\mathbb R$.}
 
 \appArow{67\enspace\distref{benford}{本福德分布}}
-{十进制首位数字.\par $k=1,\ldots,9$.}
+{十进制首位数字.\par $k=1,\ldots,9$.\par 性质徽章：\badgetag{V}.}
 {$p_k=\log_{10}(1+1/k)$. 累加时对数相消，得 $F(k)=\log_{10}(1+k)$.}
 {$m_j=\sum_{k=1}^9 k^jp_k$. $T\approx(3.4402,6.0565,0.7956,-0.5482)$.}
 {$D=\mathbb R$.}
 
 \appArow{68\enspace\distref{zeta}{齐塔分布}}
-{$a>1$，$k\in\mathbb N$.}
+{$a>1$，$k\in\mathbb N$.\par 性质徽章：无.}
 {$p_k=k^{-a}/\zeta(a)$，$\zeta(a)=\sum_{i\ge1}i^{-a}$. 尾概率的幂指数为 $a-1$.}
 {$m_j=\zeta(a-j)/\zeta(a)$（$j<a-1$）.}
 {$D=(-\infty,a-1)$. 四项数字特征分别需 $a>2,3,4,5$.}
 
 \appArow{69\enspace\distref{discrete_weibull}{离散威布尔分布}}
-{$0<p<1$，$\beta>0$.\par $k\in\mathbb N_0$.}
+{$0<p<1$，$\beta>0$.\par $k\in\mathbb N_0$.\par 性质徽章：\badgetag{V}.}
 {取 $q=1-p$，$A_k=\Pr(X\ge k)=q^{k^\beta}$. $p_k=A_k-A_{k+1}$，特别地 $p_0=p$. 对应的连续尺度为 $(-\log q)^{-1/\beta}$.}
 {$m_j=\sum_{k\ge1}[k^j-(k-1)^j]A_k$.}
 {$D=[0,\infty)$.}
@@ -554,31 +554,31 @@ $F(x)=\sum_{k\in J,\,k\le\lfloor x\rfloor}p_k$，空和为零.
 这是把贝塔变量 $y$ 换回原尺度 $x$ 时计入雅可比所得的密度.
 
 \appArow{70\enspace\distref{noncentral_chi_square}{非中心卡方分布}}
-{$\nu>0$，$\lambda\ge0$，$[0,\infty)$.}
+{$\nu>0$，$\lambda\ge0$，$[0,\infty)$.\par 性质徽章：\badgetag{C}.}
 {图谱的 $(\delta,n)=(\lambda,\nu)$. 取 $K\sim\mathrm{Pois}(\lambda/2)$，$A=\nu/2+K,\ y=x/2$. $f=\mathbb E[y^{A-1}e^{-y}/(2\Gamma(A))]$，$F=\mathbb E P(A,y)$.}
 {$\kappa_j=2^{j-1}(j-1)!(\nu+j\lambda)$. $\mu=\nu+\lambda,\ v=2(\nu+2\lambda)$.}
 {$D=(-\nu/2,\infty)$.}
 
 \appArow{71\enspace\distref{noncentral_t}{非中心 $t$ 分布}}
-{$\nu>0$，$d\in\mathbb R$，$\mathbb R$.}
+{$\nu>0$，$d\in\mathbb R$，$\mathbb R$.\par 性质徽章：无.}
 {$X=(Z+d)/R$，$Z\sim N(0,1)$ 与 $V\sim\chi^2_\nu$ 独立，$R=\sqrt{V/\nu}$. $f=\mathbb E[R\phi(Rx-d)]$，$F=\mathbb E\Phi(Rx-d)$.}
 {$m_j=p_j(d)(\nu/2)^{j/2}\Gamma((\nu-j)/2)/\Gamma(\nu/2)$（$j<\nu$）.}
 {$D=(-1,\nu)$.}
 
 \appArow{72\enspace\distref{noncentral_f}{非中心 $F$ 分布}}
-{$p,q>0$，$\lambda\ge0$，$[0,\infty)$.}
+{$p,q>0$，$\lambda\ge0$，$[0,\infty)$.\par 性质徽章：无.}
 {仅分子非中心. 对 $K\sim\mathrm{Pois}(\lambda/2)$，取 $A=p/2+K,\ B=q/2$. $f=\mathbb E b_{A,B}(x;c)$，$F=\mathbb E I_y(A,B)$.}
 {$m_j=c^{-j}H_j(p,\lambda)H_{-j}(q,0)$（$2j<q$）. $\mu=(p+\lambda)/[c(q-2)]$（$q>2$）.}
 {$D=(-p/2,q/2)$. 四项特征分别需 $q>2,4,6,8$.}
 
 \appArow{73\enspace\distref{doubly_noncentral_t}{双重非中心 $t$ 分布}}
-{$\nu>0$，$d\in\mathbb R$，$\gamma\ge0$，$\mathbb R$.}
+{$\nu>0$，$d\in\mathbb R$，$\gamma\ge0$，$\mathbb R$.\par 性质徽章：无.}
 {$V\sim\chi^2_\nu(\gamma)$，$R=\sqrt{V/\nu}$，与标准正态 $Z$ 独立. $X=(Z+d)/R$，$f=\mathbb E[R\phi(Rx-d)]$，$F=\mathbb E\Phi(Rx-d)$. 图谱顺序为 $(\nu,d,\gamma)$.}
 {$m_j=p_j(d)\nu^{j/2}H_{-j/2}(\nu,\gamma)$（$j<\nu$）.}
 {$D=(-1,\nu)$.}
 
 \appArow{74\enspace\distref{doubly_noncentral_f}{双重非中心 $F$ 分布}}
-{$p,q>0$，$\lambda,\gamma\ge0$，$[0,\infty)$.}
+{$p,q>0$，$\lambda,\gamma\ge0$，$[0,\infty)$.\par 性质徽章：无.}
 {分子与分母的非中心参数依次为 $\lambda,\gamma$. 独立取 $K\sim\mathrm{Pois}(\lambda/2)$，$L\sim\mathrm{Pois}(\gamma/2)$，置 $A=p/2+K,\ B=q/2+L$. $f=\mathbb E b_{A,B}(x;c)$，$F=\mathbb E I_y(A,B)$.}
 {$m_j=c^{-j}H_j(p,\lambda)H_{-j}(q,\gamma)$（$2j<q$）.}
 {$D=(-p/2,q/2)$. 分母在零附近的密度阶数由 $L=0$ 项决定，因而正阶矩的上界仍为 $q/2$.}
@@ -589,13 +589,13 @@ $F(x)=\sum_{k\in J,\,k\le\lfloor x\rfloor}p_k$，空和为零.
 第 75 行的逆高斯分布以 $\mu$ 为均值、$\lambda$ 为形状. 将服从该分布的首达时间除以其均值，就得到第 76 行的标准沃尔德分布，形状也随之变为 $\lambda/\mu$.
 
 \appArow{75\enspace\distref{inverse_gaussian}{逆高斯分布}}
-{$\mu,\lambda>0$，$[0,\infty)$.}
+{$\mu,\lambda>0$，$[0,\infty)$.\par 性质徽章：\badgetag{L}（Unproven）、\badgetag{S}（Potential）.}
 {图谱次序 $(\lambda,\mu)$ 对应 $\mathrm{IG}(\mu,\lambda)$，离散度为 $1/\lambda$. 写 $a=\sqrt{\lambda/x}(x/\mu-1)$，$b=\sqrt{\lambda/x}(x/\mu+1)$. 则 $f=\sqrt{\lambda/x^3}\,\phi(a)$，$F=\Phi(a)+e^{2\lambda/\mu}\Phi(-b)$.}
 {$T=(\mu,\mu^3/\lambda,3\sqrt{\mu/\lambda},15\mu/\lambda)$.}
 {$D=\mathbb R$.}
 
 \appArow{76\enspace\distref{standard_wald}{标准沃尔德分布}}
-{$\lambda>0$，$[0,\infty)$.}
+{$\lambda>0$，$[0,\infty)$.\par 性质徽章：无.}
 {$\mathrm{IG}(1,\lambda)$，令 $a=\sqrt{\lambda/x}(x-1)$，$b=\sqrt{\lambda/x}(x+1)$. $f=\sqrt{\lambda/x^3}\,\phi(a)$，$F=\Phi(a)+e^{2\lambda}\Phi(-b)$. 若 $Y\sim\mathrm{IG}(\mu,\lambda_0)$，则 $Y/\mu$ 的形状为 $\lambda_0/\mu$.}
 {$T=(1,1/\lambda,3/\sqrt{\lambda},15/\lambda)$.}
 {$D=\mathbb R$.}

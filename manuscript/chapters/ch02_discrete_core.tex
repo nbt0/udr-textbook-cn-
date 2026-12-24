@@ -82,23 +82,23 @@
       \draw[outbound, densely dotted] (discrete_uniform.west) -- (rectangular.east)
         node[btag, pos=.45] {\edgeref{DiscreteuniformRectangular}{2.6-1}};
       \draw[inbound, dashed] (hypergeometric.east) -- ([yshift=.36cm]binomial.west)
-        node[gtag, midway] {\edgeref{HypergeometricBinomial}{I1}};
+        node[gtag, midway] {\edgeref{HypergeometricBinomial}{10.1-1}};
       \draw[inbound, dashed] (negative_hypergeometric.east) -- (binomial.west)
-        node[gtag, midway] {\edgeref{NegativehypergeometricBinomial}{I2}};
+        node[gtag, midway] {\edgeref{NegativehypergeometricBinomial}{10.4-1}};
       \draw[inbound, densely dotted] (polya.east) -- ([yshift=-.36cm]binomial.west)
-        node[gtag, midway] {\edgeref{PolyaBinomial}{I3}};
+        node[gtag, midway] {\edgeref{PolyaBinomial}{10.5-1}};
       \draw[inbound, densely dotted] (discrete_weibull.west) -- (geometric.east)
-        node[gtag, midway] {\edgeref{DiscreteweibullGeometric}{I4}};
+        node[gtag, midway] {\edgeref{DiscreteweibullGeometric}{11.4-1}};
       \draw[inbound, densely dotted] ([xshift=-.64cm]gamma_poisson.north) -- ([xshift=.98cm]pascal.south)
-        node[gtag, midway] {\edgeref{GammapoissonPascal}{I5}};
+        node[gtag, midway] {\edgeref{GammapoissonPascal}{10.3-1}};
       \draw[inbound, densely dotted] (power_series.north) -- (pascal.south)
-        node[gtag, midway] {\edgeref{PowerseriesPascal}{I6}};
+        node[gtag, midway] {\edgeref{PowerseriesPascal}{10.7-2}};
       \draw[inbound, densely dotted] ([yshift=-.24cm]power_series.west) -- ([yshift=.26cm]poisson.east)
-        node[gtag, midway] {\edgeref{PowerseriesPoisson}{I7}};
+        node[gtag, midway] {\edgeref{PowerseriesPoisson}{10.7-3}};
       \draw[inbound, densely dotted] (zipf.west) -- (discrete_uniform.east)
-        node[gtag, midway] {\edgeref{ZipfDiscreteuniform}{I8}};
+        node[gtag, midway] {\edgeref{ZipfDiscreteuniform}{11.1-1}};
       \draw[inbound, densely dotted] (beta_binomial.south) -- (rectangular.north)
-        node[gtag, midway] {\edgeref{BetabinomialRectangular}{I9}};
+        node[gtag, midway] {\edgeref{BetabinomialRectangular}{10.2-2}};
 
       \begin{scope}[xshift=-10.06cm,yshift=-12cm,font=\small]
         \draw[rounded corners=3pt,draw=black!30,fill=black!2] (0,-.05) rectangle (20.12,1.94);
@@ -108,7 +108,7 @@
         \node[anchor=west] at (7,1.35) {本章出边（13）};
         \draw[draw=black!62,fill=black!4,line width=.8pt] (10.4,1.15) rectangle (11.25,1.55);
         \node[anchor=west] at (11.39,1.35) {相邻分布（10）};
-        \draw[inbound,solid] (15.17,1.35) -- (17.05,1.35) node[gtag,pos=.45] {I1--I9};
+        \draw[inbound,solid] (15.17,1.35) -- (17.05,1.35) node[gtag,pos=.45] {m.y-k};
         \node[anchor=west] at (17.11,1.35) {外章入边（9）};
         \foreach \x/\pattern/\relationname in {.42/solid/变换,5.06/densely dotted/特例,10.4/dashed/极限,15.17/dash dot/贝叶斯}{
           \draw[\pattern,line width=.95pt] (\x,.52) -- ++(1.20,0) node[right,solid] {\relationname};
@@ -123,7 +123,7 @@
 \clearpage
 \subsection{伯努利分布}\label{dist:bernoulli}
 
-一次试验只记录事件 $A$ 是否发生. 令 $X=\mathbf1_A$，则 $X$ 服从\newterm{ch02bernoulli}{伯努利分布}{Bernoulli distribution}. UDR 的参数 $p$ 就是成功概率 $\Pr(A)$，下文一律记 $q=1-p$. 以 $f(k)=\Pr(X=k)$ 表示质量函数，所列支撑外的质量一律为零.
+一次试验只记录事件 $A$ 是否发生. 令 $X=\mathbf1_A$，则 $X$ 服从\newterm{ch02bernoulli}{伯努利分布}{Bernoulli distribution}. 参数 $p\in(0,1)$ 为成功概率 $\Pr(A)$，本章下文一律记 $q=1-p$. 以 $f(k)=\Pr(X=k)$ 表示概率质量函数，所列支撑外的质量均为零.
 \begin{align*}
  f(k)&=p^k q^{1-k},\qquad k\in\{0,1\},\quad 0<p<1.
 \end{align*}
@@ -140,94 +140,32 @@
 \caption{伯努利分布，$p=1/3$. 左侧的质量是失败概率 $q=2/3$.}
 \end{figure}
 
-雅各布·伯努利在身后出版的《猜度术》（1713）第四部分问，从重复观察得到的比例能以多大的把握接近真实比例. 把每次观察编码为零或一，就得到今天以他命名的单次试验分布. 原书研究的中心问题是频率的稳定性\cite{ch02bernoulli1713}.
+雅各布·伯努利在身后出版的《猜度术》（1713）第四部分探讨了从重复观察得到的比例在多大把握下接近真实比例\cite{ch02bernoulli1713}. 将单次试验的二元结果编码为 $0$（失败）或 $1$（成功），便得到以他命名的分布，广泛用于刻画产品合格与否、临床试验响应与否、单次点击转化与否等二元随机事件，也是构造各类离散计数分布的基本单元.
 
-把所有不超过 $x$ 的格点上的质量相加，就得到分布函数 $F(x)=\Pr(X\le x)$. 对两点支撑，这一累加只有两步. 记 $M(t)=\mathbb E e^{tX}$，$\varphi(u)=\mathbb E e^{iuX}$，其中 $u$ 为任意实数，则
-\begin{align*}
- f(0)+f(1)&=q+p=1,\\
- F(x)&=q\,\mathbf1_{\{x\ge0\}}+p\,\mathbf1_{\{x\ge1\}},\\
- M(t)&=q e^{0t}+pe^t=q+pe^t,\qquad t\in\mathbb R,\\
- \varphi(u)&=q+pe^{iu}.
-\end{align*}
-由于支撑有限，任意正阶绝对矩都有限. 特别地，$X^j=X$ 给出 $\mathbb E X^j=p$（整数 $j\ge1$）. 由于 $\Pr(X=0)>0$，负阶绝对矩发散. 这个结论适用于所有在零点有正质量的分布.
+\begin{proptable}
+支撑与参数 & 支撑 $k\in\{0,1\}$；成功概率 $p\in(0,1)$（记 $q=1-p$）. \proprowsep
+分布函数 $F(x)$ & $F(x)=\Pr(X\le x)$：$x<0$ 时为 $0$，$0\le x<1$ 时为 $q$，$x\ge 1$ 时为 $1$（即 $q\,\mathbf{1}_{\{x\ge 0\}}+p\,\mathbf{1}_{\{x\ge 1\}}$）. \proprowsep
+生存函数 $S(x)$ & $S(x)=\Pr(X\ge x)$：$x\le 0$ 时为 $1$，$0<x\le 1$ 时为 $p$，$x>1$ 时为 $0$（离散分布取含端点定义以与风险函数衔接）. \proprowsep
+风险与累积风险 & 支撑上 $h(k)=f(k)/S(k)$ 满足 $h(0)=q$、$h(1)=1$；累积风险 $H(x)=-\log S(x)$ 在 $x\le 0$ 时为 $0$，在 $0<x\le 1$ 时为 $-\log p$（$x>1$ 时为 $+\infty$）. \proprowsep
+分位数与位置 & $F^{-1}(u)=\inf\{x:F(x)\ge u\}$：$0<u\le q$ 时为 $0$，$q<u<1$ 时为 $1$；\newline 中位数：$0<p<1/2$ 时为 $0$，$1/2<p<1$ 时为 $1$，$p=1/2$ 时 $[0,1]$ 内任一点皆为中位数（左连续中位数 $F^{-1}(1/2)=0$）；\newline 众数：$0<p<1/2$ 时为 $0$，$1/2<p<1$ 时为 $1$，$p=1/2$ 时 $0$ 与 $1$ 并列. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=q+pe^t$，$\varphi(t)=\mathbb{E}[e^{itX}]=q+pe^{it}$（$t\in\mathbb{R}$）. \proprowsep
+数字特征 & 均值 $\mathbb{E}[X]=p$，方差 $\operatorname{Var}(X)=pq$；\newline 偏度 $\dfrac{q-p}{\sqrt{pq}}=\dfrac{1-2p}{\sqrt{p(1-p)}}$，峰度 $3+\dfrac{1-6pq}{pq}=\dfrac{3p^2-3p+1}{p(1-p)}$（超额峰度 $\dfrac{1-6pq}{pq}$）；\newline 支撑有限，所有正阶绝对矩均存在（因 $\Pr(X=0)=q>0$，负阶矩发散）. \\
+\end{proptable}
 
-独立求和时，对数矩母函数 $K=\log M$ 可以直接相加. 它在零点的导数 $\kappa_j=K^{(j)}(0)$ 称为累积量. 写 $a(t)=pe^t/(q+pe^t)$，则
-\begin{align*}
- K'(t)&=a(t),\\
- a'(t)&=a(t)\{1-a(t)\},\\
- K''(t)&=a(1-a),\\
- K'''(t)&=a(1-a)(1-2a),\\
- K^{(4)}(t)&=a(1-a)\{1-6a(1-a)\}.
-\end{align*}
-取 $a(0)=p$. 均值和方差分别是前两个累积量，偏度 $\gamma_1$ 与超额峰度 $\gamma_2$ 则由三、四阶累积量标准化而得：
-\begin{align*}
- \mu&=\kappa_1=p,\qquad \sigma^2=\kappa_2=pq,\\
- \gamma_1&=\kappa_3/\kappa_2^{3/2}=(q-p)/\sqrt{pq},\\
- \gamma_2&=\kappa_4/\kappa_2^2=(1-6pq)/(pq),\\
- \frac{\mathbb E[(X-\mu)^4]}{\sigma^4}
- &=\frac{\kappa_4+3\kappa_2^2}{\kappa_2^2}=3+\gamma_2.
-\end{align*}
-以下均用 $3+\gamma_2$ 表示原峰度. 为处理任意实阈值，约定 $h=\lfloor x\rfloor$，空和为零，$\mathbb N=\{1,2,\ldots\}$，$\mathbb N_0=\{0,1,\ldots\}$.
+\par\vspace{0.4\baselineskip}\Needspace{6\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.45}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:BernoulliM}%
+\badgetag{M}\enspace\textbf{最小值}：若 $X_1,\ldots,X_m$ 相互独立且 $X_j\sim\mathrm{Ber}(p_j)$（$0<p_j<1$），则 $\min_{1\le j\le m}X_j\sim\mathrm{Ber}\!\left(\prod_{j=1}^m p_j\right)$（同参时成功概率为 $p^m$；证明见\hyperref[badgeproof:BernoulliM]{附录~\ref*{app:appC_badges_errata}}）.\par\vspace{0.3\baselineskip}
+\noindent\refstepcounter{udrbadge}\label{badge:BernoulliP}%
+\badgetag{P}\enspace\textbf{乘积}：若 $X_1,\ldots,X_m$ 相互独立且 $X_j\sim\mathrm{Ber}(p_j)$（$0<p_j<1$），则 $\prod_{j=1}^m X_j=\min_{1\le j\le m}X_j\sim\mathrm{Ber}\!\left(\prod_{j=1}^m p_j\right)$（证明见\hyperref[badgeproof:BernoulliP]{附录~\ref*{app:appC_badges_errata}}）.\par\vspace{0.3\baselineskip}
+\noindent\refstepcounter{udrbadge}\label{badge:BernoulliX}%
+\badgetag{X}\enspace\textbf{最大值}：若 $X_1,\ldots,X_m$ 相互独立且 $X_j\sim\mathrm{Ber}(p_j)$（$0<p_j<1$），则 $\max_{1\le j\le m}X_j\sim\mathrm{Ber}\!\left(1-\prod_{j=1}^m(1-p_j)\right)$（证明见\hyperref[badgeproof:BernoulliX]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-本章的估计问题均以 $m\ge1$ 个独立同分布观测为样本. 记 $S=\sum_{j=1}^m x_j$、$\bar x=S/m$、$v=m^{-1}\sum_j(x_j-\bar x)^2$. 若全部参数已由设计给定，则分布完全确定，无待估量. 在单次试验模型中，写 $\eta=\log(p/q)\in\mathbb R$，质量函数与样本似然分别为
-\begin{align*}
- f(k)&=\exp\{\eta k-\log(1+e^\eta)\},\\
- L(p)&=p^S q^{m-S},\\
- \ell'(p)&=\frac{S-mp}{pq},\\
- \ell''(p)&=-\frac S{p^2}-\frac{m-S}{q^2},\qquad \ell=\log L.
-\end{align*}
-自然参数遍历实轴，故这是满秩正则单参数指数族. 由因子分解定理，$S$ 充分. 当 $0<S<m$ 时，得分的唯一零点 $\hat p=S/m$ 是最大值点，也是矩方程 $\bar x=p$ 的解. 全零或全一样本使矩解落在端点，开区间内的似然只有上确界. 若允许退化分布，则估计相应为 $0$ 或 $1$，此时方差为零，标准化形状量无定义.
-
-\textbf{译注}\enspace 在 $p=1/2$ 时两个点质量相同，故零和一都是众数. 对 $0<u<1$，广义逆 $Q(u)=\min\{k:F(k)\ge u\}$ 在 $u=q$ 处取零，与原站分位数表该处的取值有别.
-
-在零一支撑上，交事件既能写成\badgeref{BernoulliM}{最小值（M）}，又能写成\badgeref{BernoulliP}{乘积（P）}. 并事件则对应\badgeref{BernoulliX}{最大值（X）}.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[独立指标的最小值]
-\refstepcounter{udrbadge}\label{badge:BernoulliM}
-若 $X_j\sim\mathrm{Bernoulli}(p_j)$（$1\le j\le m$）相互独立，则其最小值仍为伯努利变量，成功概率为 $\prod_jp_j$.
-\end{proposition*}
-\begin{proof}
-写 $Y=\min_jX_j$. 因 $Y$ 只取零或一，确定成功概率就确定了它的分布. 对 ${0<p_j<1}$，
-\begin{align*}
- \{Y=1\}&=\bigcap_{j=1}^m\{X_j=1\},\\
- \Pr(Y=1)&=\prod_{j=1}^m\Pr(X_j=1)=\prod_{j=1}^m p_j,\\
- \Pr(Y=0)&=1-\prod_{j=1}^m p_j.
-\end{align*}
-第二步使用相互独立性. 同参时成功概率为 $p^m$.
-\end{proof}
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[独立指标的乘积]
-\refstepcounter{udrbadge}\label{badge:BernoulliP}
-相互独立的零一指标之积服从成功概率为 $\prod_jp_j$ 的伯努利分布.
-\end{proposition*}
-\begin{proof}
-在零一格点上，任一因子为零就使乘积为零. 记 $Y=\prod_j X_j$，逐点使用\badgeref{BernoulliM}{最小值命题}中的判别条件，可得
-\begin{align*}
- Y&=\min_jX_j,\\
- \Pr(Y=1)&=\Pr(X_1=\cdots=X_m=1)=\prod_jp_j,\\
- \Pr(Y=0)&=1-\prod_jp_j.
-\end{align*}
-这两个点的质量给出所求伯努利分布.
-\end{proof}
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[独立指标的最大值]
-\refstepcounter{udrbadge}\label{badge:BernoulliX}
-在上述独立假设下，$\max_jX_j$ 的成功概率为 $1-\prod_j(1-p_j)$.
-\end{proposition*}
-\begin{proof}
-设 $Z=\max_j X_j$. 先考察所有试验均失败的事件，再取补集：
-\begin{align*}
- \{Z=0\}&=\bigcap_{j=1}^m\{X_j=0\},\\
- \Pr(Z=0)&=\prod_j(1-p_j),\\
- \Pr(Z=1)&=1-\prod_j(1-p_j).
-\end{align*}
-由于 $Z$ 只有这两个可能取值，上式即确定了分布.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
   \node[udrcenter,box] (c) at (0,0) {\distref{bernoulli}{\shortstack[c]{伯努利\\[-1pt]$\mathrm{Ber}(p)$}}};
@@ -241,12 +179,12 @@
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接入边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 来源 & 类型 & 推导 & 条件与结论 \\
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}} & 特例 & \edgeref{BinomialBernoulli}{证明} & 固定 $n=1$，单次成功指标服从伯努利分布. \\
+1 & \distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}} & \edgeref{BinomialBernoulli}{2.2-1} & 特例 & 固定 $n=1$，单次成功指标服从伯努利分布. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 \end{minipage}\par
@@ -254,21 +192,21 @@
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接出边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 去向 & 类型 & 推导 & 条件与结论 \\
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}} & 变换 & \edgeref{BernoulliBinomial}{证明} & $n\ge1$ 个相互独立、成功概率同为 $p$ 的指标之和服从 $\mathrm{Bin}(n,p)$. \\
+1 & \distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}} & \edgeref{BernoulliBinomial}{2.1-1} & 变换 & $n\ge1$ 个相互独立、成功概率同为 $p$ 的指标之和服从 $\mathrm{Bin}(n,p)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 \end{minipage}\par
 
 \Needspace{3\baselineskip}
-\begin{proposition}[出边 1：从单次试验到固定次数的计数]
+\begin{edgeprop*}[2.1-1 伯努利分布 $\mathrm{Ber}(p)\to$ 二项分布 $\mathrm{Bin}(n,p)$]
 \refstepcounter{udredge}\label{edge:BernoulliBinomial}
 设 $n\ge1$ 次试验独立且成功概率同为 $p$，则其指标之和服从 $\mathrm{Bin}(n,p)$.
-\end{proposition}
+\end{edgeprop*}
 \begin{proof}
 记 $Y=\sum_{i=1}^n X_i$. 固定一个有 $k$ 个元素的位置集合 $J$，令 $A_J$ 表示恰在这些位置成功. 独立性使每条这样的路径有同一权重，不同的 $J$ 对应互斥事件：
 \begin{align*}
@@ -282,7 +220,7 @@
 \clearpage
 \subsection{二项分布}\label{dist:binomial}
 
-在 $n$ 次相互独立的试验中，每次的成功概率均为 $p$. 有 $k$ 次成功的每条路径都有相同的概率，把这些路径的质量相加，就得到\newterm{ch02binomial}{二项分布}{binomial distribution}. UDR 的 $(n,p)$ 依次是固定的试验次数与单次成功概率.
+在 $n$ 次相互独立的试验中，每次的成功概率均为 $p$. 有 $k$ 次成功的每条路径都有相同的概率，把这些路径的质量相加，就得到\newterm{ch02binomial}{二项分布}{binomial distribution}. 参数 $(n,p)$ 依次为固定的正整数试验次数与单次成功概率（$q=1-p$）.
 \begin{align*}
  f(k)&=\binom nk p^k q^{n-k},\qquad k=0,\ldots,n,\quad n\in\mathbb N,\quad 0<p<1.
 \end{align*}
@@ -299,72 +237,28 @@
 \caption{二项分布，$n=6$、$p=1/2$. 相同质量成对出现在中心 $3$ 的两侧.}
 \end{figure}
 
-帕斯卡在 1665 年出版的算术三角形论著中，用组合数公平分配未完成赌局的赌注\cite{ch02pascal1665}. 今天的名称「二项」来自二项式展开，$(q+p)^n$ 的各项正好逐项列出成功次数的概率. 德莫弗在 1733 年研究用连续曲线近似大量二项式项的和\cite{ch08moivre1733}，对应于二项分布的\edgeref{BinomialNormal}{正态极限}.
+帕斯卡在 1665 年出版的算术三角形论著中，用组合数公平分配未完成赌局的赌注\cite{ch02pascal1665}. 「二项」之名源于二项式展开，$(q+p)^n$ 的各项正好逐项列出成功次数的概率. 德莫弗在 1733 年研究用连续曲线近似大量二项式项之和\cite{ch08moivre1733}，对应于二项分布的\edgeref{BinomialNormal}{正态极限}. 在实际建模中，二项分布常用于刻画一批 $n$ 件产品中的不合格品数、给定群体中具某特征的人数，或重复独立观测中的命中次数.
 
-同时记录各项质量和它们所在的格点，最方便的是把质量作为 $z^k$ 的系数. 用二项式定理求和，然后在实阈值 $x$ 处截断，得到
-\begin{align*}
- G(z)&=\sum_{k=0}^n\binom nk (pz)^k q^{n-k}=(q+pz)^n,\\
- G(1)&=(q+p)^n=1,\\
- F(x)&=\sum_{j=0}^{\min(n,h)}\binom nj p^j q^{n-j}.
-\end{align*}
-取 $z=e^t$ 或 $e^{iu}$，分别给出矩母函数和特征函数. 有限支撑保证任意正阶绝对矩存在.
-\begin{align*}
- M(t)&=(q+pe^t)^n,\qquad t\in\mathbb R,\\
- \varphi(u)&=(q+pe^{iu})^n,\\
- K(t)&=n\log(q+pe^t).
-\end{align*}
-二项分布的对数矩母函数是\distref{bernoulli}{伯努利分布}相应函数的 $n$ 倍. 在零点求导，各阶累积量也都乘以 $n$. 再用总方差标准化，得到
-\begin{align*}
- \mu&=np,\qquad \sigma^2=npq,\\
- \kappa_3&=npq(q-p),\qquad \kappa_4=npq(1-6pq),\\
- \gamma_1&=(q-p)/\sqrt{npq},\\
- \gamma_2&=(1-6pq)/(npq).
-\end{align*}
-因此固定 $p$ 增大 $n$ 时，偏度趋于零，原峰度趋于三.
+\begin{proptable}
+支撑与参数 & 支撑 $k\in\{0,1,\ldots,n\}$；试验次数 $n\in\mathbb{N}$，成功概率 $p\in(0,1)$（记 $q=1-p$）. \proprowsep
+分布函数 $F(x)$ & 在支撑点 $k=0,\ldots,n$ 处 $F(k)=\Pr(X\le k)=\sum_{j=0}^{k}\binom{n}{j}p^j q^{n-j}$（对任意实数 $x\ge 0$，上界取 $\min(n,\lfloor x\rfloor)$，$x<0$ 时为 $0$；$k<n$ 时亦可表示为正则不完全贝塔函数 $I_q(n-k,k+1)$）. \proprowsep
+生存函数 $S(k)$ & $S(k)=\Pr(X\ge k)=\sum_{j=k}^{n}\binom{n}{j}p^j q^{n-j}$（$k=0,\ldots,n$；$k\le 0$ 时为 $1$，$k>n$ 时为 $0$）. \proprowsep
+风险与累积风险 & $h(k)=f(k)/S(k)$，$H(k)=-\log S(k)$（$k=0,\ldots,n$）；一般参数 $(n,p)$ 下无初等闭式，$n=1$ 时退化为\distref{bernoulli}{伯努利分布}具初等闭式. \proprowsep
+分位数与位置 & $F^{-1}(u)=\min\{k\in\{0,\ldots,n\}:F(k)\ge u\}$（$0<u<1$），一般参数 $(n,p)$ 下无初等闭式（$n=1$ 时退化为伯努利分位数）；\newline 中位数：左连续中位数 $F^{-1}(1/2)$ 必为 $\lfloor np\rfloor$ 或 $\lceil np\rceil$ 之一（$np\in\mathbb{Z}$ 时唯一中位数为 $np$；若某整数 $k$ 恰满足 $F(k)=1/2$，如 $p=1/2$ 且 $n$ 为奇数时 $k=(n-1)/2$，则 $[k,k+1]$ 内任一点皆为中位数）；\newline 众数：$(n+1)p$ 非整数时唯一众数为 $\lfloor(n+1)p\rfloor$，为整数时 $(n+1)p-1$ 与 $(n+1)p$ 并列. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=(q+pe^t)^n$，$\varphi(t)=\mathbb{E}[e^{itX}]=(q+pe^{it})^n$（$t\in\mathbb{R}$）. \proprowsep
+数字特征 & 均值 $\mathbb{E}[X]=np$，方差 $\operatorname{Var}(X)=npq$；\newline 偏度 $\dfrac{q-p}{\sqrt{npq}}=\dfrac{1-2p}{\sqrt{np(1-p)}}$，峰度 $3+\dfrac{1-6pq}{npq}$（超额峰度 $\dfrac{1-6pq}{npq}$）；固定 $p$ 且 $n\to\infty$ 时偏度趋于 $0$、峰度趋于 $3$；所有正阶绝对矩均存在（负阶矩发散）. \\
+\end{proptable}
 
-通常 $n$ 由实验设计给定. 自然参数 $\eta=\log(p/q)$ 遍历实轴，载体是二项系数. 将与参数无关的因子并入 $C(\boldsymbol x)$，有
-\begin{align*}
- f(k)&=\binom nk \exp\{\eta k-n\log(1+e^\eta)\},\\
- L(p)&=C(\boldsymbol x)p^S q^{mn-S},\\
- \ell'(p)&=\frac{S-mnp}{pq},\\
- \hat p&=\frac{S}{mn}=\frac{\bar x}{n}.
-\end{align*}
-这是正则满秩单参数指数族，$S$ 充分. 当 $0<S<mn$ 时，得分在 $\hat p$ 处由正变负，所得极大似然估计也满足矩方程 $np=\bar x$. 当 $S=0$ 或 $S=mn$ 时，开模型中两种方程均无内点解，闭模型在相应端点取最大值.
+\par\vspace{0.4\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.45}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:BinomialC}%
+\badgetag{C}\enspace\textbf{卷积}：若 $X_1,\ldots,X_m$ 相互独立且 $X_j\sim\mathrm{Bin}(n_j,p)$（成功概率 $p$ 相同），则 $\sum_{j=1}^m X_j\sim\mathrm{Bin}\!\left(\sum_{j=1}^m n_j,\,p\right)$（证明见\hyperref[badgeproof:BinomialC]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-若 $n$ 也未知，支撑随 $n$ 变化，原来的正则表示失效. 内点参数满足 $0<npq<np$，故只有 $0<v<\bar x$ 才可能同时匹配两个矩. 先取方差与均值的比，再反解试验次数：
-\begin{align*}
- v/\bar x&=1-p,\\
- p_*&=1-v/\bar x,\\
- n_*&=\bar x/p_*=\bar x^2/(\bar x-v).
-\end{align*}
-支撑相容的精确矩解还要求 $n_*$ 是不小于样本最大值的正整数. 全零样本在开模型中无矩解. 求极大似然估计时，对每个可行整数 $d\ge\max(1,\max_j x_j)$，先处理成功概率：
-\begin{align*}
- p_d&=\bar x/d,\\
- L_d&=\left(\prod_j\binom d{x_j}\right)p_d^S(1-p_d)^{md-S},\\
- \lim_{d\to\infty}L_d&=\prod_j e^{-\bar x}\bar x^{x_j}/x_j!,\qquad \bar x>0.
-\end{align*}
-端点的值按极限解释. 最后一式逐项使用\edgeref{BinomialPoisson}{稀有成功极限}. 比较整数候选时也须考虑这个无穷端的极限. 只有有限 $d$ 和内点 $p_d$ 达到上确界时，开模型才有联合极大似然估计. 未剖面化的似然可按各观测值的出现次数分组，故两个参数都未知时样本频数表充分.
-
-把几组试验合成一组时，保留共同的成功概率便能得到\badgeref{BinomialC}{卷积性质（C）}.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[同成功概率的卷积]
-\refstepcounter{udrbadge}\label{badge:BinomialC}
-独立的 $X_j\sim\mathrm{Bin}(n_j,p)$ 之和服从 $\mathrm{Bin}(\sum_j n_j,p)$.
-\end{proposition*}
-\begin{proof}
-令 $Y=\sum_j X_j$、$N=\sum_j n_j$. 用独立性把概率母函数分解成乘积，得
-\begin{align*}
- G_Y(z)&=\prod_j G_{X_j}(z)\\
- &=\prod_j(q+pz)^{n_j}=(q+pz)^N,\\
- \Pr(Y=k)&=\binom Nk p^kq^{N-k},\qquad k=0,\ldots,N.
-\end{align*}
-最后一步比较 $z^k$ 的系数，支撑随试验次数一同相加.
-
-\textbf{译注}\enspace 此性质需要相互独立. 原站证明中的单项质量应含 $q^{n_j-k}$. 若改为 $q^{1-k}$，对 $n_j>1$ 一般不能归一化.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
   \node[udrcenter,box] (c) at (0,0) {\distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}}};
@@ -390,42 +284,41 @@
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接入边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 来源 & 类型 & 推导 & 条件与结论 \\
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{bernoulli}{\shortstack[c]{伯努利\\[-1pt]$\mathrm{Ber}(p)$}} & 变换 & \edgeref{BernoulliBinomial}{证明} & $n\ge1$ 个相互独立、成功概率同为 $p$ 的指标之和服从 $\mathrm{Bin}(n,p)$. \\
-2 & \distref{hypergeometric}{\shortstack[c]{超几何\\[-1pt]$\mathrm{HG}(n_1,n_2,n_3)$}} & 极限 & \edgeref{HypergeometricBinomial}{证明} & 固定抽取数 $n_2=n$，总体 $n_3\to\infty$ 且成功比例 $n_1/n_3\to p\in(0,1)$，则计数趋于 $\mathrm{Bin}(n,p)$. \\
-3 & \distref{negative_hypergeometric}{\shortstack[c]{负超几何\\[-1pt]$\mathrm{NH}(n_1,n_2,n_3)$}} & 极限 & \edgeref{NegativehypergeometricBinomial}{证明} & $0<n_1<n_3$，固定 $n_2$，当 $n_3\to\infty$ 且 $n_1/n_3\to p\in(0,1)$ 时，计数趋于 $\mathrm{Bin}(n_2,p)$. \\
-4 & \distref{polya}{\shortstack[c]{波利亚\\[-1pt]$\mathrm{Polya}(n,p,\beta)$}} & 特例 & \edgeref{PolyaBinomial}{证明} & 固定 $n,p$，令增补参数 $\beta\downarrow0$，连续延拓至 $\beta=0$ 即得 $\mathrm{Bin}(n,p)$. \\
+1 & \distref{bernoulli}{\shortstack[c]{伯努利\\[-1pt]$\mathrm{Ber}(p)$}} & \edgeref{BernoulliBinomial}{2.1-1} & 变换 & $n\ge1$ 个相互独立、成功概率同为 $p$ 的指标之和服从 $\mathrm{Bin}(n,p)$. \\ \addlinespace[2.5pt]
+2 & \distref{hypergeometric}{\shortstack[c]{超几何\\[-1pt]$\mathrm{HG}(n_1,n_2,n_3)$}} & \edgeref{HypergeometricBinomial}{10.1-1} & 极限 & 固定抽取数 $n_2=n$，总体 $n_3\to\infty$ 且成功比例 $n_1/n_3\to p\in(0,1)$，则计数趋于 $\mathrm{Bin}(n,p)$. \\ \addlinespace[2.5pt]
+3 & \distref{negative_hypergeometric}{\shortstack[c]{负超几何\\[-1pt]$\mathrm{NH}(n_1,n_2,n_3)$}} & \edgeref{NegativehypergeometricBinomial}{10.4-1} & 极限 & $0<n_1<n_3$，固定 $n_2$，当 $n_3\to\infty$ 且 $n_1/n_3\to p\in(0,1)$ 时，计数趋于 $\mathrm{Bin}(n_2,p)$. \\ \addlinespace[2.5pt]
+4 & \distref{polya}{\shortstack[c]{波利亚\\[-1pt]$\mathrm{Polya}(n,p,\beta)$}} & \edgeref{PolyaBinomial}{10.5-1} & 特例 & 固定 $n,p$，令增补参数 $\beta\downarrow0$，连续延拓至 $\beta=0$ 即得 $\mathrm{Bin}(n,p)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 \end{minipage}\par
-
-\textbf{译注}\enspace UDR 的负超几何参数表写作 $n_1\le n_2$. 若同时固定 $n_2$ 而令 $n_3\to\infty$，则成功比例只能趋于零. 由质量函数可见，两个形状参数为 $n_1$ 和 $n_3-n_1$，故表中采用整数条件 $0<n_1<n_3$.
+\tablenote{注：负超几何入边中两个形状参数为 $n_1$ 与 $n_3-n_1$，极限固定 $n_2$ 并令 $n_3\to\infty$、$n_1/n_3\to p\in(0,1)$，故采用整数条件 $0<n_1<n_3$.}
 
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接出边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 去向 & 类型 & 推导 & 条件与结论 \\
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{bernoulli}{\shortstack[c]{伯努利\\[-1pt]$\mathrm{Ber}(p)$}} & 特例 & \edgeref{BinomialBernoulli}{证明} & 固定 $n=1$，单次成功指标服从伯努利分布. \\
-2 & \distref{beta_binomial}{\shortstack[c]{贝塔二项\\[-1pt]$\mathrm{BB}(a,b,n)$}} & 贝叶斯 & \edgeref{BinomialBetabinomial}{证明} & $P\sim\mathrm{Beta}(a,b)$，$a,b>0$. 给定 $P=s$，$n$ 次试验独立且每次成功概率为 $s$，故成功数 $X$ 满足 $X\mid P=s\sim\mathrm{Bin}(n,s)$，其边缘分布为贝塔二项. \\
-3 & \distref{normal}{\shortstack[c]{正态\\[-1pt]$N(\mu,\sigma^2)$}} & 极限 & \edgeref{BinomialNormal}{证明} & 固定 $0<p<1$，$n\to\infty$，$(X_n-np)/\sqrt{npq}\Rightarrow N(0,1)$. \\
-4 & \distref{poisson}{\shortstack[c]{泊松\\[-1pt]$\mathrm{Pois}(\lambda)$}} & 极限 & \edgeref{BinomialPoisson}{证明} & $n\to\infty$，$np_n\to\lambda>0$，则 $X_n\Rightarrow\mathrm{Pois}(\lambda)$. \\
+1 & \distref{bernoulli}{\shortstack[c]{伯努利\\[-1pt]$\mathrm{Ber}(p)$}} & \edgeref{BinomialBernoulli}{2.2-1} & 特例 & 固定 $n=1$，单次成功指标服从伯努利分布. \\ \addlinespace[2.5pt]
+2 & \distref{beta_binomial}{\shortstack[c]{贝塔二项\\[-1pt]$\mathrm{BB}(a,b,n)$}} & \edgeref{BinomialBetabinomial}{2.2-2} & 贝叶斯 & $P\sim\mathrm{Beta}(a,b)$，$a,b>0$. 给定 $P=s$，$n$ 次试验独立且每次成功概率为 $s$，故成功数 $X$ 满足 $X\mid P=s\sim\mathrm{Bin}(n,s)$，其边缘分布为贝塔二项. \\ \addlinespace[2.5pt]
+3 & \distref{normal}{\shortstack[c]{正态\\[-1pt]$N(\mu,\sigma^2)$}} & \edgeref{BinomialNormal}{2.2-3} & 极限 & 固定 $0<p<1$，$n\to\infty$，$(X_n-np)/\sqrt{npq}\Rightarrow N(0,1)$. \\ \addlinespace[2.5pt]
+4 & \distref{poisson}{\shortstack[c]{泊松\\[-1pt]$\mathrm{Pois}(\lambda)$}} & \edgeref{BinomialPoisson}{2.2-4} & 极限 & $n\to\infty$，$np_n\to\lambda>0$，则 $X_n\Rightarrow\mathrm{Pois}(\lambda)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 \end{minipage}\par
 
 \Needspace{3\baselineskip}
-\begin{proposition}[出边 1：一次试验的特例]
+\begin{edgeprop*}[2.2-1 二项分布 $\mathrm{Bin}(n,p)\to$ 伯努利分布 $\mathrm{Ber}(p)$]
 \refstepcounter{udredge}\label{edge:BinomialBernoulli}
 取 $n=1$，则 $\mathrm{Bin}(1,p)=\mathrm{Bernoulli}(p)$.
-\end{proposition}
+\end{edgeprop*}
 \begin{proof}
 代入 $n=1$ 后仅余两个格点，其二项系数都为一：
 \begin{align*}
@@ -437,10 +330,10 @@
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition}[出边 2：同批试验共享一个随机成功概率]
+\begin{edgeprop*}[2.2-2 二项分布 $\mathrm{Bin}(n,p)\to$ 贝塔二项分布 $\mathrm{BB}(a,b,n)$]
 \refstepcounter{udredge}\label{edge:BinomialBetabinomial}
 设 $P\sim\mathrm{Beta}(a,b)$，$a,b>0$. 给定 $P=s$ 后，$n$ 次独立试验有共同成功概率 $s$. 则成功总数 $X$ 服从参数 $(a,b,n)$ 的贝塔二项分布.
-\end{proposition}
+\end{edgeprop*}
 \begin{proof}
 令 $B(a,b)=\int_0^1s^{a-1}(1-s)^{b-1}\,ds$. 先固定同批试验共享的 $s$，再把条件概率对它的密度积分. 对 $k=0,\ldots,n$，
 \begin{align*}
@@ -457,13 +350,13 @@
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition}[出边 3：固定成功概率的正态极限]
+\begin{edgeprop*}[2.2-3 二项分布 $\mathrm{Bin}(n,p)\to$ 正态分布 $N(\mu,\sigma^2)$]
 \refstepcounter{udredge}\label{edge:BinomialNormal}
 固定 $0<p<1$. 若 $X_n\sim\mathrm{Bin}(n,p)$，则
 \begin{align*}
  (X_n-np)/\sqrt{npq}&\ \xrightarrow{\ \mathrm d\ }\ N(0,1) \qquad(n\to\infty).
 \end{align*}
-\end{proposition}
+\end{edgeprop*}
 \begin{proof}
 将计数实现为独立同分布的指标 $Y_i$ 之和. 每项均值为 $p$、方差为 $pq>0$，满足中心极限定理的条件. 对任意实数 $z$，
 \begin{align*}
@@ -475,10 +368,10 @@
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition}[出边 4：稀有成功的泊松极限]
+\begin{edgeprop*}[2.2-4 二项分布 $\mathrm{Bin}(n,p)\to$ 泊松分布 $\mathrm{Pois}(\lambda)$]
 \refstepcounter{udredge}\label{edge:BinomialPoisson}
 若 $n\to\infty$ 且 $np_n\to\lambda\in(0,\infty)$，则 $\mathrm{Bin}(n,p_n)$ 依分布趋于 $\mathrm{Pois}(\lambda)$.
-\end{proposition}
+\end{edgeprop*}
 \begin{proof}
 每行有 $n$ 次独立同概率试验，不要求各行相互独立. 由假设得 $p_n\to0$，且
 \begin{align*}
@@ -497,7 +390,7 @@
 \clearpage
 \subsection{几何分布}\label{dist:geometric}
 
-从第一轮开始重复独立试验，每轮成功概率同为 $p$. 若在首次成功时停下，只数停下之前的失败次数 $X$，就得到\newterm{ch02geometric}{几何分布}{geometric distribution}. UDR 从零计数，APPL 从一开始计总试验次数 $T=X+1$. 两种记录对应同一条试验路径.
+从第一轮开始重复独立试验，每轮成功概率同为 $p$. 若在首次成功时停下，只数停下之前的失败次数 $X$，就得到\newterm{ch02geometric}{几何分布}{geometric distribution}. 本书约定 $X$ 从零计数；若改计含首次成功在内的总试验次数 $T=X+1$，则支撑从 $1$ 起，两种记录对应同一条试验路径.
 \begin{align*}
  f(k)&=pq^k,\qquad k\in\mathbb N_0,\quad 0<p<1,\\
  \Pr(T=j)&=pq^{j-1},\qquad j=1,2,\ldots.
@@ -515,107 +408,32 @@
 \caption{几何分布，$p=1/2$. 图示 $0$ 至 $7$ 的质量，此后每增加一次失败，质量再减半.}
 \end{figure}
 
-惠更斯在 1657 年的论著中问，掷一枚骰子多少次，押「至少出现一次六点」才合算（命题十）\cite{ch02huygens1657}. 以今日记号计算，前三掷均未出现六点的概率为 $(5/6)^3>1/2$，前四掷均未出现的概率已小于 $1/2$. 「几何」指连续各项质量成等比数列. 惠更斯处理的是这一等待问题的具体赌局.
+惠更斯在 1657 年的论著中问，掷一枚骰子多少次，押「至少出现一次六点」才合算（命题十）\cite{ch02huygens1657}. 以今日记号计算，前三掷均未出现六点的概率为 $(5/6)^3>1/2$，前四掷均未出现的概率已小于 $1/2$. 「几何」指连续各项质量成等比数列. 在实际建模中，几何分布用于刻画独立重复试验中首次成功前的失败次数（如连掷一对公平骰子直至首次出现双六前的次数对应 $p=1/36$），且在非负整数值的非退化分布中，几何分布是唯一具有无记忆性的分布.
 
-要使 $X\ge k$，前 $k$ 次试验必须全部失败. 由独立性得尾概率 $q^k$，这既解释了图中等比递减的形状，也允许我们不逐项相加就算出分布函数.
-\begin{align*}
- \sum_{k=0}^\infty pq^k&=\frac p{1-q}=1,\\
- F(x)&=\begin{cases}0,&x<0,\\1-q^{h+1},&x\ge0,\end{cases}\\
- G(z)&=\sum_{k=0}^{\infty}p(qz)^k=\frac p{1-qz},\qquad |qz|<1,\\
- M(t)&=\frac p{1-qe^t},\qquad t<-\log q,\\
- \varphi(u)&=\frac p{1-qe^{iu}},\qquad u\in\mathbb R.
-\end{align*}
-当 $qe^t\ge1$ 时级数项不趋于零，故有理式虽可在极点外求值，矩母函数在那里发散. 零附近的指数矩存在，足以控制任意正阶绝对矩.
+\begin{proptable}
+支撑与参数 & 支撑 $k\in\mathbb{N}_0=\{0,1,2,\ldots\}$；成功概率 $p\in(0,1)$（记 $q=1-p$）. \proprowsep
+分布函数 $F(x)$ & $F(x)=\Pr(X\le x)$：$x<0$ 时为 $0$，$x\ge 0$ 时为 $1-q^{\lfloor x\rfloor+1}$（在支撑点 $k\in\mathbb{N}_0$ 处 $F(k)=1-q^{k+1}$）. \proprowsep
+生存函数 $S(x)$ & $S(k)=\Pr(X\ge k)=q^k$（$k\in\mathbb{N}_0$；对一般实数 $x$，$x\le 0$ 时为 $1$，$x>0$ 时为 $q^{\lceil x\rceil}$）. \proprowsep
+风险与累积风险 & 支撑上 $h(k)=f(k)/S(k)=p$（常风险率）；$H(k)=-\log S(k)=-k\log q$（$k\in\mathbb{N}_0$）. \proprowsep
+分位数与位置 & $F^{-1}(u)=\min\{k\in\mathbb{N}_0:F(k)\ge u\}=\left\lceil\dfrac{\log(1-u)}{\log q}\right\rceil-1$（$0<u<1$；对连续均匀变量 $U$，与抽样式 $\lfloor\log(1-U)/\log q\rfloor$ 仅在跳点 $u=1-q^{m+1}$ 处相差 $1$）；\newline 中位数：若 $-1/\log_2 q$ 非整数，唯一中位数为 $\lfloor-\log 2/\log q\rfloor$；若 $-1/\log_2 q=m\in\mathbb{N}$ 为整数（即 $q^m=1/2$），则 $[m-1,m]$ 内任一点皆为中位数（左连续中位数 $F^{-1}(1/2)=m-1$）；\newline 众数：因 $f(k)=pq^k$ 严格递减，唯一众数为 $0$. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=\dfrac{p}{1-qe^t}$（$t<-\log q$；$t\ge -\log q$ 发散）；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=\dfrac{p}{1-qe^{it}}$（$t\in\mathbb{R}$）. \proprowsep
+数字特征 & 均值 $\mathbb{E}[X]=\dfrac{q}{p}$，方差 $\operatorname{Var}(X)=\dfrac{q}{p^2}$；\newline 偏度 $\dfrac{1+q}{\sqrt{q}}=\dfrac{2-p}{\sqrt{1-p}}$，峰度 $9+\dfrac{p^2}{q}$（超额峰度 $6+\dfrac{p^2}{q}$）；因 $M(t)$ 在原点邻域有限，所有正阶绝对矩均存在（因 $\Pr(X=0)=p>0$，负阶矩发散）. \\
+\end{proptable}
 
-置 $w=qe^t$. 对 $K(t)=\log p-\log(1-w)$ 关于 $t$ 求导一次，相当于对 $w$ 施以 $w\,d/dw$ 一次：
-\begin{align*}
- K'&=\frac{w}{1-w},\\
- K''&=\frac{w}{(1-w)^2},\\
- K'''&=\frac{w(1+w)}{(1-w)^3},\\
- K^{(4)}&=\frac{w(1+4w+w^2)}{(1-w)^4}.
-\end{align*}
-取 $w=q$，用 $1+4q+q^2=p^2+6q$ 化简，得到
-\begin{align*}
- \mu&=q/p,\qquad \sigma^2=q/p^2,\\
- \gamma_1&=(1+q)/\sqrt q,\\
- \gamma_2&=6+p^2/q,\qquad 3+\gamma_2=9+p^2/q.
-\end{align*}
+\par\vspace{0.4\baselineskip}\Needspace{6\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.45}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:GeometricF}%
+\badgetag{F}\enspace\textbf{无记忆性}：对任意非负整数 $s,t\in\mathbb{N}_0$，$\Pr(X-t\ge s\mid X\ge t)=\Pr(X\ge s)$，且在非负整数值随机变量中，该性质唯一刻画非退化几何分布（证明见\hyperref[badgeproof:GeometricF]{附录~\ref*{app:appC_badges_errata}}）.\par\vspace{0.3\baselineskip}
+\noindent\refstepcounter{udrbadge}\label{badge:GeometricM}%
+\badgetag{M}\enspace\textbf{最小值}：若 $X_1,\ldots,X_m$ 独立同服从 $\mathrm{Geo}(p)$，则 $\min_{1\le j\le m}X_j\sim\mathrm{Geo}(1-q^m)$（证明见\hyperref[badgeproof:GeometricM]{附录~\ref*{app:appC_badges_errata}}）.\par\vspace{0.3\baselineskip}
+\noindent\refstepcounter{udrbadge}\label{badge:GeometricV}%
+\badgetag{V}\enspace\textbf{随机数生成}：若 $U\sim\mathrm{Unif}(0,1)$，则 $\lfloor\log U/\log q\rfloor$（或 $\lfloor\log(1-U)/\log q\rfloor$）服从零起点 $\mathrm{Geo}(p)$，计算量为 $O(1)$（证明见\hyperref[badgeproof:GeometricV]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-参数 $\eta=\log q$ 遍历负半轴，质量函数有满秩正则单参数指数族的形式. 对失败次数的样本，
-\begin{align*}
- f(k)&=\exp\{\eta k-A(\eta)\},\qquad A(\eta)=-\log(1-e^\eta),\\
- L(p)&=p^m q^S,\\
- \ell'(p)&=m/p-S/q,\\
- \hat p&=\frac{m}{m+S}=\frac1{1+\bar x}.
-\end{align*}
-因子分解给出充分统计量 $S$. 若 $S>0$，得分在此由正变负，$\hat p$ 同时解矩方程 $\bar x=q/p$. 全零时似然随 $p$ 严格增加，只有闭包端点 $p=1$ 给出最大值. 若记录的是 $T$，须用 $\bar T-1$ 作为平均失败次数.
-
-按尚需等待多久来观察这个模型，会得到\badgeref{GeometricF}{无记忆性（F）}. 同一尾概率还给出\badgeref{GeometricM}{并行等待的最小值（M）}和\badgeref{GeometricV}{常数次运算的抽样法（V）}.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[等待的无记忆性]
-\refstepcounter{udrbadge}\label{badge:GeometricF}
-对 $s,t\in\mathbb N_0$，$\Pr(X-t\ge s\mid X\ge t)=\Pr(X\ge s)$.
-\end{proposition*}
-\begin{proof}
-尾事件恰要求前若干次试验均失败. 对非负整数 $s,t$，
-\begin{align*}
- \Pr(X\ge t)&=q^t>0,\\
- \Pr(X-t\ge s\mid X\ge t)&=\frac{\Pr(X\ge s+t)}{\Pr(X\ge t)}\\
- &=q^{s+t}/q^t=q^s=\Pr(X\ge s).
-\end{align*}
-反过来，若非负整数值变量有此性质，写 $H(k)=\Pr(X\ge k)$，假设 $0<H(1)<1$. 令 $s=1$ 并由 $H(0)=1$ 递推：
-\begin{align*}
- H(k+1)&=H(k)H(1),\\
- H(k)&=H(1)^k,\\
- \Pr(X=k)&=H(k)-H(k+1)=(1-H(1))H(1)^k.
-\end{align*}
-故无记忆条件也刻画了非退化的几何分布.
-\end{proof}
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[并行等待的最短时间]
-\refstepcounter{udrbadge}\label{badge:GeometricM}
-若 $m$ 个失败计数独立同服从几何分布，则最小值仍服从几何分布，成功概率为 $1-q^m$.
-\end{proposition*}
-\begin{proof}
-只有每个计数均至少为 $k$，最小值 $Y$ 才能达到 $k$. 独立性于是给出
-\begin{align*}
- \Pr(Y\ge k)&=\prod_{j=1}^m\Pr(X_j\ge k)=(q^k)^m,\\
- \Pr(Y=k)&=\Pr(Y\ge k)-\Pr(Y\ge k+1)\\
- &=(1-q^m)(q^m)^k,\qquad k\in\mathbb N_0.
-\end{align*}
-这正是成功概率为 $1-q^m$ 的几何质量.
-\end{proof}
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[以一次均匀抽样生成等待次数]
-\refstepcounter{udrbadge}\label{badge:GeometricV}
-设 $U$ 在 $(0,1)$ 上连续均匀，则 $\lfloor\log U/\log q\rfloor$ 服从零起点几何分布.
-\end{proposition*}
-\begin{proof}
-置 $E=-\log U/(-\log q)$、$Y=\lfloor E\rfloor$. 对 $y\ge0$，$\log q<0$ 使不等号反向，因此 $E$ 的尾函数是速率 $-\log q$ 的指数尾函数. 取整数之差即得输出质量：
-\begin{align*}
- \Pr(E\ge y)&=\Pr(U\le q^y)=q^y,\\
- \Pr(Y\ge k)&=\Pr(E\ge k)=q^k,\\
- \Pr(Y=k)&=q^k-q^{k+1}=pq^k,\qquad k\in\mathbb N_0.
-\end{align*}
-将一次均匀抽样和基本实数函数视作常数次操作，所需工作量为 $O(1)$.
-
-\textbf{译注}\enspace 用同样均匀的 $1-U$ 代替 $U$，便得到原站的抽样式 $\lfloor\log(1-U)/\log q\rfloor$. 对 $0<u<1$，左连续广义逆取首个满足 $F(k)\ge u$ 的整数 $k$. 由于 $\log q<0$，
-\begin{align*}
- F(k)\ge u
- &\iff 1-q^{k+1}\ge u
- \iff q^{k+1}\le 1-u\\
- &\iff (k+1)\log q\le\log(1-u)
- \iff k+1\ge\frac{\log(1-u)}{\log q},\\
- Q(u)&=\min\{k\in\mathbb N_0:F(k)\ge u\}
-      =\left\lceil\frac{\log(1-u)}{\log q}\right\rceil-1.
-\end{align*}
-当 $u=F(m)=1-q^{m+1}$（$m\in\mathbb N_0$）时，对数之比恰为 $m+1$，故 $Q(u)=m$，原站抽样式取 $m+1$. 在其余 $u$ 处两式相同.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
   \node[udrcenter,box] (c) at (0,0) {\distref{geometric}{\shortstack[c]{几何\\[-1pt]$\mathrm{Geo}(p)$}}};
@@ -631,13 +449,13 @@
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接入边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 来源 & 类型 & 推导 & 条件与结论 \\
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{discrete_weibull}{\shortstack[c]{离散威布尔\\[-1pt]$\mathrm{DW}(p,\beta)$}} & 特例 & \edgeref{DiscreteweibullGeometric}{证明} & 取 $\beta=1$ 并保持 $0<p<1$，相邻尾概率之差为 $pq^k$，$k\ge0$. \\
-2 & \distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}} & 特例 & \edgeref{PascalGeometric}{证明} & 令 $r=1$，首次成功前的失败数服从 $\mathrm{Geo}(p)$. \\
+1 & \distref{discrete_weibull}{\shortstack[c]{离散威布尔\\[-1pt]$\mathrm{DW}(p,\beta)$}} & \edgeref{DiscreteweibullGeometric}{11.4-1} & 特例 & 取 $\beta=1$ 并保持 $0<p<1$，相邻尾概率之差为 $pq^k$，$k\ge0$. \\ \addlinespace[2.5pt]
+2 & \distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}} & \edgeref{PascalGeometric}{2.4-2} & 特例 & 令 $r=1$，首次成功前的失败数服从 $\mathrm{Geo}(p)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 \end{minipage}\par
@@ -645,21 +463,21 @@
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接出边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 去向 & 类型 & 推导 & 条件与结论 \\
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}} & 变换 & \edgeref{GeometricPascal}{证明} & $r\ge1$ 个独立同参、从零起算的几何等待之和服从 $\mathrm{Pascal}(r,p)$. \\
+1 & \distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}} & \edgeref{GeometricPascal}{2.3-1} & 变换 & $r\ge1$ 个独立同参、从零起算的几何等待之和服从 $\mathrm{Pascal}(r,p)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 \end{minipage}\par
 
 \Needspace{3\baselineskip}
-\begin{proposition}[出边 1：累计到第 \texorpdfstring{$r$}{r} 次成功]
+\begin{edgeprop*}[2.3-1 几何分布 $\mathrm{Geo}(p)\to$ 帕斯卡分布 $\mathrm{Pascal}(r,p)$]
 \refstepcounter{udredge}\label{edge:GeometricPascal}
 设 $Y_1,\ldots,Y_r$ 为独立同分布的零起点几何变量，$r$ 为正整数，则其和服从 $\mathrm{Pascal}(r,p)$.
-\end{proposition}
+\end{edgeprop*}
 \begin{proof}
 把总数 $k$ 分给 $r$ 个等待段. 每组非负整数 $(y_1,\ldots,y_r)$ 满足 $\sum_j y_j=k$ 时都有相同的联合质量. 把 $k$ 个失败和 $r-1$ 个隔板排成一行，相邻隔板之间允许空段，故
 \begin{align*}
@@ -673,7 +491,7 @@
 \clearpage
 \subsection{帕斯卡分布}\label{dist:pascal}
 
-若停在第 $r$ 次成功，最后一次试验必定成功. 在此前的 $r+k-1$ 次试验中选出 $k$ 个失败位置，就指定了一条路径. 当各次试验独立且成功概率同为 $p$ 时，失败数 $X$ 服从\newterm{ch02pascal}{帕斯卡分布}{Pascal distribution}，即整数形状的负二项分布. UDR 的 $(n,p)$ 在此记作 $(r,p)$，其中 $r=n$. APPL 的总试验次数 $T=X+r$ 从 $r$ 开始. 若用失败数均值 $\mu$ 作参数，则 $p=r/(r+\mu)$.
+若停在第 $r$ 次成功，最后一次试验必定成功. 在此前的 $r+k-1$ 次试验中选出 $k$ 个失败位置，就指定了一条路径. 当各次试验独立且成功概率同为 $p$ 时，失败数 $X$ 服从\newterm{ch02pascal}{帕斯卡分布}{Pascal distribution}，即整数形状的负二项分布，参数记作 $(r,p)$. 若改计含末次成功在内的总试验次数 $T=X+r$，则支撑从 $r$ 开始；若改用失败数均值 $\mu$ 作参数，则 $p=r/(r+\mu)$.
 \begin{align*}
  f(k)&=\binom{r+k-1}{k}p^rq^k,\qquad k\in\mathbb N_0,\quad r\in\mathbb N,\quad 0<p<1.
 \end{align*}
@@ -690,102 +508,28 @@
 \caption{帕斯卡分布，$r=2$、$p=1/2$. 图示前九个格点，$k=0,1$ 并列为众数，其后仍有非零的右尾.}
 \end{figure}
 
-帕斯卡曾用算术三角形计算两位赌者各欠若干局胜利时应分得的份额\cite{ch02pascal1665}. 今天冠以他姓氏的等待分布也含有三角形中的系数，在最后一局获胜之前排好其余胜负即可计数. 「负二项」一名有代数上的根据，$(1-z)^{-r}$ 的第 $k$ 项系数为 $\binom{r+k-1}{k}$.
+帕斯卡曾用算术三角形计算两位赌者各欠若干局胜利时应分得的份额\cite{ch02pascal1665}. 冠以他姓氏的等待分布同样含有算术三角形系数，只需在最后一局获胜之前排定其余胜负即可计数. 「负二项」一名亦有代数根据：$(1-z)^{-r}$ 展开式中 $z^k$ 的系数恰为 $\binom{r+k-1}{k}$. 该分布常用于质量控制中的验收抽样与产品需求计数建模.
 
-在母函数中给每一次失败附以因子 $z$. 用负二项展开把所有可能的失败数加起来，所得母函数也是一段几何等待的母函数的 $r$ 次幂：
-\begin{align*}
- G(z)&=p^r\sum_{k=0}^\infty\binom{r+k-1}{k}(qz)^k\\
- &=p^r(1-qz)^{-r},\qquad |qz|<1,\\
- G(1)&=p^r/(1-q)^r=1,\\
- F(x)&=\sum_{j=0}^h\binom{r+j-1}{j}p^rq^j.
-\end{align*}
-代入指数即得两种变换. 当 $qe^t\ge1$ 时级数发散，而在零附近它收敛，故所有正阶绝对矩有限.
-\begin{align*}
- M(t)&=\left(\frac p{1-qe^t}\right)^r,\qquad t<-\log q,\\
- \varphi(u)&=\left(\frac p{1-qe^{iu}}\right)^r,\\
- K(t)&=r\{\log p-\log(1-qe^t)\}.
-\end{align*}
-各阶累积量都是一段等待的 $r$ 倍，标准化后，偏度除以 $\sqrt r$，超额峰度除以 $r$：
-\begin{align*}
- \mu&=rq/p,\qquad \sigma^2=rq/p^2=\mu+\mu^2/r,\\
- \gamma_1&=(1+q)/\sqrt{rq},\\
- \gamma_2&=(6+p^2/q)/r.
-\end{align*}
+\begin{proptable}
+支撑与参数 & 支撑 $k\in\mathbb{N}_0$；目标成功次数 $r\in\mathbb{N}$，单次成功概率 $p\in(0,1)$（记 $q=1-p$）. \proprowsep
+分布函数 $F(x)$ & 在支撑点 $k\in\mathbb{N}_0$ 处 $F(k)=\Pr(X\le k)=\sum_{j=0}^{k}\binom{r+j-1}{j}p^r q^j=\sum_{j=r}^{r+k}\binom{r+k}{j}p^j q^{r+k-j}=I_p(r,k+1)$（正则不完全贝塔函数；一般实数 $x\ge 0$ 时以 $\lfloor x\rfloor$ 代 $k$，$x<0$ 时为 $0$；$r=1$ 时退化为 $1-q^{k+1}$）. \proprowsep
+生存函数 $S(k)$ & $S(0)=1$；$k\ge 1$ 时 $S(k)=\Pr(X\ge k)=1-F(k-1)=\sum_{j=0}^{r-1}\binom{r+k-1}{j}p^j q^{r+k-1-j}=I_q(k,r)$（$r=1$ 时退化为 $q^k$）. \proprowsep
+风险与累积风险 & $h(k)=f(k)/S(k)$，$H(k)=-\log S(k)$（$k\in\mathbb{N}_0$）；一般参数 $(r,p)$ 下无初等闭式，$r=1$ 时退化为\distref{geometric}{几何分布}（$h(k)=p$，$H(k)=-k\log q$）. \proprowsep
+分位数与位置 & $F^{-1}(u)=\min\{k\in\mathbb{N}_0:F(k)\ge u\}$（$0<u<1$），一般参数 $(r,p)$ 下无初等闭式（$r=1$ 时退化为几何分位数）；中位数一般无初等闭式；\newline 众数：$r=1$ 时唯一众数为 $0$；$r\ge 2$ 时令 $c=(r-1)q/p$，若 $c$ 非整数则唯一众数为 $\lfloor c\rfloor$，若 $c\in\mathbb{N}$ 为整数则 $c-1$ 与 $c$ 并列. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=\left(\dfrac{p}{1-qe^t}\right)^r$（$t<-\log q$；$t\ge -\log q$ 发散）；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=\left(\dfrac{p}{1-qe^{it}}\right)^r$（$t\in\mathbb{R}$）. \proprowsep
+数字特征 & 均值 $\mathbb{E}[X]=\dfrac{rq}{p}$，方差 $\operatorname{Var}(X)=\dfrac{rq}{p^2}$；\newline 偏度 $\dfrac{1+q}{\sqrt{rq}}=\dfrac{2-p}{\sqrt{r(1-p)}}$，峰度 $3+\dfrac{6+p^2/q}{r}$（超额峰度 $\dfrac{6+p^2/q}{r}$）；因 $M(t)$ 在原点邻域有限，所有正阶绝对矩均存在（因 $\Pr(X=0)=p^r>0$，负阶矩发散）. \\
+\end{proptable}
 
-\textbf{译注}\enspace 原站把分布函数与分位数一并称为难以处理. 对任意实数 $x$，令 $h=\lfloor x\rfloor$，则 $F(x)=\sum_{j=0}^h\binom{r+j-1}{j}p^rq^j$，$h<0$ 时空和为零. 当 $h\ge0$ 时，事件 $X\le h$ 等价于前 $r+h$ 次试验中已经取得至少 $r$ 次成功，还可直接用二项尾概率计算.
+\par\vspace{0.4\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.45}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:PascalC}%
+\badgetag{C}\enspace\textbf{卷积}：若 $X_1,\ldots,X_m$ 相互独立且 $X_j\sim\mathrm{Pascal}(r_j,p)$（成功概率 $p$ 相同），则 $\sum_{j=1}^m X_j\sim\mathrm{Pascal}\!\left(\sum_{j=1}^m r_j,\,p\right)$（证明见\hyperref[badgeproof:PascalC]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-写 $B_{r+h}$ 为前 $r+h$ 次的成功数，则对整数 $h\ge0$，
-\begin{align*}
- \Pr(X\le h)&=\Pr(B_{r+h}\ge r)\\
- &=\sum_{j=r}^{r+h}\binom{r+h}{j}p^jq^{r+h-j}.
-\end{align*}
-
-当 $r$ 由设计给定时，取 $\eta=\log q<0$，可将负二项系数作为载体：
-\begin{align*}
- A(\eta)&=-r\log(1-e^\eta),\\
- f(k)&=\binom{r+k-1}{k}\exp\{\eta k-A(\eta)\},\\
- L(p)&\propto p^{mr}q^S,\\
- \ell'(p)&=mr/p-S/q,\\
- \hat p&=\frac{mr}{mr+S}=\frac r{r+\bar x}.
-\end{align*}
-这是正则满秩单参数指数族，$S$ 充分. 若 $S>0$，得分在 $\hat p$ 处由正变负，且 $\hat p$ 满足矩方程 $\bar x=rq/p$. 全零时在开模型内无极大值，只能在闭包取 $p=1$.
-
-若同时估计整数形状，方差超过均值的部分决定 $r$. 在 $v>\bar x>0$ 时，
-\begin{align*}
- v-\bar x&=\bar x^2/r,\\
- r_*&=\bar x^2/(v-\bar x),\\
- p_*&=r_*/(r_*+\bar x)=\bar x/v.
-\end{align*}
-仅当这两个不等式成立且 $r_*$ 是正整数时，才有精确矩解. 对似然问题，在每个候选 $d\in\mathbb N$ 处代入该形状下的最优概率：
-\begin{align*}
- p_d&=d/(d+\bar x),\\
- L_d&=p_d^{md}(1-p_d)^S\prod_j\binom{d+x_j-1}{x_j},\\
- \lim_{d\to\infty}L_d&=\prod_j e^{-\bar x}\bar x^{x_j}/x_j!,\qquad\bar x>0.
-\end{align*}
-最后一式由\edgeref{PascalPoisson}{泊松极限}得到. 若 $\bar x>0$，仅在有限整数达到上确界时才有联合极大似然解. 全零时每个 $d$ 都在 $p\uparrow1$ 处趋于同一上确界. 未知形状时频数表仍充分，但所需的统计量不能由原来单参数族的表示得到.
-
-事实上，若存在固定有限维的正则指数族表示，则任取两组参数，其对数质量比都应属于由常数及有限个自然统计量张成的空间. 固定 $p$，取相邻整数形状 $d,d+1$，对数质量比含有如下函数：
-\begin{align*}
- \log\frac{f_{d+1}(k)}{f_d(k)}&=\log(k+d)-\log d+\log p,\\
- \log(k+d)&=\log k+\sum_{j=1}^{\infty}\frac{(-1)^{j+1}d^j}{j k^j},\qquad k>d.
-\end{align*}
-任取 $D$ 个互异的正整数 $d_1,\ldots,d_D$. 假设相应的函数在 $\mathbb N_0$ 上有线性组合为常数 $C$，记 $S_j=\sum_{i=1}^D c_i d_i^j$. 对整数 $k>\max_i d_i$，上式给出
-\begin{align*}
- \sum_{i=1}^D c_i\log(k+d_i)&=C,\\
- C&=S_0\log k+\sum_{j=1}^{D-1}\frac{(-1)^{j+1}S_j}{j k^j}+O(k^{-D}).
-\end{align*}
-两边除以 $\log k$ 后令 $k\to\infty$，得 $S_0=0$. 再对原式取极限，得 $C=0$. 对 $\ell=1,\ldots,D-1$，若前面的系数 $S_0,\ldots,S_{\ell-1}$ 已为零，将展开式乘以 $k^\ell$ 并取极限：
-\begin{align*}
- 0&=\lim_{k\to\infty} k^\ell\sum_{i=1}^D c_i\log(k+d_i)
-   =\frac{(-1)^{\ell+1}}{\ell}S_\ell,\\
- \sum_{i=1}^D c_i d_i^j&=0,\qquad j=0,\ldots,D-1.
-\end{align*}
-这个齐次方程组的系数矩阵是范德蒙德矩阵，故
-\begin{align*}
- \det\bigl(d_i^j\bigr)_{\substack{0\le j<D\\1\le i\le D}}
- &=\prod_{1\le i<h\le D}(d_h-d_i)\ne0,\\
- (c_1,\ldots,c_D)&=(0,\ldots,0).
-\end{align*}
-因此这些函数模常数线性无关. 由于 $D$ 可任意大，固定有限个自然统计量无法表示整个未知形状族.
-
-把目标成功数分成若干段再合并，便得到\badgeref{PascalC}{卷积性质（C）}.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[相同成功概率下合并等待]
-\refstepcounter{udrbadge}\label{badge:PascalC}
-相互独立的 $X_j\sim\mathrm{Pascal}(r_j,p)$ 之和仍为帕斯卡变量，目标成功数为 $\sum_jr_j$，成功概率为 $p$.
-\end{proposition*}
-\begin{proof}
-各变量都在 $\mathbb N_0$ 上. 令 $R=\sum_jr_j$，以独立性分解和的概率母函数，在 $|qz|<1$ 内有
-\begin{align*}
- G_{\sum_j X_j}(z)&=\prod_jG_{X_j}(z)\\
- &=\prod_j\left(\frac p{1-qz}\right)^{r_j}\\
- &=p^R(1-qz)^{-R}.
-\end{align*}
-两侧在零附近展开，$z^k$ 的系数同为 $\binom{R+k-1}{k}p^R q^k$，故两分布相同.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
   \node[udrcenter,box] (c) at (0,0) {\distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}}};
@@ -809,14 +553,14 @@
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接入边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 来源 & 类型 & 推导 & 条件与结论 \\
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{gamma_poisson}{\shortstack[c]{伽马泊松\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}} & 特例 & \edgeref{GammapoissonPascal}{证明} & 形状 $\beta=r$ 为正整数，尺度 $\alpha=q/p$，混合质量化为 $\mathrm{Pascal}(r,p)$ 的质量. \\
-2 & \distref{geometric}{\shortstack[c]{几何\\[-1pt]$\mathrm{Geo}(p)$}} & 变换 & \edgeref{GeometricPascal}{证明} & $r\ge1$ 个独立同参、从零起算的几何等待之和服从 $\mathrm{Pascal}(r,p)$. \\
-3 & \distref{power_series}{\shortstack[c]{幂级数\\[-1pt]$\mathrm{PS}(c,A)$}} & 特例 & \edgeref{PowerseriesPascal}{证明} & 取 $c=q$、$a_k=\binom{r+k-1}{k}$、$A(c)=(1-c)^{-r}$，即得 $\mathrm{Pascal}(r,p)$. \\
+1 & \distref{gamma_poisson}{\shortstack[c]{伽马泊松\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}} & \edgeref{GammapoissonPascal}{10.3-1} & 特例 & 形状 $\beta=r$ 为正整数，尺度 $\alpha=q/p$，混合质量化为 $\mathrm{Pascal}(r,p)$ 的质量. \\ \addlinespace[2.5pt]
+2 & \distref{geometric}{\shortstack[c]{几何\\[-1pt]$\mathrm{Geo}(p)$}} & \edgeref{GeometricPascal}{2.3-1} & 变换 & $r\ge1$ 个独立同参、从零起算的几何等待之和服从 $\mathrm{Pascal}(r,p)$. \\ \addlinespace[2.5pt]
+3 & \distref{power_series}{\shortstack[c]{幂级数\\[-1pt]$\mathrm{PS}(c,A)$}} & \edgeref{PowerseriesPascal}{10.7-2} & 特例 & 取 $c=q$、$a_k=\binom{r+k-1}{k}$、$A(c)=(1-c)^{-r}$，即得 $\mathrm{Pascal}(r,p)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 \end{minipage}\par
@@ -824,24 +568,24 @@
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接出边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 去向 & 类型 & 推导 & 条件与结论 \\
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{beta_pascal}{\shortstack[c]{贝塔帕斯卡\\[-1pt]$\mathrm{BP}(r,a,b)$}} & 贝叶斯 & \edgeref{PascalBetapascal}{证明} & 给定 $P=s$ 时各次试验独立，第 $r$ 次成功前的失败数满足 $X\mid P=s\sim\mathrm{Pascal}(r,s)$. 对共享的 $P\sim\mathrm{Beta}(a,b)$（$a,b>0$）积分，得 $X\sim\mathrm{BP}(r,a,b)$. \\
-2 & \distref{geometric}{\shortstack[c]{几何\\[-1pt]$\mathrm{Geo}(p)$}} & 特例 & \edgeref{PascalGeometric}{证明} & 令 $r=1$，首次成功前的失败数服从 $\mathrm{Geo}(p)$. \\
-3 & \distref{normal}{\shortstack[c]{正态\\[-1pt]$N(\mu,\sigma^2)$}} & 极限 & \edgeref{PascalNormal}{证明} & 固定 $0<p<1$，$r\to\infty$，$(X_r-rq/p)/(\sqrt{rq}/p)\Rightarrow N(0,1)$. \\
-4 & \distref{poisson}{\shortstack[c]{泊松\\[-1pt]$\mathrm{Pois}(\lambda)$}} & 极限 & \edgeref{PascalPoisson}{证明} & $r\to\infty$，$r(1-p_r)/p_r\to\lambda>0$，则 $X_r\Rightarrow\mathrm{Pois}(\lambda)$. \\
+1 & \distref{beta_pascal}{\shortstack[c]{贝塔帕斯卡\\[-1pt]$\mathrm{BP}(r,a,b)$}} & \edgeref{PascalBetapascal}{2.4-1} & 贝叶斯 & 给定 $P=s$ 时各次试验独立，第 $r$ 次成功前的失败数满足 $X\mid P=s\sim\mathrm{Pascal}(r,s)$. 对共享的 $P\sim\mathrm{Beta}(a,b)$（$a,b>0$）积分，得 $X\sim\mathrm{BP}(r,a,b)$. \\ \addlinespace[2.5pt]
+2 & \distref{geometric}{\shortstack[c]{几何\\[-1pt]$\mathrm{Geo}(p)$}} & \edgeref{PascalGeometric}{2.4-2} & 特例 & 令 $r=1$，首次成功前的失败数服从 $\mathrm{Geo}(p)$. \\ \addlinespace[2.5pt]
+3 & \distref{normal}{\shortstack[c]{正态\\[-1pt]$N(\mu,\sigma^2)$}} & \edgeref{PascalNormal}{2.4-3} & 极限 & 固定 $0<p<1$，$r\to\infty$，$(X_r-rq/p)/(\sqrt{rq}/p)\Rightarrow N(0,1)$（Unproven）. \\ \addlinespace[2.5pt]
+4 & \distref{poisson}{\shortstack[c]{泊松\\[-1pt]$\mathrm{Pois}(\lambda)$}} & \edgeref{PascalPoisson}{2.4-4} & 极限 & $r\to\infty$，$r(1-p_r)/p_r\to\lambda>0$，则 $X_r\Rightarrow\mathrm{Pois}(\lambda)$（Unproven）. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 \end{minipage}\par
 
 \Needspace{3\baselineskip}
-\begin{proposition}[出边 1：成功概率随机的停止试验]
+\begin{edgeprop*}[2.4-1 帕斯卡分布 $\mathrm{Pascal}(r,p)\to$ 贝塔帕斯卡分布 $\mathrm{BP}(r,a,b)$]
 \refstepcounter{udredge}\label{edge:PascalBetapascal}
 取 $P\sim\mathrm{Beta}(a,b)$，$a,b>0$. 给定 $P=s$ 后以共同概率 $s$ 独立试验，直至取得第 $r$ 次成功. 失败数的边缘分布是贝塔帕斯卡分布.
-\end{proposition}
+\end{edgeprop*}
 \begin{proof}
 同一串试验共享一次抽得的 $s$. 对任意 $k\in\mathbb N_0$，将条件质量与贝塔密度相乘，并在成功概率的整个支撑上积分：
 \begin{align*}
@@ -850,14 +594,14 @@
      \int_0^1 s^{r+a-1}(1-s)^{k+b-1}\,ds\\
  &=\binom{r+k-1}{k}\frac{B(r+a,k+b)}{B(a,b)}.
 \end{align*}
-UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概率密度的形状. 非负积分可与质量求和交换，故总质量为一.
+参数依次记作 $(r,a,b)$，首参数为目标成功数，后两项为成功概率密度的形状. 非负积分可与质量求和交换，故总质量为一.
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition}[出边 2：一次成功的停止规则]
+\begin{edgeprop*}[2.4-2 帕斯卡分布 $\mathrm{Pascal}(r,p)\to$ 几何分布 $\mathrm{Geo}(p)$]
 \refstepcounter{udredge}\label{edge:PascalGeometric}
 取 $r=1$，得到相同 $p$ 的零起点几何分布.
-\end{proposition}
+\end{edgeprop*}
 \begin{proof}
 对每个整数 $k\ge0$，将目标成功数换成一：
 \begin{align*}
@@ -869,16 +613,16 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition}[出边 3：许多成功之间的累计等待]
+\begin{edgeprop*}[2.4-3 帕斯卡分布 $\mathrm{Pascal}(r,p)\to$ 正态分布 $N(\mu,\sigma^2)$（Unproven）]
 \refstepcounter{udredge}\label{edge:PascalNormal}
 固定 $0<p<1$. 对 $X_r\sim\mathrm{Pascal}(r,p)$，
 \begin{align*}
  \frac{X_r-rq/p}{\sqrt{rq}/p}&\ \xrightarrow{\ \mathrm d\ }\ N(0,1)
  \qquad(r\to\infty).
 \end{align*}
-\end{proposition}
+\end{edgeprop*}
 \begin{proof}
-由\edgeref{GeometricPascal}{几何等待之和}，可令 $X_r=\sum_{j=1}^rY_j$，其中各段独立同分布. 每段的方差有限且为正，故中心极限定理适用：
+（注：本关系标为 Unproven，以下推导由 AI 生成，仅供参考.）由\edgeref{GeometricPascal}{几何等待之和}，可令 $X_r=\sum_{j=1}^rY_j$，其中各段独立同分布. 每段的方差有限且为正，故中心极限定理适用：
 \begin{align*}
  \mathbb E Y_j&=q/p,\qquad \operatorname{Var}(Y_j)=q/p^2,\\
  \frac{X_r-rq/p}{\sqrt{rq}/p}
@@ -886,16 +630,16 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
  &\xrightarrow{\ \mathrm d\ }N(0,1).
 \end{align*}
 
-\textbf{注}\enspace 注意 $r/p$ 是总试验次数 $T$ 的均值，而此处帕斯卡变量计失败次数，故中心应取 $rq/p$. 两种计数相差常数 $r$，方差相同.
+\textbf{注}\enspace 记 $n=r$. 按失败次数计，均值为 $\mu=n(1-p)/p=rq/p$；若改计总试验次数 $T=X_r+r$，则均值为 $r/p$，两者方差相同.
 \end{proof}
 
 \Needspace{3\baselineskip}
-\begin{proposition}[出边 4：在增多的成功之间保持失败稀少]
+\begin{edgeprop*}[2.4-4 帕斯卡分布 $\mathrm{Pascal}(r,p)\to$ 泊松分布 $\mathrm{Pois}(\lambda)$（Unproven）]
 \refstepcounter{udredge}\label{edge:PascalPoisson}
 令 $r\to\infty$，$0<p_r<1$，且 $r(1-p_r)/p_r\to\lambda\in(0,\infty)$. 则失败总数 $X_r$ 依分布趋于 $\mathrm{Pois}(\lambda)$.
-\end{proposition}
+\end{edgeprop*}
 \begin{proof}
-写 $q_r=1-p_r$. 由假设得到 $p_r\to1$、$rq_r\to\lambda$. 先取对数，再对每个固定的 $k\in\mathbb N_0$ 展开上升乘积：
+（注：本关系标为 Unproven，以下推导由 AI 生成，仅供参考.）写 $q_r=1-p_r$. 由假设得到 $p_r\to1$、$rq_r\to\lambda$. 先取对数，再对每个固定的 $k\in\mathbb N_0$ 展开上升乘积：
 \begin{align*}
  r\log p_r&=-rq_r+O(rq_r^2)\longrightarrow-\lambda,\\
  \Pr(X_r=k)&=\binom{r+k-1}{k}p_r^rq_r^k\\
@@ -904,13 +648,13 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 \end{align*}
 极限质量归一化. 此论证仅用每行试验的独立性，无需对不同 $r$ 的计数作独立假设.
 
-\textbf{注}\enspace 单令 $r$ 增大不足以得到有限均值的泊松极限. 取 $p_r=r/(r+\lambda)$ 就能使每一行的失败数均值恰等于 $\lambda$.
+\textbf{注}\enspace 记 $n=r$、$p=p_r$. 此处须令失败数均值 $n(1-p_r)/p_r\to\lambda$（而 $n/p_r\ge n\to\infty$ 不收敛于有限值）；取 $p_r=r/(r+\lambda)$ 即可使每行均值恒等于 $\lambda$.
 \end{proof}
 
 \clearpage
 \subsection{泊松分布}\label{dist:poisson}
 
-一个观察窗内若有许多独立的事件发生机会，而每次机会的概率很小，可以用\newterm{ch02poisson}{泊松分布}{Poisson distribution}近似事件总数. 参数是整个观察窗内的期望次数，UDR 记为 $\mu$，本节记为 $\lambda=\mu$. 在单位时间速率为 $\rho$ 的齐次泊松过程中，长度为 $\tau>0$ 的窗内计数恰有此分布，且 $\lambda=\rho\tau$.
+一个观察窗内若有许多独立的事件发生机会，而每次机会的概率很小，可以用\newterm{ch02poisson}{泊松分布}{Poisson distribution}近似事件总数. 参数 $\lambda>0$ 为整个观察窗内的期望次数；在单位时间速率为 $\rho$ 的齐次泊松过程中，长度为 $\tau>0$ 的窗内计数恰服从该分布，且 $\lambda=\rho\tau$.
 \begin{align*}
  f(k)&=e^{-\lambda}\frac{\lambda^k}{k!},\qquad k\in\mathbb N_0,\quad \lambda>0.
 \end{align*}
@@ -927,58 +671,28 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 \caption{泊松分布，$\lambda=2$. 图示 $0$ 至 $8$ 的质量，整数 $k>8$ 仍有正质量.}
 \end{figure}
 
-泊松在 1837 年关于刑事与民事判决概率的著作中研究了大量试验下小概率事件的近似\cite{ch02poisson1837}. 书中所关心的是二项概率的计算以及判断可靠性的问题. 今天以他命名的分布把稀有事件近似中出现的各项概率看作一个由均值索引的分布族.
+泊松在 1837 年关于刑事与民事判决概率的著作中研究了大量试验下小概率事件的近似\cite{ch02poisson1837}. 书中所关心的是二项概率的计算以及判断可靠性的问题；今天以他命名的分布把稀有事件近似中出现的各项概率看作由均值索引的分布族，广泛用于建模随机时空区间内的计数（如单位时间内的顾客到达数、书籍中的排印错字数、一定路段内的路面坑洞数），也常作为大 $n$ 小 $p$ 时二项分布的近似.
 
-把各格点的质量写成幂级数，指数函数同时给出归一化常数和变换. 对任意复数 $z$，
-\begin{align*}
- G(z)&=e^{-\lambda}\sum_{k=0}^\infty(\lambda z)^k/k!\\
- &=\exp\{\lambda(z-1)\},\\
- G(1)&=1,\\
- F(x)&=e^{-\lambda}\sum_{j=0}^h\lambda^j/j!.
-\end{align*}
-无界的支撑与处处收敛的矩母函数在这里并不矛盾，质量中的阶乘足以控制任意固定的指数权重.
-\begin{align*}
- M(t)&=\exp\{\lambda(e^t-1)\},\qquad t\in\mathbb R,\\
- \varphi(u)&=\exp\{\lambda(e^{iu}-1)\},\\
- K(t)&=\lambda(e^t-1),\\
- K^{(j)}(0)&=\lambda,\qquad j\in\mathbb N.
-\end{align*}
-所有正阶绝对矩均有限. 从这组相等的累积量可读出
-\begin{align*}
- \mu&=\sigma^2=\lambda,\\
- \gamma_1&=1/\sqrt\lambda,\\
- \gamma_2&=1/\lambda,\qquad 3+\gamma_2=3+1/\lambda.
-\end{align*}
+\begin{proptable}
+支撑与参数 & 支撑 $k\in\mathbb{N}_0$；期望事件数（率参数）$\lambda>0$（对离散计数乘以常数会改变格点间距，故 $\lambda$ 并非连续意义下的尺度参数）. \proprowsep
+分布函数 $F(x)$ & 在支撑点 $k\in\mathbb{N}_0$ 处 $F(k)=\Pr(X\le k)=e^{-\lambda}\sum_{j=0}^{k}\dfrac{\lambda^j}{j!}=\dfrac{\Gamma(k+1,\lambda)}{\Gamma(k+1)}$，其中 $\Gamma(s,z)=\int_z^\infty t^{s-1}e^{-t}\,dt$ 为上不完全伽马函数（一般实数 $x\ge 0$ 时以 $\lfloor x\rfloor$ 代 $k$，$x<0$ 时为 $0$）. \proprowsep
+生存函数 $S(k)$ & $S(0)=1$；$k\ge 1$ 时 $S(k)=\Pr(X\ge k)=e^{-\lambda}\sum_{j=k}^{\infty}\dfrac{\lambda^j}{j!}=1-\dfrac{\Gamma(k,\lambda)}{\Gamma(k)}=\dfrac{\gamma(k,\lambda)}{\Gamma(k)}$（下不完全伽马函数 $\gamma(s,z)=\int_0^z t^{s-1}e^{-t}\,dt$）. \proprowsep
+风险与累积风险 & $h(k)=\dfrac{f(k)}{S(k)}=\dfrac{\lambda^k e^{-\lambda}}{k!\,S(k)}$，$H(k)=-\log S(k)$（$k\in\mathbb{N}_0$；$k=0$ 时 $h(0)=e^{-\lambda}$、$H(0)=0$，一般 $k\ge 1$ 经有限和或不完全伽马函数表示）. \proprowsep
+分位数与位置 & $F^{-1}(u)=\min\{k\in\mathbb{N}_0:F(k)\ge u\}$（$0<u<1$），一般无初等闭式，可由 $F(k)$ 递推求得；\newline 中位数：一般无初等闭式（$\lambda<\log 2$ 时唯一中位数为 $0$，$\lambda=\log 2$ 时 $[0,1]$ 内任一点皆为中位数；$\lambda$ 较大时常用近似 $\lfloor\lambda+1/3-0.02/\lambda\rfloor$）；\newline 众数：$\lambda$ 非整数时唯一众数为 $\lfloor\lambda\rfloor$，$\lambda\in\mathbb{N}$ 为正整数时 $\lambda-1$ 与 $\lambda$ 并列. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=\exp\{\lambda(e^t-1)\}$，$\varphi(t)=\mathbb{E}[e^{itX}]=\exp\{\lambda(e^{it}-1)\}$（$t\in\mathbb{R}$）. \proprowsep
+数字特征 & 均值 $\mathbb{E}[X]=\lambda$，方差 $\operatorname{Var}(X)=\lambda$；\newline 偏度 $\lambda^{-1/2}$，峰度 $3+\lambda^{-1}$（超额峰度 $\lambda^{-1}$）；因 $M(t)$ 对一切 $t\in\mathbb{R}$ 有限，所有正阶绝对矩均存在（因 $\Pr(X=0)=e^{-\lambda}>0$，负阶矩发散）. \\
+\end{proptable}
 
-取自然参数 $\eta=\log\lambda\in\mathbb R$. 自然统计量为 $k$，载体为 $1/k!$，对数配分函数为 $e^\eta$，故为满秩正则单参数指数族.
-\begin{align*}
- f(k)&=\frac1{k!}\exp\{\eta k-e^\eta\},\\
- L(\lambda)&=\frac{\lambda^S e^{-m\lambda}}{\prod_j x_j!},\\
- \ell'(\lambda)&=S/\lambda-m,\\
- \hat\lambda&=S/m=\bar x.
-\end{align*}
-样本只经充分统计量 $S$ 进入似然的含参因子. 若 $S>0$，得分在 $\bar x$ 处由正变负，极大似然解也满足矩方程 $\bar x=\lambda$. 全零样本在开模型内无最大值，闭包的估计为零. 若估计单位时间速率，等长窗下还应将 $\hat\lambda$ 除以 $\tau$.
+\par\vspace{0.4\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.45}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:PoissonC}%
+\badgetag{C}\enspace\textbf{卷积}：若 $X_1,\ldots,X_m$ 相互独立且 $X_j\sim\mathrm{Pois}(\lambda_j)$，则 $\sum_{j=1}^m X_j\sim\mathrm{Pois}\!\left(\sum_{j=1}^m\lambda_j\right)$（证明见\hyperref[badgeproof:PoissonC]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-\textbf{译注}\enspace UDR 资料称 $\mu$ 为尺度参数. 在计数模型中，改变窗长会改变均值和方差，直接将已有计数乘以常数却会改变格点间距，不能据此作尺度族解释.
-
-不同观察窗的平均计数可以不同. 只要计数相互独立，\badgeref{PoissonC}{卷积性质（C）}就允许直接相加.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[独立计数的叠加]
-\refstepcounter{udrbadge}\label{badge:PoissonC}
-相互独立的 $X_j\sim\mathrm{Pois}(\lambda_j)$ 之和仍为泊松变量，均值为 $\sum_j\lambda_j$.
-\end{proposition*}
-\begin{proof}
-写 $\lambda_*=\sum_j\lambda_j$. 相互独立使和的概率母函数分解，而合并指数时各窗均值相加：
-\begin{align*}
- G_{\sum_j X_j}(z)&=\prod_j G_{X_j}(z)\\
- &=\prod_j e^{\lambda_j(z-1)}=e^{\lambda_*(z-1)},\\
- \Pr\!\left(\sum_j X_j=k\right)&=e^{-\lambda_*}\lambda_*^k/k!,\qquad k\in\mathbb N_0.
-\end{align*}
-最后一步取 $z^k$ 的系数.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
   \node[udrcenter,box] (c) at (0,0) {\distref{poisson}{\shortstack[c]{泊松\\[-1pt]$\mathrm{Pois}(\lambda)$}}};
@@ -998,14 +712,14 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接入边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 来源 & 类型 & 推导 & 条件与结论 \\
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}} & 极限 & \edgeref{BinomialPoisson}{证明} & $n\to\infty$，$np_n\to\lambda>0$，则 $X_n\Rightarrow\mathrm{Pois}(\lambda)$. \\
-2 & \distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}} & 极限 & \edgeref{PascalPoisson}{证明} & $r\to\infty$，$r(1-p_r)/p_r\to\lambda>0$，则 $X_r\Rightarrow\mathrm{Pois}(\lambda)$. \\
-3 & \distref{power_series}{\shortstack[c]{幂级数\\[-1pt]$\mathrm{PS}(c,A)$}} & 特例 & \edgeref{PowerseriesPoisson}{证明} & 取 $c=\lambda>0$、$a_k=1/k!$、$A(c)=e^c$，即得 $\mathrm{Pois}(\lambda)$. \\
+1 & \distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}} & \edgeref{BinomialPoisson}{2.2-4} & 极限 & $n\to\infty$，$np_n\to\lambda>0$，则 $X_n\Rightarrow\mathrm{Pois}(\lambda)$. \\ \addlinespace[2.5pt]
+2 & \distref{pascal}{\shortstack[c]{帕斯卡\\[-1pt]$\mathrm{Pascal}(r,p)$}} & \edgeref{PascalPoisson}{2.4-4} & 极限 & $r\to\infty$，$r(1-p_r)/p_r\to\lambda>0$，则 $X_r\Rightarrow\mathrm{Pois}(\lambda)$（Unproven）. \\ \addlinespace[2.5pt]
+3 & \distref{power_series}{\shortstack[c]{幂级数\\[-1pt]$\mathrm{PS}(c,A)$}} & \edgeref{PowerseriesPoisson}{10.7-3} & 特例 & 取 $c=\lambda>0$、$a_k=1/k!$、$A(c)=e^c$，即得 $\mathrm{Pois}(\lambda)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 \end{minipage}\par
@@ -1013,22 +727,22 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接出边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 去向 & 类型 & 推导 & 条件与结论 \\
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{gamma_poisson}{\shortstack[c]{伽马泊松\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}} & 贝叶斯 & \edgeref{PoissonGammapoisson}{证明} & 令条件均值 $\Lambda$ 服从尺度 $\alpha>0$、形状 $\beta>0$ 的伽马分布，$X\mid\Lambda=y\sim\mathrm{Pois}(y)$，计数的边缘分布为 $\mathrm{GP}(\alpha,\beta)$. \\
-2 & \distref{normal}{\shortstack[c]{正态\\[-1pt]$N(\mu,\sigma^2)$}} & 极限 & \edgeref{PoissonNormal}{证明} & $\lambda\to\infty$，$(X_\lambda-\lambda)/\sqrt\lambda\Rightarrow N(0,1)$. \\
+1 & \distref{gamma_poisson}{\shortstack[c]{伽马泊松\\[-1pt]$\mathrm{GP}(\alpha,\beta)$}} & \edgeref{PoissonGammapoisson}{2.5-1} & 贝叶斯 & 令条件均值 $\Lambda$ 服从尺度 $\alpha>0$、形状 $\beta>0$ 的伽马分布，$X\mid\Lambda=y\sim\mathrm{Pois}(y)$，计数的边缘分布为 $\mathrm{GP}(\alpha,\beta)$. \\ \addlinespace[2.5pt]
+2 & \distref{normal}{\shortstack[c]{正态\\[-1pt]$N(\mu,\sigma^2)$}} & \edgeref{PoissonNormal}{2.5-2} & 极限 & $\lambda\to\infty$，$(X_\lambda-\lambda)/\sqrt\lambda\Rightarrow N(0,1)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 \end{minipage}\par
 
 \Needspace{3\baselineskip}
-\begin{proposition}[出边 1：对观察窗的均值作伽马混合]
+\begin{edgeprop*}[2.5-1 泊松分布 $\mathrm{Pois}(\lambda)\to$ 伽马泊松分布 $\mathrm{GP}(\alpha,\beta)$]
 \refstepcounter{udredge}\label{edge:PoissonGammapoisson}
 设随机均值 $\Lambda$ 服从形状 $\beta>0$、尺度 $\alpha>0$ 的伽马分布，给定 $\Lambda=y$ 时 $X\sim\mathrm{Pois}(y)$. 则 $X$ 服从 UDR 的伽马泊松分布，参数依次为 $\alpha,\beta$.
-\end{proposition}
+\end{edgeprop*}
 \begingroup\setlength{\emergencystretch}{2em}
 \begin{proof}
 可先独立于计数过程抽出均值，再按该均值抽样. 伽马密度的速率参数为 $1/\alpha$. 记 $c=1+1/\alpha$，对 $k\in\mathbb N_0$ 作变量代换 $v=cy$：
@@ -1043,10 +757,10 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 \endgroup
 
 \Needspace{3\baselineskip}
-\begin{proposition}[出边 2：观察窗均值增大时的正态极限]
+\begin{edgeprop*}[2.5-2 泊松分布 $\mathrm{Pois}(\lambda)\to$ 正态分布 $N(\mu,\sigma^2)$]
 \refstepcounter{udredge}\label{edge:PoissonNormal}
 若 $X_\lambda\sim\mathrm{Pois}(\lambda)$，$\lambda\to\infty$，则 $(X_\lambda-\lambda)/\sqrt{\lambda}$ 依分布趋于 $N(0,1)$.
-\end{proposition}
+\end{edgeprop*}
 \begin{proof}
 记标准化计数为 $Z_\lambda$. 对每个固定实数 $u$，把中心化因子并入特征函数的指数，展开到二阶：
 \begin{align*}
@@ -1062,7 +776,7 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 \clearpage
 \subsection{离散均匀分布}\label{dist:discrete_uniform}
 
-一次抽签有 $d$ 个等可能结果，把它们标为相邻整数，就得到\newterm{ch02discreteuniform}{离散均匀分布}{discrete uniform distribution}. UDR 用两个闭端点 $a,b$ 表示参数，点数为 $d=b-a+1$. 平移后的 $X-a$ 在 $0,\ldots,d-1$ 上均匀. 若整数抽样接口不含右端点，应传入上界 $b+1$.
+一次抽签有 $d$ 个等可能结果，把它们标为相邻整数，就得到\newterm{ch02discreteuniform}{离散均匀分布}{discrete uniform distribution}. 两个整数闭端点 $a<b$ 决定点数 $d=b-a+1$，平移后的 $X-a$ 在 $0,\ldots,d-1$ 上均匀.
 \begin{align*}
  f(k)&=\frac1{b-a+1}=\frac1d,\qquad k=a,\ldots,b,\quad a,b\in\mathbb Z,\quad a<b.
 \end{align*}
@@ -1079,90 +793,30 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 \caption{离散均匀分布，$a=1$、$b=6$. 六根等高的竖线对应公平骰子的六个点数.}
 \end{figure}
 
-惠更斯在 1657 年讨论掷骰时，先把每枚骰子的六个面看成等可能，再数两枚骰子的有序结果\cite{ch02huygens1657}. 这也说明为何一枚公平骰子的点数均匀，而两枚的点数和一般不均匀. 「离散均匀」描述质量在有限点集上的分配方式，这个古典模型不宜归为某一次独立发现.
+惠更斯在 1657 年讨论掷骰时，先把每枚骰子的六个面看成等可能，再数两枚骰子的有序结果\cite{ch02huygens1657}. 这也说明为何一枚公平骰子的点数均匀，而两枚的点数和一般不均匀. 「离散均匀」描述质量在有限点集上的等权分配，常用于刻画有限等可能抽签、随机索引选择与均匀离散化模型.
 
-共有 $d$ 个格点，分布函数只需数出其中有多少个不大于 $h$. 对实数 $x$ 和复数 $s$，分别计数和求有限等比和，得到
-\begin{align*}
- \sum_{k=a}^bf(k)&=d/d=1,\\
- F(x)&=\frac{\min\{d,\max(0,h-a+1)\}}{d},\\
- H(s)&=\frac1d\sum_{j=0}^{d-1}e^{(a+j)s}\\
- &=e^{as}\frac{e^{ds}-1}{d(e^s-1)},\qquad e^s\ne1.
-\end{align*}
-若 $e^s=1$，各点均为整数，故每一项都等于一，$H(s)=1$. 矩母函数 $M(t)=H(t)$ 对一切实数有限；特征函数 $\varphi(u)=H(iu)$ 在所有 $u\in2\pi\mathbb Z$ 取一. 有限支撑保证所有正阶绝对矩存在，负阶绝对矩存在的充要条件是 $0\notin[a,b]$.
+\begin{proptable}
+支撑与参数 & 支撑 $k\in\{a,a+1,\ldots,b\}$；整数闭端点 $a,b\in\mathbb{Z}$ 且 $a<b$，点数记为 $d=b-a+1\ge 2$. \proprowsep
+分布函数 $F(x)$ & $F(x)=\Pr(X\le x)=\dfrac{\min\{d,\max(0,\lfloor x\rfloor-a+1)\}}{d}$（$x\in\mathbb{R}$；在支撑点 $k=a,\ldots,b$ 处 $F(k)=\dfrac{k-a+1}{d}$）. \proprowsep
+生存函数 $S(k)$ & $S(k)=\Pr(X\ge k)=\dfrac{b-k+1}{d}$（$k=a,\ldots,b$；$k\le a$ 时为 $1$，$k>b$ 时为 $0$）. \proprowsep
+风险与累积风险 & 支撑上 $h(k)=\dfrac{f(k)}{S(k)}=\dfrac{1}{b-k+1}$，$H(k)=-\log S(k)=-\log\!\left(\dfrac{b-k+1}{d}\right)$（$k=a,\ldots,b$）. \proprowsep
+分位数与位置 & $F^{-1}(u)=\min\{k\in\{a,\ldots,b\}:F(k)\ge u\}=a+\lceil du\rceil-1$（$0<u<1$；对连续均匀变量 $U$，与抽样式 $a+\lfloor dU\rfloor$ 仅在内部等分点 $u=m/d$ 处相差 $1$）；\newline 中位数：$d$ 为奇数时唯一中位数为 $(a+b)/2$；$d$ 为偶数时区间 $[(a+b-1)/2,(a+b+1)/2]$ 内任一点皆为中位数（其中点为 $(a+b)/2$，左连续中位数为 $(a+b-1)/2$）；众数：支撑内各点质量均为 $1/d$，无唯一众数. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=\dfrac{e^{at}(e^{dt}-1)}{d(e^t-1)}$（$t\ne 0$，$M(0)=1$，$t\in\mathbb{R}$）；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=\dfrac{e^{iat}(e^{idt}-1)}{d(e^{it}-1)}$（$t\notin 2\pi\mathbb{Z}$，所有 $t\in 2\pi\mathbb{Z}$ 处 $\varphi(t)=1$）. \proprowsep
+数字特征 & 均值 $\mathbb{E}[X]=\dfrac{a+b}{2}$，方差 $\operatorname{Var}(X)=\dfrac{d^2-1}{12}$；\newline 偏度 $0$，峰度 $3-\dfrac{6(d^2+1)}{5(d^2-1)}=\dfrac{3(3d^2-7)}{5(d^2-1)}$（超额峰度 $-\dfrac{6(d^2+1)}{5(d^2-1)}$）；支撑有限，所有正阶绝对矩均存在，负阶绝对矩存在当且仅当 $0\notin[a,b]$. \\
+\end{proptable}
 
-把 $M(t)$ 中的中心位置 $\mu=(a+b)/2$ 提出. 由 $\sinh$ 和对数的泰勒展开，
-\begin{align*}
- \log(\sinh y/y)&=y^2/6-y^4/180+O(y^6),\\
- K(t)&=\mu t+\log\frac{\sinh(dt/2)}{dt/2}-\log\frac{\sinh(t/2)}{t/2}\\
- &=\mu t+\frac{d^2-1}{24}t^2-\frac{d^4-1}{2880}t^4+O(t^6).
-\end{align*}
-读出各阶系数并乘以相应的阶乘，即得
-\begin{align*}
- \sigma^2&=(d^2-1)/12,\qquad \kappa_3=0,\\
- \kappa_4&=-(d^4-1)/120,\\
- \gamma_1&=0,\qquad \gamma_2=-\frac{6(d^2+1)}{5(d^2-1)}.
-\end{align*}
+\par\vspace{0.4\baselineskip}\Needspace{5\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.45}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:DiscreteuniformR}%
+\badgetag{R}\enspace\textbf{左截断}：给定 $X>c$ 且 $\Pr(X>c)>0$，条件分布在 $\{L,\ldots,b\}$ 上均匀，其中 $L=\max(a,\lfloor c\rfloor+1)$（$L=b$ 时退化于单点 $b$；若条件改为 $X\ge c$，下端取 $\max(a,\lceil c\rceil)$；证明见\hyperref[badgeproof:DiscreteuniformR]{附录~\ref*{app:appC_badges_errata}}）.\par\vspace{0.3\baselineskip}
+\noindent\refstepcounter{udrbadge}\label{badge:DiscreteuniformV}%
+\badgetag{V}\enspace\textbf{随机数生成}：若 $U\sim\mathrm{Unif}(0,1)$，则 $a+\lfloor dU\rfloor$ 服从 $\mathrm{DU}(a,b)$（$d=b-a+1$），计算量为 $O(1)$（证明见\hyperref[badgeproof:DiscreteuniformV]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-\textbf{译注}\enspace 原站离散均匀条目把 $6(d^2+1)/[5(d^2-1)]$ 列作原峰度. 该式是超额峰度的相反数，原峰度应为 $3-6(d^2+1)/[5(d^2-1)]$. 取 $d=2$，中心化后只有两个等绝对值的点，原峰度确为一.
-
-端点待估时，支撑随参数变动，因此没有共同正支撑的正则指数族表示. 写 $l=\min_j x_j$、$u=\max_j x_j$，独立抽样给出
-\begin{align*}
- L(a,b)&=\prod_{j=1}^m\frac{\mathbf1_{\{a\le x_j\le b\}}}{b-a+1}\\
- &=(b-a+1)^{-m}\mathbf1_{\{a\le l,\ b\ge u\}}.
-\end{align*}
-所以 $(l,u)$ 充分. 在覆盖全部样本的整数区间中，最短区间具有最大似然. 若 $l<u$，唯一解为 $[l,u]$. 若 $l=u=c$，UDR 要求 $a<b$，故 $[c-1,c]$ 和 $[c,c+1]$ 并列最优. 若允许单点，最优区间改为 $[c,c]$，此时方差为零.
-
-矩法先用方差确定点数，再用均值确定区间中心：
-\begin{align*}
- v&=(d^2-1)/12,\qquad \bar x=(a+b)/2,\\
- d_*&=\sqrt{12v+1},\\
- a_*&=\bar x-(d_*-1)/2,\qquad b_*=\bar x+(d_*-1)/2.
-\end{align*}
-精确矩解要求 $d_*\ge2$ 且两个端点为整数. 若还要求拟合分布能产生所见样本，须检验 $a_*\le l\le u\le b_*$. 舍入端点一般会破坏矩方程.
-
-等长格点既便于计算\badgeref{DiscreteuniformR}{截断后的条件质量（R）}，也便于\badgeref{DiscreteuniformV}{直接抽样（V）}.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[左截断后的格点]
-\refstepcounter{udrbadge}\label{badge:DiscreteuniformR}
-给定 $X>c$ 且该事件概率为正，条件分布在 $L,\ldots,b$ 上均匀，其中 $L=\max(a,\lfloor c\rfloor+1)$.
-\end{proposition*}
-\begin{proof}
-严格超过 $c$ 的最小可行整数是 $L$. 对 $L\le k\le b$，分母要累计所有留下的点，包括 $b$：
-\begin{align*}
- \Pr(X>c)&=\sum_{j=L}^{b}\frac1d=\frac{b-L+1}{d},\\
- \Pr(X=k\mid X>c)&=\frac{\Pr(X=k)}{\Pr(X>c)}\\
- &=\frac1{b-L+1}.
-\end{align*}
-若条件改为 $X\ge c$，下端改为 $\max(a,\lceil c\rceil)$. 只剩一点时是退化边界，至少保留两点才属于严格的 UDR 参数空间.
-
-\textbf{译注}\enspace 原站在条件 $X>c$ 下使用了 $\Pr(X\ge c)$ 作分母，并遗漏右端点. 特别是 $c$ 为支撑内整数且 $c<b$ 时，严格截断后计数为 $b-c$，而 $X\ge c$ 才留下 $b-c+1$ 点.
-\end{proof}
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[等长分箱抽样]
-\refstepcounter{udrbadge}\label{badge:DiscreteuniformV}
-取 $U\sim\mathrm{Unif}(0,1)$，则 $a+\lfloor dU\rfloor$ 在 $a,\ldots,b$ 上均匀.
-\end{proposition*}
-\begin{proof}
-置 $Y=a+\lfloor dU\rfloor$. 对 $j=0,\ldots,d-1$，把输出事件写回单位区间：
-\begin{align*}
- \{Y=a+j\}&=\{j\le dU<j+1\},\\
- \Pr(Y=a+j)&=\Pr(j/d\le U<(j+1)/d)\\
- &=(j+1)/d-j/d=1/d.
-\end{align*}
-一次缩放和取整就选中了一个等长的区间，工作量与 $d$ 无关.
-
-\textbf{译注}\enspace 原站给出的取整式可直接抽样. 对 $0<u<1$，取首个累积概率达到 $u$ 的格点. 对 $j=0,\ldots,d-1$ 有
-\begin{align*}
- F(a+j)\ge u &\iff \frac{j+1}{d}\ge u \iff j+1\ge du,\\
- Q(u)&=a+\min\{j:j+1\ge du,\ j=0,\ldots,d-1\}
-      =a+\lceil du\rceil-1.
-\end{align*}
-当 $u=m/d$（$1\le m<d$，$m$ 为整数）时，分位数为 $a+m-1$，抽样式取 $a+m$. 这些内部等分点是两式唯一有别之处，连续均匀抽样取到它们的概率为零.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
   \node[udrcenter,box] (c) at (0,0) {\distref{discrete_uniform}{\shortstack[c]{离散均匀\\[-1pt]$\mathrm{DU}(a,b)$}}};
@@ -1176,12 +830,12 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接入边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 来源 & 类型 & 推导 & 条件与结论 \\
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{zipf}{\shortstack[c]{齐普夫\\[-1pt]$\mathrm{Zipf}(\alpha,n)$}} & 特例 & \edgeref{ZipfDiscreteuniform}{证明} & 指数取零，$n\ge2$ 时 $1,\ldots,n$ 等可能，得到 $\mathrm{DU}(1,n)$. 若 $n=1$，则退化于 $1$. \\
+1 & \distref{zipf}{\shortstack[c]{齐普夫\\[-1pt]$\mathrm{Zipf}(\alpha,n)$}} & \edgeref{ZipfDiscreteuniform}{11.1-1} & 特例 & 指数取零，$n\ge2$ 时 $1,\ldots,n$ 等可能，得到 $\mathrm{DU}(1,n)$. 若 $n=1$，则退化于 $1$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 \end{minipage}\par
@@ -1189,21 +843,21 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接出边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 去向 & 类型 & 推导 & 条件与结论 \\
+序号 & 目标分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{rectangular}{\shortstack[c]{矩形\\[-1pt]$\mathrm{Rect}(n)$}} & 特例 & \edgeref{DiscreteuniformRectangular}{证明} & 取 $a=0,b=n\ge1$，即在 $0,\ldots,n$ 上得到 $\mathrm{Rect}(n)$. \\
+1 & \distref{rectangular}{\shortstack[c]{矩形\\[-1pt]$\mathrm{Rect}(n)$}} & \edgeref{DiscreteuniformRectangular}{2.6-1} & 特例 & 取 $a=0,b=n\ge1$，即在 $0,\ldots,n$ 上得到 $\mathrm{Rect}(n)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 \end{minipage}\par
 
 \Needspace{3\baselineskip}
-\begin{proposition}[出边 1：固定左端点]
+\begin{edgeprop*}[2.6-1 离散均匀分布 $\mathrm{DU}(a,b)\to$ 矩形分布 $\mathrm{Rect}(n)$]
 \refstepcounter{udredge}\label{edge:DiscreteuniformRectangular}
 在离散均匀族中取 $a=0,b=n$，$n$ 为正整数，即得 UDR 的矩形分布.
-\end{proposition}
+\end{edgeprop*}
 \begin{proof}
 固定端点后，点数与最大编号相差一：
 \begin{align*}
@@ -1216,7 +870,7 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 \clearpage
 \subsection{矩形分布}\label{dist:rectangular}
 
-若将等可能结果从零开始编号，并把最大编号 $n$ 作为参数，就得到 UDR 的\newterm{ch02rectangular}{矩形分布}{rectangular distribution}. 这是端点 $(a,b)=(0,n)$ 的离散均匀分布. 用点数 $d$ 表示参数时，应取 $d=n+1$.
+若将等可能结果从零开始编号，并把最大编号 $n$ 作为参数，就得到\newterm{ch02rectangular}{矩形分布}{rectangular distribution}. 这是端点 $(a,b)=(0,n)$ 的离散均匀分布；若改用点数 $d$ 表示参数，则 $d=n+1$.
 \begin{align*}
  f(k)&=\frac1{n+1},\qquad k=0,\ldots,n,\quad n\in\mathbb N.
 \end{align*}
@@ -1233,62 +887,28 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 \caption{矩形分布，$n=5$. 从零起算仍有六个格点，每点质量为 $1/6$.}
 \end{figure}
 
-惠更斯在 1657 年使用的公平骰子若把各面编号减一，就给出 $n=5$ 的例子\cite{ch02huygens1657}. Leemis 与 McQueston 的关系图把零起点、等高的这组质量单列为 rectangular\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}. 这里沿用图谱的名称. 早期骰子论著能见证等可能模型，不能据此确定「矩形分布」一词的首用者.
+惠更斯在 1657 年使用的公平骰子若把各面编号减一，就给出 $n=5$ 的例子\cite{ch02huygens1657}. Leemis 与 McQueston 的关系图把零起点、等高的这组质量单列为矩形分布（rectangular）\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}，本书沿用这一名称. 早期骰子论著见证了等可能模型，但不能据此确定「矩形分布」一词的首用者.
 
-从零数到 $n$ 恰有 $n+1$ 个点. 对实阈值 $x$，先数到 $h$，再用两个端点截齐. 计算变换时只需在离散均匀的有限和中代入 $a=0$、$d=n+1$.
-\begin{align*}
- \sum_{k=0}^nf(k)&=(n+1)/(n+1)=1,\\
- F(x)&=\frac{\min\{n+1,\max(0,h+1)\}}{n+1},\\
- H_n(s)&=\frac1{n+1}\sum_{k=0}^n e^{ks}\\
- &=\begin{cases}
- (e^{(n+1)s}-1)/[(n+1)(e^s-1)],&e^s\ne1,\\
- 1,& e^s=1.
- \end{cases}
-\end{align*}
-于是 $M(t)=H_n(t)$ 对一切实数有限，$\varphi(u)=H_n(iu)$. 所有正阶绝对矩均有限. 将 $d=n+1$ 代入\distref{discrete_uniform}{离散均匀分布}的对数矩母函数展开式，得到
-\begin{align*}
- K(t)&=\frac n2t+\frac{n(n+2)}{24}t^2-\frac{(n+1)^4-1}{2880}t^4+O(t^6),\\
- \mu&=n/2,\qquad \sigma^2=n(n+2)/12,\\
- \gamma_1&=0,\qquad \gamma_2=-\frac{6[(n+1)^2+1]}{5n(n+2)},\\
- 3+\gamma_2&=\frac{3(3n^2+6n-4)}{5n(n+2)}.
-\end{align*}
+\begin{proptable}
+支撑与参数 & 支撑 $k\in\{0,1,\ldots,n\}$；最大编号 $n\in\mathbb{N}$（共有 $n+1$ 个等可能格点，即端点为 $(0,n)$ 的\distref{discrete_uniform}{离散均匀分布}）. \proprowsep
+分布函数 $F(x)$ & $F(x)=\Pr(X\le x)=\dfrac{\min\{n+1,\max(0,\lfloor x\rfloor+1)\}}{n+1}$（$x\in\mathbb{R}$；在支撑点 $k=0,\ldots,n$ 处 $F(k)=\dfrac{k+1}{n+1}$）. \proprowsep
+生存函数 $S(k)$ & $S(k)=\Pr(X\ge k)=\dfrac{n+1-k}{n+1}$（$k=0,\ldots,n$；$k\le 0$ 时为 $1$，$k>n$ 时为 $0$）. \proprowsep
+风险与累积风险 & 支撑上 $h(k)=\dfrac{f(k)}{S(k)}=\dfrac{1}{n+1-k}$，$H(k)=-\log S(k)=-\log\!\left(\dfrac{n+1-k}{n+1}\right)$（$k=0,\ldots,n$）. \proprowsep
+分位数与位置 & $F^{-1}(u)=\min\{k\in\{0,\ldots,n\}:F(k)\ge u\}=\lceil(n+1)u\rceil-1$（$0<u<1$；对连续均匀变量 $U$，与抽样式 $\lfloor(n+1)U\rfloor$ 仅在内部等分点 $u=m/(n+1)$ 处相差 $1$）；\newline 中位数：$n$ 为偶数时唯一中位数为 $n/2$；$n$ 为奇数时区间 $[(n-1)/2,(n+1)/2]$ 内任一点皆为中位数（其中点为 $n/2$，左连续中位数为 $(n-1)/2$）；众数：支撑内各点质量均为 $1/(n+1)$，无唯一众数. \proprowsep
+矩母与特征函数 & $M(t)=\mathbb{E}[e^{tX}]=\dfrac{e^{(n+1)t}-1}{(n+1)(e^t-1)}$（$t\ne 0$，$M(0)=1$，$t\in\mathbb{R}$）；\newline $\varphi(t)=\mathbb{E}[e^{itX}]=\dfrac{e^{i(n+1)t}-1}{(n+1)(e^{it}-1)}$（$t\notin 2\pi\mathbb{Z}$，所有 $t\in 2\pi\mathbb{Z}$ 处 $\varphi(t)=1$）. \proprowsep
+数字特征 & 均值 $\mathbb{E}[X]=\dfrac{n}{2}$，方差 $\operatorname{Var}(X)=\dfrac{n(n+2)}{12}$；\newline 偏度 $0$，峰度 $\dfrac{3(3n^2+6n-4)}{5n(n+2)}$（超额峰度 $-\dfrac{6[(n+1)^2+1]}{5n(n+2)}$）；支撑有限，所有正阶绝对矩均存在（因 $\Pr(X=0)>0$，负阶矩发散）. \\
+\end{proptable}
 
-\textbf{译注}\enspace 原站特征函数的分式在所有 $u\in2\pi\mathbb Z$ 都应补值一. 其中位数也可从对称性和累积质量直接核定. $n$ 偶数时唯一中位数为 $n/2$，$n$ 奇数时满足两侧概率均至少一半的实数构成区间 $[(n-1)/2,(n+1)/2]$.
+\par\vspace{0.4\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{性质徽章}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.45}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:RectangularV}%
+\badgetag{V}\enspace\textbf{随机数生成}：若 $U\sim\mathrm{Unif}(0,1)$，则 $Y=\lfloor(n+1)U\rfloor$ 服从 $\mathrm{Rect}(n)$，计算量为 $O(1)$（证明见\hyperref[badgeproof:RectangularV]{附录~\ref*{app:appC_badges_errata}}）.\par
+\endgroup\par\vspace{0.5\baselineskip}
 
-若 $n$ 未知，支撑依赖 $n$，故不是共同正支撑的正则指数族. 令 $u=\max_j x_j$，对非负整数样本，
-\begin{align*}
- L(n)&=\prod_{j=1}^m\frac{\mathbf1_{\{x_j\le n\}}}{n+1}\\
- &=(n+1)^{-m}\mathbf1_{\{n\ge u\}},\qquad n\ge1,\\
- \hat n&=\max(1,u).
-\end{align*}
-因子分解给出充分统计量 $u$，似然在可行整数上严格递减，故最小的可行整数是极大似然估计. 即使样本全为零，此式也给出合法估计 $1$. 矩方程 $n/2=\bar x$ 的形式解为 $2\bar x$. 仅当它是正整数时才有精确矩解，若要求覆盖样本还须 $2\bar x\ge u$. 若骰子面数已知，则 $n$ 已知，样本可用于检验等可能假设，无须拟合端点.
-
-将单位区间分成 $n+1$ 个等长小区间，就得到\badgeref{RectangularV}{矩形分布的抽样公式（V）}.
-
-\Needspace{3\baselineskip}
-\begin{proposition*}[最大编号已知的抽样]
-\refstepcounter{udrbadge}\label{badge:RectangularV}
-若 $U\sim\mathrm{Unif}(0,1)$，则 $Y=\lfloor(n+1)U\rfloor$ 服从矩形分布.
-\end{proposition*}
-\begin{proof}
-对 $k=0,\ldots,n$，将 $Y=k$ 的原像与 $(0,1)$ 相交，再取长度：
-\begin{align*}
- \{Y=k\}&=\{k\le(n+1)U<k+1\},\\
- \Pr(Y=k)&=\Pr\!\left(\frac{k}{n+1}\le U<\frac{k+1}{n+1}\right)\\
- &=\frac{k+1}{n+1}-\frac{k}{n+1}=\frac1{n+1}.
-\end{align*}
-运算次数与最大编号无关，计算量为 $O(1)$.
-
-\textbf{译注}\enspace 与\badgeref{DiscreteuniformV}{一般等长分箱}一样，令 $d=n+1$. 对 $0<u<1$ 及 $j=0,\ldots,n$，
-\begin{align*}
- F(j)\ge u &\iff \frac{j+1}{d}\ge u \iff j+1\ge du,\\
- Q(u)&=\min\{j:j+1\ge du,\ j=0,\ldots,n\}
-      =\lceil(n+1)u\rceil-1.
-\end{align*}
-在内部等分点 $u=m/d$（$m=1,\ldots,n$），分位数取 $m-1$，抽样式取 $m$. 其余 $u$ 处两式相同，故这一差别不影响抽样分布.
-\end{proof}
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{局部关系枢纽}\par\nobreak
+\clearpage
+\noindent\textbf{局部关系枢纽}\par\nobreak
 \begin{udrgraph}
 \begin{scope}[box/.style={text width=2.85cm,minimum height=1.04cm}]
   \node[udrcenter,box] (c) at (0,0) {\distref{rectangular}{\shortstack[c]{矩形\\[-1pt]$\mathrm{Rect}(n)$}}};
@@ -1302,16 +922,17 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 \par\smallskip\Needspace{6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
 \noindent\textbf{直接入边}\par\nobreak\smallskip
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\noindent\begin{tabularx}{\linewidth}{@{}c l c c >{\raggedright\arraybackslash}X@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-序号 & 来源 & 类型 & 推导 & 条件与结论 \\
+序号 & 来源分布 & 证明 & 类型 & 条件与结论 \\
 \midrule
-1 & \distref{beta_binomial}{\shortstack[c]{贝塔二项\\[-1pt]$\mathrm{BB}(a,b,n)$}} & 特例 & \edgeref{BetabinomialRectangular}{证明} & 两个贝塔形状参数取 $a=b=1$，固定 $n\ge1$，则 $0,\ldots,n$ 的质量均为 $1/(n+1)$. \\
-2 & \distref{discrete_uniform}{\shortstack[c]{离散均匀\\[-1pt]$\mathrm{DU}(a,b)$}} & 特例 & \edgeref{DiscreteuniformRectangular}{证明} & 取 $a=0,b=n\ge1$，即在 $0,\ldots,n$ 上得到 $\mathrm{Rect}(n)$. \\
+1 & \distref{beta_binomial}{\shortstack[c]{贝塔二项\\[-1pt]$\mathrm{BB}(a,b,n)$}} & \edgeref{BetabinomialRectangular}{10.2-2} & 特例 & 两个贝塔形状参数取 $a=b=1$，固定 $n\ge1$，则 $0,\ldots,n$ 的质量均为 $1/(n+1)$. \\ \addlinespace[2.5pt]
+2 & \distref{discrete_uniform}{\shortstack[c]{离散均匀\\[-1pt]$\mathrm{DU}(a,b)$}} & \edgeref{DiscreteuniformRectangular}{2.6-1} & 特例 & 取 $a=0,b=n\ge1$，即在 $0,\ldots,n$ 上得到 $\mathrm{Rect}(n)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 \end{minipage}\par
+\tablenote{注：矩形分布在关系网络中无直接出边.}
 
 \clearpage
 \subsection{族的综合与两种计数规则}
@@ -1363,40 +984,22 @@ UDR 依次写作 $(r,a,b)$，首参数为目标成功数，后两项为成功概
 因此即使两批计数的总体均值相同，批次间差异也会改变离散程度.
 \end{enumerate}
 
-\paragraph{极限与有限样本}
-\begin{enumerate}
-\item 固定 $\lambda>0$，取整数 $n>\lambda$. 令 $B_n\sim\mathrm{Bin}(n,\lambda/n)$、$D_n\sim\mathrm{Pascal}(n,n/(n+\lambda))$. 两者均值都为 $\lambda$，方差分别是 $\lambda(1-\lambda/n)$ 和 $\lambda(1+\lambda/n)$. 在零点也能辨出两者从哪一侧趋近泊松质量. 先取对数，再取指数：
+\paragraph{泊松极限的双侧逼近}
+固定 $\lambda>0$，取整数 $n>\lambda$，令 $B_n\sim\mathrm{Bin}(n,\lambda/n)$、$D_n\sim\mathrm{Pascal}(n,n/(n+\lambda))$. 两者均值都为 $\lambda$，方差分别为 $\lambda(1-\lambda/n)$ 和 $\lambda(1+\lambda/n)$，分别从欠离散与过离散两侧趋近泊松分布. 在零点同样可见这种双侧逼近：
 \begin{align*}
  \log\Pr(B_n=0)&=n\log(1-\lambda/n)=-\lambda-\lambda^2/(2n)+O(n^{-2}),\\
  \log\Pr(D_n=0)&=-n\log(1+\lambda/n)=-\lambda+\lambda^2/(2n)+O(n^{-2}),\\
  \Pr(B_n=0)&=e^{-\lambda}\{1-\lambda^2/(2n)+O(n^{-2})\},\\
  \Pr(D_n=0)&=e^{-\lambda}\{1+\lambda^2/(2n)+O(n^{-2})\}.
 \end{align*}
-因此当 $n$ 充分大时，固定试验次数模型的零点质量小于 $e^{-\lambda}$，固定成功次数模型的零点质量大于 $e^{-\lambda}$.
+因此当 $n$ 充分大时，固定试验次数模型的零点质量小于 $e^{-\lambda}$，而固定成功次数模型的零点质量大于 $e^{-\lambda}$.
 
-\item 从 $0,\ldots,n$ 独立均匀抽取 $m$ 次. 对整数 $0\le k\le n$，样本最大值 $U_m$ 至多为 $k$ 要求每一抽都在前 $k+1$ 个格点内，因此
-\begin{align*}
- \Pr(U_m\le k)&=\left(\frac{k+1}{n+1}\right)^m,\\
- \Pr(U_m<n)&=\left(\frac n{n+1}\right)^m\longrightarrow0.
-\end{align*}
-对固定 $n\ge1$，受限估计 $\max(1,U_m)$ 取错值的概率不超过上一式，故它依概率收敛到 $n$. 若唯一观测为零，极大似然估计为 $1$，矩方程给出的 $0$ 超出参数空间.
-
-\item 对样本 $0,0,1,3$，有 $\bar x=1$、$v=3/2$. 泊松模型的一阶矩方程给出 $\hat\lambda=1$，模型方差也随之定为一. 帕斯卡模型的两个矩方程同时成立于 $r=2,p=2/3$. 检验似然时，在每个整数 $r$ 处取 $p_r=r/(r+1)$：
-\begin{align*}
- L_1&=(1/2)^8=1/256,\\
- L_2&=\binom21\binom43(2/3)^8(1/3)^4=2048/3^{12},\\
- \lim_{r\to\infty}L_r&=e^{-4}/6.
-\end{align*}
-这三个数只比较了两个有限形状和一个极限. 要确定全局最大值，还须控制其余整数形状的似然.
-\end{enumerate}
-
-\Needspace{\dimexpr7.3cm+10\baselineskip\relax}
 \paragraph{沿图选择运算}
 图~\ref{fig:ch02-map} 沿用原论文\cite{leemis-mcqueston-2008}和在线图谱\cite{leemis-mcqueston-udr}的箭头方向. 沿左侧的实线，把独立同分布的伯努利指标相加，得到固定试验次数下的成功数. 沿右侧的实线，把独立同分布的几何等待相加，得到第 $r$ 次成功前的失败数. 反向的点线分别对应 $n=1$ 和 $r=1$.
 
 下图只画本章的十三条出边. 二项分布和帕斯卡分布各有一条点划线，表示对同一批试验共享的成功概率作贝塔混合. 两者也各有两条虚线，分别通往泊松极限和正态极限. 左下方的点线表示把离散均匀分布的左端点固定为零，得到矩形分布.
 
-\begin{udrgraph}
+\begin{udrgraph}[0.55\textheight]
   \begin{scope}[box/.style={text width=2.55cm,minimum height=1.04cm,align=center,font=\footnotesize}]
     \node[udrcenter,box] (bernoulli) at (2.8,3.85) {\distref{bernoulli}{\shortstack[c]{伯努利\\[-1pt]$\mathrm{Ber}(p)$}}};
     \node[udrcenter,box] (binomial) at (2.8,1.45) {\distref{binomial}{\shortstack[c]{二项\\[-1pt]$\mathrm{Bin}(n,p)$}}};

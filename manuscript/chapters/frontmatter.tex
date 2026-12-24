@@ -1,3 +1,16 @@
+\udrbackheading{致谢}
+\begingroup
+\vspace{0.6\baselineskip}
+\setlength{\parskip}{0.45\baselineskip}
+
+威廉与玛丽学院的 Lawrence M. Leemis 教授和 Jacquelyn T. McQueston 共同绘制了“一元概率分布关系图”（\emph{Univariate Distribution Relationships}，简称 UDR）\autocite{leemis-mcqueston-2008,leemis-mcqueston-udr}。读这张图有一桩乐事。原只想查一条关系，目光却不由得循着箭头走下去，竟在另一头遇见了旧相识。能把七十多种概率分布、一百多条变换与极限路径以及十种结构性质，清清楚楚地画在一张平面图上，让人从这些意想不到的联系中看出概率论的统一性，实在难得。我们由衷感谢 Leemis 教授和 McQueston，也感谢威廉与玛丽学院计算运筹学（COR）项目的同学们，以及多年来一同建设交互网站、为图中各条关系整理证明的各位学界同仁。本书和配套网络图谱中的全部工作，都直接建立在他们的成果之上。
+
+我们尤其感念 Leemis 教授的谦和与亲切。初稿写成时，我们去信请教，承蒙他热情回信，给了我们很大的鼓励。他还特意指点我们查阅原网站上公开的勘误与说明页 \texttt{about.html}。循着这些说明，我们逐一核对了全书和配套图谱中的分布分类、性质徽章以及每条有向边所用的参数化方式，也重新检验了各项交互演示。多亏了他的指点，我们才得以发现并订正许多细微的差错，使书和图谱在数学上都比初稿严谨得多。
+
+\par\vfill
+\par\bigskip\noindent\hfill ——\enspace 蓬蒿人 \&\& 方木\par\noindent\hfill 2026 年 12 月\par
+\endgroup
+
 \udrbackheading{序言}
 \begingroup
 \setlength{\parskip}{0.2\baselineskip}
@@ -48,7 +61,7 @@ Sept. 12, 1962\par}
 \udrbackheading{编著说明}
 
 本书以 Leemis 与 McQueston 的一元概率分布关系图体系为蓝本
-\autocite{leemis-mcqueston-udr}. 第四版共 13 章及附录 A--C，涵盖 76 种一元概率分布、124 条有向关系与 77 项性质徽章，按由浅入深的教学次序统一编排，兼作系统学习教材与日常速查工具手册.
+\autocite{leemis-mcqueston-udr}. 第六版共 13 章及附录 A--C，涵盖 76 个节点（75 种一元分布与 1 个二元联合先验）、123 条有向关系与 76 项经核实的性质徽章，按由浅入深的教学次序统一编排，是一部聚焦分布关系网络的精简教材与日常速查手册.
 
 \subsection*{全书编排}
 
@@ -65,12 +78,12 @@ Sept. 12, 1962\par}
 
 \subsection*{结构与查阅方式}
 
-全书按章次顺次展开，方便系统研读与日常速查. 第 2--13 章均以全彩矢量关系图谱开篇，图中带链接的编号可直达相应推导. 各分布节独立起页，提供密度或概率质量函数图、历史溯源、公式推导与局部关系图，并以入边表与出边表双向指向源分布与目标分布. 查公式与数字特征可用附录 A，查有向关系与最短路径可用附录 B，查十类性质徽章与补充证明可用附录 C.
+全书按章次顺次展开，方便系统研读与日常速查. 第 2--13 章均以全彩矢量关系图谱开篇，图中带链接的编号可直达相应证明. 第六版将正文重心收拢到分布之间的联系，去掉冗长的单分布自推导：各分布节独立起页，依次提供定义与密度或质量函数图、背景故事、免推导的基本性质速查表，以及 1--2 行的性质徽章结论（76 项性质徽章的完整证明统一收归附录 C）；随后另起专页合排局部关系枢纽图与标准化五列直接入边/出边表，并完整推导全书全部 123 条有向关系. 查公式与数字特征可用附录 A，查有向关系与最短路径可用附录 B，查十类性质徽章的完整证明与勘误汇总可用附录 C.
 
 \vspace{-0.35\baselineskip}
 \subsection*{编著署名与来源说明}
 {\small\setlength{\parskip}{0.2\baselineskip}
 \noindent\textbf{人类}：蓬蒿人 \&\& 方木\qquad\textbf{AI}：Gemini 4 Neon \&\& GPT-6.2 Astra $\to$ GPT-6.3 Astra\par
-\noindent\textbf{版本与仓库}：第四版（2026-12-17）\enspace\url{https://github.com/nbt0/udr-textbook-cn-}\par
+\noindent\textbf{版本与仓库}：第六版（2026-12-23）\enspace\url{https://github.com/nbt0/udr-textbook-cn-}\par
 \noindent\textbf{交互图谱}：\url{https://nbt0.github.io/udr-textbook-cn-/}\par
-\noindent\textbf{来源与许可}：体系源自 Leemis 与 McQueston 的一元概率分布关系图与论文\autocite{leemis-mcqueston-2008,leemis-mcqueston-udr}，原图及原站权益归原作者与出版方所有. 本书中文正文、独立推导、矢量重绘与配套交互网站仅供非商业学术学习与交流；中文正文采用 CC~BY-NC-SA~4.0 许可，配套前端与 MathTranslations 排版模板沿用 MIT 许可.\par}
+\noindent\textbf{来源与许可}：体系源自 Leemis 与 McQueston 的一元概率分布关系图与论文\autocite{leemis-mcqueston-2008,leemis-mcqueston-udr}，原图及原网站权益归原作者与出版方所有. 本书中文正文、独立推导、矢量重绘与配套交互网站仅供非商业学术学习与交流；中文正文采用 CC~BY-NC-SA~4.0 许可，配套前端与 MathTranslations 排版模板沿用 MIT 许可.\par}

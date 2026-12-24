@@ -15,7 +15,7 @@
         minimum width=.86cm, minimum height=.36cm, inner sep=1.2pt,
         font=\scriptsize\bfseries, text=blue!72!black},
       gtag/.style={solid, draw=black!48, fill=white, rounded corners=1.6pt,
-        minimum width=.54cm, minimum height=.36cm, inner sep=1.2pt,
+        minimum width=.80cm, minimum height=.36cm, inner sep=1.2pt,
         font=\scriptsize, text=black!75}]
       \hypersetup{hidelinks}
       \setlength{\XeTeXLinkMargin}{0pt}
@@ -64,7 +64,7 @@
       \draw[outbound, dashed] (gg.west) -- (ln.east)
         node[btag,pos=.5] {\edgeref{GeneralizedgammaLognormal}{5.3-2}};
       \draw[inbound, solid] (b.south) -- (ib.north)
-        node[gtag,pos=.5] {\edgeref{BetaInvertedbeta}{I1}};
+        node[gtag,pos=.5] {\edgeref{BetaInvertedbeta}{3.5-2}};
 
       \begin{scope}[font=\footnotesize]
         \draw[rounded corners=2pt,fill=black!2,draw=black!30] (-7.72,-5.8) rectangle (7.72,-4.18);
@@ -75,7 +75,7 @@
         \node[anchor=west] at (-2.96,-4.62) {Other chapter};
         \draw[outbound,solid] (0.05,-4.62) -- (1.85,-4.62) node[btag,pos=.43] {5.x-k};
         \node[anchor=west] at (1.98,-4.62) {Outgoing};
-        \draw[inbound,solid] (3.95,-4.62) -- (5.55,-4.62) node[gtag,pos=.43] {I1};
+        \draw[inbound,solid] (3.95,-4.62) -- (5.55,-4.62) node[gtag,pos=.43] {3.5-2};
         \node[anchor=west] at (5.68,-4.62) {Incoming};
         \foreach \xx/\pattern/\words in {-7.00/solid/Transformation,-2.70/densely dotted/Special case,
             1.20/dashed/Limiting,4.45/dash dot/Bayesian}{
@@ -85,14 +85,14 @@
       \end{scope}
     \end{tikzpicture}
   \end{adjustbox}
-  \caption{Relationship map for the gamma family in Chapter~5. Blue tags \texttt{5.x-k} correspond to row~$k$ of the direct outgoing edge table in Section~\texttt{5.x}; the gray tag \texttt{I1} points to the proof of the odds transformation.}
+  \caption{Relationship map for the gamma family in Chapter~5. Blue tags \texttt{5.x-k} correspond to row~$k$ of the direct outgoing edge table in Section~\texttt{5.x}; the gray tag \texttt{3.5-2} points to the proof of the odds transformation in Chapter~3.}
   \label{fig:ch07-map}
 \end{figure}
 
 \clearpage
 \subsection{Gamma Distribution}
 \label{dist:gamma}
-Suppose two operations are performed in sequence, with independent waiting times following the same exponential distribution. The total elapsed time then has a density that rises near zero and decays at infinity. Extending the number of operations to an arbitrary positive real number $k$ yields the \newterm{ch07gamma}{gamma distribution}{gamma distribution}. This chapter writes the shape first, denoted $G(k,\theta)$. The UDR atlas puts the scale first, so $(\alpha,\beta)=(\theta,k)$; if parametrized by the rate instead, then $\lambda=1/\theta$. Converting hours to minutes multiplies the scale by $60$. The density is
+Two operations are performed in sequence. If their waiting times are independent and follow the same exponential distribution, the total elapsed time has a density that rises near zero and decays far out. Extending the number of operations to an arbitrary positive real number $k$ gives the \newterm{ch07gamma}{gamma distribution}{gamma distribution}. This chapter writes the shape first, as $G(k,\theta)$, where $k>0$ is the shape parameter and $\theta>0$ is the scale parameter (in the rate parametrization $\lambda=1/\theta$; the scale-first notation $(\alpha,\beta)$ corresponds to $(\theta,k)$). Converting hours to minutes multiplies the scale by $60$.
 \begin{align*}
  f_X(x)&=\frac{x^{k-1}e^{-x/\theta}}{\theta^k\Gamma(k)},\qquad x>0,\quad k,\theta>0 .
 \end{align*}
@@ -109,204 +109,101 @@ Suppose two operations are performed in sequence, with independent waiting times
 \caption{Gamma density with $k=2$ and $\theta=1$. The mode of the total elapsed time is $1$.}\label{fig:ch07-gamma-pdf}
 \end{figure}
 
-In 1895, Pearson studied skew frequency curves in homogeneous material, pointing out that even when data come from a single population, deviations on the two sides of the mean need not be symmetric. Shifting the finite endpoint of his Type~III curve to zero and orienting it to extend to the right gives the density above. The modern name ``gamma'' refers to the factor $\Gamma(k)$ in the normalizing integral; Pearson's original paper labeled the density by curve type~\cite{ch07pearson1895}.
+In 1895, Pearson studied skew frequency curves in homogeneous material and pointed out that, even when the material comes from a single population, deviations on the two sides of the mean need not be symmetric. His Type~III curve, with its finite endpoint shifted to zero and oriented to extend to the right, is the density above. The modern name ``gamma'' refers to the factor $\Gamma(k)$ in the normalizing integral, whereas the original paper named the curve by its type~\cite{ch07pearson1895}. The gamma distribution has an exponentially decaying right tail and is widely used for nonnegative, skewed quantities such as service times, component lifetimes, equipment repair times, and cumulative waiting times in queues.
 
-In Figure~\ref{fig:ch07-map}, eight outgoing edges leave the gamma distribution toward seven distributions~\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}. The two edges to the chi-square distribution denote \edgeref{GammaChisquareB}{a change of measurement units} (solid) and \edgeref{GammaChisquareT}{a specific parameter choice} (dotted). When the shape is a positive integer, the gamma distribution reduces to the \distref{erlang}{Erlang distribution} of Chapter~\ref{ch:ch06_exponential_phase}. Taking the reciprocal of a gamma variable yields the \distref{inverted_gamma}{inverted gamma distribution}, and taking its logarithm yields the \distref{log_gamma}{log gamma distribution}.
+In Figure~\ref{fig:ch07-map}, eight outgoing edges leave the gamma distribution toward seven distributions~\cite{leemis-mcqueston-2008,leemis-mcqueston-udr}. The two edges to the chi-square distribution denote \edgeref{GammaChisquareB}{a change of measurement units} (solid) and \edgeref{GammaChisquareT}{a specific parameter choice} (dotted). When the shape is a positive integer, the gamma distribution is the \distref{erlang}{Erlang distribution} of Chapter~\ref{ch:ch06_exponential_phase}. Taking the reciprocal of a gamma variable gives the \distref{inverted_gamma}{inverted gamma distribution}, and taking its logarithm gives the \distref{log_gamma}{log gamma distribution}.
 
-Let $X_1,X_2$ be the independent durations of two operations, following gamma distributions with a common scale. Starting from this pair of durations, two paths lead to the \distref{inverted_beta}{inverted beta distribution}. One takes the ratio $X_1/X_2$ directly. The other first forms the share of the first operation in the total duration, $U=X_1/(X_1+X_2)$, which follows the \distref{beta}{beta distribution} of Chapter~\ref{ch:ch05_uniform_bounded}; following the gray arrow converts this share into its odds, producing the same ratio $U/(1-U)=X_1/X_2$.
+Let $X_1,X_2$ be the durations of two operations, independent and gamma distributed with a common scale. Two paths lead from this pair to the \distref{inverted_beta}{inverted beta distribution}. One takes the ratio $X_1/X_2$ directly. The other first forms the share of the first operation in the total duration, $U=X_1/(X_1+X_2)$, which follows the \distref{beta}{beta distribution} of Chapter~\ref{ch:ch05_uniform_bounded}, and then follows the gray arrow to the odds transformation, which gives the same ratio $U/(1-U)=X_1/X_2$. In addition, as the shape parameter tends to infinity, a standardized gamma variable tends to the normal distribution; the \distref{generalized_gamma}{generalized gamma distribution} reduces to the gamma distribution at $p=1$ and leads to the log normal distribution under a joint limit.
 
-The two dashed edges in the figure start at different nodes. As the shape parameter tends to infinity, a standardized gamma variable converges to the normal distribution. The \distref{generalized_gamma}{generalized gamma distribution} reduces to the gamma distribution at $p=1$, and adjusting its shape, scale, and power exponent simultaneously yields a log normal limit.
+\begin{proptable}[compact]
+Support and parameters & Support $x>0$ (the distribution function is $0$ for $x\le 0$ and the density is $0$ for $x<0$); shape parameter $k>0$, scale parameter $\theta>0$ (in the rate parametrization $\lambda=1/\theta$). \proprowsep
+Distribution function $F(x)$ & $F(x)=\Pr(X\le x)=P(k,x/\theta)=\dfrac{1}{\Gamma(k)}\displaystyle\int_0^{x/\theta} u^{k-1}e^{-u}\,du$ ($x>0$), where $\Gamma(k)=\int_0^\infty u^{k-1}e^{-u}\,du$; no elementary closed form for general parameters (for positive integer $k$ it is the finite sum $1-e^{-x/\theta}\sum_{j=0}^{k-1}\frac{(x/\theta)^j}{j!}$). \proprowsep
+Survival function $S(x)$ & $S(x)=\Pr(X\ge x)=Q(k,x/\theta)=1-P(k,x/\theta)=\dfrac{1}{\Gamma(k)}\displaystyle\int_{x/\theta}^\infty u^{k-1}e^{-u}\,du$ ($x>0$). \proprowsep
+Hazard function $h(x)$ & $h(x)=\dfrac{f_X(x)}{S(x)}=\dfrac{x^{k-1}e^{-x/\theta}}{\theta^k\int_{x/\theta}^\infty u^{k-1}e^{-u}\,du}=\dfrac{x^{k-1}e^{-x/\theta}}{\theta^k\Gamma(k)Q(k,x/\theta)}$ ($x>0$); decreasing for $0<k<1$, constant $1/\theta$ for $k=1$, increasing toward $1/\theta$ for $k>1$. \proprowsep
+Cumulative hazard $H(x)$ & $H(x)=-\log S(x)=-\log Q(k,x/\theta)$ ($x>0$); no elementary closed form for general parameters ($x/\theta$ for $k=1$). \proprowsep
+Quantiles and location & $F^{-1}(u)=\theta P^{-1}(k,u)$ ($0<u<1$, inverted in the second argument), with no elementary closed form for general parameters (for $k=1$ the distribution is exponential and $F^{-1}(u)=-\theta\log(1-u)$); the median has no elementary closed form for general parameters ($\theta\log 2$ for $k=1$); \newline Mode: for $k>1$ the unique mode is $(k-1)\theta$; for $k=1$ the density is strictly decreasing on the positive half-line with supremum $f_X(0^+)=1/\theta$ (not attained on the positive half-line), and under the right-continuous extension $f_X(0)=f_X(0^+)$ the boundary mode on the closed support $[0,\infty)$ is $0$; for $0<k<1$ the density tends to $+\infty$ as $x\downarrow 0$ (no finite interior mode). \proprowsep
+Moment generating and characteristic functions & $M(t)=\mathbb{E}[e^{tX}]=(1-\theta t)^{-k}$ (region of convergence $t<1/\theta$; divergent for $t\ge 1/\theta$); \newline $\varphi(t)=\mathbb{E}[e^{itX}]=(1-i\theta t)^{-k}$ (valid for all $t\in\mathbb{R}$, with the complex power taken as the continuous principal branch equal to $1$ at $t=0$). \proprowsep
+Moments and shape measures & $r$th raw moment $\mathbb{E}[X^r]=\theta^r\dfrac{\Gamma(k+r)}{\Gamma(k)}$ ($r>-k$); \newline mean $\mathbb{E}[X]=k\theta$, variance $\operatorname{Var}(X)=k\theta^2$; \newline skewness $\dfrac{2}{\sqrt{k}}$, kurtosis $3+\dfrac{6}{k}$ (excess kurtosis $\dfrac{6}{k}$). \\
+\end{proptable}
 
-The normalizing constant and both tail probabilities can be expressed through the same integrand. Write
-\begin{align*}
- \Gamma(k)&=\int_0^\infty u^{k-1}e^{-u}\,du,\qquad k>0,\\
- P(k,z)&=\frac{1}{\Gamma(k)}\int_0^z u^{k-1}e^{-u}\,du,\qquad z\ge0,\\
- Q(k,z)&=1-P(k,z).
-\end{align*}
-For every distribution supported on the positive half-line, this chapter defines both its density and its distribution function to be zero for $x\le0$ (the density value at the endpoint is arbitrary). Write $M(t)=E e^{tX}$ and $\varphi(s)=E e^{isX}$ for $s\in\mathbb R$. The skewness $g_1$ and kurtosis $g_2$ are the third and fourth standardized central moments, respectively, with kurtosis including the normal baseline of $3$; the excess kurtosis is $g_2-3$. First change the variable of integration to the dimensionless quantity $u=x/\theta$:
-\begin{align*}
- E X^r
- &=\frac{1}{\theta^k\Gamma(k)}\int_0^\infty x^{k+r-1}e^{-x/\theta}\,dx\\
- &=\frac{\theta^r}{\Gamma(k)}\int_0^\infty u^{k+r-1}e^{-u}\,du\\
- &=\theta^r\frac{\Gamma(k+r)}{\Gamma(k)},\qquad r>-k .
-\end{align*}
-Exponential decay governs the upper end, while convergence at zero requires $k+r-1>-1$; the integral also diverges at equality. Setting $r=0$ confirms that the density integrates to $1$. Integrating only up to $x>0$ gives
-\begin{align*}
- F(x)&=\frac1{\Gamma(k)}\int_0^{x/\theta}u^{k-1}e^{-u}\,du=P(k,x/\theta),\\
- 1-F(x)&=Q(k,x/\theta).
-\end{align*}
-For $\Re z<1/\theta$, the same integral yields
-\begin{align*}
- E e^{zX}
- &=\frac{1}{\theta^k\Gamma(k)}\int_0^\infty x^{k-1}e^{-(1/\theta-z)x}\,dx\\
- &=(1-\theta z)^{-k}.
-\end{align*}
-This follows by substituting for real $z$ first and then extending by analyticity of both sides on that half-plane, taking the branch of the complex power that is continuous and equals $1$ at $z=0$. At the real endpoint $t=1/\theta$, exponential decay disappears, so the right endpoint is excluded from the real moment generating function. Taking $z$ to be real and purely imaginary in turn, and expanding the logarithm, we obtain
-\begin{align*}
- M(t)&=(1-\theta t)^{-k},\qquad t<1/\theta,\\
- \varphi(s)&=(1-i\theta s)^{-k},\qquad s\in\mathbb R,\\
- \log M(t)&=-k\log(1-\theta t)=k\sum_{j=1}^\infty\frac{(\theta t)^j}{j},
-              \qquad |\theta t|<1,\\
- \kappa_j&=k(j-1)!\theta^j,\qquad j\ge1 .
-\end{align*}
-The first two cumulants give the location and spread; the next two must be scaled by the standard deviation to remove units:
-\begin{align*}
- E X&=k\theta,\qquad \operatorname{Var}(X)=k\theta^2,\\
- g_1&=\kappa_3/\kappa_2^{3/2}=2/\sqrt{k},\\
- g_2&=3+\kappa_4/\kappa_2^2=3+6/k .
-\end{align*}
+\par\vspace{0.25\baselineskip}\Needspace{4\baselineskip}
+\noindent\textbf{Property Badges}\par\nobreak\vspace{0.35\baselineskip}
+\begingroup
+\linespread{1.38}\selectfont
+\noindent\refstepcounter{udrbadge}\label{badge:GammaC}%
+\badgetag{C}\enspace\textbf{Common-scale convolution}: if $X_1,\ldots,X_m$ are independent with $X_j\sim G(k_j,\theta)$ ($k_j,\theta>0$), then $\sum_{j=1}^m X_j\sim G\!\left(\sum_{j=1}^m k_j,\,\theta\right)$ (proof in \hyperref[badgeproof:GammaC]{Appendix~\ref*{app:appC_badges_errata}}).\par\smallskip
+\noindent\refstepcounter{udrbadge}\label{badge:GammaS}%
+\badgetag{S}\enspace\textbf{Positive scaling}: if $X\sim G(k,\theta)$ and $c>0$, then $cX\sim G(k,c\theta)$ (proof in \hyperref[badgeproof:GammaS]{Appendix~\ref*{app:appC_badges_errata}}).\par
+\endgroup\par\vspace{0.4\baselineskip}
 
-These numerical summaries can also be computed directly from the raw moments $m_j=E X^j$. That route is particularly useful for the inverted gamma distribution, whose moment generating function diverges for all $t>0$. Expanding $(X-m_1)^j$ yields the variance $V$, skewness $S=g_1$, and kurtosis $H=g_2$ whenever the corresponding moments exist, with the latter two also requiring $V>0$:
-\begin{align}
- V&=m_2-m_1^2,\nonumber\\
- S&=(m_3-3m_1m_2+2m_1^3)/V^{3/2},\nonumber\\
- H&=(m_4-4m_1m_3+6m_1^2m_2-3m_1^4)/V^2 .\label{eq:ch07-central}
-\end{align}
-
-\noindent\textbf{Note.}\enspace The original UDR site applies the upper bound of the moment generating function to the characteristic function as well. Because $|e^{isX}|=1$, the characteristic function is defined for all real $s$. In addition, the hazard rate on that page contains an extraneous factor of $\Gamma(k)$ in the denominator. From $h=f/(1-F)$, one obtains directly
-\begin{align*}
- h(x)&=\frac{x^{k-1}e^{-x/\theta}}
-             {\theta^k\int_{x/\theta}^\infty u^{k-1}e^{-u}\,du},\qquad x>0.
-\end{align*}
-
-\paragraph{Recovering Shape and Scale from a Sample}\leavevmode\par\nobreak
-Estimation in all sections below assumes a complete i.i.d.\ sample $x_1,\ldots,x_n$ lying inside the support. For any function $g$, let $\overline{g(x)}=n^{-1}\sum_i g(x_i)$ denote the sample average, and set $v_x=\overline{x^2}-\bar x^2$, using denominator $n$ for the sample variance in moment equations. Matching the first two moments first determines the scale from the variance-to-mean ratio:
-\begin{align*}
- \bar x&=\widetilde k\widetilde\theta,\qquad v_x=\widetilde k\widetilde\theta^2,\\
- \widetilde\theta&=v_x/\bar x,\qquad \widetilde k=\bar x^2/v_x \quad(v_x>0).
-\end{align*}
-If the shape is known, the first moment alone gives $\widetilde\theta=\bar x/k$; if the scale is known, then $\widetilde k=\bar x/\theta$.
-
-The sample log-likelihood and its score equations are
-\begin{align*}
- \ell/n&=(k-1)\overline{\log x}-\bar x/\theta-k\log\theta-\log\Gamma(k),\\
- \partial_\theta\ell/n&=\bar x/\theta^2-k/\theta,\\
- \partial_k\ell/n&=\overline{\log x}-\log\theta-\psi(k),
-\end{align*}
-where $\psi=(\log\Gamma)'$ and we write $\psi_j=\psi^{(j)}$. The natural parameter $(k-1,-1/\theta)$ ranges over $(-1,\infty)\times(-\infty,0)$, forming a full-rank regular exponential family; by the factorization criterion, $(\sum\log x_i,\sum x_i)$ is sufficient. In the subfamilies with fixed shape or fixed scale, only the component multiplying the remaining free natural parameter is needed, namely $\sum x_i$ or $\sum\log x_i$.
-
-Maximizing over $\theta$ for fixed $k$ gives $\widehat\theta=\bar x/k$. Substituting back yields a profile score for the shape, divided by $n$, equal to $h(k)-D$, where
-\begin{align*}
- h(k)&=\log k-\psi(k),& D&=\log\bar x-\overline{\log x}.
-\end{align*}
-To locate stationary points, compare the series and integral of the strictly decreasing function $u\mapsto(k+u)^{-2}$:
-\begin{align*}
- \psi_1(k)&=\sum_{j=0}^\infty(k+j)^{-2}\\
- &>\int_0^\infty(k+u)^{-2}\,du=1/k,\\
- h'(k)&=1/k-\psi_1(k)<0 .
-\end{align*}
-From $\psi(k+1)=\psi(k)+1/k$ it follows that $h(0+)=\infty$, while Stirling's expansion gives $h(k)\sim 1/(2k)$ as $k\to\infty$. For a nonconstant sample, strict concavity of the logarithm ensures $D>0$, so the profile score switches from positive to negative solely at $h(\widehat k)=D$, giving the unique global maximum. If the scale is known, the shape is uniquely determined by $\psi(\widehat k)=\overline{\log x}-\log\theta$. When all observations equal $x_0$, the two-parameter moment equations have no positive solution; along $\theta=x_0/k$,
-\begin{align*}
- f_X(x_0)&=\frac{k^k e^{-k}}{x_0\Gamma(k)}\\
- &\sim\frac{\sqrt{k}}{\sqrt{2\pi}\,x_0},\qquad k\to\infty .
-\end{align*}
-Hence the likelihood is unbounded, and no finite two-parameter maximum likelihood estimate exists.
-
-Sums of independent gamma waiting times with a common scale remain gamma distributed, and changing the unit of time alters only the scale. The two letters in the gamma node of Figure~\ref{fig:ch07-map} stand for \badgeref{GammaC}{\badgetag{C} common-scale convolution} and \badgeref{GammaS}{\badgetag{S} positive scaling}, respectively.
-
-\Needspace{6\baselineskip}
-\begin{proposition*}[Common-Scale Convolution]
-\refstepcounter{udrbadge}\label{badge:GammaC}
-Let $X_j\sim G(k_j,\theta)$ be independent with $k_j,\theta>0$. Then $\sum_{j=1}^m X_j\sim G(\sum_j k_j,\theta)$.
-\end{proposition*}
-\begin{proof}
-Set $T=\sum_{j=1}^m X_j$. For $t<1/\theta$, independence factorizes the expectation:
-\begin{align*}
- M_T(t)&=E\prod_{j=1}^m e^{tX_j}\\
-       &=\prod_{j=1}^m M_{X_j}(t)\\
-       &=\prod_{j=1}^m(1-\theta t)^{-k_j}\\
-       &=(1-\theta t)^{-\sum_{j=1}^m k_j}.
-\end{align*}
-Uniqueness of the moment generating function in a neighborhood of zero yields the conclusion. When the scales differ, the linear factors in the product are distinct and cannot in general be combined.
-\end{proof}
-
-\Needspace{6\baselineskip}
-\begin{proposition*}[Scale Transformation]
-\refstepcounter{udrbadge}\label{badge:GammaS}
-If $X\sim G(k,\theta)$ and $c>0$, then $cX\sim G(k,c\theta)$.
-\end{proposition*}
-\begin{proof}
-On $y>0$, the inverse transformation $x=y/c$ has derivative $1/c$. Therefore,
-\begin{align*}
- f_{cX}(y)&=f_X(y/c)/c\\
- &=\frac{(y/c)^{k-1}e^{-y/(c\theta)}}{c\theta^k\Gamma(k)}\\
- &=\frac{y^{k-1}e^{-y/(c\theta)}}{(c\theta)^k\Gamma(k)}.
-\end{align*}
-Setting $c=0$ collapses every observation to zero, producing a point mass.
-\end{proof}
-
-\par\medskip\Needspace{11cm}\noindent\textbf{Local Relationships}\par\nobreak
-\begin{udrgraph}
-  \begin{scope}[box/.style={text width=3.45cm,minimum height=.98cm,font=\footnotesize}]
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
+\begin{udrgraph}[0.32\textheight]
+  \begin{scope}[box/.style={text width=3.45cm,minimum height=.84cm,font=\footnotesize}]
     \node[udrnode,box] (gg) at (-5.0,0)
       {\distref{generalized_gamma}{\shortstack[c]{Generalized Gamma\\[1pt]$\mathrm{GG}(a,k,p)$}}};
-    \node[udrcenter,box,minimum height=1.8cm] (g) at (0,0)
+    \node[udrcenter,box,minimum height=1.65cm] (g) at (0,0)
       {\distref{gamma}{\shortstack[c]{Gamma\\[1pt]$G(k,\theta)$}}};
-    \node[udrnode,box] (b) at (5.4,4.2)
+    \node[udrnode,box] (b) at (5.4,3.36)
       {\distref{beta}{\shortstack[c]{Beta\\[1pt]$\mathrm{Beta}(a,b)$}}};
-    \node[udrnode,box] (chi) at (5.4,2.8)
+    \node[udrnode,box] (chi) at (5.4,2.24)
       {\distref{chi_square}{\shortstack[c]{Chi-Square\\[1pt]$\chi^2_\nu$}}};
-    \node[udrnode,box] (er) at (5.4,1.4)
+    \node[udrnode,box] (er) at (5.4,1.12)
       {\distref{erlang}{\shortstack[c]{Erlang\\[1pt]$\mathrm{Erlang}(\theta,m)$}}};
     \node[udrnode,box] (ib) at (5.4,0)
       {\distref{inverted_beta}{\shortstack[c]{Inverted Beta\\[1pt]$\mathrm{BP}(a,b)$}}};
-    \node[udrnode,box] (ig) at (5.4,-1.4)
+    \node[udrnode,box] (ig) at (5.4,-1.12)
       {\distref{inverted_gamma}{\shortstack[c]{Inverted Gamma\\[1pt]$\mathrm{IG}(k,b)$}}};
-    \node[udrnode,box] (lg) at (5.4,-2.8)
+    \node[udrnode,box] (lg) at (5.4,-2.24)
       {\distref{log_gamma}{\shortstack[c]{Log Gamma\\[1pt]$\mathrm{LG}(m,k)$}}};
-    \node[udrnode,box] (n) at (5.4,-4.2)
+    \node[udrnode,box] (n) at (5.4,-3.36)
       {\distref{normal}{\shortstack[c]{Normal\\[1pt]$N(0,1)$}}};
     \draw[udrin,densely dotted] (gg.east) -- (g.west);
-    \draw[udrout,solid] ([yshift=.74cm]g.east) -- (b.west);
-    \draw[udrout,solid] ([yshift=.55cm]g.east) -- ([yshift=0.22cm]chi.west);
-    \draw[udrout,densely dotted] ([yshift=.36cm]g.east) -- ([yshift=-0.22cm]chi.west);
-    \draw[udrout,densely dotted] ([yshift=.18cm]g.east) -- (er.west);
+    \draw[udrout,solid] ([yshift=.66cm]g.east) -- (b.west);
+    \draw[udrout,solid] ([yshift=.49cm]g.east) -- ([yshift=0.18cm]chi.west);
+    \draw[udrout,densely dotted] ([yshift=.32cm]g.east) -- ([yshift=-0.18cm]chi.west);
+    \draw[udrout,densely dotted] ([yshift=.16cm]g.east) -- (er.west);
     \draw[udrout,solid] (g.east) -- (ib.west);
-    \draw[udrout,solid] ([yshift=-.24cm]g.east) -- (ig.west);
-    \draw[udrout,solid] ([yshift=-.48cm]g.east) -- (lg.west);
-    \draw[udrout,dashed] ([yshift=-.72cm]g.east) -- (n.west);
+    \draw[udrout,solid] ([yshift=-.22cm]g.east) -- (ig.west);
+    \draw[udrout,solid] ([yshift=-.44cm]g.east) -- (lg.west);
+    \draw[udrout,dashed] ([yshift=-.66cm]g.east) -- (n.west);
   \end{scope}
 \end{udrgraph}
 
-\par\smallskip\Needspace{6\baselineskip}
+\par\smallskip\Needspace{5\baselineskip}
 \noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
-\toprule No. & Source & Proof & Type & Conditions and Result \\ \midrule
-1 & \distref{generalized_gamma}{\shortstack[c]{Generalized Gamma\\[1pt]$\mathrm{GG}(a,k,p)$}}
-  & \edgeref{GeneralizedgammaGamma}{5.3-1} & Special case & Set $p=1$; then $\mathrm{GG}(a,k,1)=G(k,a)$. \\
+\toprule
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
+\midrule
+1 & \distref{generalized_gamma}{\shortstack[c]{Generalized Gamma\\[1pt]$\mathrm{GG}(a,k,p)$}} & \edgeref{GeneralizedgammaGamma}{5.3-1} & Special case & Set $p=1$; then $\mathrm{GG}(a,k,1)=G(k,a)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
-\par\smallskip\Needspace{6\baselineskip}
+\par\smallskip\Needspace{5\baselineskip}
 \noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
-\toprule No. & Target & Proof & Type & Conditions and Result \\ \midrule
-1 & \distref{beta}{\shortstack[c]{Beta\\[1pt]$\mathrm{Beta}(a,b)$}}
-  & \edgeref{GammaBeta}{5.1-1} & Transformation & For independent $X_1\sim G(a,\theta)$ and $X_2\sim G(b,\theta)$, $X_1/(X_1+X_2)\sim\mathrm{Beta}(a,b)$. \\
-2 & \distref{chi_square}{\shortstack[c]{Chi-Square\\[1pt]$\chi^2_\nu$}}
-  & \edgeref{GammaChisquareB}{5.1-2} & Transformation & If $X\sim G(k,\theta)$, then $2X/\theta\sim\chi^2_{2k}$. \\
-3 & \distref{chi_square}{\shortstack[c]{Chi-Square\\[1pt]$\chi^2_\nu$}}
-  & \edgeref{GammaChisquareT}{5.1-3} & Special case & Setting $\theta=2$ and $k=\nu/2$ ($\nu>0$) gives $X\sim\chi^2_\nu$. \\
-4 & \distref{erlang}{\shortstack[c]{Erlang\\[1pt]$\mathrm{Erlang}(\theta,m)$}}
-  & \edgeref{GammaErlang}{5.1-4} & Special case & For a positive integer $k=m$, $G(m,\theta)$ is the order-$m$ Erlang distribution with scale $\theta$. \\
-5 & \distref{inverted_beta}{\shortstack[c]{Inverted Beta\\[1pt]$\mathrm{BP}(a,b)$}}
-  & \edgeref{GammaInvertedbeta}{5.1-5} & Transformation & For independent $X_1\sim G(a,\theta)$ and $X_2\sim G(b,\theta)$, $X_1/X_2\sim\mathrm{BP}(a,b)$. \\
-6 & \distref{inverted_gamma}{\shortstack[c]{Inverted Gamma\\[1pt]$\mathrm{IG}(k,b)$}}
-  & \edgeref{GammaInvertedgamma}{5.1-6} & Transformation & If $X\sim G(k,\theta)$, then $1/X\sim\mathrm{IG}(k,1/\theta)$. \\
-7 & \distref{log_gamma}{\shortstack[c]{Log Gamma\\[1pt]$\mathrm{LG}(m,k)$}}
-  & \edgeref{GammaLoggamma}{5.1-7} & Transformation & If $X\sim G(k,\theta)$, then $\log X\sim\mathrm{LG}(\log\theta,k)$. \\
-8 & \distref{normal}{\shortstack[c]{Normal\\[1pt]$N(0,1)$}}
-  & \edgeref{GammaNormal1}{5.1-8} & Limiting & For $X_k\sim G(k,\theta_k)$ with $\theta_k>0$, $(X_k-k\theta_k)/(\theta_k\sqrt{k})\Rightarrow N(0,1)$ as $k\to\infty$. \\
+\toprule
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
+\midrule
+1 & \distref{beta}{\shortstack[c]{Beta\\[1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{GammaBeta}{5.1-1} & Transformation & For independent $X_1\sim G(a,\theta)$ and $X_2\sim G(b,\theta)$, $X_1/(X_1+X_2)\sim\mathrm{Beta}(a,b)$. \\\addlinespace[2.5pt]
+2 & \distref{chi_square}{\shortstack[c]{Chi-Square\\[1pt]$\chi^2_\nu$}} & \edgeref{GammaChisquareB}{5.1-2} & Transformation & If $X\sim G(k,\theta)$, then $2X/\theta\sim\chi^2_{2k}$. \\\addlinespace[2.5pt]
+3 & \distref{chi_square}{\shortstack[c]{Chi-Square\\[1pt]$\chi^2_\nu$}} & \edgeref{GammaChisquareT}{5.1-3} & Special case & Setting $\theta=2$ and $k=\nu/2$ ($\nu>0$) gives $X\sim\chi^2_\nu$. \\\addlinespace[2.5pt]
+4 & \distref{erlang}{\shortstack[c]{Erlang\\[1pt]$\mathrm{Erlang}(\theta,m)$}} & \edgeref{GammaErlang}{5.1-4} & Special case & For a positive integer $k=m$, $G(m,\theta)$ is the order-$m$ Erlang distribution with scale $\theta$. \\\addlinespace[2.5pt]
+5 & \distref{inverted_beta}{\shortstack[c]{Inverted Beta\\[1pt]$\mathrm{BP}(a,b)$}} & \edgeref{GammaInvertedbeta}{5.1-5} & Transformation & For independent $X_1\sim G(a,\theta)$ and $X_2\sim G(b,\theta)$, $X_1/X_2\sim\mathrm{BP}(a,b)$. \\\addlinespace[2.5pt]
+6 & \distref{inverted_gamma}{\shortstack[c]{Inverted Gamma\\[1pt]$\mathrm{IG}(k,b)$}} & \edgeref{GammaInvertedgamma}{5.1-6} & Transformation & If $X\sim G(k,\theta)$, then $1/X\sim\mathrm{IG}(k,1/\theta)$. \\\addlinespace[2.5pt]
+7 & \distref{log_gamma}{\shortstack[c]{Log Gamma\\[1pt]$\mathrm{LG}(m,k)$}} & \edgeref{GammaLoggamma}{5.1-7} & Transformation & If $X\sim G(k,\theta)$, then $\log X\sim\mathrm{LG}(\log\theta,k)$. \\\addlinespace[2.5pt]
+8 & \distref{normal}{\shortstack[c]{Normal\\[1pt]$N(0,1)$}} & \edgeref{GammaNormal1}{5.1-8} & Limiting & For $X_k\sim G(k,\theta_k)$ with $\theta_k>0$, $(X_k-k\theta_k)/(\theta_k\sqrt{k})\Rightarrow N(0,1)$ as $k\to\infty$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[Outgoing Edge 1: Total and Share]
+\Needspace{10\baselineskip}
+\begin{edgeprop*}[5.1-1 Gamma $G(k,\theta)\to$ Beta $\mathrm{Beta}(a,b)$]
 \refstepcounter{udredge}\label{edge:GammaBeta}
 Let $X_1\sim G(a,\theta)$ and $X_2\sim G(b,\theta)$ be independent with $a,b,\theta>0$. Then $U=X_1/(X_1+X_2)\sim\mathrm{Beta}(a,b)$, and $U$ is independent of $S=X_1+X_2$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Transforming from $(x_1,x_2)$ to the share $u$ and total $s$ maps the positive quadrant bijectively onto the product region $0<u<1$, $s>0$. On this region,
 \begin{align*}
@@ -315,16 +212,15 @@ Transforming from $(x_1,x_2)$ to the share $u$ and total $s$ maps the positive q
  f_{U,S}(u,s)&=f_{X_1}(us)f_{X_2}((1-u)s)s\\
  &=\frac{u^{a-1}(1-u)^{b-1}s^{a+b-1}e^{-s/\theta}}{\theta^{a+b}\Gamma(a)\Gamma(b)}\\
  &=\frac{u^{a-1}(1-u)^{b-1}}{B(a,b)}
-   \frac{s^{a+b-1}e^{-s/\theta}}{\theta^{a+b}\Gamma(a+b)} ,
+   \frac{s^{a+b-1}e^{-s/\theta}}{\theta^{a+b}\Gamma(a+b)} .
 \end{align*}
-where $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$. The second factor integrates to $1$, so the first factor is normalized as well; this simultaneously yields the beta integral and the claimed independence. Equality of the two scales ensures that the exponential factor depends only on the total $s$.
+Here $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$. The second factor integrates to $1$, so the first factor is normalized as well; this simultaneously yields the beta integral and the claimed independence. Equality of the two scales ensures that the exponential factor depends only on the total $s$.
 \end{proof}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[Outgoing Edge 2: Rescaling to Chi-Square]
+\begin{edgeprop*}[5.1-2 Gamma $G(k,\theta)\to$ Chi-Square $\chi^2_\nu$]
 \refstepcounter{udredge}\label{edge:GammaChisquareB}
 If $X\sim G(k,\theta)$, then $2X/\theta\sim\chi^2_{2k}$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 For $y>0$, the inverse transformation is $x=\theta y/2$, with derivative $\theta/2$. Thus,
 \begin{align*}
@@ -335,11 +231,10 @@ For $y>0$, the inverse transformation is $x=\theta y/2$, with derivative $\theta
 Real degrees of freedom $\nu>0$ are defined by this density; the representation as a sum of squares of independent standard normal variables requires $\nu$ to be a positive integer.
 \end{proof}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[Outgoing Edge 3: Chi-Square as a Special Case]
+\begin{edgeprop*}[5.1-3 Gamma $G(k,\theta)\to$ Chi-Square $\chi^2_\nu$]
 \refstepcounter{udredge}\label{edge:GammaChisquareT}
 Fix $\theta=2$ and set $k=\nu/2$ with $\nu>0$. Then $X$ itself follows $\chi^2_\nu$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 On the same positive half-line, first fix the scale at $2$ and then express the shape in terms of the degrees of freedom:
 \begin{align*}
@@ -349,11 +244,10 @@ On the same positive half-line, first fix the scale at $2$ and then express the 
 Here the observations remain in their original units; it is the parameter space that is restricted.
 \end{proof}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[Outgoing Edge 4: Integer Shape and Waiting Stages]
+\begin{edgeprop*}[5.1-4 Gamma $G(k,\theta)\to$ Erlang $\mathrm{Erlang}(\theta,m)$]
 \refstepcounter{udredge}\label{edge:GammaErlang}
 When $k=m$ is a positive integer, $G(m,\theta)$ is the order-$m$ Erlang distribution with per-stage rate $1/\theta$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Since $\Gamma(m)=(m-1)!$, setting $\lambda=1/\theta$ gives
 \begin{align*}
@@ -363,11 +257,10 @@ Since $\Gamma(m)=(m-1)!$, setting $\lambda=1/\theta$ gives
 Taking $m=1$ yields the exponential density with rate $\lambda$. By the \badgeref{GammaC}{convolution property}, the total waiting time across $m$ independent exponential stages of equal rate has precisely this density.
 \end{proof}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[Outgoing Edge 5: Ratio of Two Gamma Variables]
+\begin{edgeprop*}[5.1-5 Gamma $G(k,\theta)\to$ Inverted Beta $\mathrm{BP}(a,b)$]
 \refstepcounter{udredge}\label{edge:GammaInvertedbeta}
 Let $X_1\sim G(a,\theta)$ and $X_2\sim G(b,\theta)$ be independent. Then $R=X_1/X_2$ follows the inverted beta distribution with shape order $(a,b)$ and unit scale.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 By the \edgeref{GammaBeta}{share decomposition}, $U=X_1/(X_1+X_2)$ follows a beta distribution. The odds of the share, $R=U/(1-U)$, range over the positive half-line. The inverse transformation and density are
 \begin{align*}
@@ -379,11 +272,10 @@ By the \edgeref{GammaBeta}{share decomposition}, $U=X_1/(X_1+X_2)$ follows a bet
 The unit scale used on the chart is one choice of the common scale. If the two scales are $\theta_1$ and $\theta_2$, the raw ratio must first be multiplied by $\theta_2/\theta_1$ to obtain the unit-scale form above.
 \end{proof}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[Outgoing Edge 6: Reciprocal and Parameter Order]
+\begin{edgeprop*}[5.1-6 Gamma $G(k,\theta)\to$ Inverted Gamma $\mathrm{IG}(k,b)$]
 \refstepcounter{udredge}\label{edge:GammaInvertedgamma}
-If $X\sim G(k,\theta)$, then $Y=1/X$ has the standard inverted gamma distribution with shape $k$ and scale $1/\theta$, recorded as $(k,\theta)$ on the UDR inverted gamma page.
-\end{proposition*}
+If $X\sim G(k,\theta)$, then $Y=1/X\sim\mathrm{IG}(k,1/\theta)$, with shape parameter $k$ and scale parameter $1/\theta$.
+\end{edgeprop*}
 \begin{proof}
 The inverse transformation $x=1/y$ is decreasing on the positive half-line, with absolute Jacobian $y^{-2}$. Substituting yields
 \begin{align*}
@@ -393,13 +285,11 @@ The inverse transformation $x=1/y$ is decreasing on the positive half-line, with
 \end{align*}
 and comparing the exponent identifies the standard scale.
 \end{proof}
-\noindent\textbf{Note.}\enspace The heading on the original UDR relationship page keeps the parameter order of the gamma distribution and swaps symbols only at the end of the proof. The reciprocal of a UDR gamma $(\alpha,\beta)$ variable should be written as UDR inverted gamma $(\beta,\alpha)$.
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[Outgoing Edge 7: Turning a Multiplicative Scale into Location]
+\begin{edgeprop*}[5.1-7 Gamma $G(k,\theta)\to$ Log Gamma $\mathrm{LG}(m,k)$]
 \refstepcounter{udredge}\label{edge:GammaLoggamma}
 If $X\sim G(k,\theta)$, then $Y=\log X$ is a log gamma variable with location $\log\theta$ and shape $k$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 The natural logarithm maps the positive half-line onto the entire real line. For any $y\in\mathbb R$, the inverse transformation $x=e^y$ has derivative $e^y$, so
 \begin{align*}
@@ -410,14 +300,13 @@ The natural logarithm maps the positive half-line onto the entire real line. For
 Writing $X=\theta Z$ with $Z\sim G(k,1)$ displays $Y=\log\theta+\log Z$ immediately.
 \end{proof}
 
-\Needspace{9\baselineskip}
-\begin{proposition*}[Outgoing Edge 8: Normal Approximation for Large Shape]
+\begin{edgeprop*}[5.1-8 Gamma $G(k,\theta)\to$ Normal $N(0,1)$]
 \refstepcounter{udredge}\label{edge:GammaNormal1}
 Let $k\to\infty$, allowing the scale $\theta_k>0$ to vary with $k$. If $X_k\sim G(k,\theta_k)$, then
 \begin{align*}
  Z_k=\frac{X_k-k\theta_k}{\theta_k\sqrt{k}}\ \xrightarrow{d}\ N(0,1).
 \end{align*}
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 The transformed variable takes values in $z>-\sqrt{k}$. For each fixed real number $t$, all sufficiently large $k$ satisfy $t<\sqrt{k}$, so
 \begin{align*}
@@ -428,12 +317,12 @@ The transformed variable takes values in $z>-\sqrt{k}$. For each fixed real numb
 \end{align*}
 Because the moment generating function converges to that of the standard normal distribution in a neighborhood of zero, convergence in distribution follows~\cite{curtiss-1942}. The variables $X_k$ need not be independent.
 \end{proof}
-\noindent\textbf{Note.}\enspace The notation $N(k\theta,k\theta^2)$ on the original chart represents an approximating distribution in the original units that changes with $k$. For fixed $\theta>0$, the ratio $X_k/(k\theta)$ has mean $1$ and variance $1/k$, so the unstandardized variable tends to infinity in probability; it is the standardized variable above that has a fixed limiting law.
+\noindent\textbf{Note}\quad Without standardization, a gamma distribution with large shape is often approximated by $N(k\theta,k\theta^2)$, but this is only an approximating distribution in the original units that changes with $k$. For fixed $\theta>0$, $X_k$ tends to infinity in probability; it is the standardized variable $Z_k$ above that has a fixed limiting law.
 
 \clearpage
 \subsection{Inverted Gamma Distribution}
 \label{dist:inverted_gamma}
-Whenever a gamma variable occasionally lands very close to zero, its reciprocal can be extremely large. Consequently, the \newterm{ch07invgamma}{inverted gamma distribution}{inverse gamma distribution} (also called the \emph{inverse gamma distribution}) has finite positive moments only up to a finite order. Define $\mathrm{IG}(k,b)$ via $Y=b/Z$ with $Z\sim G(k,1)$, where $b$ is a scale parameter: given $Z$, multiplying $b$ by a factor multiplies $Y$ by the same factor. The UDR parameters $(\alpha,\beta)$ correspond to standard shape $k=\alpha$ and scale $b=1/\beta$. The reciprocal $1/Y$ follows $G(k,1/b)$, and the density of $Y$ is
+A gamma variable occasionally lands very close to zero, and its reciprocal can then be extremely large. Consequently, the \newterm{ch07invgamma}{inverted gamma distribution}{inverse gamma distribution} (also called the \emph{inverse gamma distribution}) has a heavy right tail, and its positive moments exist only up to a finite order. Define $\mathrm{IG}(k,b)$ via $Y=b/Z$ with $Z\sim G(k,1)$, where $k>0$ is the shape parameter and $b>0$ is the scale parameter (the reciprocal satisfies $1/Y\sim G(k,1/b)$; in references that write $(\alpha,\beta)$ under the other scale convention, $k=\alpha$ and $b=1/\beta$). The density is
 \begin{align*}
  f_Y(y)&=\frac{b^k}{\Gamma(k)}y^{-k-1}e^{-b/y},
              \qquad y>0,\quad k,b>0 .
@@ -451,97 +340,23 @@ Whenever a gamma variable occasionally lands very close to zero, its reciprocal 
 \caption{Inverted gamma density with $k=b=1$. The mode is $1/2$, and the right tail decays like $y^{-2}$.}\label{fig:ch07-ig-pdf}
 \end{figure}
 
-In 1901, Pearson supplemented his classification of skew frequency curves; after shifting the endpoint and choosing a scale, his Type~V curve yields the density above. The classification addressed which curves could represent frequency data with different combinations of skewness and kurtosis. The name ``inverted gamma'' (or ``inverse gamma'') describes the construction of taking a reciprocal on the positive half-line, so the date of the curve classification cannot by itself be taken as the date when this name originated~\cite{ch07pearson1901}.
+In 1901, Pearson supplemented his classification of skew frequency curves; after the endpoint is shifted and a scale chosen, his Type~V curve gives the density above, which describes empirical frequency data with various degrees of skewness and kurtosis. The name ``inverted gamma'' comes instead from the construction of taking a reciprocal~\cite{ch07pearson1901}. In modern statistics, the inverted gamma distribution is a common conjugate prior for the variance $\sigma^2$ of a normal population, and it also describes positive observations whose power-law heavy tails are caused by very small denominators.
 
-Set $u=b/y$. As $y$ increases from zero to infinity, $u$ decreases from infinity to zero. Thus normalization uses the complete gamma integral, while the distribution function uses the upper-tail integral:
-\begin{align*}
- f_Y(y)\,dy&=-u^{k-1}e^{-u}\,du/\Gamma(k),\\
- \int_0^\infty f_Y(y)\,dy&=\Gamma(k)/\Gamma(k)=1,\\
- F(y)&=\Pr(Z\ge b/y)=Q(k,b/y),\qquad y>0 .
-\end{align*}
-The same substitution converts positive-order moments of $Y$ into negative-order moments of $Z$:
-\begin{align*}
- m_r=E Y^r&=\frac{b^r}{\Gamma(k)}\int_0^\infty u^{k-r-1}e^{-u}\,du\\
- &=b^r\frac{\Gamma(k-r)}{\Gamma(k)},\qquad r<k .
-\end{align*}
-If $r\ge k$, the integral diverges at zero. For positive integers $j<k$, recursion gives $m_j=b^j/\prod_{h=1}^j(k-h)$. When evaluating Equation~\eqref{eq:ch07-central} order by order, the required lower bound on the shape parameter rises by $1$ at each step. First, we compute the mean and variance:
-\begin{align*}
- E Y&=b/(k-1), && k>1,\\
- V&=m_2-m_1^2=b^2/[(k-1)^2(k-2)], && k>2 .
-\end{align*}
-Write $\mu_j=E[(Y-m_1)^j]$. For $k>3$, using $m_3=bm_2/(k-3)$ and $m_2=(k-1)V$ gives
-\begin{align*}
- \mu_3&=(m_3-m_1m_2)-2m_1V\\
- &=\frac{2bV}{k-1}\left(\frac{k-1}{k-3}-1\right)
-   =\frac{4b^3}{(k-1)^3(k-2)(k-3)},\\
- S&=\frac{\mu_3}{V^{3/2}}=\frac{4\sqrt{k-2}}{k-3}.
-\end{align*}
-For $k>4$, using $m_4=bm_3/(k-4)$ as well and grouping differences in the same manner gives the fourth central moment:
-\begin{align*}
- \mu_4&=(m_4-m_1m_3)-3m_1(m_3-m_1m_2)+3m_1^2V\\
- &=\frac{3b^2V}{(k-1)^2}
-   \left[\frac{(k-1)^2}{(k-3)(k-4)}-\frac{2(k-1)}{k-3}+1\right]\\
- &=3V^2\,\frac{(k-2)(k+5)}{(k-3)(k-4)},\\
- \mu_4-3V^2&=3V^2\,\frac{(k-2)(k+5)-(k-3)(k-4)}{(k-3)(k-4)}\\
- &=\frac{6b^4(5k-11)}{(k-1)^4(k-2)^2(k-3)(k-4)},\\
- H&=3+\frac{\mu_4-3V^2}{V^2}=3+\frac{6(5k-11)}{(k-3)(k-4)} .
-\end{align*}
-Define $L_{k,b}(z)=E e^{-zY}$. Even when $Y$ has infinite mean, the Laplace integral converges throughout the closed right half-plane:
-\begin{align*}
- L_{k,b}(z)&=\frac{1}{\Gamma(k)}\int_0^\infty
-          u^{k-1}\exp(-u-zb/u)\,du,\qquad \Re z\ge0 .
-\end{align*}
-For $z>0$, substitute $u=\sqrt{bz}\,v$ and invoke the integral representation
-\begin{align*}
- K_k(w)&=\tfrac12\int_0^\infty v^{k-1}
-               \exp[-w(v+v^{-1})/2]\,dv,\qquad w>0 ,
-\end{align*}
-where $K_k$ is the modified Bessel function of the second kind~\cite{ch07dlmf}. Comparing the two integrals yields
-\begin{align*}
- L_{k,b}(z)&=\frac{(bz)^{k/2}}{\Gamma(k)}
-   \int_0^\infty v^{k-1}e^{-\sqrt{bz}(v+1/v)}\,dv\\
- &=\frac{2(bz)^{k/2}}{\Gamma(k)}K_k(2\sqrt{bz}) .
-\end{align*}
-The two analytic functions coincide on the positive real axis and hence throughout the open right half-plane, with principal values taken for the complex power and square root. As $z$ approaches the imaginary axis, the original integrand is dominated by $u^{k-1}e^{-u}$, so taking continuous boundary values yields the remaining values, with $L_{k,b}(0)=1$. In the right tail, the density is asymptotic to $b^k y^{-k-1}/\Gamma(k)$, which is nonintegrable when multiplied by $e^{ty}$ for any $t>0$; hence
-\begin{align*}
- M(t)&=L_{k,b}(-t),\qquad t\le0,\\
- \varphi(s)&=L_{k,b}(-is),\qquad s\in\mathbb R .
-\end{align*}
-\noindent\textbf{Note.}\enspace The UDR density has exponent $-1/(\beta y)$. Differentiating the log-density gives $-(k+1)/y+b/y^2$, which changes sign from positive to negative at $b/(k+1)$. The mode is therefore $1/[\beta(\alpha+1)]$; the expression $\beta/(\alpha+1)$ listed on the original page reflects the alternative scale convention.
+\begin{proptable}
+Support and parameters & Support $y>0$ (the density and distribution function are both $0$ for $y\le 0$); shape parameter $k>0$, scale parameter $b>0$ (matching the reciprocal relation $1/Y\sim G(k,1/b)$). \proprowsep
+Distribution function $F(y)$ & $F(y)=\Pr(Y\le y)=Q(k,b/y)=\dfrac{1}{\Gamma(k)}\displaystyle\int_{b/y}^\infty u^{k-1}e^{-u}\,du$ ($y>0$); no elementary closed form for general parameters ($e^{-b/y}$ for $k=1$). \proprowsep
+Survival function $S(y)$ & $S(y)=\Pr(Y\ge y)=P(k,b/y)=1-Q(k,b/y)=\dfrac{1}{\Gamma(k)}\displaystyle\int_0^{b/y} u^{k-1}e^{-u}\,du$ ($y>0$); no elementary closed form for general parameters ($1-e^{-b/y}$ for $k=1$). \proprowsep
+Hazard function $h(y)$ & $h(y)=\dfrac{f_Y(y)}{S(y)}=\dfrac{b^k y^{-k-1}e^{-b/y}}{\int_0^{b/y} u^{k-1}e^{-u}\,du}=\dfrac{b^k y^{-k-1}e^{-b/y}}{\Gamma(k)P(k,b/y)}$ ($y>0$); no elementary closed form for general parameters ($\dfrac{b e^{-b/y}}{y^2(1-e^{-b/y})}$ for $k=1$). \proprowsep
+Cumulative hazard $H(y)$ & $H(y)=-\log S(y)=-\log P(k,b/y)$ ($y>0$); no elementary closed form for general parameters ($-\log(1-e^{-b/y})$ for $k=1$). \proprowsep
+Quantiles and location & $F^{-1}(u)=\dfrac{b}{Q^{-1}(k,u)}$ ($0<u<1$, inverted in the second argument), with no elementary closed form for general parameters ($-b/\log u$ for $k=1$, with median $b/\log 2$); \newline the mode is $\dfrac{b}{k+1}$ (unique for all $k,b>0$). \proprowsep
+Moment generating and characteristic functions & For every $t>0$, $M(t)=\mathbb{E}[e^{tY}]$ diverges ($M(0)=1$); for $t<0$, $M(t)=\dfrac{2(-bt)^{k/2}}{\Gamma(k)}K_k\!\bigl(2\sqrt{-bt}\bigr)$, where $K_k$ is the modified Bessel function of the second kind~\cite{ch07dlmf}; \newline characteristic function $\varphi(t)=\mathbb{E}[e^{itY}]=\dfrac{2(-ibt)^{k/2}}{\Gamma(k)}K_k\!\bigl(2\sqrt{-ibt}\bigr)$ ($t\ne 0$, principal branch; $\varphi(0)=1$). \proprowsep
+Moments and shape measures & $r$th raw moment $\mathbb{E}[Y^r]=b^r\dfrac{\Gamma(k-r)}{\Gamma(k)}$ (finite only for $r<k$); \newline mean $\mathbb{E}[Y]=\dfrac{b}{k-1}$ ($k>1$), variance $\operatorname{Var}(Y)=\dfrac{b^2}{(k-1)^2(k-2)}$ ($k>2$); \newline skewness $\dfrac{4\sqrt{k-2}}{k-3}$ ($k>3$), kurtosis $3+\dfrac{6(5k-11)}{(k-3)(k-4)}=\dfrac{3(k-2)(k+5)}{(k-3)(k-4)}$ ($k>4$; excess kurtosis $\dfrac{6(5k-11)}{(k-3)(k-4)}$). \\
+\end{proptable}
 
-\paragraph{Estimating a Heavy-Tailed Population via Reciprocals}
-The sample log-likelihood is
-\begin{align*}
- \ell/n=k\log b-\log\Gamma(k)-(k+1)\overline{\log y}-b\,\overline{1/y}.
-\end{align*}
-The natural parameter $(-(k+1),-b)$ ranges over $(-\infty,-1)\times(-\infty,0)$, so this is a full-rank regular exponential family. The sufficient statistic is $(\sum\log y_i,\sum 1/y_i)$. If $k$ is known, $\sum 1/y_i$ alone suffices; if $b$ is known, $\sum\log y_i$ alone suffices.
-
-When $k>2$ and $v_y>0$, method-of-moments estimation can use the mean and variance of $Y$:
-\begin{align*}
- \bar y&=b/(k-1),\qquad v_y=\bar y^2/(k-2),\\
- \widetilde k&=2+\bar y^2/v_y,\\
- \widetilde b&=(\widetilde k-1)\bar y .
-\end{align*}
-If the population may lack a finite variance, transform instead to $w_i=1/y_i$. Because $W\sim G(k,1/b)$, the first two moments of the reciprocal population exist regardless of how heavy the right tail is:
-\begin{align*}
- E W&=k/b,\qquad \operatorname{Var}(W)=k/b^2,\\
- \widetilde b&=\bar w/v_w,\qquad \widetilde k=\bar w^2/v_w \quad (v_w>0).
-\end{align*}
-When one parameter is fixed, matching $E W$ alone suffices. Maximum likelihood gives
-\begin{align*}
- \partial_b\ell/n&=k/b-\bar w,\\
- \partial_k\ell/n&=\log b-\psi(k)-\overline{\log y}.
-\end{align*}
-Setting $b_k=k/\bar w$ and substituting into the shape score equation yields
-\begin{align*}
- h(\widehat k)&=\log\bar w-\overline{\log w},&
- \widehat b&=\widehat k/\bar w .
-\end{align*}
-Because the sample Jacobian of the reciprocal transformation depends only on the data, this unique root remains the global maximum likelihood estimate for any nonconstant sample. When $k$ is fixed, take $b_k$ directly; when $b$ is fixed, solve only the shape score equation. When all observations are equal, the two moment equations cannot match a positive variance, and the two-parameter likelihood is again unbounded as $k\to\infty$, just as in the gamma case.
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
-  \begin{scope}[box/.style={text width=3.45cm,minimum height=.98cm,font=\footnotesize}]
+  \begin{scope}[box/.style={text width=3.45cm,minimum height=.94cm,font=\footnotesize}]
     \node[udrnode,box] (g) at (-5.4,0)
       {\distref{gamma}{\shortstack[c]{Gamma\\[1pt]$G(k,\theta)$}}};
     \node[udrcenter,box] (ig) at (0,0)
@@ -550,20 +365,22 @@ Because the sample Jacobian of the reciprocal transformation depends only on the
   \end{scope}
 \end{udrgraph}
 
-\par\smallskip\Needspace{6\baselineskip}
+\par\smallskip\Needspace{5\baselineskip}
 \noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
-\toprule No. & Source & Proof & Type & Conditions and Result \\ \midrule
-1 & \distref{gamma}{\shortstack[c]{Gamma\\[1pt]$G(k,\theta)$}}
-  & \edgeref{GammaInvertedgamma}{5.1-6} & Transformation & If $X\sim G(k,\theta)$, then $1/X\sim\mathrm{IG}(k,1/\theta)$. \\
+\toprule
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
+\midrule
+1 & \distref{gamma}{\shortstack[c]{Gamma\\[1pt]$G(k,\theta)$}} & \edgeref{GammaInvertedgamma}{5.1-6} & Transformation & If $X\sim G(k,\theta)$, then $1/X\sim\mathrm{IG}(k,1/\theta)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
+\tablenote{Note: In the relationship network, the inverted gamma distribution has no direct outgoing edges.}
 
 \clearpage
 \subsection{Generalized Gamma Distribution}
 \label{dist:generalized_gamma}
-Starting from a unit-scale variable $Z\sim G(k,1)$, set $X=aZ^{1/p}$ for positive numbers $a,p$. In the resulting \newterm{ch07gengamma}{generalized gamma distribution}{generalized gamma distribution}, $a$ sets the unit of measurement, and $p$ specifies the power to which $X/a$ must be raised to recover $Z$. Denote this distribution by $\mathrm{GG}(a,k,p)$; the UDR parameters are $(\alpha,\beta,\gamma)=(a,k,p)$. In the Stacy parametrization $(a,d,p)$, the second parameter is $d=pk$. The density is
+Starting from a unit-scale variable $Z\sim G(k,1)$, set $X=aZ^{1/p}$ for positive numbers $a,p$. The result is the \newterm{ch07gengamma}{generalized gamma distribution}{generalized gamma distribution}, denoted $\mathrm{GG}(a,k,p)$, where $a>0$ is the scale parameter and $k,p>0$ are shape parameters ($p$ controls the power transformation; in the Stacy parametrization $(a,d,p)$, $d=pk$). The density is
 \begin{align*}
  f_X(x)&=\frac{p}{a\Gamma(k)}(x/a)^{pk-1}\exp[-(x/a)^p],
            \qquad x>0,\quad a,k,p>0 .
@@ -581,113 +398,23 @@ Starting from a unit-scale variable $Z\sim G(k,1)$, set $X=aZ^{1/p}$ for positiv
 \caption{Generalized gamma density with $a=k=1$ and $p=2$, for which $X^2$ follows the unit exponential law.}\label{fig:ch07-gg-pdf}
 \end{figure}
 
-In 1925, Amoroso studied a power-exponential density with a location parameter to fit income curves; this section takes the positive-power case with its endpoint at zero~\cite{ch07amoroso1925}. In 1962, motivated by Liouville's generalization of the Dirichlet integral, Stacy investigated this density containing a power exponent, publishing probability integrals and moments under the title ``A generalization of the gamma distribution.'' The standard Stacy parametrization writes the exponent near the origin directly as $d-1$, so $d$ corresponds to $pk$ here~\cite{ch07stacy1962}.
+In 1925, Amoroso studied a power-exponential density with a location parameter to fit income curves; this section takes the positive-power case with its endpoint at zero~\cite{ch07amoroso1925}. In 1962, Stacy, following Liouville's generalization of the Dirichlet integral, studied this density containing a power exponent and gave its probability integrals and moments under the title ``A generalization of the gamma distribution''; the standard Stacy parametrization writes the exponent near the origin directly as $d-1$, so $d$ corresponds to $pk$ here~\cite{ch07stacy1962}. As a three-parameter superfamily, the generalized gamma distribution places the \distref{gamma}{gamma distribution} ($p=1$), the \distref{weibull}{Weibull distribution} ($k=1$), and the \distref{rayleigh}{Rayleigh distribution} ($k=1$, $p=2$) in one framework, and under a joint limit it leads to the \distref{log_normal}{log normal distribution}. It is widely used in income modeling, accelerated life testing, and survival analysis.
 
-On the positive half-line, $x\mapsto u=(x/a)^p$ is strictly increasing, and its derivative restores the unit-scale gamma density exactly:
-\begin{align*}
- du&=(p/a)(x/a)^{p-1}\,dx,\\
- f_X(x)\,dx&=u^{k-1}e^{-u}\,du/\Gamma(k),\\
- \int_0^\infty f_X(x)\,dx&=\Gamma(k)/\Gamma(k)=1,\\
- F(x)&=P(k,(x/a)^p),\qquad x>0 .
-\end{align*}
-Because $x^r=a^r u^{r/p}$, existence of real power moments is restricted only at zero:
-\begin{align*}
- m_r=E X^r&=\frac{a^r}{\Gamma(k)}\int_0^\infty u^{k+r/p-1}e^{-u}\,du\\
- &=a^r\frac{\Gamma(k+r/p)}{\Gamma(k)},\qquad r>-pk .
-\end{align*}
-The integral diverges whenever $r\le -pk$. The mean is $m_1=a\Gamma(k+1/p)/\Gamma(k)$. Substituting the first two moments into the first line of Equation~\eqref{eq:ch07-central} gives
-\begin{align*}
- \operatorname{Var}(X)&=a^2\left[
- \frac{\Gamma(k+2/p)}{\Gamma(k)}-
- \left(\frac{\Gamma(k+1/p)}{\Gamma(k)}\right)^2\right].
-\end{align*}
-Skewness and kurtosis are given by $S$ and $H$ in Equation~\eqref{eq:ch07-central}, with excess kurtosis $H-3$. Exponential moments and the characteristic function arise from $J(z)=E\exp(zaZ^{1/p})$:
-\begin{align*}
- J(z)&=\frac1{\Gamma(k)}\int_0^\infty
-      u^{k-1}\exp\{-u+za u^{1/p}\}\,du .
-\end{align*}
-For $z=is$, the modulus of the integrand is dominated by the gamma density. For $z=t>0$, if $p>1$ then $ta u^{1/p}=o(u)$, whereas if $p<1$ the positive term eventually exceeds $2u$. If $p=1$, at $t=1/a$ the integrand reduces to $u^{k-1}/\Gamma(k)$ and the integral diverges. For $t\le0$, one always has $e^{tX}\le1$. Thus $\varphi(s)=J(is)$ for all real $s$, and the domain of finiteness of the real transform $M(t)=J(t)$ is
-\begin{align*}
- \{t:E e^{tX}<\infty\}&=
- \begin{cases}
- \mathbb R,&p>1,\\
- (-\infty,1/a),&p=1,\\
- (-\infty,0],&0<p<1 .
- \end{cases}
-\end{align*}
-\noindent\textbf{Note.}\enspace The original UDR site marks the distribution function and transforms of this distribution as intractable. After substitution, the distribution function is evaluated directly via the regularized incomplete gamma function, and the quantile function is $a[P^{-1}(k,q)]^{1/p}$ (inverted in the second argument, $0<q<1$). When $p<1$, every positive integer moment exists, yet the moment generating function is not finite on any open neighborhood of zero.
+\begin{proptable}
+Support and parameters & Support $x>0$ (the distribution function is $0$ for $x\le 0$ and the density is $0$ for $x<0$); scale parameter $a>0$, shape parameters $k>0$, $p>0$ ($p=1$ gives the gamma distribution $G(k,a)$, and $k=1$ gives the Weibull distribution). \proprowsep
+Distribution function $F(x)$ & $F(x)=\Pr(X\le x)=P\!\bigl(k,(x/a)^p\bigr)=\dfrac{1}{\Gamma(k)}\displaystyle\int_0^{(x/a)^p} u^{k-1}e^{-u}\,du$ ($x>0$); no elementary closed form for general parameters ($1-\exp\!\bigl[-(x/a)^p\bigr]$ for $k=1$). \proprowsep
+Survival function $S(x)$ & $S(x)=\Pr(X\ge x)=Q\!\bigl(k,(x/a)^p\bigr)=1-P\!\bigl(k,(x/a)^p\bigr)$ ($x>0$); no elementary closed form for general parameters ($\exp\!\bigl[-(x/a)^p\bigr]$ for $k=1$). \proprowsep
+Hazard function $h(x)$ & $h(x)=\dfrac{f_X(x)}{S(x)}=\dfrac{p(x/a)^{pk-1}\exp\!\bigl[-(x/a)^p\bigr]}{a\Gamma(k)Q\!\bigl(k,(x/a)^p\bigr)}$ ($x>0$); no elementary closed form for general parameters ($\dfrac{p}{a}(x/a)^{p-1}$ for $k=1$). \proprowsep
+Cumulative hazard $H(x)$ & $H(x)=-\log S(x)=-\log Q\!\bigl(k,(x/a)^p\bigr)$ ($x>0$); no elementary closed form for general parameters ($(x/a)^p$ for $k=1$). \proprowsep
+Quantiles and location & $F^{-1}(u)=a\bigl[P^{-1}(k,u)\bigr]^{1/p}$ ($0<u<1$, inverted in the second argument), with no elementary closed form for general parameters ($a\bigl[-\log(1-u)\bigr]^{1/p}$ for $k=1$, with median $a(\log 2)^{1/p}$); \newline Mode: for $pk>1$ the unique mode is $a\bigl(\tfrac{pk-1}{p}\bigr)^{1/p}$; for $pk=1$ the density is strictly decreasing on the positive half-line with supremum $f_X(0^+)=\dfrac{p}{a\Gamma(1/p)}$ (not attained on the positive half-line), and under the right-continuous extension $f_X(0)=f_X(0^+)$ the boundary mode on the closed support $[0,\infty)$ is $0$; for $0<pk<1$ the density tends to $+\infty$ as $x\downarrow 0$ (no finite interior mode). \proprowsep
+Moment generating and characteristic functions & For general parameters, $M(t)=\mathbb{E}[e^{tX}]$ and $\varphi(t)=\mathbb{E}[e^{itX}]$ have no elementary closed form (for $p=1$ they are $(1-at)^{-k}$ and $(1-iat)^{-k}$, respectively); \newline the domain where $M(t)$ is finite is $\mathbb{R}$ for $p>1$, $(-\infty,1/a)$ for $p=1$, and $(-\infty,0]$ for $0<p<1$ (in the last case every positive integer moment is finite, but $M(t)$ diverges for $t>0$); $\varphi(t)$ exists for all $t\in\mathbb{R}$. \proprowsep
+Moments and shape measures & $r$th raw moment $m_r=\mathbb{E}[X^r]=a^r\dfrac{\Gamma(k+r/p)}{\Gamma(k)}$ ($r>-pk$; all positive-order moments exist); \newline mean $\mathbb{E}[X]=a\dfrac{\Gamma(k+1/p)}{\Gamma(k)}$, variance $\operatorname{Var}(X)=a^2\!\left[\dfrac{\Gamma(k+2/p)}{\Gamma(k)}-\left(\dfrac{\Gamma(k+1/p)}{\Gamma(k)}\right)^2\right]$; \newline skewness $\dfrac{m_3-3m_1m_2+2m_1^3}{\operatorname{Var}(X)^{3/2}}$, kurtosis $\dfrac{m_4-4m_1m_3+6m_1^2m_2-3m_1^4}{\operatorname{Var}(X)^2}$ (subtract $3$ for excess kurtosis). \\
+\end{proptable}
 
-\paragraph{Why the Sufficient Statistic Depends on the Power Exponent}
-For fixed $p$, we have $X^p\sim G(k,a^p)$, and the sample log-likelihood takes the form
-\begin{align*}
- \ell/n&=(pk-1)\overline{\log x}-a^{-p}\overline{x^p}
-            +\log p-pk\log a-\log\Gamma(k).
-\end{align*}
-The natural parameter $(pk-1,-a^{-p})$ ranges over the open set $(-1,\infty)\times(-\infty,0)$, so the fixed-$p$ subfamily is a full-rank regular exponential family with sufficient statistic $(\sum\log x_i,\sum x_i^p)$. When $k$ is known, only the second component is needed; when $a$ is known, only the first is needed.
-
-When $p$ is also unknown, the functions $x^p$ for distinct positive exponents are linearly independent: divide a finite linear combination by its highest power, let $x\to\infty$, and successively eliminate vanishing coefficients. Even with $k$ fixed, comparing log-densities at two scales for each $p$ produces an $x^p$ term, so the full family is not a fixed finite-dimensional exponential family. Given two positive samples $\boldsymbol x$ and $\boldsymbol w$ of equal length whose likelihood ratio is free of the parameters, equating coefficients of $a^{-p}$ forces
-\begin{align*}
- T_p(\boldsymbol x)&=\sum_i x_i^p=\sum_i w_i^p=T_p(\boldsymbol w),\qquad p>0,\\
- \lim_{p\to\infty}T_p(\boldsymbol x)^{1/p}&=\max_i x_i=M,\\
- \lim_{p\to\infty}T_p(\boldsymbol x)/M^p&=\#\{i:x_i=M\}.
-\end{align*}
-Deleting all copies of the maximum and iterating recovers every remaining observation together with its multiplicity, so the two samples share the same order statistics. Conversely, permuting the sample leaves the likelihood unchanged. By the likelihood-ratio criterion, the order statistics form a minimal sufficient statistic.
-
-\paragraph{Method of Moments on the Log Scale}
-Set $y_i=\log x_i$ and $v_y=\overline{y^2}-\bar y^2$. Because $\log X=\log a+p^{-1}\log Z$, the cumulants of $\log X$ follow by differentiating at zero:
-\begin{align*}
- \log E e^{t\log X}&=t\log a+\log\Gamma(k+t/p)-\log\Gamma(k),\qquad t>-pk,\\
- \kappa_1(\log X)&=\log a+\psi(k)/p,\\
- \kappa_2(\log X)&=\psi_1(k)/p^2,\\
- \kappa_3(\log X)&=\psi_2(k)/p^3 .
-\end{align*}
-Assume $v_y>0$, and match the sample skewness $s_y=\overline{(y-\bar y)^3}/v_y^{3/2}$ to the population skewness. Both scale and shift cancel from the skewness, so the parameters can be solved sequentially in the order shape, power exponent, scale:
-\begin{align*}
- s_y &= \psi_2(\widetilde k)/\psi_1(\widetilde k)^{3/2},\\
- \widetilde p &= \sqrt{\psi_1(\widetilde k)/v_y},\\
- \log\widetilde a &= \bar y-\psi(\widetilde k)/\widetilde p .
-\end{align*}
-Put $A_j(k)=\sum_{h=0}^\infty(k+h)^{-j}$ for $j>1$. The population skewness and its derivative are
-\begin{align*}
- s(k)&=-2A_3/A_2^{3/2},\\
- s'(k)&=6(A_4A_2-A_3^2)/A_2^{5/2}>0 .
-\end{align*}
-Strict inequality follows from the Cauchy--Schwarz inequality, as the two underlying sequences are not proportional. As $k\downarrow0$, the leading term dominates and the skewness tends to $-2$; as $k\to\infty$, integral comparison yields $A_j\sim k^{1-j}/(j-1)$, so the skewness tends to $0$. Therefore, this system of three equations has a unique positive solution if and only if $-2<s_y<0$. If $p$ is given, set $w_i=x_i^p$; only two gamma moment equations are needed:
-\begin{align*}
- \widetilde k&=\bar w^2/v_w,\\
- \widetilde a&=(v_w/\bar w)^{1/p},\qquad v_w>0 .
-\end{align*}
-
-\paragraph{Profile Likelihood and Its Boundaries}
-For fixed $p$, the Jacobian of $x_i\mapsto x_i^p$ does not depend on $(k,a)$, so gamma estimation yields
-\begin{align*}
- D_p &= \log\overline{x^p}-p\bar y,\\
- h(k_p)&=D_p,\\
- a_p&=(\overline{x^p}/k_p)^{1/p}.
-\end{align*}
-For a nonconstant sample, $D_p>0$. In the original density, substitute $a^p=\overline{x^p}/k$ first and then set $k=k_p$; here the Jacobian from $x_i$ to $x_i^p$ depends on $p$ and must be retained. Eliminating the scale and shape leaves the per-observation profile log-likelihood and its derivative:
-\begin{align*}
- L(p)&=\log p-\bar y+k_p\log k_p-\log\Gamma(k_p)-k_p-k_pD_p,\\
- L'(p)&=1/p-k_p\left(\frac{\overline{x^p\log x}}{\overline{x^p}}-\bar y\right).
-\end{align*}
-Upon differentiating, the coefficient of $k_p'$ vanishes by the shape score equation. Interior stationary points must also be compared against the boundaries. As $p\downarrow0$, $D_p$ is the empirical cumulant generating function of the centered log-observations evaluated at $p$, so
-\begin{align*}
- D_p&=\log\overline{\exp(p(y-\bar y))}=p^2v_y/2+O(p^3),\\
- k_p&\sim (2D_p)^{-1},\qquad k_pD_p\to1/2,\\
- L(p)&=\log(p\sqrt{k_p})-\bar y-\tfrac12\log(2\pi)-k_pD_p+o(1)\\
- &\longrightarrow-\bar y-\tfrac12\{\log(2\pi v_y)+1\},
-\end{align*}
-where the third line applies Stirling's formula. The opposite end is governed by the largest log-observation. Setting $\Delta=\max_i y_i-\bar y>0$ and using $h(k)\sim1/k$ and $\Gamma(k)\sim1/k$ as $k\downarrow0$, we obtain
-\begin{align*}
- D_p/p&\longrightarrow\Delta,\qquad k_p\sim1/(p\Delta),\\
- L(p)&=\log(pk_p)-\bar y-k_pD_p+o(1)\\
- &\longrightarrow-\bar y-\log\Delta-1,\qquad p\to\infty .
-\end{align*}
-Compare all positive stationary points together with these two limits. If the supremum is approached only at a boundary, no maximum likelihood estimate exists in the open positive three-parameter domain; if a global maximum is attained in the interior, take $(a_p,k_p,p)$ at that point. When all observations are equal, fixing $p=1$ alone already makes the likelihood unbounded, and the log-variance equation has no solution.
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
-  \begin{scope}[box/.style={text width=3.45cm,minimum height=.98cm,font=\footnotesize}]
+  \begin{scope}[box/.style={text width=3.45cm,minimum height=.94cm,font=\footnotesize}]
     \node[udrcenter,box] (gg) at (0,0)
       {\distref{generalized_gamma}{\shortstack[c]{Generalized Gamma\\[1pt]$\mathrm{GG}(a,k,p)$}}};
     \node[udrnode,box] (g) at (5.8,1)
@@ -699,23 +426,23 @@ Compare all positive stationary points together with these two limits. If the su
   \end{scope}
 \end{udrgraph}
 
-\par\smallskip\Needspace{6\baselineskip}
+\par\smallskip\Needspace{5\baselineskip}
 \noindent\textbf{Direct Outgoing Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
-\toprule No. & Target & Proof & Type & Conditions and Result \\ \midrule
-1 & \distref{gamma}{\shortstack[c]{Gamma\\[1pt]$G(k,\theta)$}}
-  & \edgeref{GeneralizedgammaGamma}{5.3-1} & Special case & Set $p=1$; then $\mathrm{GG}(a,k,1)=G(k,a)$. \\
-2 & \distref{log_normal}{\shortstack[c]{Log Normal\\[1pt]$\mathrm{LN}(e^\mu,\sigma)$}}
-  & \edgeref{GeneralizedgammaLognormal}{5.3-2} & Limiting & As $k\to\infty$ with $p_k\sqrt{k}\to1/\sigma$ ($\sigma>0$) and $\log a_k+(\log k)/p_k\to\mu$, $\mathrm{GG}(a_k,k,p_k)$ converges to $\mathrm{LN}(e^\mu,\sigma)$. \\
+\toprule
+No. & Target distribution & Proof & Type & Conditions and conclusion \\
+\midrule
+1 & \distref{gamma}{\shortstack[c]{Gamma\\[1pt]$G(k,\theta)$}} & \edgeref{GeneralizedgammaGamma}{5.3-1} & Special case & Set $p=1$; then $\mathrm{GG}(a,k,1)=G(k,a)$. \\\addlinespace[2.5pt]
+2 & \distref{log_normal}{\shortstack[c]{Log Normal\\[1pt]$\mathrm{LN}(e^\mu,\sigma)$}} & \edgeref{GeneralizedgammaLognormal}{5.3-2} & Limiting & As $k\to\infty$ with $p_k\sqrt{k}\to1/\sigma$ ($\sigma>0$) and $\log a_k+(\log k)/p_k\to\mu$, $\mathrm{GG}(a_k,k,p_k)$ converges to $\mathrm{LN}(e^\mu,\sigma)$ (Unproven). \\
 \bottomrule
 \end{tabularx}\par\endgroup
+\tablenote{Note: In the relationship network, the generalized gamma distribution has no direct incoming edges.}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[Outgoing Edge 1: Unit Power Exponent]
+\begin{edgeprop*}[5.3-1 Generalized Gamma $\mathrm{GG}(a,k,p)\to$ Gamma $G(k,\theta)$]
 \refstepcounter{udredge}\label{edge:GeneralizedgammaGamma}
 If $p=1$, then the generalized gamma distribution $\mathrm{GG}(a,k,1)$ is precisely $G(k,a)$.
-\end{proposition*}
+\end{edgeprop*}
 \begin{proof}
 Substituting $p=1$ into the density on $x>0$ yields
 \begin{align*}
@@ -725,33 +452,32 @@ Substituting $p=1$ into the density on $x>0$ yields
 The construction also simplifies to $X=aZ$ with $Z\sim G(k,1)$, and \badgeref{GammaS}{positive scaling} gives the same shape and scale directly.
 \end{proof}
 
-\Needspace{6\baselineskip}
-\begin{proposition*}[Outgoing Edge 2: Limiting Path to Log Normal]
+\begin{edgeprop*}[5.3-2 Generalized Gamma $\mathrm{GG}(a,k,p)\to$ Log Normal $\mathrm{LN}(e^\mu,\sigma)$ (Unproven)]
 \refstepcounter{udredge}\label{edge:GeneralizedgammaLognormal}
 Let $k\to\infty$, and set $X_k=a_kZ_k^{1/p_k}$ with $Z_k\sim G(k,1)$ and $a_k,p_k>0$. Given $\mu\in\mathbb R$ and $\sigma>0$, if
 \begin{align*}
  \log a_k+\frac{\log k}{p_k}\longrightarrow\mu,\qquad
  p_k\sqrt{k}\longrightarrow 1/\sigma ,
 \end{align*}
-then $X_k\xrightarrow{d}e^{N}$, where $N\sim N(\mu,\sigma^2)$. On the UDR log normal page, the target distribution is parametrized by its median $e^\mu$ and log-scale standard deviation $\sigma$.
-\end{proposition*}
+then $X_k\xrightarrow{d}e^{N}$, where $N\sim N(\mu,\sigma^2)$; that is, the target is the log normal distribution $\mathrm{LN}(e^\mu,\sigma)$ with median $e^\mu$ and log-scale standard deviation $\sigma$.
+\end{edgeprop*}
 \begin{proof}
-By the \edgeref{GammaNormal1}{gamma normal limit}, $W_k=(Z_k-k)/\sqrt{k}\xrightarrow{d}N(0,1)$, so $Z_k/k\to1$ in probability. Because $\log(1+u)/u\to1$ as $u\to0$,
+(Note: this relation is marked Unproven; the derivation below was generated by AI and is for reference only.) By the \edgeref{GammaNormal1}{gamma normal limit}, $W_k=(Z_k-k)/\sqrt{k}\xrightarrow{d}N(0,1)$, so $Z_k/k\to1$ in probability. Because $\log(1+u)/u\to1$ as $u\to0$,
 \begin{align*}
  \sqrt{k}\log(Z_k/k)&=W_k\frac{\log(1+W_k/\sqrt{k})}{W_k/\sqrt{k}}\\
  &=W_k+o_{\mathsf P}(1),\\
  \log X_k&=\log a_k+\frac{\log k}{p_k}
      +\frac{\sqrt{k}\log(Z_k/k)}{p_k\sqrt{k}}\\
- &\xrightarrow{d}N(\mu,\sigma^2),
+ &\xrightarrow{d}N(\mu,\sigma^2).
 \end{align*}
-where the ratio above is defined at zero by its continuous value $1$. Continuity of the exponential function carries convergence back from the real line to the positive half-line. This argument uses only the marginal laws and requires no independence across $k$.
+The ratio above is defined at zero by its continuous value $1$. Continuity of the exponential function carries convergence back from the real line to the positive half-line. This argument uses only the marginal laws and requires no independence across $k$.
 \end{proof}
-\noindent\textbf{Remark.}\enspace One concrete path satisfying the hypotheses is $p_k=1/(\sigma\sqrt{k})$ and $a_k=e^\mu k^{-1/p_k}\to0$, for which the product $a_k k^{1/p_k}$ equals the target median $e^\mu$.
+\noindent\textbf{Note}\quad One concrete path satisfying the hypotheses is $p_k=1/(\sigma\sqrt{k})$ and $a_k=e^\mu k^{-1/p_k}\to0$, for which the product $a_k k^{1/p_k}$ equals the target median $e^\mu$.
 
 \clearpage
 \subsection{Inverted Beta Distribution}
 \label{dist:inverted_beta}
-When $U$ is a random proportion, $R=U/(1-U)$ measures that proportion relative to the remainder. If $U$ follows a beta distribution, then $R$ has an \newterm{ch07betaprime}{inverted beta distribution}{beta prime distribution}, also known as the \emph{beta prime distribution} or the \emph{beta distribution of the second kind}. Here ``inverted'' refers to this odds transformation. Denote by $\mathrm{BP}(a,b)$ the unit-scale case with shapes $(a,b)=(\beta,\gamma)$. The UDR distribution page assumes $a,b\ge1$, whereas the normalizing integral allows any positive values:
+When $U$ is a random proportion, $R=U/(1-U)$ measures that proportion relative to the remainder. If $U\sim\mathrm{Beta}(a,b)$, then $R$ has an \newterm{ch07betaprime}{inverted beta distribution}{beta prime distribution} (also known as the beta distribution of the second kind), denoted $\mathrm{BP}(a,b)$, where $a,b>0$ are shape parameters (some references restrict to $a,b\ge 1$, whereas the normalizing integral holds for all $a,b>0$). The density is
 \begin{align*}
  f_R(r)&=\frac{r^{a-1}(1+r)^{-a-b}}{B(a,b)},\qquad r>0,\quad a,b>0 .
 \end{align*}
@@ -768,125 +494,23 @@ When $U$ is a random proportion, $R=U/(1-U)$ measures that proportion relative t
 \caption{Inverted beta density with $a=b=2$. The right tail decays like $r^{-3}$, so the mean is finite while the second moment diverges.}\label{fig:ch07-bp-pdf}
 \end{figure}
 
-In his 1901 supplement, Pearson studied the Type~VI curve to broaden the coverage of his earlier system of skew frequency curves. Shifting its finite endpoint to zero and choosing the unit writes the density as a power of $r$ times a negative power of $(1+r)$. ``Type~VI'' is the classification label, ``beta of the second kind'' highlights the beta integral used for normalization, and the UDR chart adopts the English name \emph{inverted beta}~\cite{ch07pearson1901,leemis-mcqueston-udr}.
+In his 1901 supplement, Pearson studied the Type~VI curve to broaden the coverage of his earlier system of skew frequency curves; after its finite endpoint is moved to zero and a unit is chosen, the density is a power of $r$ times a negative power of $(1+r)$~\cite{ch07pearson1901,leemis-mcqueston-udr}. In practical modeling, the inverted beta distribution describes random odds, the ratio of two independent gamma durations with a common scale ($\theta_1=\theta_2$), and heavy-tailed positive proportions in econometric and Bayesian priors.
 
-Let $I_u(a,b)$ denote the regularized incomplete beta function. Substituting $u=r/(1+r)$ gives $du=dr/(1+r)^2$, and the event $R\le r$ is equivalent to $U\le r/(1+r)$. Hence,
-\begin{align*}
- f_R(r)\,dr&=u^{a-1}(1-u)^{b-1}\,du/B(a,b),\\
- \int_0^\infty f_R(r)\,dr&=B(a,b)/B(a,b)=1,\\
- F(r)&=\frac{1}{B(a,b)}\int_0^{r/(1+r)}u^{a-1}(1-u)^{b-1}\,du
-      =I_{r/(1+r)}(a,b).
-\end{align*}
-Multiplying the integrand by the $j$th power of the odds yields
-\begin{align*}
- m_j&=\frac{1}{B(a,b)}\int_0^1 u^{a+j-1}(1-u)^{b-j-1}\,du\\
- &=\frac{B(a+j,b-j)}{B(a,b)},\qquad -a<j<b .
-\end{align*}
-Integrability at the two endpoints produces this open interval; touching either endpoint causes divergence. For positive integers in this range, recursion from $m_0=1$ gives $m_j/m_{j-1}=(a+j-1)/(b-j)$. The first step yields $E R=a/(b-1)$ for $b>1$, and the second gives the variance for $b>2$:
-\begin{align*}
- V&=m_2-m_1^2\\
- &=\frac{a(a+1)}{(b-1)(b-2)}-\frac{a^2}{(b-1)^2}\\
- &=\frac{a(a+b-1)}{(b-1)^2(b-2)} .
-\end{align*}
-Write $\mu_j=E[(R-m_1)^j]$ and set $D=a(a+b-1)$ for the numerator of the variance. For $b>3$, substituting the recursively obtained $m_3$ into Equation~\eqref{eq:ch07-central} yields
-\begin{align*}
- m_3&=m_2\frac{a+2}{b-3}
-     =\frac{a(a+1)(a+2)}{(b-1)(b-2)(b-3)},\\
- \mu_3&=m_3-3m_1m_2+2m_1^3\\
- &=m_2\left(\frac{a+2}{b-3}-\frac{3a}{b-1}\right)
-   +\frac{2a^3}{(b-1)^3}
-   =\frac{2D(2a+b-1)}{(b-1)^3(b-2)(b-3)},\\
- S&=\frac{\mu_3}{V^{3/2}}=\frac{2(2a+b-1)\sqrt{b-2}}{(b-3)\sqrt{a(a+b-1)}}.
-\end{align*}
-For $b>4$, one further step of the recursion followed by subtracting $3V^2$ from the fourth central moment and combining over a common denominator gives
-\begin{align*}
- m_4&=m_3\frac{a+3}{b-4}
-     =\frac{a(a+1)(a+2)(a+3)}{(b-1)(b-2)(b-3)(b-4)},\\
- \mu_4-3V^2&=m_4-4m_1m_3+6m_1^2m_2-3m_1^4-3V^2\\
- &=m_3\left(\frac{a+3}{b-4}-\frac{4a}{b-1}\right)
-   +\frac{6a^2m_2}{(b-1)^2}-\frac{3a^4}{(b-1)^4}-3V^2\\
- &=\frac{6D\bigl[D(5b-11)+(b-1)^2(b-2)\bigr]}
-         {(b-1)^4(b-2)^2(b-3)(b-4)},\\
- H&=3+\frac{\mu_4-3V^2}{V^2}\\
-  &=3+6\,\frac{a(a+b-1)(5b-11)+(b-1)^2(b-2)}
-                    {a(a+b-1)(b-3)(b-4)},\qquad b>4 .
-\end{align*}
-In terms of the beta variable, the Laplace transform $T_{a,b}(z)=E e^{-zR}$ and the characteristic function share a single integral over a finite interval:
-\begin{align*}
- T_{a,b}(z)&=\frac1{B(a,b)}\int_0^1
-    u^{a-1}(1-u)^{b-1}\exp\!\left(-\frac{zu}{1-u}\right)\,du ,
-\end{align*}
-which is dominated by the beta density for $\Re z\ge0$. Substituting back $r=u/(1-u)$ permits direct comparison with the defining integral of the Tricomi function:
-\begin{align*}
- U_{\mathrm T}(a,c,z)
- &=\frac{1}{\Gamma(a)}\int_0^\infty e^{-zr}r^{a-1}(1+r)^{c-a-1}\,dr
- \qquad (a>0,\ \Re z>0).
-\end{align*}
-Setting $c=1-b$, the ratio of normalizing constants is precisely $\Gamma(a+b)/\Gamma(b)$~\cite{ch07dlmf}. As $r\to\infty$, the original density is asymptotic to $r^{-b-1}/B(a,b)$, so every positive real exponential moment diverges. Thus, denoting the Tricomi confluent hypergeometric function by $U_{\mathrm T}$, we have
-\begin{align*}
- T_{a,b}(z)&=\frac{\Gamma(a+b)}{\Gamma(b)}U_{\mathrm T}(a,1-b,z),\qquad \Re z>0,\\
- M(t)&=T_{a,b}(-t),\qquad t\le0,\\
- \varphi(s)&=T_{a,b}(-is),\qquad s\in\mathbb R .
-\end{align*}
-Values on the imaginary axis are obtained as continuous limits from the right half-plane, with $T_{a,b}(0)=1$.
+\begin{proptable}
+Support and parameters & Support $r>0$ (the distribution function is $0$ for $r\le 0$ and the density is $0$ for $r<0$); shape parameters $a>0$, $b>0$, where $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$ (some tables restrict the parameter domain to $a,b\ge 1$). \proprowsep
+Distribution function $F(r)$ & $F(r)=\Pr(R\le r)=I_{r/(1+r)}(a,b)=\dfrac{1}{B(a,b)}\displaystyle\int_0^{r/(1+r)} u^{a-1}(1-u)^{b-1}\,du$ ($r>0$), where $I_z(a,b)$ is the regularized incomplete beta function; no elementary closed form for general parameters ($1-(1+r)^{-b}$ for $a=1$, and $\bigl(\frac{r}{1+r}\bigr)^a$ for $b=1$). \proprowsep
+Survival function $S(r)$ & $S(r)=\Pr(R\ge r)=1-I_{r/(1+r)}(a,b)=I_{1/(1+r)}(b,a)$ ($r>0$); no elementary closed form for general parameters ($(1+r)^{-b}$ for $a=1$). \proprowsep
+Hazard function $h(r)$ & $h(r)=\dfrac{f_R(r)}{S(r)}=\dfrac{r^{a-1}(1+r)^{-a-b}}{B(a,b)\,I_{1/(1+r)}(b,a)}$ ($r>0$); no elementary closed form for general parameters ($\dfrac{b}{1+r}$ for $a=1$). \proprowsep
+Cumulative hazard $H(r)$ & $H(r)=-\log S(r)=-\log I_{1/(1+r)}(b,a)$ ($r>0$); no elementary closed form for general parameters ($b\log(1+r)$ for $a=1$). \proprowsep
+Quantiles and location & Let $q_u$ be the $u$-quantile of $\mathrm{Beta}(a,b)$ ($0<u<1$); then $F^{-1}(u)=\dfrac{q_u}{1-q_u}$, with no elementary closed form for general parameters ($(1-u)^{-1/b}-1$ for $a=1$; for $a=b$ the reciprocal symmetry $R\stackrel{d}{=}1/R$ gives median $1$); \newline Mode: for $a>1$ the unique mode is $\dfrac{a-1}{b+1}$; for $a=1$ the density is strictly decreasing on the positive half-line with supremum $f_R(0^+)=b$ (not attained on the positive half-line), and under the right-continuous extension $f_R(0)=f_R(0^+)$ the boundary mode on the closed support $[0,\infty)$ is $0$; for $0<a<1$ the density tends to $+\infty$ as $r\downarrow 0$ (no finite interior mode). \proprowsep
+Moment generating and characteristic functions & For every $t>0$, $M(t)=\mathbb{E}[e^{tR}]$ diverges ($M(0)=1$); for $t<0$, $M(t)=\dfrac{\Gamma(a+b)}{\Gamma(b)}U_{\mathrm{T}}(a,1-b,-t)$, where $U_{\mathrm{T}}$ is the Tricomi confluent hypergeometric function~\cite{ch07dlmf}; \newline characteristic function $\varphi(t)=\mathbb{E}[e^{itR}]=\dfrac{\Gamma(a+b)}{\Gamma(b)}U_{\mathrm{T}}(a,1-b,-it)$ ($t\ne 0$, taking the continuous boundary value from the right half-plane; $\varphi(0)=1$). \proprowsep
+Moments and shape measures & $j$th raw moment $\mathbb{E}[R^j]=\dfrac{B(a+j,b-j)}{B(a,b)}$ (finite only for $-a<j<b$); \newline mean $\mathbb{E}[R]=\dfrac{a}{b-1}$ ($b>1$), variance $\operatorname{Var}(R)=\dfrac{a(a+b-1)}{(b-1)^2(b-2)}$ ($b>2$); \newline skewness $\dfrac{2(2a+b-1)\sqrt{b-2}}{(b-3)\sqrt{a(a+b-1)}}$ ($b>3$); \newline kurtosis $3+6\,\dfrac{a(a+b-1)(5b-11)+(b-1)^2(b-2)}{a(a+b-1)(b-3)(b-4)}$ ($b>4$; subtract $3$ for excess kurtosis). \\
+\end{proptable}
 
-\noindent\textbf{Note.}\enspace The lower bound $1$ on the shapes on the original UDR page can be relaxed to strict positivity so that it covers the entire incoming edges from the gamma ratio and beta odds. The cumulative distribution function marked as intractable on that page reduces directly to $I_{r/(1+r)}(a,b)$ via the substitution above.
-
-\paragraph{Moment Matching, Score Equations, and Constraints}
-In the model with $b>2$, set $m=\bar r$ and $v=v_r>0$. Eliminating $a$ via the first moment gives
-\begin{align*}
- a&=m(b-1),\\
- v&=m(1+m)/(b-2),\\
- \widetilde b&=2+m(1+m)/v,\qquad \widetilde a=m(\widetilde b-1).
-\end{align*}
-For a heavy-tailed population with $b\le2$, first convert the odds back to bounded values $u_i=r_i/(1+r_i)$. The beta integral gives
-\begin{align*}
- \mu_U=E U&=a/(a+b),\\
- \operatorname{Var}(U)&=\mu_U(1-\mu_U)/(a+b+1).
-\end{align*}
-When one shape is known, matching $\bar u$ to $\mu_U$ alone determines the other. When both are unknown, solve first for the sum of the shapes and then split by the share:
-\begin{align*}
- c&=\bar u(1-\bar u)/v_u-1,&
- \widetilde a&=c\bar u,& \widetilde b&=c(1-\bar u).
-\end{align*}
-For a nonconstant sample, $0<v_u<\bar u(1-\bar u)$, so the estimates are always positive. If $a,b\ge1$ is imposed in addition, the corresponding moment equations have a feasible solution only when the estimates fall in that region.
-
-Write $A=\overline{\log u}$ and $B_0=\overline{\log(1-u)}$. As a likelihood for the original observations $r_i$, the parameter-dependent part comes from the beta density because $du_i/dr_i$ is free of the parameters. The natural parameter $(a-1,b-1)$ ranges over $(-1,\infty)^2$, yielding a full-rank regular exponential family with sufficient statistic $(nA,nB_0)$. When either shape is fixed, only the statistic multiplying the other shape is needed. The log-likelihood and interior score equations are
-\begin{align*}
- \ell/n&=(a-1)A+(b-1)B_0-\log B(a,b)\\
- &\quad+\text{terms independent of the parameters},\\
- \psi(a)-\psi(a+b)&=A,\\
- \psi(b)-\psi(a+b)&=B_0 .
-\end{align*}
-The Hessian of $\log B$ is the covariance matrix of $(\log U,\log(1-U))$; no nontrivial linear combination of these two random variables is constant, so the matrix is positive definite and the log-likelihood is strictly concave. It remains to check the behavior of the likelihood near the boundary of the parameter space. For a nonconstant sample, the arithmetic--geometric mean inequality gives
-\begin{align*}
- e^A&<\bar u,\qquad e^{B_0}<1-\bar u,\\
- e^A+e^{B_0}&<1 .
-\end{align*}
-Pick a closed subinterval $J\subset(e^A,1-e^{B_0})$ of positive length; then for some $\epsilon>0$, both $\log u>A+\epsilon$ and $\log(1-u)>B_0+\epsilon$ hold throughout $J$. Integrating over $J$ alone gives the lower bound
-\begin{align*}
- B(a,b)&\ge \int_J\frac{\exp\{a\log u+b\log(1-u)\}}{u(1-u)}\,du\\
- &\ge C\exp\{aA+bB_0+(a+b)\epsilon\},
- \qquad C=\int_J\frac{du}{u(1-u)}>0 .
-\end{align*}
-Hence $\ell\to-\infty$ as $a+b\to\infty$. If the parameters stay bounded while either shape tends to zero, the beta integral diverges at the corresponding endpoint. Thus a unique interior maximum exists and can be found numerically. When one shape is fixed, solve only the remaining score equation.
-
-For a nonconstant sample subject to the UDR page restriction $a,b\ge1$, the identities $B(1,b)=1/b$ and $B(a,1)=1/a$ determine the maximum along each boundary separately. Omitting constants independent of the parameters, the boundary log-likelihoods and scores are
-\begin{align*}
- \ell(1,b)/n&=\log b+(b-1)B_0, & \partial_b\ell(1,b)/n&=1/b+B_0,\\
- \ell(a,1)/n&=\log a+(a-1)A,   & \partial_a\ell(a,1)/n&=1/a+A .
-\end{align*}
-Since $A,B_0<0$, each score is strictly decreasing in its free parameter and vanishes at $b=-1/B_0$ and $a=-1/A$, respectively. If that root is less than $1$, the boundary log-likelihood attains its maximum at $1$. Therefore, compare $\ell$ at
-\begin{align*}
- (1,\max\{1,-1/B_0\}),\qquad (\max\{1,-1/A\},1)
-\end{align*}
-together with the interior score-equation solution satisfying $a>1,b>1$ (if it exists); the point maximizing $\ell$ is the constrained maximum likelihood estimate. The two boundary candidates already cover the corner $(1,1)$; whenever a parameter attains its lower bound at the optimum, its score is nonpositive.
-
-If all observations equal the same odds, corresponding to a single $u_0\in(0,1)$, set $(a,b)=c(u_0,1-u_0)$ and let $c\to\infty$. Stirling's formula yields $f_U(u_0)\sim\sqrt{c/[2\pi u_0(1-u_0)]}$, so no finite two-shape maximum likelihood estimate exists, and the positive-variance moment equations have no solution either.
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
-  \begin{scope}[box/.style={text width=3.45cm,minimum height=.98cm,font=\footnotesize}]
+  \begin{scope}[box/.style={text width=3.45cm,minimum height=.94cm,font=\footnotesize}]
     \node[udrnode,box] (b) at (-5.8,1)
       {\distref{beta}{\shortstack[c]{Beta\\[1pt]$\mathrm{Beta}(a,b)$}}};
     \node[udrnode,box] (g) at (-5.8,-1)
@@ -898,22 +522,23 @@ If all observations equal the same odds, corresponding to a single $u_0\in(0,1)$
   \end{scope}
 \end{udrgraph}
 
-\par\smallskip\Needspace{6\baselineskip}
+\par\smallskip\Needspace{5\baselineskip}
 \noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
-\toprule No. & Source & Proof & Type & Conditions and Result \\ \midrule
-1 & \distref{beta}{\shortstack[c]{Beta\\[1pt]$\mathrm{Beta}(a,b)$}}
-  & \edgeref{BetaInvertedbeta}{Odds transformation} & Transformation & If $U\sim\mathrm{Beta}(a,b)$, then $U/(1-U)\sim\mathrm{BP}(a,b)$ for $a,b>0$. \\
-2 & \distref{gamma}{\shortstack[c]{Gamma\\[1pt]$G(k,\theta)$}}
-  & \edgeref{GammaInvertedbeta}{5.1-5} & Transformation & For independent $X_1\sim G(a,\theta)$ and $X_2\sim G(b,\theta)$, $X_1/X_2\sim\mathrm{BP}(a,b)$. \\
+\toprule
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
+\midrule
+1 & \distref{beta}{\shortstack[c]{Beta\\[1pt]$\mathrm{Beta}(a,b)$}} & \edgeref{BetaInvertedbeta}{3.5-2} & Transformation & If $U\sim\mathrm{Beta}(a,b)$, then $U/(1-U)\sim\mathrm{BP}(a,b)$ for $a,b>0$. \\\addlinespace[2.5pt]
+2 & \distref{gamma}{\shortstack[c]{Gamma\\[1pt]$G(k,\theta)$}} & \edgeref{GammaInvertedbeta}{5.1-5} & Transformation & For independent $X_1\sim G(a,\theta)$ and $X_2\sim G(b,\theta)$, $X_1/X_2\sim\mathrm{BP}(a,b)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
+\tablenote{Note: In the relationship network, the inverted beta distribution has no direct outgoing edges; entering the unit-scale $\mathrm{BP}(a,b)$ from the independent gamma ratio requires the two components to share a scale ($\theta_1=\theta_2$).}
 
 \clearpage
 \subsection{Log Gamma Distribution}
 \label{dist:log_gamma}
-Let $Y=\log X$, where $X\sim G(k,\theta)$. The resulting \newterm{ch07loggamma}{log gamma distribution}{log gamma distribution} is supported on the entire real line. Multiplying $X$ by $c>0$ shifts every quantile of $Y$ by $\log c$ while leaving its variance unchanged. Setting $m=\log\theta$, denote this distribution by $\mathrm{LG}(m,k)$, where $m$ is a location parameter and the scale factor on the log axis is fixed at $1$. The UDR parameters are $(\alpha,\beta)=(e^m,k)$, and the density is
+Let $Y=\log X$, where $X\sim G(k,\theta)$. The resulting \newterm{ch07loggamma}{log gamma distribution}{log gamma distribution} is supported on the entire real line: multiplying $X$ by $c>0$ shifts every quantile of $Y$ by $\log c$ and leaves its variance unchanged. Setting $m=\log\theta\in\mathbb{R}$, denote this distribution by $\mathrm{LG}(m,k)$, where $m$ is a location parameter and $k>0$ is a shape parameter (the scale factor on the log axis is fixed at $1$; in the notation $(\alpha,\beta)$ with the original scale parametrization, this corresponds to $(e^m,k)$). The density is
 \begin{align*}
  f_Y(y)&=\frac{\exp\{k(y-m)-e^{y-m}\}}{\Gamma(k)},\qquad
              y\in\mathbb R,\quad m\in\mathbb R,\quad k>0 .
@@ -931,61 +556,23 @@ Let $Y=\log X$, where $X\sim G(k,\theta)$. The resulting \newterm{ch07loggamma}{
 \caption{Log gamma density with $m=0$ and $k=1$. The mode is zero, and the left tail is longer than the right tail.}\label{fig:ch07-lg-pdf}
 \end{figure}
 
-The name ``log gamma'' refers to taking the natural logarithm of a gamma observation. In 1974, Prentice used the term \emph{log gamma} for a model studied in maximum likelihood estimation and regression, starting from the logarithm of a generalized gamma variable and reparametrizing and extending it into a three-parameter family. Here the log-scale stretching factor is fixed, retaining only a shift and the gamma shape. That paper documents this usage in statistical modeling, though it does not identify who first introduced the simple logarithmic transformation~\cite{ch07prentice1974}.
+The name ``log gamma'' refers to taking the natural logarithm of a gamma observation. In 1974, Prentice used the term \emph{log gamma} for a three-parameter log generalized gamma model studied in maximum likelihood estimation and survival regression; this section fixes the stretching factor of the log scale and retains only the shift parameter $m$ and the gamma shape $k$~\cite{ch07prentice1974}. In accelerated failure time models and log-linear lifetime regression, the log gamma distribution arises naturally as the error distribution (for $k=1$ it reduces to the minimum-type extreme value distribution).
 
-Substituting $u=e^{y-m}$ gives $dy=du/u$. Integrating from $-\infty$ maps directly to a gamma integral starting from zero:
-\begin{align*}
- f_Y(y)\,dy&=u^{k-1}e^{-u}\,du/\Gamma(k),\\
- \int_{-\infty}^\infty f_Y(y)\,dy&=\Gamma(k)/\Gamma(k)=1,\\
- F(y)&=P(k,e^{y-m}).
-\end{align*}
-Write $Y=m+\log Z$ with $Z\sim G(k,1)$. Exponential moments of the logarithm reduce directly to power moments of the gamma variable:
-\begin{align*}
- E e^{zY} &= e^{mz}E Z^z\\
- &=e^{mz}\frac{\Gamma(k+z)}{\Gamma(k)},\qquad \Re z>-k,\\
- M(t)&=e^{mt}\Gamma(k+t)/\Gamma(k),\qquad t>-k,\\
- \varphi(s)&=e^{ims}\Gamma(k+is)/\Gamma(k),\qquad s\in\mathbb R,\\
- K(t)&=\log M(t)=mt+\log\Gamma(k+t)-\log\Gamma(k).
-\end{align*}
-At $t=-k$, the integrand behaves like $u^{-1}$ near zero, and all smaller $t$ also diverge. Differentiating successively at zero gives all cumulants:
-\begin{align*}
- \kappa_1&=m+\psi(k),\\
- \kappa_j&=\psi_{j-1}(k),\qquad j\ge2,\\
- E Y&=m+\psi(k),\qquad \operatorname{Var}(Y)=\psi_1(k),\\
- g_1&=\psi_2(k)/\psi_1(k)^{3/2},\\
- g_2&=3+\psi_3(k)/\psi_1(k)^2 .
-\end{align*}
-For absolute real power moments, $f(0)$ is finite and strictly positive, so local integrability requires precisely $r>-1$. The left tail decays like $e^{ky}$, and the right tail $\exp(-e^{y-m})$ decays faster than any exponential; therefore $E|Y|^r$ is finite if and only if $r>-1$, and all nonnegative integer moments exist.
+\begin{proptable}
+Support and parameters & Support $-\infty<y<\infty$; location parameter $m\in\mathbb{R}$, shape parameter $k>0$ (with $X\sim G(k,e^m)$ and $Y=\log X$). \proprowsep
+Distribution function $F(y)$ & $F(y)=\Pr(Y\le y)=P(k,e^{y-m})=\dfrac{1}{\Gamma(k)}\displaystyle\int_0^{e^{y-m}} u^{k-1}e^{-u}\,du$ ($y\in\mathbb{R}$); no elementary closed form for general parameters ($1-\exp(-e^{y-m})$ for $k=1$). \proprowsep
+Survival function $S(y)$ & $S(y)=\Pr(Y\ge y)=Q(k,e^{y-m})=1-P(k,e^{y-m})$ ($y\in\mathbb{R}$); no elementary closed form for general parameters ($\exp(-e^{y-m})$ for $k=1$). \proprowsep
+Hazard function $h(y)$ & $h(y)=\dfrac{f_Y(y)}{S(y)}=\dfrac{\exp\{k(y-m)-e^{y-m}\}}{\Gamma(k)Q(k,e^{y-m})}$ ($y\in\mathbb{R}$); no elementary closed form for general parameters ($e^{y-m}$ for $k=1$). \proprowsep
+Cumulative hazard $H(y)$ & $H(y)=-\log S(y)=-\log Q(k,e^{y-m})$ ($y\in\mathbb{R}$); no elementary closed form for general parameters ($e^{y-m}$ for $k=1$). \proprowsep
+Quantiles and location & $F^{-1}(u)=m+\log P^{-1}(k,u)$ ($0<u<1$, inverted in the second argument), with no elementary closed form for general parameters ($m+\log\bigl[-\log(1-u)\bigr]$ for $k=1$, with median $m+\log\log 2$); \newline the mode is $m+\log k$ (unique for all $m\in\mathbb{R},\,k>0$). \proprowsep
+Moment generating and characteristic functions & $M(t)=\mathbb{E}[e^{tY}]=e^{mt}\dfrac{\Gamma(k+t)}{\Gamma(k)}$ (region of convergence $t>-k$; divergent for $t\le -k$); \newline $\varphi(t)=\mathbb{E}[e^{itY}]=e^{imt}\dfrac{\Gamma(k+it)}{\Gamma(k)}$ (valid for all $t\in\mathbb{R}$). \proprowsep
+Moments and shape measures & Write the digamma function $\psi(k)=(\log\Gamma)'(k)$ and the polygamma functions $\psi_j(k)=\psi^{(j)}(k)$; all nonnegative integer moments exist ($\mathbb{E}|Y|^r<\infty$ if and only if $r>-1$); \newline mean $\mathbb{E}[Y]=m+\psi(k)$, variance $\operatorname{Var}(Y)=\psi_1(k)$; \newline skewness $\dfrac{\psi_2(k)}{\psi_1(k)^{3/2}}$ (always negative, left-skewed), kurtosis $3+\dfrac{\psi_3(k)}{\psi_1(k)^2}$ (excess kurtosis $\dfrac{\psi_3(k)}{\psi_1(k)^2}$). \\
+\end{proptable}
 
-\noindent\textbf{Note.}\enspace The original UDR page lists the transforms and moments as intractable because symbolic computation returned no result. As shown above, the exponential moments of a log gamma variable are precisely the power moments of the underlying gamma variable, and taking the logarithm and differentiating yields cumulants of any order.
-
-\paragraph{Identifying Shape from the Log Variance}
-Given a sample $y_1,\ldots,y_n$, first recover the shape from the log variance and then determine the location from the mean:
-\begin{align*}
- \psi_1(\widetilde k)&=v_y,\\
- \widetilde m&=\bar y-\psi(\widetilde k).
-\end{align*}
-Because $\psi_1(k)=\sum_{j\ge0}(k+j)^{-2}$ decreases continuously and strictly from infinity to zero, the shape solution is unique whenever $v_y>0$, and the original-scale estimate is $e^{\widetilde m}$. If $k$ is known, the first moment estimates $m$ directly; if $m$ is known, match the first moment via $\psi(\widetilde k)=\bar y-m$.
-
-The per-observation log-likelihood is
-\begin{align*}
- \ell/n&=k\bar y-e^{-m}\overline{e^y}-km-\log\Gamma(k).
-\end{align*}
-The natural parameter $(k,-e^{-m})$ ranges over $(0,\infty)\times(-\infty,0)$, so this is a full-rank regular exponential family with sufficient statistic $(\sum y_i,\sum e^{y_i})$. When $k$ is fixed, only the second component is needed; when $m$ is fixed, only the first is needed. Differentiating with respect to location and shape gives
-\begin{align*}
- \partial_m\ell/n&=e^{-m}\overline{e^y}-k,\\
- \partial_k\ell/n&=\bar y-m-\psi(k).
-\end{align*}
-Setting the first derivative to zero gives $e^m=\overline{e^y}/k$; substituting into the second reduces it to the same gamma shape equation:
-\begin{align*}
- h(\widehat k)&=\log\overline{e^y}-\bar y,&
- \widehat m&=\log(\overline{e^y}/\widehat k).
-\end{align*}
-This also follows from multiplying the gamma likelihood of $x_i=e^{y_i}$ by the parameter-free factor $\prod_i e^{y_i}$. A nonconstant sample has a unique finite maximum; fixing either parameter leaves only the other parameter's score equation to solve. If $v_y=0$ and both parameters are unknown, the moment equations cannot hold, and the likelihood is unbounded along $k\to\infty$ with $m=\bar y-\log k$.
-
-\par\medskip\Needspace{12\baselineskip}\noindent\textbf{Local Relationships}\par\nobreak
+\clearpage
+\noindent\textbf{Local Relationships}\par\nobreak
 \begin{udrgraph}
-  \begin{scope}[box/.style={text width=3.45cm,minimum height=.98cm,font=\footnotesize}]
+  \begin{scope}[box/.style={text width=3.45cm,minimum height=.94cm,font=\footnotesize}]
     \node[udrnode,box] (g) at (-5.4,0)
       {\distref{gamma}{\shortstack[c]{Gamma\\[1pt]$G(k,\theta)$}}};
     \node[udrcenter,box] (lg) at (0,0)
@@ -994,50 +581,42 @@ This also follows from multiplying the gamma likelihood of $x_i=e^{y_i}$ by the 
   \end{scope}
 \end{udrgraph}
 
-\par\smallskip\Needspace{6\baselineskip}
+\par\smallskip\Needspace{5\baselineskip}
 \noindent\textbf{Direct Incoming Edges}\par\nobreak\smallskip
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \noindent\begin{tabularx}{\linewidth}{@{}c l l l >{\raggedright\arraybackslash}X@{}}
-\toprule No. & Source & Proof & Type & Conditions and Result \\ \midrule
-1 & \distref{gamma}{\shortstack[c]{Gamma\\[1pt]$G(k,\theta)$}}
-  & \edgeref{GammaLoggamma}{5.1-7} & Transformation & If $X\sim G(k,\theta)$, then $\log X\sim\mathrm{LG}(\log\theta,k)$. \\
+\toprule
+No. & Source distribution & Proof & Type & Conditions and conclusion \\
+\midrule
+1 & \distref{gamma}{\shortstack[c]{Gamma\\[1pt]$G(k,\theta)$}} & \edgeref{GammaLoggamma}{5.1-7} & Transformation & If $X\sim G(k,\theta)$, then $\log X\sim\mathrm{LG}(\log\theta,k)$. \\
 \bottomrule
 \end{tabularx}\par\endgroup
+\tablenote{Note: In the relationship network, the log gamma distribution has no direct outgoing edges.}
 
 \clearpage
 \subsection{Common Constructions and the Two Ratio Paths in the Gamma Family}
-Take $Z\sim G(k,1)$. Computing moments of three different observables requires only changing the exponent of the power inside the gamma integral:
+Take $Z\sim G(k,1)$. Computing moments of three different observables requires only changing the order of the power inside the gamma integral:
 \begin{align*}
  E(aZ^{1/p})^r&=a^r\Gamma(k+r/p)/\Gamma(k),\qquad r>-pk,\\
  E(b/Z)^r&=b^r\Gamma(k-r)/\Gamma(k),\qquad r<k,\\
  E e^{t(m+\log Z)}&=e^{mt}\Gamma(k+t)/\Gamma(k),\qquad t>-k .
 \end{align*}
-A positive power preserves every positive-order moment, whereas taking the reciprocal moves the integrability condition at the origin into the right tail. The logarithm has yet another effect: observations originally near zero are sent to the far left of the real line, introducing a left endpoint in the domain of finiteness of the moment generating function.
+A positive power preserves every positive-order moment, whereas taking the reciprocal moves the integrability condition at the origin into the right tail. The logarithm has yet another effect: observations originally near zero are sent to the far left of the real line, so the domain of finiteness of the moment generating function acquires a left endpoint.
 
-Consider again two independent sequential operations with durations $X_1\sim G(2,\theta)$ and $X_2\sim G(3,\theta)$. Set $S=X_1+X_2$ and $U=X_1/S$. Given the total duration, the share of the first operation still follows $\mathrm{Beta}(2,3)$, so
+Now take two independent operations performed one after the other, with durations $X_1\sim G(2,\theta)$ and $X_2\sim G(3,\theta)$. Set $S=X_1+X_2$ and $U=X_1/S$. Given the total duration, the share of the first operation still follows $\mathrm{Beta}(2,3)$, so
 \begin{align*}
  E[X_1\mid S]&=S\,E[U\mid S]=2S/5,\\
  X_1/X_2&=U/(1-U)\sim\mathrm{BP}(2,3),\\
  E[X_1/X_2]&=2/(3-1)=1,\qquad E X_1/E X_2=2/3 .
 \end{align*}
-The duration ratio is likewise independent of $S$. The two paths leading to the inverted beta distribution in Figure~\ref{fig:ch07-synthesis} show that dividing directly and taking the odds of the share produce the same random variable; taking expectations of the two durations first and then dividing eliminates the randomness of the denominator.
+The duration ratio is likewise independent of $S$ (independence of the share $U$ and the total $S$ requires precisely that the two gamma operations have the same scale parameter). The two paths leading to the inverted beta distribution in Figure~\ref{fig:ch07-synthesis} show that dividing directly (which likewise requires a common scale, $\theta_1=\theta_2$) and first forming the share and then its odds give the same random variable; taking expectations of the two durations first and then dividing eliminates the randomness of the denominator.
 
-\paragraph{Testing the Conditions Behind the Constructions}
-\begin{enumerate}
-\item Let $X_1$ and $X_2$ be independent, following $G(a,\theta_1)$ and $G(b,\theta_2)$, respectively. Find the joint density of $U=X_1/(X_1+X_2)$ and $S=X_1+X_2$, as well as the conditional distribution of $S$ given $U=u$. Use the conditional scale to prove that $U$ and $S$ are independent if and only if $\theta_1=\theta_2$.
-\item Suppose $X_i\sim G(k_i,\theta)$ are independent. Find the distribution of $2\sum_i X_i/\theta$. Assuming each $k_i$ is known, use chi-square quantiles to construct an exact confidence interval for $\theta$ with coverage probability $1-\delta$, and check how this interval transforms under a change of time units.
-\item Let $Y\sim\mathrm{IG}(k,b)$ with $1<k<2$. Derive the leading asymptotic behavior of $\Pr(Y>y)$ from the density, and compare the conditions required to estimate the parameters using the first two moments of $Y$ versus the first two moments of $1/Y$. Prove that the latter method-of-moments estimators are strongly consistent.
-\item For a nonconstant positive sample, use strict concavity to explain why the two-parameter gamma likelihood requires $\log\bar x-\overline{\log x}>0$. Derive a first-order approximation to $\widehat k$ as this difference tends to zero. Then rewrite the results as estimation equations for a log gamma sample, and explain how the sufficient statistics of the two samples correspond.
-\item Let $Z_k\sim G(k,1)$, $p_k=1/(\sigma\sqrt{k})$, and $X_k=e^\mu(Z_k/k)^{1/p_k}$. Beyond proving weak convergence, use Stirling's expansion to establish the following moment limit: for any fixed real number $r$, $E X_k^r$ is finite for all sufficiently large $k$ and converges to $\exp(r\mu+r^2\sigma^2/2)$. Explain why weak convergence alone does not imply this moment limit.
-\item Suppose a sample of generalized gamma observations has positive log-sample skewness. Explain why the three log-scale moment equations in this chapter have no positive-parameter solution. Derive the profile scale and shape estimators for fixed $p$, and explain why, once this restriction is removed, interior likelihood values must be checked alongside both boundary limits of $p$.
-\end{enumerate}
+The two limits also show that, as the same shape parameter $k$ tends to infinity, which fluctuation survives depends on the coordinate of measurement. In the original coordinate, subtracting $k\theta_k$ and dividing by $\theta_k\sqrt{k}$ reveals the normal shape of fluctuations that are small relative to the total. In the logarithmic coordinate of the generalized gamma distribution, magnifying these relative fluctuations by $1/p_k$ while canceling the location drift with $\log a_k$, and then returning to the original coordinate, gives the log normal distribution. In Figure~\ref{fig:ch07-synthesis}, solid arrows mark exact transformations of positive variables, dotted arrows mark parameter special cases, and dashed arrows mark these two limiting paths.
 
-The two limiting laws also show that as the same shape parameter $k$ tends to infinity, which fluctuation survives depends on the coordinate of measurement. In the original coordinate, subtracting $k\theta_k$ and dividing by $\theta_k\sqrt{k}$ reveals the normal shape of fluctuations that are small relative to the total. In the logarithmic coordinate of the generalized gamma distribution, magnifying these relative fluctuations by $1/p_k$ while canceling the location drift with $\log a_k$, and then mapping back to the original coordinate, yields a log normal distribution. In Figure~\ref{fig:ch07-synthesis}, solid arrows mark exact transformations of positive variables, dotted arrows mark parameter special cases, and dashed arrows mark these two limiting paths.
-
-\par\medskip\Needspace{11.5cm}
+\par\medskip\Needspace{8\baselineskip}
 \refstepcounter{figure}\label{fig:ch07-synthesis}
-\noindent\textbf{Figure~\thefigure.\quad Transformations, Special Cases, and Two Limiting Laws of the Gamma Family}\par\nobreak
-\begin{udrgraph}
+\noindent\textbf{Figure~\thefigure\quad Transformations, Special Cases, and Two Limiting Laws of the Gamma Family}\par\nobreak
+\begin{udrgraph}[0.55\textheight]
   \begin{scope}[box/.style={udrnode,text width=3.45cm,minimum height=1.12cm,font=\footnotesize},
     op/.style={fill=white,inner sep=1pt,font=\scriptsize}]
       \node[box] (g) at (0,0)

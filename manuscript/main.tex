@@ -18,17 +18,17 @@
 \renewcommand{\BookTitleCN}{一元概率分布及其关系网络教程}
 \renewcommand{\BookTitleEN}{Univariate Probability Distributions and Their Relationship Network}
 \renewcommand{\OriginalAuthor}{基于 Lawrence M. Leemis \& Jacquelyn T. McQueston (UDR) 体系编著}
-\renewcommand{\OriginalEdition}{第四版·递进体系与全矢量图谱工具手册版（覆盖 76 种分布与 124 条有向关系）}
+\renewcommand{\OriginalEdition}{第六版·精简聚焦关系网络版（覆盖 76 个节点、123 条有向关系与 76 项性质徽章）}
 \renewcommand{\OriginalPublisher}{GitHub 开源学术整理版}
 \renewcommand{\OriginalYear}{2026}
 \renewcommand{\Translator}{人类：蓬蒿人 \&\& 方木}
 \renewcommand{\ModelUsed}{AI：Gemini 4 Neon \&\& GPT-6.2 Astra $\to$ GPT-6.3 Astra}
-\renewcommand{\TranslationDate}{2026-12-17}
+\renewcommand{\TranslationDate}{2026-12-23}
 
 \hypersetup{
-  pdftitle={一元概率分布及其关系网络教程（第四版）},
+  pdftitle={一元概率分布及其关系网络教程（第六版）},
   pdfauthor={蓬蒿人 \&\& 方木; AI: Gemini 4 Neon \&\& GPT-6.2 Astra -> GPT-6.3 Astra},
-  pdfsubject={基于 Leemis \& McQueston (UDR) 体系的 76 种一元概率分布与 124 条有向关系教材与速查手册},
+  pdfsubject={基于 Leemis \& McQueston (UDR) 体系的 76 个节点（75 种一元分布与 1 个二元联合先验）与 123 条有向关系教材与速查手册},
   pdfkeywords={概率论, 一元概率分布, UDR, 中心极限定理, 数学教材, Leemis, McQueston}
 }
 
@@ -53,10 +53,89 @@
 \newtheorem*{remark*}{注}
 \theoremstyle{mtsong}
 \newtheorem*{example*}{例}
+\newtheoremstyle{udredgeproof}%
+  {10pt plus 2pt minus 2pt}{6pt}%
+  {\theoremfont\emergencystretch=3.5em}%
+  {0pt}%
+  {\songfont\bfseries}%
+  {}%
+  {\newline}%
+  {\thmnote{#3}}
+\theoremstyle{udredgeproof}
+\newtheorem*{edgeprop*}{}
+\AtBeginEnvironment{edgeprop*}{\Needspace{6\baselineskip}}
+\theoremstyle{mtfang}
 \AtEndEnvironment{remark*}{\envenddiamond}
 \AtEndEnvironment{example*}{\envenddiamond}
 \newenvironment{derivation}{\begin{proof}[推导]}{\end{proof}}
 \AtBeginEnvironment{exercises}{\Needspace{3\baselineskip}}
+
+% Unified quick-reference property table for all 76 distributions (UDR v6).
+% Default: balanced airy preset; optional [compact] for extra-dense tables.
+\makeatletter
+\newsavebox{\udr@hdrstrutbox}
+\newcommand{\udr@prophdr}[2]{%
+  \omit\unhcopy\udr@hdrstrutbox #1\hfil\hskip\tabcolsep &%
+  \omit\hskip\tabcolsep\unhcopy\udr@hdrstrutbox #2\hfil
+}
+% proptable is a longtable (rows may break across pages; header repeats). The
+% first column keeps its natural width as in tabularx: a dry run of the body
+% in a discarded box measures the widest cell, the second column takes the rest.
+\newdimen\udr@colw
+\newdimen\udr@pw
+\newcolumntype{Q}{>{\setbox\z@\hbox\bgroup}l<{\egroup}}
+\newcolumntype{U}{>{\setbox\z@\hbox\bgroup}l<{\egroup
+  \ifdim\wd\z@>\udr@colw\global\udr@colw\wd\z@\fi\box\z@}}
+\NewDocumentEnvironment{proptable}{O{} +b}{%
+  \par\vspace{0.75\baselineskip}\Needspace{10\baselineskip}%
+  \noindent\textbf{基本性质速查}\par\nobreak\vspace{0.4\baselineskip}%
+  \begingroup
+  \small
+  \setlength{\tabcolsep}{5pt}%
+  \ifstrequal{#1}{compact}{%
+    \linespread{1.34}\selectfont
+    \def\udr@body@stretch{1.35}%
+    \def\udr@body@extra{1.5pt}%
+  }{%
+    \ifstrempty{#1}{}{%
+      \PackageWarning{udr-textbook}{Unknown proptable option '#1'; using default}%
+    }%
+    \linespread{1.42}\selectfont
+    \def\udr@body@stretch{1.45}%
+    \def\udr@body@extra{2pt}%
+  }%
+  \setbox\udr@hdrstrutbox\hbox{%
+    \vrule \@height 1.05\ht\strutbox \@depth 1.05\dp\strutbox \@width\z@}%
+  \renewcommand{\arraystretch}{\udr@body@stretch}%
+  \setlength{\extrarowheight}{\udr@body@extra}%
+  \global\udr@colw\z@
+  \setbox\z@\vbox{\hsize\linewidth
+    \let\newline\relax\begin{tabular}{@{}UQ@{}}#2\end{tabular}}%
+  \setbox\z@\hbox{性质}%
+  \ifdim\wd\z@>\udr@colw\global\udr@colw\wd\z@\fi
+  \udr@pw\dimexpr\linewidth-\udr@colw-2\tabcolsep\relax
+  \setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}%
+  \setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}%
+  \noindent\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{\udr@pw}@{}}%
+    \toprule
+    \udr@prophdr{性质}{结论} \\ \addlinespace[2pt]%
+    \midrule\addlinespace[4pt]%
+    \endfirsthead
+    \toprule
+    \udr@prophdr{性质}{结论（续）} \\ \addlinespace[2pt]%
+    \midrule\addlinespace[4pt]%
+    \endhead
+    \bottomrule
+    \endfoot
+    \bottomrule
+    \endlastfoot
+    #2
+  \end{longtable}%
+  \endgroup\par\vspace{0.85\baselineskip}%
+}{}
+\makeatother
+\newcommand{\proprowsep}{\\ \addlinespace[5pt]}
+\newcommand{\tablenote}[1]{\par\smallskip\noindent{\footnotesize\linespread{1.3}\selectfont #1\par}\medskip}
 
 % One two-column card. Entries use the usual & and \\ syntax.
 \NewDocumentEnvironment{distcard}{+b}{%
@@ -101,9 +180,11 @@
   udrlabel/.style={font=\footnotesize, align=center, text width=.14\linewidth,
     fill=white, inner sep=1pt},
 }
-\NewDocumentEnvironment{udrgraph}{+b}{%
+\newlength{\udrgraphmaxheight}
+\setlength{\udrgraphmaxheight}{0.27\textheight}
+\NewDocumentEnvironment{udrgraph}{O{\udrgraphmaxheight} +b}{%
   \par\smallskip\noindent\makebox[\linewidth][c]{%
-    \adjustbox{max width=\linewidth}{\begin{tikzpicture}#1\end{tikzpicture}}%
+    \adjustbox{max width=\linewidth, max totalheight=#1}{\begin{tikzpicture}#2\end{tikzpicture}}%
   }\par\smallskip
 }{}
 

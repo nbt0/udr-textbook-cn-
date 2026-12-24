@@ -6,9 +6,9 @@
 
 **Univariate Probability Distributions and Their Relationship Network**
 
-第四版 · 全矢量中英双语教材与速查手册（中文 617 页 / 英文 689 页 · 76 种分布 · 124 条有向关系 · 77 项性质徽章）
+第六版 · 全矢量中英双语教材与速查手册（中文 637 页 / 英文 668 页 · 76 个分布节点 · 123 条有向关系 · 76 项有效性质徽章）
 
-[**在线交互图谱（中文）**](https://nbt0.github.io/udr-textbook-cn-/) · [**English Atlas**](https://nbt0.github.io/udr-textbook-cn-/en/) · [**下载完整 PDF（Releases）**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**下载离线网站压缩包**](https://github.com/nbt0/udr-textbook-cn-/releases/latest) · [**中英术语表**](GLOSSARY.md)
+[**在线交互图谱（中文）**](https://nbt0.github.io/udr-textbook-cn-/) · [**English Atlas**](https://nbt0.github.io/udr-textbook-cn-/en/) · [**下载完整 PDF（v2.0.0）**](https://github.com/nbt0/udr-textbook-cn-/releases/tag/v2.0.0) · [**下载离线网站压缩包（v2.0.0）**](https://github.com/nbt0/udr-textbook-cn-/releases/tag/v2.0.0) · [**中英术语表**](GLOSSARY.md)
 
 </div>
 
@@ -17,7 +17,7 @@
 <table>
 <tr>
 <td width="38%" align="center" valign="top">
-<img src="assets/cover_s1.jpg" alt="一元概率分布及其关系网络教程 第四版封面" width="100%"/>
+<img src="assets/cover_s1.jpg" alt="一元概率分布及其关系网络教程 第六版封面" width="100%"/>
 </td>
 <td width="62%" valign="top">
 
@@ -25,12 +25,12 @@
 
 本书以 Lawrence M. Leemis 与 Jacquelyn T. McQueston 的一元概率分布关系图（UDR）体系为蓝本，以<strong>中心极限定理（CLT）</strong>为主线重构为由浅入深的 13 章正文与 3 份速查附录，兼作系统学习教材与日常查阅工具手册。
 
-- **完整覆盖**：76 种一元概率分布、124 条有向关系（变换、特例、极限、贝叶斯混合）与 77 项性质徽章。
-- **纯矢量 PDF**：提供中文版（617 页）与英文版（689 页）两份全矢量 PDF 及完整 XeLaTeX 源码，均不含栅格插图；第 2–13 章均以全彩矢量关系图谱开篇，图中编号可直接点击跳转至对应证明。
-- **独立小节与双向推导**：每个分布独立起页，包含密度/概率质量函数图、历史溯源、公式推导、局部关系图以及可双向跳转的入边表与出边表。
-- **三类速查附录**：附录 A（76 分布核心公式与数字特征总览）、附录 B（124 条边双向索引与任意两分布最短路径）、附录 C（十类性质徽章汇总与补充证明）。
+- **完整覆盖与第六版勘误校订**：76 个分布节点（75 种一元概率分布 + 1 个二元共轭先验节点 `6.8*` 伽马–正态分布*）、123 条有向关系（变换、特例、极限、贝叶斯混合）与 76 项有效性质徽章；对照原站公开勘误页 `about.html` 删去 1 条参数错误边与 3 项误标 S 徽章，补入 2 项 Potential S 徽章，并对未证条目作明确标注。
+- **五段式瘦身重构与纯矢量 PDF**：提供中文版（637 页）与英文版（668 页）两份全矢量 PDF 及完整 XeLaTeX 源码，均不含栅格插图；第 2–13 章均以全彩矢量关系图谱开篇，图中编号可直接点击跳转至对应证明。
+- **聚焦关系网络，徽章证明归口附录 C**：每个分布独立起页，精简为定义与密度/概率质量函数矢量图、背景故事、免推导基本性质速查表、1–2 行性质徽章结论（全部 76 项性质徽章完整证明统一归口附录 C 并支持双向跳转），随后专页呈现局部关系枢纽图、标准化五列直接入边/出边表及 123 条有向关系完整推导。
+- **三类速查附录**：附录 A（76 个节点核心公式与数字特征总览）、附录 B（123 条有向边双向索引与任意两分布最短路径）、附录 C（十类性质徽章汇总、全部 76 项完整证明、二元先验结构与勘误归口）。
 - **中英术语对照与索引**：正文 `\newterm` 登记 118 条核心术语，与 [GLOSSARY.md](GLOSSARY.md) 一一对应，文末附可点击页码索引。
-- **配套交互图谱**：支持 [中文版](https://nbt0.github.io/udr-textbook-cn-/) 与 [英文版](https://nbt0.github.io/udr-textbook-cn-/en/) GitHub Pages 在线浏览（页内可一键切换并保留当前分布或关系），并提供中英文离线双 HTML 压缩包，内嵌教材全部 124 条关系与 76 种分布的完整推导及实时参数滑块。
+- **纸墨风双语交互图谱**：全新 <strong>Warm Parchment &amp; Ink（纸墨风）</strong>排版，支持 [中文版](https://nbt0.github.io/udr-textbook-cn-/) 与 [英文版](https://nbt0.github.io/udr-textbook-cn-/en/) GitHub Pages 在线浏览（页内一键切换语言并保留当前分布或关系、浅/深主题切换、移动端零溢出），支持在分布页面原地点击展开附录 C 性质徽章完整证明，并提供中英文离线双 HTML 压缩包。
 
 </td>
 </tr>
@@ -44,41 +44,41 @@
 
 <div align="center">
 <a href="assets/fig_master_chart.png">
-<img src="assets/fig_master_chart.png" alt="全书一元分布关系总图（纯矢量，76 分布与 124 条有向关系）" width="100%"/>
+<img src="assets/fig_master_chart.png" alt="全书一元分布关系总图（纯矢量，76 个分布节点与 123 条有向关系）" width="100%"/>
 </a>
 </div>
 
 ---
 
-## 在线交互关系图谱
+## 在线交互关系图谱（第六版 · 纸墨风）
 
-访问地址：**[中文版](https://nbt0.github.io/udr-textbook-cn-/)** · **[English](https://nbt0.github.io/udr-textbook-cn-/en/)**
+访问地址：[**中文版**](https://nbt0.github.io/udr-textbook-cn-/) · [**English**](https://nbt0.github.io/udr-textbook-cn-/en/) · [**Release v2.0.0 下载**](https://github.com/nbt0/udr-textbook-cn-/releases/tag/v2.0.0)
 
-网站侧重展示分布之间的**关系与联系**，提供浅色/深色主题与动态脉冲/静止模式切换（遵循系统 `prefers-reduced-motion` 设置）。离线版提供 `UDR_Interactive_Atlas_v4_Offline.zip`（约 556 KB，中文）与 `UDR_Interactive_Atlas_v4_EN_Offline.zip`（约 566 KB，英文）两个压缩包，各自仅包含 `index.html` 与 `relation.html` 两个自包含明文 HTML 文件（全部 CSS 与 JS 均已内联），解压后双击即可在无网环境下运行；若需离线使用页内语言切换，可将英文包解压至中文目录的 `en/` 子目录中。联网时自动加载 KaTeX 增强公式渲染。
+第六版交互站全新升级为 <strong>纸墨风（Warm Parchment &amp; Ink）</strong> 视觉体系，提供浅色纸墨/深色主题切换、动态脉冲/静止模式切换（遵循系统 `prefers-reduced-motion` 设置）及移动端自适应零溢出布局。离线版提供 `UDR_Interactive_Atlas_v6_Offline.zip`（约 501 KB，中文）与 `UDR_Interactive_Atlas_v6_EN_Offline.zip`（约 498 KB，英文）两个压缩包，各自仅包含 `index.html` 与 `relation.html` 两个自包含明文 HTML 文件（全部 CSS 与 JS 均已内联），解压后双击即可在无网环境下运行；若需离线使用页内语言切换，可将英文包解压至中文目录的 `en/` 子目录中。联网时自动加载 KaTeX 增强公式渲染。
 
-### 1. 全局交互关系总图
+### 1. 全局交互关系总图（中文纸墨风）
 
 按篇章高亮、按关系类型区分线型（变换实线、特例点线、极限虚线、贝叶斯点划线），点击任意节点即可在右侧查看实时密度/概率质量曲线、核心公式与直接入/出边，并支持任意两分布间的**最短路径**检索与 76 项查阅进度记录。
 
-<img src="assets/web_atlas.png" alt="交互关系总图界面" width="100%"/>
+<img src="assets/v6_web_zh_01_atlas.png" alt="第六版中文纸墨风全局交互关系总图界面" width="100%"/>
 
 ### 2. 分布交互实验室与局部关系网络
 
-进入任意分布后，页面顶部直接呈现该分布的 **1 跳直接关系 / 2 跳延伸网络**（点击连线或胶囊跳转至对应教材推导页，点击邻近节点直接切换分布），下方配套 PDF/CDF 实时参数滑块与参照曲线对比。
+进入任意分布后，页面顶部直接呈现该分布的 **1 跳直接关系 / 2 跳延伸网络**（点击连线或编号跳转至对应教材推导页，点击邻近节点直接切换分布），下方配套 PDF/CDF 实时参数滑块、区间概率计算与典型形态预设对比。
 
-<img src="assets/web_lab_normal.png" alt="正态分布交互实验室与 1 跳局部关系网络" width="100%"/>
+<img src="assets/v6_web_zh_02_lab_normal.png" alt="第六版正态分布纸墨风交互实验室与 1 跳局部关系网络" width="100%"/>
 
-### 3. 关系推导详情页（教材原文 + 双分布实时曲线）
+### 3. 免推导速查表与性质徽章原地展开（附录 C 联动）
 
-点击任意关系边或“推导”按钮进入独立详情页，左侧完整呈现教材原版命题与数学推导（覆盖 124/124 条边与 76/76 种分布），右侧同步提供源分布与目标分布的实时参数曲线、均值与方差联动。
+在独立关系与原文页中，每个分布按第六版五段式结构呈现免推导基本性质速查表与性质徽章结论；点击任意性质徽章的“查看证明（附录 C）”即可原地折叠/展开对应的完整数学证明，并同步支持 123 条有向关系推导查阅。
 
-<img src="assets/web_relation_bn.png" alt="二项分布到正态分布的极限关系推导详情页" width="100%"/>
+<img src="assets/v6_web_zh_03_relation_badge.png" alt="第六版性质徽章原地点击展开附录 C 完整证明界面" width="100%"/>
 
-### 4. 高出度枢纽扇形展开
+### 4. 英文版纸墨风全局交互图谱
 
-针对标准均匀分布（3 条入边、13 条出边）等高连接度枢纽，局部关系图采用单列扇形布局与平行边交错标注，保证每条连线与标签清晰可读。
+英文版与中文版共享同一纸墨风排版与数据结构，覆盖全部 76 个节点、123 条有向关系推导与 76 项附录 C 性质徽章证明，页内可一键在中文与英文视图间切换。
 
-<img src="assets/web_relation_dist.png" alt="标准均匀分布局部关系网络与 13 条出边" width="100%"/>
+<img src="assets/v6_web_en_01_atlas.png" alt="第六版英文纸墨风全局交互关系总图界面" width="100%"/>
 
 ---
 
@@ -109,9 +109,9 @@
 | 第 12 章 | 非中心抽样分布族 | 6 |
 | 第 13 章 | 首达时与逆高斯族 | 3 |
 | **附录** | | |
-| 附录 A | 76 种分布核心公式与数字特征总览速查表 | 13 |
-| 附录 B | 124 条有向关系边双向索引与任意两分布最短路径速查表 | 3 |
-| 附录 C | 十类性质徽章汇总与补充证明 | 5 |
+| 附录 A | 76 个 UDR 节点的核心公式与数字特征速查表 | 13 |
+| 附录 B | 123 条有向关系边双向索引与任意两分布最短路径速查表 | 3 |
+| 附录 C | 十类性质徽章汇总、76 项完整证明与勘误归口 | 7 |
 
 </td>
 <td width="44%" align="center" valign="top">
@@ -182,19 +182,19 @@ LC_ALL=C xelatex -interaction=nonstopmode -output-directory=generated main.tex
 
 产物输出至 `manuscript/generated/main.pdf`。全书含大量纯矢量 TikZ 图谱，完整三遍编译在常规笔记本 CPU 上约需 20–30 分钟。局部修改某一章时，可在 `generated/only.tex` 中写入例如 `\includeonly{chapters/ch08_normal_sampling}` 进行单章快速编译（注意 `main.tex` 中部分源码文件名保留了早期编号，实际章次以 `main.tex` 的 `\include` 顺序为准）。
 
-### 构建核验记录（中文第四版，v1.1.1）
+### 构建核验记录（中文第六版，v2.0.0）
 
-- 页数与结构：`617` 页（`5,814,009` 字节，新增 2 页中英同步《序言》），结构校验 `17/17 PASS`，术语覆盖 `118/118` 条 `\newterm`
+- 成品文件与页数：`UDR_Textbook_v6_CN_Final_S1.pdf`，`637` 页（`5,693,576` 字节），结构校验 `17/17 PASS`，术语覆盖 `118/118` 条 `\newterm`
 - 严格审计（`audit_latex.py --strict`）：`0` 错误、`0` 警告
-- 编译日志（`main.log`）：`0` 告警、`0` `Overfull \hbox`、`0` 缺失字符
+- 编译日志（`main.log`）：`0` 告警、`0` `Overfull \hbox`、`0` `Overfull \vbox`、`0` 缺失字符
 - 嵌入字体：简体 `FandolSong` / `FandolKai` / `FandolFang`、`CMUSerif` 与标准 TeX `CM` / `AMS` 数学字体（无日文字形混入）
-- 网页导出：124 / 124 条关系边推导与 76 / 76 种分布正文非空，零原始 TeX 宏泄漏
+- 网页导出：`123 / 123` 条有向关系边推导、`76 / 76` 个分布节点正文与 `76 / 76` 项附录 C 性质徽章证明全量同步，零原始 TeX 宏泄漏
 
-### 英文版编译与核验记录（第四版，v1.1.1）
+### 英文版编译与核验记录（第六版，v2.0.0）
 
 英文版源码位于 `manuscript-en/`，基于标准 `article` 类，仅需 `xelatex`、`biber` 与 `CMUSerif`（无需 `ctex` 或 `xeCJK`），将上述命令中的工作目录切换为 `manuscript-en` 后按相同三遍 `xelatex` / `biber` 流程即可生成 `manuscript-en/generated/main.pdf`。
 
-- 页数与结构：`689` 页（`5,195,270` 字节，同步新增 2 页 `Preface`），结构校验 `17/17 PASS`，术语覆盖 `118/118` 条 `\newterm`
+- 成品文件与页数：`UDR_Textbook_v6_EN_Final_S1.pdf`，`668` 页（`4,953,148` 字节），结构校验 `17/17 PASS`，术语覆盖 `118/118` 条 `\newterm`
 - 严格审计（`audit_latex.py --strict`）：`0` 错误、`0` 警告
 - 编译日志（`main.log`）：`0` 错误、`0` 警告、`0` 缺失字符、`0` `Overfull \hbox`、`0` `Overfull \vbox`
 - 嵌入字体与导航：纯 `CMUSerif` 与标准数学字体（`0` 个 Fandol 字体），完整 GoTo 跳转链接与目录书签
@@ -207,11 +207,11 @@ LC_ALL=C xelatex -interaction=nonstopmode -output-directory=generated main.tex
 
 ---
 
-## 署名、来源与许可
+## 署名、公开致谢与许可
 
 - **人类**：蓬蒿人 && 方木
-- **AI**：Gemini 4 Neon && GPT-6.2 Astra -> GPT-6.3 Astra
-- **知识体系来源**：Lawrence M. Leemis & Jacquelyn T. McQueston, *"Univariate Distribution Relationships"*, *The American Statistician*, 2008, 62(1), 45–53（DOI: `10.1198/000313008X270448`），在线图谱站点：<https://www.math.wm.edu/~leemis/chart/UDR/UDR.html>。本仓库不分发原站 HTML 镜像或原始 PDF 文件，原图与论文权益归原作者及出版方所有。如原作者或出版方有任何意见，请随时通过 Issue 联系，我们将及时修改或下架。
+- **AI**：Gemini 4 Neon && GPT-6.2 Astra → GPT-6.3 Astra
+- **公开致谢与知识体系来源**：诚挚感谢威廉与玛丽学院 Prof. Lawrence M. Leemis、Jacquelyn T. McQueston 及其研究团队与计算运筹学（COR）项目同仁创建并长期维护一元概率分布关系图（UDR）体系、论文与公开勘误说明页。体系源自 Lawrence M. Leemis & Jacquelyn T. McQueston, *"Univariate Distribution Relationships"*, *The American Statistician*, 2008, 62(1), 45–53（DOI: `10.1198/000313008X270448`），在线图谱与公开勘误页：<https://www.math.wm.edu/~leemis/chart/UDR/UDR.html> 与 <https://www.math.wm.edu/~leemis/chart/UDR/about.html>。本仓库不分发原站 HTML 镜像或原始 PDF 文件，原图与论文权益归原作者及出版方所有。如原作者或出版方有任何意见，请随时通过 Issue 联系，我们将及时修改或下架。
 - **排版模板**：采用 [MathTranslations](https://mathtranslations.org/guide/) 开源模板（MIT License，`.cls` 与 `logo.pdf` 保持上游原样）。
 - **双重许可**：详见 [LICENSE](LICENSE) 与 [NOTICE.md](NOTICE.md)。
   - 中英文教材正文、独立推导、重绘矢量图与 `GLOSSARY.md`：**CC BY-NC-SA 4.0**（非商业学术学习与交流）。

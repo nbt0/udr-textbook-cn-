@@ -7,19 +7,10 @@
 \usetikzlibrary{arrows.meta}
 \usetikzlibrary{bending}
 
-% Prefer the book's TinyTeX installation. The other branch resolves the same
-% OpenType files through the TeX search path on other machines.
-\IfFontExistsTF{d:/Math/.local/TinyTeX/texmf-dist/fonts/opentype/public/tex-gyre/texgyretermes-regular.otf}
-  {\setmainfont{TeX Gyre Termes}[
-     Path=d:/Math/.local/TinyTeX/texmf-dist/fonts/opentype/public/tex-gyre/,
-     UprightFont=texgyretermes-regular.otf,BoldFont=texgyretermes-bold.otf,
-     ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]}
-  {\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,
-     ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]}
-\IfFontExistsTF{d:/Math/.local/TinyTeX/texmf-local/fonts/opentype/public/fandol/FandolSong-Regular.otf}
-  {\newfontfamily\UDRSong{FandolSong-Regular.otf}[
-     Path=d:/Math/.local/TinyTeX/texmf-local/fonts/opentype/public/fandol/]}
-  {\newfontfamily\UDRSong{FandolSong-Regular.otf}}
+% Resolve OpenType fonts through the TeX search path.
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\newfontfamily\UDRSong{FandolSong-Regular.otf}
 
 \newdimen\UDRunit
 \UDRunit=\dimexpr18.2cm/1892\relax
@@ -73,7 +64,6 @@
     \draw[udr arrow] (486,105) -- (309,116);
     \draw[udr arrow] (467,389) -- (516,366);
     % Context above, beside and below Standard uniform
-    \draw[udr arrow] (755,273) -- (797,145);
     \draw[udr stub] (772,273) -- (851,46) (869,46) -- (790,273);
     \draw[udr arrow] (810,273) -- (888,54);
     \draw[udr arrow] (829,273) -- (849,212);
@@ -115,7 +105,6 @@
     \node[udr formula] at (241,239) {\UDRmath{\kappa\to0}};
     \node[udr formula] at (998,259) {\UDRmath{[\log(1-\log(1-X))/\lambda]^{1/\kappa}}};
     \node[udr formula] at (1018,122) {\UDRmath{\frac{\log[1-(\log X)(\log\kappa)/\delta]}{\log\kappa}}};
-    \node[udr formula] at (618,174) {\UDRmath{\log\!\bigl[1+(X/(1-X))^{1/\kappa}\bigr]/\lambda}};
     \node[udr formula] at (803,367) {\UDRmath{X^{1/\beta}}};
     \node[udr formula] at (914,317) {\UDRmath{X_{(n)}}};
   \end{scope}
@@ -125,7 +114,7 @@
   % Keep a dash at the chapter's guide line, 0.398 of the frame width.
   \draw[udr arrow,dashed,dash pattern=on 12\UDRunit off 12\UDRunit]
     (621,273) -- (309.5,131.5); % StandarduniformExponentialT
-  \node[udr formula] at (473,269) {\UDRmath[0.75]{-\alpha\log X}};
+  \node[udr formula] at (478,273) {\UDRmath[0.75]{-\alpha\log X}};
   \node[udr formula] at (637,226) {\UDRmath[0.77]{n(1-X_{(n)})}};
   \node[udr formula] at (664,255) {\UDRmath[0.75]{n\to\infty}};
   % Distribution Exponential
